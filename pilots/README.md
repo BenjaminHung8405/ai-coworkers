@@ -41,6 +41,16 @@ See [ADR-0006](../docs/decisions/ADR-0006-pilot-task-order.md). Gemini chose gat
 - Acceptance: a push with an intentional syntax error or wrong dimensions (e.g. 1080×1080) is blocked with a non-zero exit; `npm run verify` on unmodified `main` passes in under 10 seconds without touching real Google Sheets or TikTok APIs; attach terminal output + JPEG sizes as verification artefacts.
 - **Status — DONE 2026-11-24 (verified independently):** bare remote `~/git-remotes/techdailyvn-render.git` added as origin; pre-push hook (`scripts/pre-push.sh`, installed at `.git/hooks/pre-push`) runs `npm run verify`; golden-master smoke test `test/render.smoke.test.mjs` renders cover + 2 cards at 1080x1920 (17/17 tests pass: 13 sanitize + 4 smoke); `npm run verify` 3.6s wall. Gate proved by 2 negative demos re-run by the orchestrator: syntax-error push blocked (exit 1), wrong-height verify failed (exit 1). MERGED into `main` 2026-11-24 (commit `1482704`).
 
+### Task 3 — Schema validation for input JSON (fail loudly before render)
+
+- Validate the input JSON against a schema in `lib/validate-input.mjs`: a pure `validateInput(data)` returning error strings (empty array = valid).
+- `render.mjs` wraps `JSON.parse` in try/catch (`Invalid JSON in <path>`) and replaces the old `{date, caption, articles[]}` shape check with the validator, before any sanitize, render, or network work.
+- Tests in `test/validate-input.test.mjs` (17 new: 16 unit cases + 1 spawn test on malformed JSON).
+- Acceptance: `npm run verify` green; invalid JSON and missing-`image` inputs fail loudly (exit 1, field named, no output written); valid inputs render unchanged.
+- **Status — DONE 2026-11-24 (verified independently):** 34/34 tests pass (17 new), `npm run verify` 4.0s wall; both negative demos re-run by the orchestrator (malformed JSON + missing image → exit 1, no output dir). Uncommitted on branch `task3-schema-validation`. NOT merged.
+- Orchestrator fix: `node --check lib/validate-input.mjs` added to the `verify` script — the worker had left it out.
+- Open nits: whitespace-only strings pass as non-empty; date is format-checked only, no calendar validation.
+
 **Hosted CI is deferred** until a separate decision to create a private remote. Before pushing anywhere, check `render.mjs` and config contain no credentials or sensitive Sheet IDs.
 
 ## Candidates not chosen
