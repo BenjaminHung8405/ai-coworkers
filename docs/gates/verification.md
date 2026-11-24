@@ -34,12 +34,21 @@ An artefact is evidence, not an assertion. A screenshot/video/state-chart diagra
 - The state chart is used to generate property-based tests (Bombadil-style: test properties on the UI, not just one fixed path).
 - Skill note: see the pstack state-chart skill in [docs/skills/index.md](../skills/index.md) — not vetted in detail, not mandatory.
 
-## Formal verification — EXPERIMENTAL, not required in Phase 1
+## Verification order by return on investment — DECIDED 2026-11-24
 
-- TLA+ for multi-device / multi-actor flows.
-- Lean for algorithm proofs.
-- Bombadil-style property-based UI tests for complex UI.
-- Status: experimental. Not required in Phase 1. Use only when the Architect judges a flow complex enough and records it in the task file.
+Decided 2026-11-24 (see [ADR-0007](../decisions/ADR-0007-formal-verification-experimental.md)). Cheapest checks with the highest failure coverage first:
+
+1. **Property-based tests with fast-check for pure functions** — e.g. for `sanitizeForTikTok()`: idempotence, output length limits, no banned characters, Vietnamese preserved.
+2. **Schema validation for Sheet rows** (Zod / JSON Schema at every I/O boundary) — bad input fails loudly before rendering.
+3. **Render smoke test 1080×1920 via sharp metadata** — the golden-master smoke test from the pilot.
+4. **One lint rule per bug fixed more than once** — the correction → rule loop.
+
+## Formal verification — DROPPED from the roadmap, kept EXPERIMENTAL
+
+Decided 2026-11-24 (see [ADR-0007](../decisions/ADR-0007-formal-verification-experimental.md)):
+
+- **TLA+ and Lean are dropped from the roadmap now.** They are experimental only, not required in Phase 1, and no task may demand them.
+- Revisit formal methods only on a trigger: concurrent workers or a queue writing shared state, multi-device sync, or a repeated bug class that cannot be expressed as a property.
 
 ## Token share for verification — a report, not a rule
 

@@ -8,7 +8,7 @@ Invest the most in the bottom layers, the least in the top layers. The 5 layers 
 |-------|---------|----------|
 | 1 | Codebase / API design / architecture | Widest, deterministic |
 | 2 | Lint / type system / compiler / tests | Deterministic, runnable in CI |
-| 3 | Runtime + formal verification | Run the real app, formal checking (experimental) |
+| 3 | Runtime + formal verification | Run the real app; formal verification is experimental and dropped from the roadmap (see ADR-0007) |
 | 4 | Prose rules / skills / AGENTS.md | Thin — guidance text only |
 | 5 | Human | At the tip — most expensive |
 
@@ -46,8 +46,18 @@ A note in a guidance file is not enforcement. Only a rule that runs in CI is enf
 - Reviewer/QA must not conclude "ok" only because they read the code.
 - They must run the real app like a user and attach runnable proof: test log, screenshot/video, or API response.
 - No artefact = no pass. See [docs/gates/verification.md](gates/verification.md).
+- Verification order by return on investment (decided 2026-11-24, see [ADR-0007](decisions/ADR-0007-formal-verification-experimental.md)): (1) property-based tests with fast-check for pure functions; (2) schema validation for Sheet rows; (3) render smoke test 1080×1920; (4) one lint rule per bug fixed more than once. TLA+ and Lean are dropped from the roadmap and kept experimental only.
 
-## 5. Product judgment is the bottleneck
+## 5. Skills are written through to their destination
+
+Learned from Philipp Schmid (Google DeepMind, `7 Things Your AI Coworker Needs` — see [docs/references/schmid-seven-needs.md](references/schmid-seven-needs.md)): a skill must state **when to select it, which script to run, how to interpret the result, and where to record it**. A skill that stops at general guidance is unfinished.
+
+- **Credentials are never readable by the agent.** Credentials are held write-only outside the agent's sandbox and swapped in per approved domain by a proxy, so prompt injection cannot steal them. Limit: a domain-bound swap stops casual exfiltration, not misuse inside an allowed domain. Never put a credential in a prompt, a file, or a task description.
+- **House rules are deterministic hooks, not prose.** Where possible, a rule is a check that runs (a regex matcher on a tool call, a CI gate, a lint rule) in a file the agent cannot silently change. In this setup agents *can* edit repo files, so the equivalent protection is the Reviewer + CI: a rule change is itself a reviewed, gated change.
+- **Choose the execution location per operation** — sandbox, MCP/connector, or a call back to another machine — and record the choice in the task file.
+- **Exercise a scheduled job by sending its real input on demand**, following the full chain (skill read → service calls → destination update) instead of only waiting for the scheduled time.
+
+## 6. Product judgment is the bottleneck
 
 When execution is cheap and fast, the biggest risk is building the wrong thing quickly.
 
@@ -55,7 +65,7 @@ When execution is cheap and fast, the biggest risk is building the wrong thing q
 - Keep a "will not do" log: decisions not to build something, why, and when.
 - Without an approved decision memo, the Architect does not start.
 
-## 6. What a hard gate is — and is not
+## 7. What a hard gate is — and is not
 
 Real hard gates:
 
@@ -69,7 +79,7 @@ Not hard gates:
 - A rule in `~/AGENTS.md` requiring Muse to read the registry before spawning: this is a convention, not runtime enforcement. It helps Muse do the right thing, but does not guarantee Muse always does.
 - Two different risk layers — do not conflate them: (a) is the code good — blocked by CI/reviewer; (b) did the right agent read the right role card — handled by convention + handoff files + orchestrator checks. Do not claim gate (a) guarantees (b).
 
-## 7. Do not do
+## 8. Do not do
 
 - Do not build a separate orchestrator with LangGraph first. Use Muse native mechanisms: `subagent.spawn` briefs, custom skills, memory, goals, file-based handoffs.
 - Do not claim Code Critic / QA Iris exist — unverified, not in the roster.

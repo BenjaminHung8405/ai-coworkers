@@ -20,6 +20,27 @@ Reason: the trust ladder starts at read-only, then branch/PR, and only then auto
 - **Verified 2026-11-24:** git repo, NO remote, NO CI (no `.github/workflows`), NO test files/script (only `npm run check` = `node --check`); latest commit 6c83acb news 2026-11-24. Deps: playwright + sharp, dev prettier.
 - **Step 1 CI gate must be built for it first.** The pilot task is a small maintenance task, not a new feature.
 
+## Pilot task order — DECIDED 2026-11-24
+
+See [ADR-0006](../docs/decisions/ADR-0006-pilot-task-order.md). Gemini chose gate-first, Claude chose extract-first; the adopted order follows Claude's argument that a gate with no tests gates nothing.
+
+### Task 1 — Extract sanitizeForTikTok() with characterization tests
+
+- Record current behaviour on a fixed input table **before** touching code (edge cases: empty string, `null`, `undefined`, emoji, Vietnamese text in NFC precomposed and NFD decomposed forms).
+- Move `sanitizeForTikTok()` to `lib/sanitize-tiktok.mjs`; `render.mjs` imports it.
+- Add `"test": "node --test"` to `package.json`.
+- Out of scope: Prettier, CI, `upload.mjs`.
+- Acceptance: `node --check` and `npm test` pass; characterization table identical before/after; sanitized text from a fixed sample sheet byte-identical before/after; compare intermediate sanitized strings and HTML, **not** the JPEG hash (Playwright/JPEG encoding is not byte-deterministic).
+
+### Task 2 — Blocking local gate + golden-master smoke test
+
+- Local bare git repo on the Mac (e.g. `~/git-remotes/techdailyvn-render.git`) as origin, with a pre-receive/pre-push hook rejecting a push unless `npm run verify` exits 0.
+- Golden-master smoke test `test/render.smoke.test.mjs` (`node:test`): fixed JSON fixture (1 standard slide + 1 edge-case slide with Vietnamese, emoji, long text), render to `/tmp/`, assert exit 0, JPEG exists, sharp metadata width 1080, height 1920, format `jpeg`, size >10 KB.
+- `npm run verify` = `node --check render.mjs && node --check upload.mjs && node --test`.
+- Acceptance: a push with an intentional syntax error or wrong dimensions (e.g. 1080×1080) is blocked with a non-zero exit; `npm run verify` on unmodified `main` passes in under 10 seconds without touching real Google Sheets or TikTok APIs; attach terminal output + JPEG sizes as verification artefacts.
+
+**Hosted CI is deferred** until a separate decision to create a private remote. Before pushing anywhere, check `render.mjs` and config contain no credentials or sensitive Sheet IDs.
+
 ## Candidates not chosen
 
 | Candidate | Notes | Status |

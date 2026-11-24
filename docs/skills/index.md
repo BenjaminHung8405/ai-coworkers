@@ -13,6 +13,10 @@
 
 Each specialised sub-agent aggregates the skills that fit its specialised work.
 
+## A skill is written through to its destination
+
+Learned from Philipp Schmid (Google DeepMind, `7 Things Your AI Coworker Needs` — see [docs/references/schmid-seven-needs.md](../references/schmid-seven-needs.md)): a skill must state **when to select it, which script to run, how to interpret the result, and where to record it**. A skill that stops at general guidance is unfinished. Check every skill against these four questions before it enters the repo; a skill that cannot answer one of them goes back for revision.
+
 ## Skill sources — prefer large platforms
 
 Prefer skills from large, reputable platforms, because they have a clear author, broad review, and updates that track the real product:
