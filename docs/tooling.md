@@ -35,10 +35,11 @@ The skill is where these rules live. This repo only records that the baseline ex
 ### Current state (verified 2026-11-24)
 
 - The `graphify` CLI IS installed on the Mac — `~/.local/bin/graphify` (uv tool install, graphifyy v0.9.106, commands `graphify` + `graphify-mcp`). It is NOT on the non-interactive SSH PATH: `which graphify` fails there because `~/.local/bin` enters PATH only via `~/.zshrc:154` (interactive shells). Use the full path or export PATH first.
-- fuel-mobile-app (`Code/MitelAI/fuel-mobile-app`): `.graphifyignore` tracked; `graphify-out/` exists (GRAPH_REPORT.md, graph.json, graph.html, cache/, manifest.json) and is git-ignored. This is the reference example of the baseline done right — and the only project with a graph so far (verified twice 2026-11-24).
-- aeroponics-project: `.graphifyignore` tracked; `graphify-out/` ignored but never generated (no graph yet).
-- techdailyvn-render (pilot): no `.graphifyignore`, no `graphify-out/`. Baseline NOT yet applied — generate the graph first when the next task starts there.
-- Correction: an older memory entry claimed both `.graphifyignore` files were "still uncommitted". That is now wrong — both are tracked (verified 2026-11-24).
+- All three projects now have a graph:
+  - fuel-mobile-app (`Code/MitelAI/fuel-mobile-app`): `.graphifyignore` tracked; `graphify-out/` exists (GRAPH_REPORT.md, graph.json, graph.html, cache/, manifest.json) and is git-ignored. This is the reference example of the baseline done right.
+  - aeroponics-project: `.graphifyignore` COMMITTED; `graphify-out/` exists — 455 code files, 6600 nodes, 14519 edges, 280 communities, 88% extracted / 12% inferred, built from commit `bfd7d8f`, 0 tokens. `graph.html` is the aggregated community view (above the 5000-node limit for a node-level view). `.gitignore` has `graphify-out/` (uncommitted change).
+  - techdailyvn-render (pilot): `.graphifyignore` created 2026-11-24 (uncommitted); `graphify-out/` exists — 93 nodes, 131 edges, 9 communities, built from commit `fa35335`, 0 tokens. `.gitignore` has `graphify-out/`.
+- Correction: an older memory entry claimed both `.graphifyignore` files were "still uncommitted". That is now wrong for fuel-mobile-app and aeroponics-project — both are tracked (verified 2026-11-24). Only techdailyvn-render's `.graphifyignore` remains uncommitted.
 
 ## Vetting (brief)
 
