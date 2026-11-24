@@ -83,9 +83,11 @@ docs/
     jev.md                 Jev (TypeSafe System One decision model) — free Zen route
     other-videos.md        Short entries + index of all video references
 templates/
-  task.md                  Task template (with budget)
-  handoff.md               Handoff template between agents
-  decision-memo.md         Decision memo template
+  task.md                  Task template (with budget, Red-Before-Green, DO NOT TOUCH)
+  handoff.md               Handoff template between agents (Red-Before-Green, DO NOT TOUCH, decision trace)
+  decision-memo.md         Decision memo template (decision trace)
+scripts/
+  check-instruction-budget.mjs   Measure per-task instruction tokens; cap 2500 on role card + workflow + templates (manual gate, no CI yet)
 pilots/
   README.md                Pilot selection criteria and rules
 ```

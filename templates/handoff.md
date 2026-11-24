@@ -20,6 +20,10 @@
 
 - Decision, date, who decided it:
 
+## Decision trace (mandatory for non-trivial architectural changes)
+
+- Each non-trivial architectural change cites the exact ADR-XXXX or frozen-spec section it satisfies (do not relitigate settled decisions):
+
 ## Unfinished / remaining risks
 
 -
@@ -29,9 +33,14 @@
 
 -
 
+## Out of scope / DO NOT TOUCH (mandatory)
+
+- Files / paths not touched by this task and that the next role must NOT touch:
+
 ## Verification artefact (if any)
 
 - Test log / screenshot / video / API response: link or path
+- Red-Before-Green (mandatory): failing test command + exact failure output, recorded BEFORE any implementation code was written:
 
 ## Cost of this task
 

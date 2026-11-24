@@ -18,6 +18,6 @@ Two tools were already in use on the Mac before this team was set up: ponytail (
 ## Consequences
 
 - The next task on any project starts with a graph check; a project with no graph gets one before broad work.
-- The `graphify` CLI is currently NOT installed on the Mac — first onboarding must install it.
+- The `graphify` CLI IS installed on the Mac (`~/.local/bin/graphify`, uv tool install, 0.9.106) — it is not on the non-interactive SSH PATH, so use the full path or export PATH first. (An earlier version of this ADR said it was not installed; corrected 2026-11-24.)
 - techdailyvn-render still has no `.graphifyignore` and no graph; the baseline applies there when its next task starts.
-- Bernstein, MagiC, AXME, Caliber, and rulebook-ai are explicitly NOT adopted (they contradict ADR-0001: Muse itself is the orchestrator). Any future proposal for one needs its own vetting + ADR.
+- Bernstein, MagiC, Caliber, and rulebook-ai are explicitly NOT adopted (they contradict ADR-0001: Muse itself is the orchestrator). AXME is a contingency ONLY, as a stateless transport / message-bus primitive — never an orchestrator; install only if the session-drop trigger in [docs/tooling.md](../tooling.md) is met (>15% of a 15-task sample failing from SSH/session disconnects, orphaned processes, or lost task-completion state, or sequential wall-clock >2x the daily working window). Any future proposal for one of these needs its own vetting + ADR.

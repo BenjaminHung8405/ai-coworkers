@@ -46,7 +46,8 @@ The global file is where these rules live. This repo only records that the basel
 
 ## Rejected — not adopted
 
-- **Bernstein, MagiC, AXME, Caliber, rulebook-ai**: NOT recommended. Each is a separate orchestration or rule-sync engine; adopting one would contradict ADR-0001 (Muse itself is the orchestrator; no separate orchestrator engine), and none of them has been vetted or measured for this setup. If one is ever proposed again, it needs its own vetting + a decision (ADR), not a quiet install.
+- **Bernstein, MagiC, Caliber, rulebook-ai**: NOT recommended. Each is a separate orchestration or rule-sync engine; adopting one would contradict ADR-0001 (Muse itself is the orchestrator; no separate orchestrator engine), and none of them has been vetted or measured for this setup. If one is ever proposed again, it needs its own vetting + a decision (ADR), not a quiet install.
+- **AXME**: NOT adopted now. It is a contingency only, never an orchestrator — see the session-drop revisit trigger below. Bernstein and MagiC stay dropped entirely.
 
 ## Orchestration revisit trigger (concrete)
 
@@ -54,6 +55,33 @@ No separate orchestration engine is adopted now, and "revisit later" is not a tr
 
 1. Try git worktrees FIRST (no new dependency).
 2. Only then, a bake-off: the same 5–10 tasks run serial vs the candidate engine, compared on wall-clock time, pass rate, reverts, and token cost from our own cost log — never the vendor's claim.
+
+## Session-drop revisit trigger (AXME contingency only)
+
+AXME is a contingency ONLY, as a stateless transport / message-bus primitive — NEVER an orchestrator, and never a replacement for Muse's dispatch. Install it ONLY if measured data shows the session itself is the failure mode: more than 15% of a 15-task sample fail because of SSH/session disconnects, orphaned background processes, or lost task-completion state — or sequential wall-clock time exceeds 2x the daily working window because of free-model latency. Otherwise, keep plain SSH + Muse. If the trigger is ever met, AXME still needs its own vetting + a decision (ADR) before install. Bernstein and MagiC stay dropped entirely — they overlap directly with Muse's orchestration and task-dispatch job.
+
+## Instruction budget (measured 2026-11-24, manual gate)
+
+Gemini proposed failing ai-coworkers PRs when total loaded instruction tokens exceed 1500. That number was NOT adopted as-is: it was unverified, and this repo has no CI, so nothing can "fail a PR" automatically.
+
+Measured with `scripts/check-instruction-budget.mjs` (estimator: tokens ≈ ceil(chars / 4); words reported for cross-check), on the current main after the three template fields above were added:
+
+| role | A card | B +workflow | C +templates (capped) | D +principles |
+|------|--------|-------------|------------------------|---------------|
+| ba | 717 | 1475 | 2099 | 3748 |
+| architect | 766 | 1524 | 2148 | 3797 |
+| reviewer | 790 | 1548 | 2172 | 3821 |
+| qa | 761 | 1520 | 2143 | 3792 |
+
+Whole docs/ tree (36 files): ~34,839 tokens — reported for reference only; nobody loads all of it per task, so the cap never applies there.
+
+Why 1500 was not adopted: the measured per-task load (scope C) is 2099–2172 tokens, about 40–45% over 1500. Even scope B alone (role card + workflow) is 1475–1548, so a 1500 cap would fail every role on day one. Cross-check with words × 1.33 gives 1804–1877 for scope C, still over 1500.
+
+**Cap: 2500 tokens on scope C** (role card + workflow + templates), per role. 2500 is the measured maximum (reviewer, 2172) rounded up to a round number with ~15% headroom for small template/role-card growth. Run `node scripts/check-instruction-budget.mjs --cap 2500` before changing a role card, the workflow, or a template; if it fails, shrink the text — do not raise the cap silently (raising the cap needs a decision, recorded here).
+
+Scope D (+principles.md) is reported but NOT capped: the BA card lists principles.md as must-read, so the real BA load is ~3748. That is a known gap, not a hidden one — if principles.md is later folded into the standard per-task load, re-measure and re-cap.
+
+This is a MANUAL / LOCAL gate. There is no CI in this repo yet, so the cap is enforced by running the script by hand — never claim CI enforcement.
 
 ## Candidate improvements (not mandates)
 

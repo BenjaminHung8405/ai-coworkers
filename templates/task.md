@@ -21,6 +21,15 @@
 - [ ]
 - [ ]
 
+## Red-Before-Green (mandatory)
+
+- Failing test command + its exact failure output, recorded BEFORE any implementation code is written:
+- No implementation code until the test fails first. (Extends the QA/Reviewer runnable-artefact rule.)
+
+## Out of scope / DO NOT TOUCH (mandatory)
+
+- Files / paths this task must NOT touch (fill in — do not leave blank):
+
 ## Dependencies
 
 - Blocked by:
