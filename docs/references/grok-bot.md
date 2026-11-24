@@ -31,4 +31,86 @@ Two talks by Lauren Tan (SpaceXSI), from the same Grok Bot team. Use them as a r
 
 - Tan's open-source skill set (inspired by gstack), teaching agents rigorous engineering through static analysis, lint, and dependency-graph checkers.
 - The state-chart skill in pstack: draw a state machine from the user's point of view for a feature, use it to generate tests and to verify.
-- See the note in [docs/skills/index.md](../skills/index.md).
+- Full write-up: [pstack.md](pstack.md). See also the note in [docs/skills/index.md](../skills/index.md).
+
+## Grok Bot Q&A with Lauren Tan (Matt Palmer + Lauren Tan, live on X, 20/11/2026)
+
+About 86 minutes of live viewer questions, posted by Matt Palmer on
+20/11/2026. Practical operations of running a bot team — not engineering
+evidence, but directly relevant to how this repo's roles, skills, and
+schedules are operated day to day.
+
+- Video: https://www.youtube.com/watch?v=doLKqG8TefU
+
+### How many bots should you have?
+
+- Lauren runs about **12 bots**, but added: "I think you can get a lot done
+  with just a single main bot."
+- The curve the team described: from no bots, to too many bots, to treating
+  bots like tools. **A problem you solve again and again gets a bot;
+  one-off jobs don't.**
+- Short-lived work, like coding, can go to projects or Cursor Cloud Agents —
+  helpers that do a task and then go away.
+- **Mark one bot primary (the star) and treat it as your chief of staff.**
+  The lead bot never does work itself; it splits tasks for worker bots that
+  launch cloud agents.
+
+### Routines are the biggest usage cost
+
+- To see where usage goes: click your picture, open settings, then usage and
+  billing; under the Grok Bot usage section you can filter by bot.
+- **Routines can use up quite a lot of usage.** Consolidate them, remove
+  some, or make them run less often. A routine that runs once a day but does
+  a ton of work can equal chatting with your bot for **15, 20, or 30
+  minutes**. Context costs too: a giant document or a massive CSV handed to
+  an agent goes into context.
+- Harness optimisations shipped that week gave about **7% more usage out of
+  the plan and up to 15% more on routine runs** (the team's report).
+
+### Webhooks, not timers
+
+- A routine runs on a schedule, every hour or every couple of hours. A
+  **webhook** is different: an outside service triggers your bot when
+  something happens. Their example was Linear, which they think has a native
+  webhook integration. The bot then doesn't wake up just to check; a routine
+  that checks your calendar when nothing changed still uses usage.
+- They admitted webhooks are "a little bit hard to find" and suggested asking
+  your bot to help move some routines over. They also said they are looking
+  at a new MCP events spec, so a bot only wakes up when an actual thing
+  happens.
+- This repo's equivalent: prefer event-driven hooks over polling crons, and
+  keep scheduled jobs lean (see the schedule discussion in
+  [schmid-seven-needs.md](schmid-seven-needs.md)).
+
+### Skills and long-term memory
+
+- **Ask the bot to write skills for itself as you teach it a task**, so it
+  repeats the task the same way next week. Keep those skills in a **private
+  GitHub repository** so they outlive any one bot. A skill should include the
+  inputs it needs, the steps in order, what a correct result looks like, and
+  what it should ask before doing — kept under one page.
+- **A routine can review your bots' chats and suggest new skills, bots, or
+  slower routines.** The team itself runs such a review routine.
+- This is the same "correction → rule" loop as this repo's principles, and
+  the same reason skills live in files in this repo rather than in chat.
+
+### Credentials, email, and phone
+
+- Credentials live in the **Vault**. A bot can get its own email address at
+  **mail.grokbot.com** (ask your bot for one).
+- Bots can join meetings on your behalf (Google Meet or Zoom) and can place
+  phone calls through a voice agent with a live transcript; calls are
+  approved on a confirmation card naming who is being called and why.
+
+### Reported limits (third-party, unconfirmed by xAI)
+
+- Reported by Daily Dose of Data Science and **not confirmed by xAI**:
+  50 bots and group chats per account, 50 routines per bot, 20 most recent
+  run records retained, a 10-minute cap on teach-by-demonstration recording,
+  2–6 bots per group chat.
+- Phone calls (from Matt Palmer's own demo notes): up to 85 minutes per
+  call, 50 calls in any 24 hours, no numbers in Washington or Illinois.
+- The weekly token allowance is not disclosed by xAI for any tier, and
+  overage is billed at raw model rates with no spend cap (per third-party
+  reviews). Do not plan a budget on these numbers; measure actual usage in
+  [docs/cost-log.md](../cost-log.md).

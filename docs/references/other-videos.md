@@ -2,6 +2,21 @@
 
 Short entries for videos that are useful context but are not engineering evidence for the mechanism in this repo. Do not cite their marketing claims as measured results.
 
+## Index of all video references in this repo
+
+| Video | File |
+|---|---|
+| Lauren Tan, "The Rise Of AI Coworkers" (YC Lightcone) + "All Code Is Slop (Except Mine)" (AI Engineer) + Grok Bot Q&A (live on X) | [grok-bot.md](grok-bot.md) |
+| Philipp Schmid, "7 Things Your AI Coworker Needs" (Google DeepMind) | [schmid-seven-needs.md](schmid-seven-needs.md) |
+| Eric, "Pstack: How a Cursor Engineer Ships Code With AI" (Lauren Tan's pstack) | [pstack.md](pstack.md) |
+| Matt Pocock, "Software Fundamentals Matter More Than Ever" | [pocock-fundamentals.md](pocock-fundamentals.md) |
+| Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop" | [horthy-slop.md](horthy-slop.md) |
+| Việt Nguyễn, "Code Mode: Tính năng giúp Claude Code tiết kiệm 90% token" | [code-mode.md](code-mode.md) |
+| Zach Lloyd, "How to Build a Software Factory That Improves Itself" (Warp) | [lloyd-factory.md](lloyd-factory.md) |
+| Walden Yan, "40x More Merged PRs With 2.7x the Engineers" (Cognition) | [yan-cognition.md](yan-cognition.md) |
+| Hung Kescy, "A Beginner's Guide to Building AI Agents…" | below in this file |
+| KJ Rainey, "Claude COWORK Full Course" | below in this file |
+
 ## Hung Kescy — A Beginner's Guide to Building AI Agents to Automate Your Entire Workflow from A to Z
 
 - Video: https://www.youtube.com/watch?v=Kml4bT44fS4

@@ -29,7 +29,7 @@ Details: [docs/principles.md](docs/principles.md)
 | L2 | Branch/PR only | Write a branch + PR, no merge/deploy |
 | L3 | Auto-merge small maintenance tasks | Only when measurable criteria are met |
 
-Details and promotion/demotion criteria: [docs/trust-ladder.md](docs/trust-ladder.md). The L3 threshold in the draft is a proposal, not decided — see that file.
+Details and promotion/demotion criteria: [docs/trust-ladder.md](docs/trust-ladder.md). The L3 threshold was decided 2026-11-24 — see that file and [ADR-0005](docs/decisions/ADR-0005-l3-threshold.md).
 
 ## Build order
 
@@ -62,12 +62,23 @@ docs/
     ADR-0002-four-roles-phase-1.md
     ADR-0003-ci-first.md
     ADR-0004-file-based-handoffs.md
+    ADR-0005-l3-threshold.md
+    ADR-0006-pilot-task-order.md
+    ADR-0007-formal-verification-experimental.md
   status.md                Shared status board
   cost-log.md              Token / fix-round cost log
   memory/
     ba.md / architect.md / reviewer.md / qa.md   Per-role memory
   references/
-    grok-bot.md            Grok Bot video reference (YC Lightcone)
+    grok-bot.md            Grok Bot video reference (YC Lightcone + AI Engineer + Q&A)
+    schmid-seven-needs.md  Philipp Schmid — 7 things a coworker needs
+    pstack.md              Lauren Tan's pstack skill pack (via Eric's video)
+    pocock-fundamentals.md Matt Pocock — software fundamentals
+    horthy-slop.md         Dex Horthy — SlopCodeBench, 12 factory rules
+    code-mode.md           Anthropic Code Mode token savings (Claude Code)
+    lloyd-factory.md       Zach Lloyd — self-improving software factory (Warp)
+    yan-cognition.md       Walden Yan — 40x merged PRs (Cognition)
+    other-videos.md        Short entries + index of all video references
 templates/
   task.md                  Task template (with budget)
   handoff.md               Handoff template between agents
@@ -86,5 +97,13 @@ pilots/
 
 ## References
 
-- [docs/references/grok-bot.md](docs/references/grok-bot.md) — YC Lightcone video "The Rise Of AI Coworkers" (Lauren Tan + Roman Ugarte, SpaceXSI).
+- [docs/references/grok-bot.md](docs/references/grok-bot.md) — Lauren Tan, Grok Bot: "The Rise Of AI Coworkers" (YC Lightcone), "All Code Is Slop (Except Mine)" (AI Engineer), and the Grok Bot Q&A with Matt Palmer.
+- [docs/references/schmid-seven-needs.md](docs/references/schmid-seven-needs.md) — Philipp Schmid, "7 Things Your AI Coworker Needs" (Google DeepMind).
+- [docs/references/pstack.md](docs/references/pstack.md) — Lauren Tan's pstack skill pack, via Eric's "Pstack: How a Cursor Engineer Ships Code With AI".
+- [docs/references/pocock-fundamentals.md](docs/references/pocock-fundamentals.md) — Matt Pocock, "Software Fundamentals Matter More Than Ever".
+- [docs/references/horthy-slop.md](docs/references/horthy-slop.md) — Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop" (SlopCodeBench).
+- [docs/references/code-mode.md](docs/references/code-mode.md) — Anthropic Code Mode token savings (Claude Code-specific; principle transfers, feature does not).
+- [docs/references/lloyd-factory.md](docs/references/lloyd-factory.md) — Zach Lloyd, "How to Build a Software Factory That Improves Itself" (Warp).
+- [docs/references/yan-cognition.md](docs/references/yan-cognition.md) — Walden Yan, "40x More Merged PRs With 2.7x the Engineers" (Cognition, self-reported).
+- [docs/references/other-videos.md](docs/references/other-videos.md) — short entries (Hung Kescy, KJ Rainey) and the index of all video references.
 - Earlier detailed plan: artifact "Phương án tối ưu Muse Orchestrator" (2026-11-22 version, corrected to 4 roles + CI first).
