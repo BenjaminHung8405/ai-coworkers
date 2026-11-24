@@ -6,20 +6,21 @@ This doc is a checklist. It does not duplicate rules that already live elsewhere
 
 ## Tier 1 — Global (Mac, applies to every project)
 
-Source of truth: `~/.config/opencode/AGENTS.md` and `~/.config/opencode/opencode.json` on the Mac mini. These files are NOT in this repo; do not copy them here.
+Source of truth: the `muse_mac_work` skill (`~/workspace/custom-skills/muse_mac_work/SKILL.md`) — it carries the Mac SSH rules, the brief format, and the verification discipline. These rules are NOT in this repo; do not copy them here.
 
-**Drift rule.** The global AGENTS.md is documented here as the baseline, but its rule contents must be a PINNED COPY of the relevant ai-coworkers rules — the same wording, copied once, with the source noted — not a second set edited independently. If a rule changes, change it in ai-coworkers first, then re-copy it to the global file. Two independently edited copies will drift apart, and a worker will follow whichever copy it read.
+**Dead config (do not follow).** The old global rules file `~/.config/opencode/AGENTS.md` and `~/.config/opencode/opencode.json` on the Mac belong to the retired OpenCode flow (ADR-0009). The model-routing lines in them are stale, and the LSP configuration in `opencode.json` no longer applies. The rule contents that file held (ponytail, graph-first, two-strike) still bind every worker — the orchestrator puts them in the brief — but the files themselves are dead config, not a source of truth.
+
+**Drift rule.** The `muse_mac_work` skill is documented here as the baseline, but its rule contents must be a PINNED COPY of the relevant ai-coworkers rules — the same wording, copied once, with the source noted — not a second set edited independently. If a rule changes, change it in ai-coworkers first, then re-copy it to the skill. Two independently edited copies will drift apart, and a worker will follow whichever copy it read.
 
 Already in place (verified 2026-11-24 — do not re-add):
 
-- **Ponytail** — global AGENTS.md §2, "Surgical changes, minimal code (Karpathy + Ponytail)". YAGNI rules bind every worker.
-- **Karpathy ladder** — §1, "Think before coding".
+- **Ponytail** — "Surgical changes, minimal code (Karpathy + Ponytail)". YAGNI rules bind every worker.
+- **Karpathy ladder** — "Think before coding".
 - **Compiler Grounding** — after every edit, run the compiler/checks; no guessing.
-- **Graph-first navigation (graphify)** — §3: if the project has `graphify-out/GRAPH_REPORT.md`, read it FIRST, before grep/search.
-- **Two-strike circuit breaker** — §8.
-- **LSPs** — `dart`, `clangd`, `typescript` (typescript-language-server) in opencode.json.
+- **Graph-first navigation (graphify)** — if the project has `graphify-out/GRAPH_REPORT.md`, read it FIRST, before grep/search.
+- **Two-strike circuit breaker**.
 
-The global file is where these rules live. This repo only records that the baseline exists and that every project must satisfy it; it does not restate the rules.
+The skill is where these rules live. This repo only records that the baseline exists and that every project must satisfy it; it does not restate the rules.
 
 ## Tier 2 — Repo (ai-coworkers shared rules + per-project files)
 
@@ -28,7 +29,7 @@ The global file is where these rules live. This repo only records that the basel
 1. **Graph exists and is fresh — generate first if there is none.** The project must have `graphify-out/GRAPH_REPORT.md`. If the graph is missing, or older than the last significant code change, generate/regenerate it first — do not start broad work from a stale or missing graph. The binary is `~/.local/bin/graphify` (uv tool install, graphifyy v0.9.106); `~/.local/bin` reaches PATH only in interactive shells (via `~/.zshrc:154`), so non-interactive SSH must use the full path or `export PATH="$HOME/.local/bin:$PATH"` first. The `gmap` alias (`graphify extract . --code-only && graphify cluster-only . --no-label`) is interactive-shell only — do not write "run gmap" as if it works everywhere. A worker that starts broad work without reading the graph is working blind — stop it and point at the graph.
 2. **`.graphifyignore` committed.** The project must have a `.graphifyignore` excluding generated/irrelevant paths. It is COMMITTED to the project's repo. If it is missing, create one before the first graph run.
 3. **`graphify-out/` ignored, never committed.** `graphify-out/` (`GRAPH_REPORT.md`, `graph.json`, `graph.html`, `cache/`) is build output. It stays out of git; it is read from the working copy on the Mac, not from the repo.
-4. **Ponytail rules apply.** The worker's brief inherits the global AGENTS.md YAGNI rules: smallest change that fully solves the task, no speculative abstraction, no rewriting working code, no new dependency for a few lines, no scope expansion. The Reviewer rejects a diff that violates them.
+4. **Ponytail rules apply.** The worker's brief carries the ponytail YAGNI rules: smallest change that fully solves the task, no speculative abstraction, no rewriting working code, no new dependency for a few lines, no scope expansion. The Reviewer rejects a diff that violates them.
 5. **Per-project spec stays in the project's repo.** Architecture/spec/task files for a project live in that project's `docs/`, not in ai-coworkers. ai-coworkers holds only the shared rules.
 
 ### Current state (verified 2026-11-24)
@@ -58,7 +59,7 @@ No separate orchestration engine is adopted now, and "revisit later" is not a tr
 
 ## Session-drop revisit trigger (AXME contingency only)
 
-AXME is a contingency ONLY, as a stateless transport / message-bus primitive — NEVER an orchestrator, and never a replacement for Muse's dispatch. Install it ONLY if measured data shows the session itself is the failure mode: more than 15% of a 15-task sample fail because of SSH/session disconnects, orphaned background processes, or lost task-completion state — or sequential wall-clock time exceeds 2x the daily working window because of free-model latency. Otherwise, keep plain SSH + Muse. If the trigger is ever met, AXME still needs its own vetting + a decision (ADR) before install. Bernstein and MagiC stay dropped entirely — they overlap directly with Muse's orchestration and task-dispatch job.
+AXME is a contingency ONLY, as a stateless transport / message-bus primitive — NEVER an orchestrator, and never a replacement for Muse's dispatch. Install it ONLY if measured data shows the session itself is the failure mode: more than 15% of a 15-task sample fail because of SSH/session disconnects, orphaned background processes, or lost task-completion state — or sequential wall-clock time exceeds 2x the daily working window. Otherwise, keep plain SSH + Muse. If the trigger is ever met, AXME still needs its own vetting + a decision (ADR) before install. Bernstein and MagiC stay dropped entirely — they overlap directly with Muse's orchestration and task-dispatch job.
 
 ## Instruction budget (measured 2026-11-24, manual gate)
 

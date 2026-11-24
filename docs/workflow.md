@@ -33,9 +33,9 @@ The user gives a raw idea. Muse (orchestrator) discusses it, settles decisions, 
 - The user approves the architecture + task list + order of work.
 - This approval is mandatory before coding.
 
-### 5. Code — via OpenCode on the Mac
+### 5. Code — via a Muse subagent on the Mac
 
-- Muse dispatches the task to OpenCode CLI on the Mac mini (`ssh -tt`, OpenCode Zen provider, free models only — default `opencode/deepseek-v4.1-flash-free`).
+- Muse dispatches the task to a Muse native subagent, which works on the Mac mini over SSH (`~/workspace/mac-ssh.sh`) with a written brief (exact files, exact commands, exact evidence to return, branch, budget, out of scope). The subagent runs the code, tests, and builds on the Mac; the orchestrator verifies the result itself (diff, tests, negative demos) and never trusts a bare completion claim. Dispatch rules: the `muse_mac_work` skill (`~/workspace/custom-skills/muse_mac_work/SKILL.md`).
 - Before dispatching on any project, run the pre-dispatch tooling checklist in [docs/tooling.md](tooling.md): fresh `graphify-out/GRAPH_REPORT.md`, committed `.graphifyignore`, `graphify-out/` ignored, ponytail YAGNI rules in force.
 - Each task: one branch, one PR, CI runs.
 - The Coder does not expand scope or change the contract on its own.

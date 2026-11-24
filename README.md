@@ -7,7 +7,7 @@ It is not `MEMORY.md`. `MEMORY.md` is only the assistant's personal memory — n
 ## Model
 
 - **Orchestrator: Muse** (muse.ai). The user works only with Muse. Muse discusses unclear points / decisions with the user, writes and updates documentation in the repo's `docs/`, then dispatches the right role sub-agent.
-- **Coder: OpenCode CLI on the Mac mini** (over SSH `ssh -tt`, OpenCode Zen provider, free models only — default `opencode/deepseek-v4.1-flash-free`). Muse dispatches. Switched from OmniRoute on 2026-11-24 after its fallback pool failed (OpenRouter 402 out of credits, Groq 413 TPM limit, dead Qwen endpoints); OmniRoute stays configured as fallback only. OpenCode Zen is NOT the retired Zen/AIWeb2API.
+- **Coder: a Muse native subagent on the Mac mini** (over SSH, `~/workspace/mac-ssh.sh`). Muse dispatches the subagent with a written brief and verifies the result itself (diff, tests, negative demos). Execution is Muse-only — dropped 2026-11-24: OpenCode CLI, OpenCode Zen, OpenRouter, OmniRoute (see [ADR-0009](docs/decisions/ADR-0009-muse-only-execution.md)). Do not reintroduce any of them without the user's word.
 - **Phase 1 — exactly 4 roles:** BA, Architect, Reviewer, QA (tester = QA: writes tests + verifies).
 - **Not Phase 1:** UX/UI, Security, DevOps, Data, Planner, Docs-Keeper, a separate Coder. These are on-demand specialists, only considered at Step 4 once measured.
 
@@ -67,6 +67,7 @@ docs/
     ADR-0006-pilot-task-order.md
     ADR-0007-formal-verification-experimental.md
     ADR-0008-tooling-baseline.md
+    ADR-0009-muse-only-execution.md
   status.md                Shared status board
   cost-log.md              Token / fix-round cost log
   memory/
@@ -110,6 +111,6 @@ pilots/
 - [docs/references/code-mode.md](docs/references/code-mode.md) — Anthropic Code Mode token savings (Claude Code-specific; principle transfers, feature does not).
 - [docs/references/lloyd-factory.md](docs/references/lloyd-factory.md) — Zach Lloyd, "How to Build a Software Factory That Improves Itself" (Warp).
 - [docs/references/yan-cognition.md](docs/references/yan-cognition.md) — Walden Yan, "40x More Merged PRs With 2.7x the Engineers" (Cognition, self-reported).
-- [docs/references/jev.md](docs/references/jev.md) — Jev (TypeSafe AI System One decision model): typed decisions + calibrated confidence; free via OpenCode Zen (`jev-1.13-free`), verification status 2026-11-24.
+- [docs/references/jev.md](docs/references/jev.md) — Jev (TypeSafe AI System One decision model): typed decisions + calibrated confidence; free Zen route SUSPENDED 2026-11-24 with the Muse-only switch (ADR-0009) — paid TypeSafe direct needs explicit approval.
 - [docs/references/other-videos.md](docs/references/other-videos.md) — short entries (Hung Kescy, KJ Rainey) and the index of all video references.
 - Earlier detailed plan: artifact "Phương án tối ưu Muse Orchestrator" (2026-11-22 version, corrected to 4 roles + CI first).

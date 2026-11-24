@@ -65,9 +65,9 @@ Reputable does not mean install blindly. Every skill must be vetted before it en
 
 - Repo: `DietrichGebert/ponytail` (197,711 stars, MIT, verified 2026-11-24).
 - Content: "lazy senior dev" rules — smallest change that fully solves the task; no speculative abstraction, no rewriting working code, no new dependency for a few lines; never cut validation, error handling, security, or accessibility. Levels: lite / full (default) / ultra.
-- The rules are already in the global `~/.config/opencode/AGENTS.md` (§2, verified 2026-11-24); this repo does not duplicate them. See [docs/tooling.md](../tooling.md) for the baseline.
+- The rules were in the retired global `~/.config/opencode/AGENTS.md` (§2); that file is dead config now (ADR-0009). The rules still bind every worker — the orchestrator puts them in the brief. See [docs/tooling.md](../tooling.md) for the baseline.
 - Status: vetted 2026-11-24 — core SKILL.md is markdown-only (no scripts, no installs, no network). Vendor benchmark claims (-53% code, -45% tokens) are self-reported, not independently verified.
-- How to bring it in: do NOT install the Claude Code plugin. The rules already bind every worker through the global AGENTS.md; a role card may cite the ponytail rules by name.
+- How to bring it in: do NOT install the Claude Code plugin. The rules already bind every worker through the brief; a role card may cite the ponytail rules by name.
 
 ### graphify — knowledge graph before broad work
 
@@ -75,6 +75,18 @@ Reputable does not mean install blindly. Every skill must be vetted before it en
 - Content: builds a knowledge graph from a codebase (AST extraction + clustering) and writes `graphify-out/` with `GRAPH_REPORT.md`, `graph.json`, `graph.html`, `cache/`. The worker reads `GRAPH_REPORT.md` FIRST, before grep/search, so broad work starts from the graph instead of re-reading the whole tree.
 - Status: vetted 2026-11-24 — CLI-only adoption. Do NOT install the Claude Code skill (its install paths belong to Claude Code). The CLI is installed at `~/.local/bin/graphify` (graphifyy v0.9.106) but NOT on the non-interactive SSH PATH — use the full path or export PATH first. The "71.5x fewer tokens" claim is the author's, not measured here.
 - How to bring it in: run the existing `gmap` alias on the Mac to regenerate the graph; commit `.graphifyignore`, never commit `graphify-out/`. See [docs/tooling.md](../tooling.md).
+
+### muse_mac_work — Mac code work with Muse subagents (Muse-only execution)
+
+- Location: `~/workspace/custom-skills/muse_mac_work/SKILL.md`.
+- Content: the dispatch playbook for Muse-only execution. The orchestrator splits a task, writes a brief (exact files, commands, evidence, branch, budget, out of scope), and dispatches a Muse native subagent (`subagent.spawn`) as the worker; the worker operates on the Mac over SSH (`~/workspace/mac-ssh.sh`, Tailscale) and returns evidence. The orchestrator verifies the result itself — diff, tests, negative demos — and never trusts a bare completion claim. Safe file transfer (scp, or python via stdin — never TTY stdin redirect); read the graph before broad work and refresh it after a merge.
+- Status: written 2026-11-24 (ADR-0009). Replaces the retired `opencode_mac_dispatch` — same verification discipline, no OpenCode. There is no OpenCode, no OmniRoute, no OpenRouter in this setup; do not reintroduce any of them without the user's word.
+
+### RETIRED — opencode_mac_dispatch
+
+- **RETIRED 2026-11-24 (ADR-0009). Do not use.**
+- It was the dispatch skill for OpenCode CLI on the Mac (via `mac-ssh-tty.sh`, OpenCode Zen free models). The whole flow it served was dropped by user decision 2026-11-24: the OmniRoute pool failed that day (OpenRouter 402, Groq 413, dead Qwen endpoints), then the OpenCode Zen free pool 429'd twice (deepseek-v4.1-flash-free + mimo-v2.6-flash-free, FreeUsageLimitError).
+- Replaced by `muse_mac_work` (above) — same verification discipline, Muse native subagents over SSH, no OpenCode.
 
 ## Vetting warning — even a large vendor's skill must be vetted
 
@@ -89,7 +101,9 @@ Lesson: the author's reputation reduces risk, it does not remove risk. Always ve
 | security-audit | cloudflare/security-audit-skill | c1c8a8c (2026-09-14) | _not vetted_ | _not vetted_ | _undecided_ |
 | cloudflare (platform) | cloudflare/skills | _not recorded_ | _not vetted_ | 11 Waxell findings (unpinned packages) — per external scan | _undecided_ |
 | pstack state-chart | pstack (Lauren Tan) | _not recorded_ | _not vetted_ | _not vetted_ | _undecided_ |
-| ponytail | DietrichGebert/ponytail | main @ ebd8654c (2026-11-24) | 2026-11-24 | None in core SKILL.md (markdown-only, no scripts) | Use (rules via global AGENTS.md; no plugin install) |
+| ponytail | DietrichGebert/ponytail | main @ ebd8654c (2026-11-24) | 2026-11-24 | None in core SKILL.md (markdown-only, no scripts) | Use (rules via the brief; no plugin install) |
 | graphify | safishamsi/graphify | v1 (README + skill read 2026-11-24) | 2026-11-24 | CLI at ~/.local/bin/graphify; not on non-interactive PATH; skill is Claude Code-only | Use (CLI-only via full path / gmap alias) |
+| muse_mac_work | written for this setup (ADR-0009) | SKILL.md written 2026-11-24 | 2026-11-24 | None (markdown-only dispatch playbook; no scripts, no installs) | Use (Muse-only dispatch) |
+| opencode_mac_dispatch | written for this setup (retired) | SKILL.md retired 2026-11-24 | 2026-11-24 | Flow dropped: OmniRoute pool failed, then Zen free pool 429'd twice | RETIRED — replaced by muse_mac_work |
 
 A row that is not vetted must not be used. Fill in all fields before adding a skill to a role card.

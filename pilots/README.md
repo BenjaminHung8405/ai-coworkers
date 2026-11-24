@@ -22,7 +22,7 @@ Reason: the trust ladder starts at read-only, then branch/PR, and only then auto
 
 ## Pilot task order — DECIDED 2026-11-24
 
-See [ADR-0006](../docs/decisions/ADR-0006-pilot-task-order.md). Gemini chose gate-first, Claude chose extract-first; the adopted order follows Claude’s argument that a gate with no tests gates nothing.
+See [ADR-0006](../docs/decisions/ADR-0006-pilot-task-order.md). Gemini chose gate-first, Claude chose extract-first; the adopted order follows Claude's argument that a gate with no tests gates nothing.
 
 ### Task 1 — Extract sanitizeForTikTok() with characterization tests
 
@@ -57,7 +57,7 @@ See [ADR-0006](../docs/decisions/ADR-0006-pilot-task-order.md). Gemini chose gat
 - `date` is now calendar-validated (days-in-month table + leap rule, no `Date()` rollover; error `date: must be a valid calendar date (YYYY-MM-DD)`).
 - Tests extended in `test/validate-input.test.mjs` (4 new test blocks: whitespace-only fields invalid, `"  Apple  "` title still valid, impossible dates `2031-13-45`/`2031-02-30`/`2031-02-29`/`2031-04-31` invalid, leap day `2032-02-29` valid).
 - Acceptance: `npm run verify` green, `2031-02-30` fails loudly (exit 1, `date` named, no output written).
-- **Status — DONE 2026-11-24 (verified independently):** 38/38 tests pass (4 new), `npm run verify` 3.9s wall; negative demo re-run by the orchestrator (date `2031-02-30` → exit 1, no output dir). Uncommitted on branch `task4-validator-nits`. NOT merged.
+- **Status — DONE 2026-11-24 (verified independently):** 38/38 tests pass (4 new), `npm run verify` 3.9s wall; negative demo re-run by the orchestrator (date `2031-02-30` → exit 1, no output dir). MERGED into `main` 2026-11-24 (commit `fa35335`; fast-forward from `cd431a5`; main pushed to the bare remote; task4 branch deleted; `npm run verify` 38/38 on main). Graph note: 93 nodes, 131 edges, built from `fa35335`.
 - How it finished: the worker did the lib edits, then hit the Zen free limit TWICE (`deepseek-v4.1-flash-free` + `mimo-v2.6-flash-free`, both HTTP 429 FreeUsageLimitError — account/pool-wide, not per-model); per the dispatch skill the orchestrator finished the tests itself after two failed attempts instead of a third dispatch.
 
 **Hosted CI is deferred** until a separate decision to create a private remote. Before pushing anywhere, check `render.mjs` and config contain no credentials or sensitive Sheet IDs.
@@ -79,4 +79,3 @@ The user chose the pilot. Do not choose a different pilot on behalf of the user.
 ## After the pilot
 
 Measure and record in [docs/cost-log.md](../docs/cost-log.md): tokens, gate pass rate, review rounds, reverts. Only then decide the next pilot and whether to add a role at Step 4.
-
