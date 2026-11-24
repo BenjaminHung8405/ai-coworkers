@@ -7,7 +7,7 @@ It is not `MEMORY.md`. `MEMORY.md` is only the assistant's personal memory — n
 ## Model
 
 - **Orchestrator: Muse** (muse.ai). The user works only with Muse. Muse discusses unclear points / decisions with the user, writes and updates documentation in the repo's `docs/`, then dispatches the right role sub-agent.
-- **Coder: OpenCode CLI on the Mac mini** (over SSH `ssh -tt`, OmniRoute provider). Muse dispatches; OpenCode is not integrated into OmniRoute as an execution agent.
+- **Coder: OpenCode CLI on the Mac mini** (over SSH `ssh -tt`, OpenCode Zen provider, free models only — default `opencode/deepseek-v4.1-flash-free`). Muse dispatches. Switched from OmniRoute on 2026-11-24 after its fallback pool failed (OpenRouter 402 out of credits, Groq 413 TPM limit, dead Qwen endpoints); OmniRoute stays configured as fallback only. OpenCode Zen is NOT the retired Zen/AIWeb2API.
 - **Phase 1 — exactly 4 roles:** BA, Architect, Reviewer, QA (tester = QA: writes tests + verifies).
 - **Not Phase 1:** UX/UI, Security, DevOps, Data, Planner, Docs-Keeper, a separate Coder. These are on-demand specialists, only considered at Step 4 once measured.
 
@@ -109,3 +109,4 @@ pilots/
 - [docs/references/jev.md](docs/references/jev.md) — Jev (TypeSafe AI System One decision model): typed decisions + calibrated confidence; free via OpenCode Zen (`jev-1.13-free`), verification status 2026-11-24.
 - [docs/references/other-videos.md](docs/references/other-videos.md) — short entries (Hung Kescy, KJ Rainey) and the index of all video references.
 - Earlier detailed plan: artifact "Phương án tối ưu Muse Orchestrator" (2026-11-22 version, corrected to 4 roles + CI first).
+
