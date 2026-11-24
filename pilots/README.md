@@ -60,6 +60,14 @@ See [ADR-0006](../docs/decisions/ADR-0006-pilot-task-order.md). Gemini chose gat
 - **Status — DONE 2026-11-24 (verified independently):** 38/38 tests pass (4 new), `npm run verify` 3.9s wall; negative demo re-run by the orchestrator (date `2031-02-30` → exit 1, no output dir). MERGED into `main` 2026-11-24 (commit `fa35335`; fast-forward from `cd431a5`; main pushed to the bare remote; task4 branch deleted; `npm run verify` 38/38 on main). Graph note: 93 nodes, 131 edges, built from `fa35335`.
 - How it finished: the worker did the lib edits, then hit the Zen free limit TWICE (`deepseek-v4.1-flash-free` + `mimo-v2.6-flash-free`, both HTTP 429 FreeUsageLimitError — account/pool-wide, not per-model); per the dispatch skill the orchestrator finished the tests itself after two failed attempts instead of a third dispatch.
 
+### Task 5 — Property-based tests with fast-check for sanitizeForTikTok
+
+- ADR-0007 verification item #1: targeted property-based testing with fast-check, only for pure, high-fan-in functions. 6 properties in `test/sanitize-tiktok.property.test.mjs` (100 runs each): idempotence; no banned word survives as a whole word; no weapon emoji survives; clean input is only whitespace-normalised; output grows by at most one char per obfuscated word; determinism.
+- `fast-check 4.11.0` added as a devDependency (the only new dependency allowed here).
+- Acceptance: `npm run verify` green; mutation demo (deliberately wrong property 4) must fail with a counterexample, then pass again after revert — proving the suite is not vacuous.
+- **Status — DONE 2026-11-24 (verified independently):** 44/44 tests pass (6 new property tests), `npm run verify` 5.0s wall; mutation demo re-run by the orchestrator (wrong property 4 → fail, counterexample `[" "]`; reverted → 6/6 green). NOT merged yet — uncommitted on branch `task5-property-tests`.
+- How it finished: first task under the Muse-only flow (ADR-0009) — the worker was a Muse subagent. The worker STOPPED at a real failure in the orchestrator's brief: property 5 as written ("output never longer than input") is false — dot insertion ADDS one character per obfuscated word (`bomb` → `b.omb`). The worker did not weaken the property; the orchestrator restated it as "output grows by at most one char per obfuscated word" (option 1 of 3 — changing the function would break Task 1's byte-identical characterization; dropping the property would lose a real bound) and finished the task itself.
+
 **Hosted CI is deferred** until a separate decision to create a private remote. Before pushing anywhere, check `render.mjs` and config contain no credentials or sensitive Sheet IDs.
 
 ## Candidates not chosen
