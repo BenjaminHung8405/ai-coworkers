@@ -1,32 +1,32 @@
 # Decision memo
 
-## Vấn đề
+## Problem
 
-## Ngày
+## Date
 
-## Người chốt
+## Decided by
 
-## Options đã xét
+## Options considered
 
-| Option | Ưu | Nhược | Chi phí / rủi ro |
-|--------|----|-------|------------------|
+| Option | Pros | Cons | Cost / risk |
+|--------|------|------|-------------|
 | A | | | |
 | B | | | |
 
-## Quyết định
+## Decision
 
-## Lý do (ngắn)
+## Reason (short)
 
-## Không làm gì (non-goals)
+## What we will NOT do (non-goals)
 
-- 
+-
 
-## Ảnh hưởng
+## Impact
 
-- File / task bị ảnh hưởng:
-- ADR liên quan (nếu có):
+- Affected files / tasks:
+- Related ADR (if any):
 
-## Chi phí thảo luận (ước lượng)
+## Discussion cost (estimated)
 
-- Token:
-- Thời gian:
+- Tokens:
+- Time:

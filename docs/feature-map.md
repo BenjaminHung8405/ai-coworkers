@@ -1,26 +1,26 @@
 # Feature map — template
 
-Feature map là bản đồ tính năng hướng user: site map của các feature trong app, dùng từ vựng chung giữa người yêu cầu và agent. Agent dùng feature map để biết một feature nằm ở đâu, đi qua những màn hình/trạng thái nào, và verify bằng cách chạy app thật.
+A feature map is a user-facing feature map: a site map of the features in an app, using shared vocabulary between the requester and the agent. The agent uses the feature map to know where a feature lives, which screens/states it goes through, and how to verify it by running the real app.
 
-File này là template. Copy vào repo project đích (ví dụ `docs/feature-map.md` của project đó) và điền cho project thật. Không điền feature giả vào template này.
+This file is a template. Copy it into the target project repo (e.g. that project's `docs/feature-map.md`) and fill it in for the real project. Do not fill fake features into this template.
 
-## Cách điền
+## How to fill it in
 
-- Mỗi feature: một dòng trong bảng, có ID, tên (từ vựng user dùng), entry point, các bước chính, trạng thái kết thúc.
-- State chart: nếu feature có nhiều trạng thái, vẽ state chart (states, transitions, guards) trong mục riêng, hoặc link tới file state chart.
-- Cập nhật feature map khi thêm/sửa/xóa feature. Feature map lỗi thời thì verification đi sai đường.
+- Each feature: one row in the table, with ID, name (the vocabulary the user uses), entry point, main steps, end state.
+- State chart: if a feature has many states, draw the state chart (states, transitions, guards) in its own section, or link to the state-chart file.
+- Update the feature map when a feature is added/changed/removed. An outdated feature map sends verification down the wrong path.
 
-## Bảng feature
+## Feature table
 
-| ID | Feature (từ user) | Entry point | Các bước chính | Trạng thái kết thúc | State chart |
+| ID | Feature (user's words) | Entry point | Main steps | End state | State chart |
 |----|-------------------|-------------|----------------|---------------------|-------------|
-| F-001 | _ví dụ: Đăng nhập_ | _ví dụ: màn hình Login_ | _1. Nhập email/pass → 2. Submit → 3. Vào Home_ | _Đã đăng nhập / Báo lỗi_ | _link hoặc "không có"_ |
+| F-001 | _example: Login_ | _example: Login screen_ | _1. Enter email/pass → 2. Submit → 3. Enter Home_ | _Logged in / Error shown_ | _link or "none"_ |
 | F-002 | | | | | |
 
-## State chart (mẫu cho một feature)
+## State chart (example for one feature)
 
 ```
-Feature: F-001 Đăng nhập
+Feature: F-001 Login
 
 States: LoggedOut -> LoggingIn -> LoggedIn
                      LoggingIn -> LoginFailed -> LoggedOut
@@ -33,19 +33,19 @@ Transitions:
   LoginFailed -- cancel --> LoggedOut
 
 Guards:
-  - submit chỉ hợp lệ khi email + password không rỗng
-  - LoggedIn chỉ đạt được sau response success, không phải sau khi bấm nút
+  - submit is only valid when email + password are non-empty
+  - LoggedIn is only reached after a success response, not after clicking the button
 ```
 
-## Driver/CLI để chạy một feature
+## Driver/CLI to run a feature
 
-Ghi lệnh tái dùng để chạy một feature (mở app, đi qua flow, chụp trạng thái). Một lệnh duy nhất, agent không tự bịa cách chạy mỗi lần.
+Record a reusable command to run a feature (open the app, walk the flow, capture state). One single command; the agent does not invent a new way to run it each time.
 
-| Feature | Lệnh chạy | Ghi chú |
+| Feature | Command | Notes |
 |---------|-----------|---------|
-| F-001 | _ví dụ: `npm run e2e -- login`_ | _môi trường, version_ |
+| F-001 | _example: `npm run e2e -- login`_ | _environment, version_ |
 
-## Quy tắc
+## Rules
 
-- Feature map dùng từ của user, không dùng tên component/code nội bộ làm tên feature.
-- Feature không có trong map thì chưa được verify bằng runtime verification — ghi rõ trong QA report.
+- The feature map uses the user's words, not internal component/code names as feature names.
+- A feature not in the map has not been verified by runtime verification — state that explicitly in the QA report.

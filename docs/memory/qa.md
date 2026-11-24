@@ -1,19 +1,19 @@
 # Memory — QA
 
-Memory riêng của QA. Ghi test strategy, bug lặp lại, flaky test, và bài học. Không ghi chat dài — chỉ ghi kết luận + link file.
+QA's own memory. Record test strategy, repeated bugs, flaky tests, and lessons. Do not record long chat — conclusions + file links only.
 
-## Bug lặp lại
+## Repeated bugs
 
-| Ngày | Bug | Nguyên nhân | Test đã thêm |
+| Date | Bug | Cause | Test added |
 |------|-----|-------------|--------------|
 | | | | |
 
-## Flaky test
+## Flaky tests
 
-| Test | Triệu chứng | Cách xử lý |
+| Test | Symptom | How handled |
 |------|-------------|-----------|
 | | | |
 
-## Bài học
+## Lessons
 
-- 
+-

@@ -3,38 +3,38 @@
 ## Task
 
 - ID:
-- Role vừa làm:
-- Role tiếp theo:
+- Role that just worked:
+- Next role:
 
-## Đã làm gì
+## What was done
 
-- 
+-
 
-## Output ở file nào
+## Outputs — which files
 
-| File | Nội dung |
+| File | Content |
 |------|----------|
 | | |
 
-## Quyết định đã chốt
+## Decisions settled
 
-- Quyết định, ngày, người chốt:
+- Decision, date, who decided it:
 
-## Chưa xong / còn rủi ro
+## Unfinished / remaining risks
 
-- 
-- 
+-
+-
 
-## Cần role tiếp theo làm gì
+## What the next role needs to do
 
-- 
+-
 
-## Verification artefact (nếu có)
+## Verification artefact (if any)
 
-- Test log / screenshot / video / API response: link hoặc đường dẫn
+- Test log / screenshot / video / API response: link or path
 
-## Chi phí task này
+## Cost of this task
 
-- Token:
-- Số vòng sửa:
-- Thời gian:
+- Tokens:
+- Fix rounds:
+- Time:

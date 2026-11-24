@@ -1,52 +1,52 @@
 # Gate — Verification artefact
 
-Reviewer/QA không được kết luận "ok" chỉ vì đã đọc code. Phải chạy và chứng minh.
+Reviewer/QA must not conclude "ok" only because they read the code. They must run it and prove it.
 
-## Artefact bắt buộc
+## Mandatory artefacts
 
-Mỗi task, trước khi Reviewer duyệt, phải có ít nhất một artefact chạy được:
+Each task, before the Reviewer approves, must have at least one runnable artefact:
 
-| Artefact | Dùng khi nào |
-|----------|--------------|
-| Test log | Mọi task có code/test |
-| Screenshot / video chạy app thật | Mọi task có UI / flow người dùng |
-| Response API | Mọi task có API |
-| State-chart diagram | Task có flow nhiều trạng thái (xem dưới) |
+| Artefact | When to use |
+|----------|-------------|
+| Test log | Every task with code/tests |
+| Screenshot / video of the real app running | Every task with UI / a user flow |
+| API response | Every task with an API |
+| State-chart diagram | Tasks with a multi-state flow (see below) |
 
-Không có artefact = không pass. QA ghi "Not verified" và Reviewer không duyệt.
+No artefact = no pass. QA records "Not verified" and the Reviewer does not approve.
 
-## Runtime verification — chạy app thật như user
+## Runtime verification — run the real app like a user
 
-Học từ Tan (SpaceXSI, talk thứ hai): agent được cấp app đang chạy + Chrome DevTools Protocol (CDP), kèm một feature map và một CLI/driver tái dùng để thực thi một feature.
+Learned from Tan (SpaceXSI, second talk): the agent is given the running app + the Chrome DevTools Protocol (CDP), plus a feature map and a reusable CLI/driver to execute a feature.
 
-Quy trình:
+Process:
 
-1. **Feature map** — bản đồ tính năng hướng user (site map của các feature, từ vựng chung giữa người yêu cầu và agent). Template: [docs/feature-map.md](../feature-map.md). Feature map sống trong repo project, cập nhật khi thêm/sửa feature.
-2. **Driver/CLI tái dùng** — một lệnh duy nhất để chạy một feature (mở app, đi qua flow, chụp trạng thái). Agent không tự bịa cách chạy mỗi lần.
-3. **Chạy và ghi lại** — agent điều khiển app qua CDP, đi qua flow, chụp screenshot/video, ghi state tại từng bước.
-4. **Đối chiếu state chart** — nếu feature có state chart (states, transitions, guards), artefact phải cho thấy app đi đúng transitions đó, không chỉ "màn hình hiện ra".
+1. **Feature map** — a user-facing feature map (a site map of features, shared vocabulary between the requester and the agent). Template: [docs/feature-map.md](../feature-map.md). The feature map lives in the project repo and is updated when a feature is added/changed.
+2. **Reusable driver/CLI** — a single command to run a feature (open the app, walk the flow, capture state). The agent does not invent a new way to run it each time.
+3. **Run and record** — the agent drives the app via CDP, walks the flow, takes screenshots/video, records state at each step.
+4. **Check against the state chart** — if the feature has a state chart (states, transitions, guards), the artefact must show the app following those transitions, not just "the screen appeared".
 
-Artefact là bằng chứng, không phải lời khẳng định. Screenshot/video/state-chart diagram là artefact; câu "đã test rồi, ok" không phải artefact. Test log một mình cũng chưa đủ cho task có UI — cần thêm screenshot/video.
+An artefact is evidence, not an assertion. A screenshot/video/state-chart diagram is an artefact; the sentence "I tested it, it's ok" is not an artefact. A test log alone is not enough for a task with UI — add a screenshot/video.
 
-## State chart và property-based test
+## State charts and property-based tests
 
-- Với feature nhiều trạng thái, QA/Architect vẽ state chart trước khi code (states, transitions, guards).
-- State chart dùng để sinh property-based test (kiểu Bombadil-style: test tính chất trên UI, không chỉ test một path cố định).
-- Ghi chú skill: xem pstack state-chart skill trong [docs/skills/index.md](../skills/index.md) — chưa vet chi tiết, chưa bắt buộc.
+- For a multi-state feature, QA/Architect draws the state chart before coding (states, transitions, guards).
+- The state chart is used to generate property-based tests (Bombadil-style: test properties on the UI, not just one fixed path).
+- Skill note: see the pstack state-chart skill in [docs/skills/index.md](../skills/index.md) — not vetted in detail, not mandatory.
 
-## Formal verification — THỬ NGHIỆM, không bắt buộc Phase 1
+## Formal verification — EXPERIMENTAL, not required in Phase 1
 
-- TLA+ cho flow đa thiết bị / đa actor.
-- Lean cho chứng minh thuật toán.
-- Bombadil-style property-based UI test cho UI phức tạp.
-- Trạng thái: thử nghiệm. Không yêu cầu trong Phase 1. Chỉ dùng khi Architect đánh giá flow đủ phức tạp và ghi rõ trong task file.
+- TLA+ for multi-device / multi-actor flows.
+- Lean for algorithm proofs.
+- Bombadil-style property-based UI tests for complex UI.
+- Status: experimental. Not required in Phase 1. Use only when the Architect judges a flow complex enough and records it in the task file.
 
-## Tỉ lệ token cho verification — báo cáo, không phải quy tắc
+## Token share for verification — a report, not a rule
 
-Tan báo cáo khoảng 70% token hàng ngày của team họ đi vào verification. Đây là số liệu tự báo cáo của họ, không phải quy tắc cho repo này. Repo này không đặt tỉ lệ token cố định cho verification. Đo chi phí thật trong [docs/cost-log.md](../cost-log.md) rồi mới quyết.
+Tan reports that about 70% of her team's daily tokens go into verification. This is their self-reported figure, not a rule for this repo. This repo sets no fixed token share for verification. Measure the real cost in [docs/cost-log.md](../cost-log.md) first, then decide.
 
-## Quy tắc
+## Rules
 
-- Artefact lưu kèm QA report (`docs/qa/<task-id>.md`), có link/đường dẫn rõ, không chỉ mô tả bằng lời.
-- Artefact phải tái hiện được: ghi rõ lệnh chạy, môi trường, version.
-- Reviewer kiểm tra artefact, không chỉ tin QA report.
+- Artefacts are stored with the QA report (`docs/qa/<task-id>.md`), with a clear link/path, not just described in words.
+- Artefacts must be reproducible: record the exact command, environment, and version.
+- The Reviewer checks the artefact, not just the QA report.

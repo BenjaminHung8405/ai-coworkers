@@ -4,7 +4,7 @@
 
 `TASK-___`
 
-## Mục tiêu (1 câu)
+## Goal (1 sentence)
 
 ## Input
 
@@ -14,39 +14,39 @@
 ## Output (file + schema)
 
 - File:
-- Nội dung / schema:
+- Content / schema:
 
 ## Acceptance criteria
 
-- [ ] 
-- [ ] 
+- [ ]
+- [ ]
 
-## Dependency
+## Dependencies
 
 - Blocked by:
 - Blocks:
 
 ## Budget
 
-| Hạng mục | Giới hạn |
+| Item | Limit |
 |----------|----------|
-| Token (ước lượng) | |
-| Số bước / tool call tối đa | |
-| Số vòng sửa tối đa | |
-| Thời gian | |
+| Tokens (estimated) | |
+| Max steps / tool calls | |
+| Max fix rounds | |
+| Time | |
 
-Vượt budget → dừng, báo orchestrator, không tự chạy tiếp.
+Over budget → stop, report to the orchestrator, do not keep running on your own.
 
-## Chi phí thực tế (điền khi xong)
+## Actual cost (fill in when done)
 
-- Token thực tế:
-- Số vòng sửa thực tế:
-- Thời gian thực tế:
-- Ghi vào `docs/cost-log.md`: [ ] đã ghi
+- Actual tokens:
+- Actual fix rounds:
+- Actual time:
+- Recorded in `docs/cost-log.md`: [ ] done
 
-## Role thực hiện
+## Role performing it
 
 - Role:
-- Trust ladder nấc:
+- Trust ladder level:
 
-## Ghi chú / rủi ro
+## Notes / risks

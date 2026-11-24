@@ -1,25 +1,25 @@
 # Memory — BA
 
-Memory riêng của BA. Ghi quyết định nghiệp vụ, từ vựng domain, điểm mơ hồ đã hỏi, và bài học từ task đã làm. Không ghi chat dài — chỉ ghi kết luận + link file.
+The BA's own memory. Record business decisions, domain vocabulary, ambiguity that was asked about, and lessons from past tasks. Do not record long chat — conclusions + file links only.
 
-## Từ vựng domain
+## Domain vocabulary
 
-| Thuật ngữ | Nghĩa | Nguồn |
+| Term | Meaning | Source |
 |-----------|-------|-------|
 | | | |
 
-## Quyết định nghiệp vụ đã chốt
+## Business decisions settled
 
-| Ngày | Quyết định | Link ADR/memo |
+| Date | Decision | Link to ADR/memo |
 |------|------------|---------------|
 | | | |
 
-## Điểm mơ hồ đã hỏi (và câu trả lời)
+## Ambiguity asked about (and the answer)
 
-| Ngày | Câu hỏi | Trả lời |
+| Date | Question | Answer |
 |------|---------|---------|
 | | | |
 
-## Bài học
+## Lessons
 
-- 
+-

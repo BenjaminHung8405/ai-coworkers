@@ -1,33 +1,39 @@
 # Pilots
 
-## Tiêu chí chọn pilot
+## Pilot selection criteria
 
-- Nhỏ.
-- Không có hardware.
-- Không ảnh hưởng user thật.
-- CI chạy được và đo được.
+- Small.
+- No hardware.
+- No impact on real users.
+- CI can run and be measured.
 
-## Quy tắc pilot đầu tiên
+## First pilot rule
 
-Pilot đầu tiên là **một task bảo trì nhỏ trên một project có sẵn** (theo trust ladder, L1 → L2), **không phải feature mới**.
+The first pilot is **one small maintenance task on an existing project** (following the trust ladder, L1 → L2), **not a new feature**.
 
-Lý do: trust ladder bắt đầu từ read-only, rồi branch/PR, rồi mới auto-merge. Task bảo trì nhỏ là cách an toàn nhất để đo vòng lặp 4 role trước khi giao feature mới.
+Reason: the trust ladder starts at read-only, then branch/PR, and only then auto-merge. A small maintenance task is the safest way to measure the 4-role loop before handing over a new feature.
 
-## Ứng viên (chưa chốt)
+## Pilot — CHOSEN 2026-11-24: techdailyvn-render
 
-| Ứng viên | Ghi chú | Trạng thái |
+- **Project:** techdailyvn-render — local Playwright + system Chrome renderer on the Mac.
+- **Path:** `/Users/benjaminhung8405/Code/techdailyvn-render/` — renders 1080×1920 JPEGs (`render.mjs` / `upload.mjs`).
+- **Verified 2026-11-24:** git repo, NO remote, NO CI (no `.github/workflows`), NO test files/script (only `npm run check` = `node --check`); latest commit 6c83acb news 2026-11-24. Deps: playwright + sharp, dev prettier.
+- **Step 1 CI gate must be built for it first.** The pilot task is a small maintenance task, not a new feature.
+
+## Candidates not chosen
+
+| Candidate | Notes | Status |
 |----------|---------|------------|
-| Project mới nhỏ từ đầu | An toàn nhất, test full vòng 4 role trên 1 feature nhỏ, không rủi ro legacy | Chưa chốt |
-| techdailyvn-render | Renderer Node + Playwright đã có trên Mac, tốt để test Coder qua OpenCode + QA | Chưa chốt |
-| fuel-mobile-app | Project Flutter thật, có giá trị nếu chạy được, rủi ro cao hơn | Chưa chốt |
+| New small project from scratch | Safest, tests the full 4-role loop on 1 small feature, no legacy risk | Not chosen |
+| fuel-mobile-app | Real Flutter project, valuable if it works, higher risk | Not chosen |
 
-Người dùng chưa chọn pilot. Không tự chọn thay người dùng.
+The user chose the pilot. Do not choose a different pilot on behalf of the user.
 
-## Không làm pilot
+## Not pilot material
 
-- **Aeroponics:** hardware, đang chạy production.
-- **Mushroom:** hardware, đang lỗi, backend/device chưa ổn định.
+- **Aeroponics:** hardware, running in production.
+- **Mushroom:** hardware, currently faulty, backend/device not stable.
 
-## Sau pilot
+## After the pilot
 
-Đo và ghi vào [docs/cost-log.md](../docs/cost-log.md): token, tỉ lệ pass gate, vòng review, revert. Rồi mới quyết pilot tiếp theo và có nên thêm role ở Step 4 không.
+Measure and record in [docs/cost-log.md](../docs/cost-log.md): tokens, gate pass rate, review rounds, reverts. Only then decide the next pilot and whether to add a role at Step 4.

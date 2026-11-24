@@ -1,29 +1,29 @@
 # Status board
 
-Bảng trạng thái chung. Agent nào cũng đọc được việc agent khác làm, không cần đọc chat.
+Shared status board. Every agent can read what other agents did, without reading chat.
 
-Cập nhật mỗi khi task đổi trạng thái. Task chưa xong khi chưa cập nhật bảng này.
+Update it whenever a task changes state. A task is not done until this board is updated.
 
-## Project đang làm
+## Projects in progress
 
-| Project | Giai đoạn | Người phụ trách (role) | Cập nhật |
+| Project | Phase | Owner (role) | Updated |
 |---------|-----------|------------------------|----------|
-| _chưa có_ | | | |
+| _none yet_ | | | |
 
-## Task
+## Tasks
 
-| ID | Task | Role | Trạng thái | PR/branch | Artefact | Cập nhật |
+| ID | Task | Role | Status | PR/branch | Artefact | Updated |
 |----|------|------|------------|-----------|----------|----------|
 | | | | _todo / doing / in-review / done / blocked_ | | | |
 
-## Quyết định chờ người dùng
+## Decisions waiting on the user
 
-| Quyết định | Hỏi ngày | Trạng thái |
+| Decision | Asked on | Status |
 |------------|----------|------------|
 | | | |
 
-## Lỗi / revert gần đây
+## Recent bugs / reverts
 
-| Ngày | Task/PR | Lỗi | Rule sinh ra (correction→rule) |
+| Date | Task/PR | Bug | Rule produced (correction→rule) |
 |------|---------|-----|-------------------------------|
 | | | | |

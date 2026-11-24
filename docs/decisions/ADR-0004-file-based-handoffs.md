@@ -1,27 +1,27 @@
 # ADR-0004 — File-based handoffs
 
-- Ngày: 2026-11-22
-- Trạng thái: Accepted
+- Date: 2026-11-22
+- Status: Accepted
 
 ## Context
 
-Chat memory ngắn hạn làm mỗi lần generate cho kết quả khác nhau, thiếu nhất quán. Sub-agent trong Muse là ephemeral (tạm thời), không phải bot luôn bật có máy tính/logins riêng như Grok Bot. Không có file thì không có gì tồn tại sau khi agent xong việc.
+Short-term chat memory makes each generation produce a different result, with no consistency. Sub-agents in Muse are ephemeral — not always-on bots with their own computers/logins like Grok Bot. Without files, nothing survives after an agent finishes.
 
 ## Decision
 
-Mọi bàn giao giữa các agent đều qua file trong repo:
+All handoffs between agents go through files in the repo:
 
-- Spec, architecture, task: trong `docs/` của project đích.
-- Quyết định: ADR trong `docs/decisions/`.
-- Trạng thái chung: `docs/status.md`.
-- Memory riêng từng role: `docs/memory/<role>.md`.
-- Handoff từng task: theo [templates/handoff.md](../../templates/handoff.md).
-- Chi phí: `docs/cost-log.md`.
+- Spec, architecture, tasks: in the target project's `docs/`.
+- Decisions: ADRs in `docs/decisions/`.
+- Shared status: `docs/status.md`.
+- Per-role memory: `docs/memory/<role>.md`.
+- Per-task handoff: following [templates/handoff.md](../../templates/handoff.md).
+- Cost: `docs/cost-log.md`.
 
-Codebase là memory. Chat chỉ để thảo luận và chốt quyết định với người dùng, không phải nơi lưu trạng thái.
+The codebase is memory. Chat is for discussing and settling decisions with the user, not for storing state.
 
 ## Consequences
 
-- Tốt: agent sau đọc được việc agent trước làm; quyết định có version, có diff, review được; mô phỏng persistence cho agent ephemeral.
-- Xấu / rủi ro: thêm overhead viết file; file lỗi thời nếu không cập nhật. Bù bằng quy tắc: task chưa xong khi chưa cập nhật status/handoff, và Reviewer kiểm tra file bàn giao.
-- Cần làm: template handoff/task/decision-memo trong `templates/`; status board cập nhật mỗi task.
+- Good: the next agent can read what the previous agent did; decisions have versions, diffs, and are reviewable; this simulates persistence for ephemeral agents.
+- Bad / risks: extra overhead writing files; files go stale if not updated. Compensated by the rule: a task is not done until the status/handoff is updated, and the Reviewer checks the handoff files.
+- To do: handoff/task/decision-memo templates in `templates/`; status board updated on every task.

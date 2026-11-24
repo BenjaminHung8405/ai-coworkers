@@ -1,31 +1,31 @@
 # Gate — CI
 
-CI gate là Step 1. Không có CI chặn được thì chưa nói tới agent.
+The CI gate is Step 1. Without CI that actually blocks, there is no point talking about agents.
 
-## CI phải chặn được gì
+## What CI must block
 
-| Check | Yêu cầu tối thiểu |
-|-------|-------------------|
-| Build | Build pass |
-| Lint | Lint pass, không warning bị bỏ qua âm thầm |
-| Type-check | Type-check pass |
-| Test | Test pass, coverage đạt ngưỡng đã định cho project |
-| Security scan | Scan dependency + secret pass, không có finding critical chưa xử lý |
+| Check | Minimum requirement |
+|-------|---------------------|
+| Build | Build passes |
+| Lint | Lint passes, no warnings silently ignored |
+| Type-check | Type-check passes |
+| Test | Tests pass, coverage meets the threshold set for the project |
+| Security scan | Dependency + secret scan passes, no unhandled critical findings |
 
-Ngưỡng coverage và danh sách scan cụ thể do Architect định cho từng project, ghi vào `docs/architecture.md` của project đó. Không có ngưỡng chung cho mọi project trong repo này.
+Coverage thresholds and the exact scan list are set by the Architect for each project, recorded in that project's `docs/architecture.md`. There is no single threshold for all projects in this repo.
 
-## Quy tắc
+## Rules
 
-- CI fail → không merge, không review pass, không release.
-- Không bypass CI bằng tay trừ khi có quyết định ghi lại (ADR hoặc decision memo) với lý do + người duyệt + ngày hết hạn của bypass.
-- Agent không được tự tắt check, tự giảm ngưỡng, tự thêm exception để cho pass.
-- Lint rule mới sinh ra từ correction→rule loop phải vào CI ngay, không nằm trong ghi chú.
+- CI fails → no merge, no review pass, no release.
+- Do not bypass CI by hand unless there is a recorded decision (ADR or decision memo) with a reason + approver + expiry date for the bypass.
+- An agent must not disable a check, lower a threshold, or add an exception on its own to make CI pass.
+- A new lint rule produced by the correction→rule loop goes into CI immediately; it does not stay in a note.
 
-## Thứ tự xây dựng (đã chốt)
+## Build order (decided)
 
-1. Step 1: CI gate (file này).
-2. Step 2: Registry 4 role (`docs/roles/`).
-3. Step 3: Skills cho 4 role (`docs/skills/`).
-4. Step 4: Đo (token, tỉ lệ pass gate, vòng review, revert) rồi mới xét thêm role.
+1. Step 1: CI gate (this file).
+2. Step 2: Registry of the 4 roles (`docs/roles/`).
+3. Step 3: Skills for the 4 roles (`docs/skills/`).
+4. Step 4: Measure (tokens, gate pass rate, review rounds, reverts) before considering additional roles.
 
-Đảo thứ tự — ví dụ làm registry/skills trước khi CI chạy được — là sai thứ tự đã chốt.
+Reversing the order — e.g. building the registry/skills before CI runs — is the wrong order.

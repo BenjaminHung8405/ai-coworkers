@@ -1,20 +1,20 @@
-# ADR-0003 — CI trước
+# ADR-0003 — CI first
 
-- Ngày: 2026-11-22
-- Trạng thái: Accepted
+- Date: 2026-11-22
+- Status: Accepted
 
 ## Context
 
-Nhiều plan bắt đầu bằng registry role và skill, rồi mới làm CI. Nhưng CI/test/lint là phần duy nhất mọi nguồn đều đồng ý là "real block" — chặn được thật, không phải chỉ là lời hứa trong prompt.
+Many plans start with the role registry and skills, and only then build CI. But CI/tests/lint are the one part every source agrees is a "real block" — it actually blocks, not just a promise in a prompt.
 
 ## Decision
 
-Thứ tự xây dựng: Step 1 CI gate → Step 2 registry 4 role → Step 3 skills cho 4 role → Step 4 đo rồi mới xét thêm role.
+Build order: Step 1 CI gate → Step 2 registry of the 4 roles → Step 3 skills for the 4 roles → Step 4 measure before considering additional roles.
 
-CI phải chặn được: build, lint, type-check, test, coverage, security scan. Chi tiết: [docs/gates/ci.md](../gates/ci.md).
+CI must block on: build, lint, type-check, test, coverage, security scan. Details: [docs/gates/ci.md](../gates/ci.md).
 
 ## Consequences
 
-- Tốt: mọi agent đều làm việc dưới một gate xác định; lỗi bị bắt sớm, rẻ.
-- Xấu / rủi ro: Step 1 tốn công setup CI cho từng pilot stack trước khi thấy agent chạy. Chấp nhận, vì không có CI thì agent chạy cũng không đo được chất lượng.
-- Cần làm: chọn pilot trước, vì CI gắn với stack/repo thật của pilot.
+- Good: every agent works under one deterministic gate; bugs are caught early and cheaply.
+- Bad / risks: Step 1 costs setup effort for CI on each pilot stack before any agent is seen running. Accepted, because without CI, agent work cannot be measured for quality.
+- To do: choose a pilot first, because CI is tied to the pilot's real stack/repo.

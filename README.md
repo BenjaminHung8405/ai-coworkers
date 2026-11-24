@@ -1,59 +1,59 @@
 # AI Coworkers
 
-Repo này là **source of truth** cho việc setup đội phần mềm đa agent (AI Coworkers), điều phối bởi Muse.
+This repo is the **source of truth** for setting up a multi-agent software team (AI Coworkers), orchestrated by Muse.
 
-Không phải `MEMORY.md`. `MEMORY.md` chỉ là trí nhớ cá nhân của trợ lý, không versioned, không review được, sub-agent không đọc nó một cách đáng tin. Mọi quyết định, role, skill, workflow, gate của đội này sống ở đây, trong file, có version, có diff.
+It is not `MEMORY.md`. `MEMORY.md` is only the assistant's personal memory — not versioned, not reviewable, and sub-agents cannot read it reliably. Every decision, role, skill, workflow, and gate for this team lives here, in files, with versions and diffs.
 
-## Mô hình
+## Model
 
-- **Orchestrator: Muse** (muse.ai). Người dùng chỉ làm việc với Muse. Muse thảo luận các điểm chưa rõ / quyết định với người dùng, viết và cập nhật tài liệu trong repo `docs/`, rồi dispatch đúng role sub-agent.
-- **Coder: OpenCode CLI trên Mac mini** (qua SSH `ssh -tt`, provider OmniRoute). Muse dispatch, không tích hợp OpenCode vào OmniRoute làm execution agent.
-- **Phase 1 — đúng 4 role:** BA, Architect, Reviewer, QA (tester = QA: viết test + verify).
-- **Không phải Phase 1:** UX/UI, Security, DevOps, Data, Planner, Docs-Keeper, Coder riêng. Đây là specialist theo nhu cầu, chỉ xét thêm ở Step 4 khi đã đo được.
+- **Orchestrator: Muse** (muse.ai). The user works only with Muse. Muse discusses unclear points / decisions with the user, writes and updates documentation in the repo's `docs/`, then dispatches the right role sub-agent.
+- **Coder: OpenCode CLI on the Mac mini** (over SSH `ssh -tt`, OmniRoute provider). Muse dispatches; OpenCode is not integrated into OmniRoute as an execution agent.
+- **Phase 1 — exactly 4 roles:** BA, Architect, Reviewer, QA (tester = QA: writes tests + verifies).
+- **Not Phase 1:** UX/UI, Security, DevOps, Data, Planner, Docs-Keeper, a separate Coder. These are on-demand specialists, only considered at Step 4 once measured.
 
-## Nguyên tắc cốt lõi
+## Core principles
 
-1. **CI gate trước.** Build/lint/type-check/test/coverage/security scan phải chặn được thì mới nói tới agent.
-2. **Frozen spec → ADR → test-first → CI → reviewer độc lập → human approval.** Nợ kỹ thuật ngăn bằng artefact và gate, không phải bằng thêm agent.
-3. **Codebase là memory.** Chuẩn, contract API, lint rule sống trong repo, không nằm trong prompt chat.
-4. **Verification artefact, không chỉ đọc diff.** Reviewer/QA phải chạy app thật như user và đính kèm bằng chứng chạy được.
-5. **Correction thành rule.** Lỗi lặp lại phải thành lint rule / ràng buộc kiến trúc / test, không phải ghi chú.
+1. **CI gate first.** Build/lint/type-check/test/coverage/security scan must actually block before any talk of agents.
+2. **Frozen spec → ADR → test-first → CI → independent reviewer → human approval.** Technical debt is prevented with artefacts and gates, not by adding more agents.
+3. **Codebase is memory.** Standards, API contracts, and lint rules live in the repo, not in chat prompts.
+4. **Verification artefacts, not just diff reading.** Reviewer/QA must run the real app like a user and attach runnable proof.
+5. **Correction becomes a rule.** A repeated mistake must become a lint rule / architecture constraint / test, not a note.
 
-Chi tiết: [docs/principles.md](docs/principles.md)
+Details: [docs/principles.md](docs/principles.md)
 
 ## Trust ladder
 
-| Nấc | Quyền | Ghi chú |
-|-----|-------|---------|
-| L1 | Read-only | Đọc repo, không viết |
-| L2 | Branch/PR only | Viết branch + PR, không merge/deploy |
-| L3 | Auto-merge task bảo trì nhỏ | Chỉ khi đạt tiêu chí đo được |
+| Level | Permission | Note |
+|-------|-----------|------|
+| L1 | Read-only | Read the repo, no writing |
+| L2 | Branch/PR only | Write a branch + PR, no merge/deploy |
+| L3 | Auto-merge small maintenance tasks | Only when measurable criteria are met |
 
-Chi tiết và tiêu chí lên/tụt nấc: [docs/trust-ladder.md](docs/trust-ladder.md). Ngưỡng L3 trong bản nháp là đề xuất, chưa chốt — xem file đó.
+Details and promotion/demotion criteria: [docs/trust-ladder.md](docs/trust-ladder.md). The L3 threshold in the draft is a proposal, not decided — see that file.
 
-## Thứ tự xây dựng
+## Build order
 
 1. Step 1: CI gate
-2. Step 2: Registry 4 role
-3. Step 3: Skills cho 4 role
-4. Step 4: Đo (token, tỉ lệ pass gate, vòng review, revert) rồi mới xét thêm role
+2. Step 2: Registry of the 4 roles
+3. Step 3: Skills for the 4 roles
+4. Step 4: Measure (tokens, gate pass rate, review rounds, reverts) before considering additional roles
 
-## Bản đồ repo
+## Repo map
 
 ```
 README.md
 docs/
-  principles.md            Nguyên tắc (inverted pyramid 5 tầng, correction→rule, ...)
-  feature-map.md           Template feature map (bản đồ tính năng hướng user)
-  workflow.md              Luồng làm việc end-to-end
-  trust-ladder.md          3 nấc quyền
+  principles.md            Principles (5-layer inverted pyramid, correction→rule, ...)
+  feature-map.md           Feature-map template (user-facing feature map)
+  workflow.md              End-to-end workflow
+  trust-ladder.md          3 permission levels
   roles/
-    ba.md                  Role card BA
-    architect.md           Role card Architect
-    reviewer.md            Role card Reviewer
-    qa.md                  Role card QA (= tester)
+    ba.md                  BA role card
+    architect.md           Architect role card
+    reviewer.md            Reviewer role card
+    qa.md                  QA role card (= tester)
   skills/
-    index.md               Sub-agent ≠ Skill ≠ Connector; nguồn skill, quy tắc vetting
+    index.md               Sub-agent ≠ Skill ≠ Connector; skill sources, vetting rules
   gates/
     ci.md                  CI gate
     verification.md        Verification artefact
@@ -62,29 +62,29 @@ docs/
     ADR-0002-four-roles-phase-1.md
     ADR-0003-ci-first.md
     ADR-0004-file-based-handoffs.md
-  status.md                Bảng trạng thái chung
-  cost-log.md              Log chi phí token/vòng sửa
+  status.md                Shared status board
+  cost-log.md              Token / fix-round cost log
   memory/
-    ba.md / architect.md / reviewer.md / qa.md   Memory riêng từng role
+    ba.md / architect.md / reviewer.md / qa.md   Per-role memory
   references/
-    grok-bot.md            Tham khảo video Grok Bot (YC Lightcone)
+    grok-bot.md            Grok Bot video reference (YC Lightcone)
 templates/
-  task.md                  Template task (có budget)
-  handoff.md               Template bàn giao giữa các agent
-  decision-memo.md         Template memo quyết định
+  task.md                  Task template (with budget)
+  handoff.md               Handoff template between agents
+  decision-memo.md         Decision memo template
 pilots/
-  README.md                Tiêu chí và quy tắc chọn pilot
+  README.md                Pilot selection criteria and rules
 ```
 
-## Cách dùng
+## How to use
 
-1. Người dùng đưa ý tưởng thô.
-2. Muse (orchestrator) thảo luận điểm chưa rõ, chốt quyết định với người dùng.
-3. Muse cập nhật spec/architecture/tasks trong repo `docs/` của project đích.
-4. Muse dispatch role sub-agent theo role card trong `docs/roles/`, agent đọc skill trong `docs/skills/`, output là file, bàn giao bằng `templates/handoff.md`.
-5. Mọi task phải có budget token/step/thời gian, ghi vào `docs/cost-log.md`.
+1. The user gives a raw idea.
+2. Muse (orchestrator) discusses unclear points and settles decisions with the user.
+3. Muse updates the spec/architecture/tasks in the target project's repo `docs/`.
+4. Muse dispatches a role sub-agent using the role card in `docs/roles/`; the agent reads skills in `docs/skills/`; its output is files, handed off with `templates/handoff.md`.
+5. Every task must have a token/step/time budget, recorded in `docs/cost-log.md`.
 
-## Tài liệu tham khảo
+## References
 
-- [docs/references/grok-bot.md](docs/references/grok-bot.md) — video YC Lightcone "The Rise Of AI Coworkers" (Lauren Tan + Roman Ugarte, SpaceXSI).
-- Plan chi tiết trước đây: artifact "Phương án tối ưu Muse Orchestrator" (bản 2026-11-22, đã sửa về 4 role + CI trước).
+- [docs/references/grok-bot.md](docs/references/grok-bot.md) — YC Lightcone video "The Rise Of AI Coworkers" (Lauren Tan + Roman Ugarte, SpaceXSI).
+- Earlier detailed plan: artifact "Phương án tối ưu Muse Orchestrator" (2026-11-22 version, corrected to 4 roles + CI first).

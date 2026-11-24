@@ -1,70 +1,70 @@
 # Workflow
 
-Người dùng đưa ý tưởng thô. Muse (orchestrator) thảo luận, chốt quyết định, cập nhật docs, dispatch role sub-agent. Không có bước nào giao "một plan lớn" cho một agent.
+The user gives a raw idea. Muse (orchestrator) discusses it, settles decisions, updates docs, and dispatches role sub-agents. No step hands "one large plan" to a single agent.
 
-## Các bước
+## Steps
 
-### 0. Ý tưởng thô
+### 0. Raw idea
 
-- Input: ý tưởng thô từ người dùng.
-- Output: ghi chú ngắn về ý tưởng, câu hỏi cần làm rõ.
+- Input: raw idea from the user.
+- Output: short note about the idea, questions to clarify.
 
 ### 1. Discovery / BA
 
-- Orchestrator + BA thảo luận điểm chưa rõ / quyết định với người dùng.
-- Output: `docs/srs.md` (project đích), decision memo.
-- Xem role card: [docs/roles/ba.md](roles/ba.md).
+- The orchestrator + BA discuss unclear points / decisions with the user.
+- Output: `docs/srs.md` (target project), decision memo.
+- Role card: [docs/roles/ba.md](roles/ba.md).
 
 ### 2. Spec freeze — human approval #1
 
-- Người dùng duyệt SRS + scope + non-goals.
-- Sau freeze, không tự ý đổi scope. Đổi scope → quay lại bước 1, ghi decision memo mới.
-- Đây là approval bắt buộc, không bỏ qua.
+- The user approves the SRS + scope + non-goals.
+- After the freeze, do not change scope on your own. A scope change → back to step 1, with a new decision memo.
+- This approval is mandatory; do not skip it.
 
 ### 3. Architect
 
-- Thiết kế kiến trúc, API contract, schema, ADR.
-- Chia task bounded: mỗi task làm xong thì test được ngay.
+- Designs the architecture, API contract, schema, ADRs.
+- Splits tasks into bounded tasks: each task is testable immediately when done.
 - Output: `docs/architecture.md`, `docs/tasks/*.md`.
-- Xem role card: [docs/roles/architect.md](roles/architect.md).
+- Role card: [docs/roles/architect.md](roles/architect.md).
 
 ### 4. Plan approval — human approval #2
 
-- Người dùng duyệt architecture + danh sách task + thứ tự làm.
-- Đây là approval bắt buộc trước khi code.
+- The user approves the architecture + task list + order of work.
+- This approval is mandatory before coding.
 
-### 5. Code — via OpenCode trên Mac
+### 5. Code — via OpenCode on the Mac
 
-- Muse dispatch task cho OpenCode CLI trên Mac mini (`ssh -tt`, provider OmniRoute, model `omniroute/auto/smart`).
-- Mỗi task: một branch, một PR, CI chạy.
-- Coder không tự mở rộng scope, không tự đổi contract.
+- Muse dispatches the task to OpenCode CLI on the Mac mini (`ssh -tt`, OmniRoute provider, model `omniroute/auto/smart`).
+- Each task: one branch, one PR, CI runs.
+- The Coder does not expand scope or change the contract on its own.
 
 ### 6. QA
 
-- QA viết/chạy test (TDD), chạy app thật, đính kèm verification artefact.
+- QA writes/runs tests (TDD), runs the real app, attaches a verification artefact.
 - Output: test code + `docs/qa/<task-id>.md` + artefact.
-- Xem role card: [docs/roles/qa.md](roles/qa.md).
+- Role card: [docs/roles/qa.md](roles/qa.md).
 
 ### 7. Reviewer
 
-- Reviewer độc lập, không có quyền write, kiểm tra diff + CI + artefact của QA.
-- Output: review comment, kết luận approve / request changes / reject.
-- Lỗi lặp lại → correction→rule loop.
-- Xem role card: [docs/roles/reviewer.md](roles/reviewer.md).
+- Independent Reviewer, no write permission, checks the diff + CI + QA's artefact.
+- Output: review comment, verdict approve / request changes / reject.
+- Repeated mistakes → correction→rule loop.
+- Role card: [docs/roles/reviewer.md](roles/reviewer.md).
 
 ### 8. Release — human approval #3
 
-- Người dùng duyệt release: scope, artefact, log.
-- Merge/deploy chỉ sau approval này (trừ L3 trust ladder đã định nghĩa riêng).
+- The user approves the release: scope, artefacts, log.
+- Merge/deploy only after this approval (except L3 of the trust ladder, defined separately).
 
-## Handoff giữa các bước
+## Handoffs between steps
 
-- Mỗi bước kết thúc bằng file handoff theo [templates/handoff.md](../templates/handoff.md), không bàn giao bằng chat dài.
-- Handoff ghi: đã làm gì, output ở file nào, quyết định nào, việc gì chưa xong, rủi ro gì.
-- Agent sau chỉ đọc handoff + status board + file output, không đọc lại toàn bộ chat.
+- Each step ends with a handoff file following [templates/handoff.md](../templates/handoff.md), not a long chat message.
+- A handoff records: what was done, which files hold the output, which decisions were made, what is unfinished, what the risks are.
+- The next agent reads only the handoff + status board + output files, not the whole chat.
 
-## Budget và log
+## Budget and log
 
-- Mỗi task có budget token/step/thời gian ghi ngay trong task file (xem [templates/task.md](../templates/task.md)).
-- Chi phí thực tế ghi vào [docs/cost-log.md](cost-log.md).
-- Vượt budget → dừng, báo orchestrator, không tự chạy tiếp.
+- Every task has a token/step/time budget written in the task file itself (see [templates/task.md](../templates/task.md)).
+- Actual cost goes into [docs/cost-log.md](cost-log.md).
+- Over budget → stop, report to the orchestrator, do not keep running on your own.

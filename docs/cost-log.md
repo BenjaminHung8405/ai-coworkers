@@ -1,15 +1,15 @@
 # Cost log
 
-Log chi phí từng task. Solo founder không có unlimited token như team ở AI lab — phải đo rồi mới quyết.
+Cost log per task. A solo founder does not have unlimited tokens like a team at an AI lab — measure first, then decide.
 
-Điền sau mỗi task. Vượt budget thì ghi rõ lý do.
+Fill in after every task. If the budget was exceeded, record why.
 
-| Ngày | Task ID | Role | Token (ước lượng / thực tế) | Vòng sửa | Thời gian | Gate pass? | Revert? | Ghi chú |
+| Date | Task ID | Role | Tokens (estimated / actual) | Fix rounds | Time | Gate passed? | Revert? | Notes |
 |------|---------|------|-----------------------------|----------|-----------|------------|---------|---------|
 | | | | / | | | | | |
 
-## Tổng hợp theo tháng (điền cuối tháng)
+## Monthly summary (fill in at month end)
 
-| Tháng | Tổng token | Tổng task | Pass gate | Revert | Ghi chú |
+| Month | Total tokens | Total tasks | Gate passes | Reverts | Notes |
 |-------|------------|-----------|-----------|--------|---------|
 | | | | | | |

@@ -1,19 +1,19 @@
 # Memory — Architect
 
-Memory riêng của Architect. Ghi quyết định kiến trúc, trade-off, pattern đã chọn/loại, và bài học từ task đã làm. Không ghi chat dài — chỉ ghi kết luận + link file.
+The Architect's own memory. Record architecture decisions, trade-offs, patterns chosen/rejected, and lessons from past tasks. Do not record long chat — conclusions + file links only.
 
-## Quyết định kiến trúc đã chốt
+## Architecture decisions settled
 
-| Ngày | Quyết định | Link ADR |
+| Date | Decision | Link to ADR |
 |------|------------|----------|
 | | | |
 
-## Pattern đã chọn / đã loại
+## Patterns chosen / rejected
 
-| Pattern | Chọn hay loại | Lý do |
+| Pattern | Chosen or rejected | Reason |
 |---------|---------------|-------|
 | | | |
 
-## Bài học
+## Lessons
 
-- 
+-

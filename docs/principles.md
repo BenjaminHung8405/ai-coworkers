@@ -1,77 +1,77 @@
-# Nguyên tắc
+# Principles
 
-## 1. Inverted pyramid — Poteto, 5 tầng
+## 1. Inverted pyramid — Poteto, 5 layers
 
-Đầu tư nhiều nhất vào tầng dưới, ít nhất vào tầng trên. Thứ tự 5 tầng (từ rộng nhất, deterministic nhất, tới mỏng nhất):
+Invest the most in the bottom layers, the least in the top layers. The 5 layers in order (from widest and most deterministic to thinnest):
 
-| Tầng | Nội dung | Tính chất |
-|------|----------|-----------|
-| 1 | Codebase / API design / architecture | Rộng nhất, deterministic |
-| 2 | Lint / type system / compiler / tests | Deterministic, chạy được trong CI |
-| 3 | Runtime + formal verification | Chạy app thật, kiểm chứng formal (thử nghiệm) |
-| 4 | Prose rules / skills / AGENTS.md | Mỏng — chỉ là lời hướng dẫn |
-| 5 | Human | Ở đỉnh — đắt nhất |
+| Layer | Content | Property |
+|-------|---------|----------|
+| 1 | Codebase / API design / architecture | Widest, deterministic |
+| 2 | Lint / type system / compiler / tests | Deterministic, runnable in CI |
+| 3 | Runtime + formal verification | Run the real app, formal checking (experimental) |
+| 4 | Prose rules / skills / AGENTS.md | Thin — guidance text only |
+| 5 | Human | At the tip — most expensive |
 
-Quy tắc: lỗi càng bị bắt muộn càng đắt — đầu tiên là token, rồi tới human attention. Đẩy việc bắt lỗi xuống tầng càng thấp càng tốt.
+Rule: the later a mistake is caught, the more it costs — first in tokens, then in human attention. Push mistake-catching down to as low a layer as possible.
 
-Enforceable architecture (pattern học từ Dune, dịch thành pattern chung, không copy luật Electron theo nghĩa đen):
+Enforceable architecture (pattern learned from Dune, translated into a general pattern — not a literal copy of Electron rules):
 
-- Cấm pattern nhiều nuance trong product code bằng lint, không bằng prose. Ví dụ: `useEffect` chỉ được dùng bên trong framework APIs, không dùng trực tiếp trong product code.
-- Một folder cho một feature.
-- Ranh giới thư mục enforce bằng dependency-graph analyser + lint import bans (cấm import qua ranh giới).
-- Thay comment trong code dùng làm guidance bằng lint rule / diagnostic hiện ngay tại điểm vi phạm — comment không enforce được, lint thì có.
+- Ban nuance-heavy patterns in product code with lint, not with prose. Example: `useEffect` may only be used inside framework APIs, not directly in product code.
+- One folder per feature.
+- Directory boundaries enforced with a dependency-graph analyser + lint import bans (no imports across the boundary).
+- Replace code comments used as guidance with lint rules / diagnostics shown right at the violation point — comments cannot be enforced, lint can.
 
 ## 2. Correction → rule
 
-Quy trình bắt buộc khi một lỗi lặp lại:
+Mandatory process when a mistake repeats:
 
-1. Reviewer/QA ghi finding vào handoff, kèm file/dòng cụ thể.
-2. Lần lặp thứ 2 của cùng một lỗi: không được chỉ ghi chú vào AGENTS.md.
-3. Mỗi correction lặp lại có hai cách sửa — chọn một (hoặc cả hai):
-   - Đổi API để lỗi đó khó diễn đạt (lỗi không viết ra được thì không cần bắt).
-   - Thêm check bắt được lỗi và nói tác giả phải sửa gì (lint rule / ràng buộc kiến trúc / test / diagnostic tại điểm vi phạm).
-4. Ghi vào `docs/cost-log.md` hoặc ADR tương ứng: lỗi gì, rule nào sinh ra, kiểm chứng bằng gì.
+1. Reviewer/QA records the finding in the handoff, with the exact file/line.
+2. On the 2nd occurrence of the same mistake: it must not be recorded only as a note in AGENTS.md.
+3. Each repeated correction has two possible fixes — pick one (or both):
+   - Change the API so the mistake is hard to express (a mistake that cannot be written does not need to be caught).
+   - Add a check that catches the mistake and tells the author what to fix (lint rule / architecture constraint / test / diagnostic at the violation point).
+4. Record in `docs/cost-log.md` or the corresponding ADR: what the mistake was, which rule it produced, and how it was verified.
 
-Ghi chú trong file hướng dẫn không phải là enforcement. Rule chạy được trong CI mới là enforcement.
+A note in a guidance file is not enforcement. Only a rule that runs in CI is enforcement.
 
-## 3. Codebase là memory
+## 3. Codebase is memory
 
-- Chuẩn code, contract API, trạng thái, quyết định sống trong repo (code, schema, ADR, `docs/`).
-- Khi agent ảo giác về API: sửa schema/lint/code nguồn, không thêm prompt dài hơn.
-- Khi hai agent hiểu khác nhau về cùng một khái niệm: sửa file nguồn duy nhất định nghĩa khái niệm đó, rồi trỏ cả hai tới đó.
-- Chat memory (ngắn hạn) không phải nguồn tin cậy. File mới là nguồn tin cậy.
+- Code standards, API contracts, state, and decisions live in the repo (code, schema, ADRs, `docs/`).
+- When an agent hallucinates an API: fix the schema/lint/source code, do not add a longer prompt.
+- When two agents understand the same concept differently: fix the single source file that defines the concept, then point both agents to it.
+- Short-term chat memory is not a trusted source. Files are the trusted source.
 
-## 4. Verification artefact thay vì đọc diff
+## 4. Verification artefacts instead of diff reading
 
-- Reviewer/QA không được kết luận "ok" chỉ vì đã đọc code.
-- Phải chạy app thật như user và đính kèm bằng chứng chạy được: log test, screenshot/video, hoặc response API.
-- Không có artefact = không pass. Xem [docs/gates/verification.md](gates/verification.md).
+- Reviewer/QA must not conclude "ok" only because they read the code.
+- They must run the real app like a user and attach runnable proof: test log, screenshot/video, or API response.
+- No artefact = no pass. See [docs/gates/verification.md](gates/verification.md).
 
-## 5. Product judgment là bottleneck
+## 5. Product judgment is the bottleneck
 
-Khi execution rẻ và nhanh, rủi ro lớn nhất là làm nhanh thứ không nên làm.
+When execution is cheap and fast, the biggest risk is building the wrong thing quickly.
 
-- Trước khi code: BA + orchestrator + người dùng phải trả lời: làm cho ai, giải quyết vấn đề gì, đo thành công bằng gì, không làm gì (non-goals).
-- Có log "không làm": quyết định không build thứ gì, vì sao, ngày nào.
-- Không có decision memo được duyệt thì Architect không bắt đầu.
+- Before coding: the BA + orchestrator + user must answer: who is it for, what problem does it solve, how is success measured, what will we NOT do (non-goals).
+- Keep a "will not do" log: decisions not to build something, why, and when.
+- Without an approved decision memo, the Architect does not start.
 
-## 6. Hard gate là gì — và không phải là gì
+## 6. What a hard gate is — and is not
 
-Hard gate thật:
+Real hard gates:
 
-- CI xác định: build, lint, type-check, test, coverage, security scan — fail thì chặn.
-- Reviewer không có quyền write.
-- Diff verification: kiểm tra độc lập code đã merge khớp với code đã review.
+- Deterministic CI: build, lint, type-check, test, coverage, security scan — a failure blocks.
+- Reviewer has no write permission.
+- Diff verification: an independent check that the merged code matches the reviewed code.
 
-Không phải hard gate:
+Not hard gates:
 
-- JSON tool whitelist (`~/.muse/agents/*.json` với `tools`): Muse không enforce whitelist này ở runtime.
-- Quy tắc trong `~/AGENTS.md` bắt Muse phải đọc registry trước khi spawn: đây là convention (quy ước), không phải runtime enforcement. Nó giúp Muse làm đúng, nhưng không bảo đảm Muse luôn làm đúng.
-- Hai lớp rủi ro khác nhau, không được lẫn: (a) code có tốt không — do CI/reviewer chặn; (b) đúng agent có đọc đúng role card không — do quy ước + handoff file + kiểm tra của orchestrator. Đừng nói gate (a) bảo đảm được (b).
+- A JSON tool whitelist (`~/.muse/agents/*.json` with `tools`): Muse does not enforce this whitelist at runtime.
+- A rule in `~/AGENTS.md` requiring Muse to read the registry before spawning: this is a convention, not runtime enforcement. It helps Muse do the right thing, but does not guarantee Muse always does.
+- Two different risk layers — do not conflate them: (a) is the code good — blocked by CI/reviewer; (b) did the right agent read the right role card — handled by convention + handoff files + orchestrator checks. Do not claim gate (a) guarantees (b).
 
-## 7. Không làm
+## 7. Do not do
 
-- Không build orchestrator riêng bằng LangGraph trước. Dùng Muse native: `subagent.spawn` briefs, custom skills, memory, goals, file-based handoffs.
-- Không claim Code Critic / QA Iris tồn tại — chưa xác minh được, không đưa vào roster.
-- Không cho agent tự merge PR. Chưa đo được thì không có auto-merge, trừ L3 đã định nghĩa trong [docs/trust-ladder.md](trust-ladder.md).
-- Không thêm role chỉ vì "cho đủ bộ". Thêm role chỉ khi số đo ở Step 4 cho thấy cần.
+- Do not build a separate orchestrator with LangGraph first. Use Muse native mechanisms: `subagent.spawn` briefs, custom skills, memory, goals, file-based handoffs.
+- Do not claim Code Critic / QA Iris exist — unverified, not in the roster.
+- Do not let agents self-merge PRs. No auto-merge until measured, except L3 as defined in [docs/trust-ladder.md](trust-ladder.md).
+- Do not add a role just to "complete the set". Add a role only when Step 4 measurements show it is needed.

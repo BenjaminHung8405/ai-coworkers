@@ -1,37 +1,37 @@
 # Trust ladder
 
-Quyền của agent tăng theo nấc, chỉ khi đo được. Không nhảy nấc bằng lời hứa.
+An agent's permissions rise by level, only when measured. No level is skipped on a promise.
 
-## 3 nấc
+## 3 levels
 
-| Nấc | Quyền | Ràng buộc |
-|-----|-------|-----------|
-| L1 — Read-only | Đọc repo, đọc docs, phân tích, đề xuất | Không viết code, không tạo file, không chạy lệnh thay đổi trạng thái |
-| L2 — Branch/PR only | Viết branch, tạo PR, chạy test trong sandbox | Không merge, không deploy, không sửa main trực tiếp |
-| L3 — Auto-merge task bảo trì nhỏ | Auto-merge PR bảo trì nhỏ khi CI xanh + verification artefact đủ | Chỉ task bảo trì nhỏ, đã định nghĩa trước; không áp cho feature mới, không áp cho thay đổi kiến trúc |
+| Level | Permission | Constraint |
+|-------|-----------|------------|
+| L1 — Read-only | Read the repo, read docs, analyse, propose | No writing code, no creating files, no running state-changing commands |
+| L2 — Branch/PR only | Write a branch, create a PR, run tests in a sandbox | No merge, no deploy, no direct edits to main |
+| L3 — Auto-merge small maintenance tasks | Auto-merge a small maintenance PR when CI is green + verification artefact is sufficient | Only small, pre-defined maintenance tasks; does not apply to new features or architecture changes |
 
-## Tiêu chí lên nấc (phải đo được)
+## Promotion criteria (must be measurable)
 
-Lên nấc chỉ khi tất cả tiêu chí của nấc đó đạt, có số liệu trong `docs/cost-log.md` và `docs/status.md`:
+A level is only reached when all its criteria are met, with numbers recorded in `docs/cost-log.md` and `docs/status.md`:
 
-- L1 → L2: hoàn thành ít nhất một task read-only có output được chấp nhận (phân tích / SRS / review), không vi phạm boundary.
-- L2 → L3: xem mục dưới — ngưỡng hiện tại là đề xuất, chưa chốt.
+- L1 → L2: completed at least one read-only task whose output was accepted (analysis / SRS / review), with no boundary violations.
+- L2 → L3: see below — the current threshold is a proposal, not decided.
 
-## Ngưỡng L3 — ĐỀ XUẤT, CHƯA CHỐT (TBD)
+## L3 threshold — PROPOSAL, NOT DECIDED (TBD)
 
-Ngưỡng sau đây là **đề xuất từ bản nháp plan, chưa phải quyết định của người dùng**. Không được dùng làm quy tắc chính thức cho tới khi người dùng chốt:
+The threshold below is a **proposal from the draft plan, not a user decision**. It must not be used as an official rule until the user decides:
 
-- Đề xuất: ≥20 PR liên tiếp CI xanh, 0 revert.
-- Trạng thái: TBD — chờ người dùng quyết số cụ thể.
-- Cho tới khi chốt: không có auto-merge. Mọi PR đều cần human approval.
+- Proposal: ≥20 consecutive PRs with green CI, 0 reverts.
+- Status: TBD — waiting for the user to decide the exact number.
+- Until decided: no auto-merge. Every PR needs human approval.
 
-## Tụt nấc
+## Demotion
 
-- Có revert, hoặc merge code gây lỗi production, hoặc vi phạm boundary → tụt nấc ngay, ghi vào `docs/status.md` và `docs/cost-log.md`.
-- Tụt nấc không cần chờ đủ số lỗi. Một lỗi nghiêm trọng là đủ.
-- Lên lại nấc phải đo lại từ đầu, không phục hồi tự động.
+- A revert, or merged code that breaks production, or a boundary violation → immediate demotion, recorded in `docs/status.md` and `docs/cost-log.md`.
+- Demotion needs no minimum number of mistakes. One serious mistake is enough.
+- Re-promotion requires measuring from scratch; it is not automatic.
 
-## Áp dụng cho pilot
+## Applying it to the pilot
 
-- Pilot đầu tiên chạy ở L1 → L2, không chạy L3.
-- Xem [pilots/README.md](../pilots/README.md).
+- The first pilot runs at L1 → L2, not L3.
+- See [pilots/README.md](../pilots/README.md).

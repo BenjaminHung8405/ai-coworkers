@@ -2,73 +2,73 @@
 
 ## Sub-agent ≠ Skill ≠ Connector
 
-- **Sub-agent là "người":** có role, brief, context riêng, output là file.
-  Ví dụ: Reviewer, QA, BA, Architect.
-- **Skill là SOP mà người đó đọc để làm đúng việc:** playbook, checklist, quy trình, tiêu chí.
-  Ví dụ: skill TDD cho QA, skill checklist review cho Reviewer, skill security-audit cho Security/Reviewer.
-  Skill không chạy một mình. Skill không phải là người.
-- **Connector là quyền vào service ngoài:** ví dụ GitHub, Gmail, Cloudflare API.
-  Connector cho quyền truy cập, không thay được việc Reviewer soi code hay QA viết test.
-  Skill có thể hướng dẫn dùng connector đúng cách, nhưng skill không thay connector.
+- **A sub-agent is a "person":** it has a role, a brief, its own context, and its output is a file.
+  Examples: Reviewer, QA, BA, Architect.
+- **A skill is the SOP that person reads to do the job right:** a playbook, checklist, process, criteria.
+  Examples: the TDD skill for QA, the review checklist skill for the Reviewer, the security-audit skill for Security/Reviewer.
+  A skill does not run on its own. A skill is not a person.
+- **A connector is access to an external service:** e.g. GitHub, Gmail, the Cloudflare API.
+  A connector grants access; it does not replace the Reviewer reading code or QA writing tests.
+  A skill can guide the correct use of a connector, but a skill does not replace a connector.
 
-Mỗi sub-agent đặc thù tổng hợp các skill phù hợp với công việc đặc thù của nó.
+Each specialised sub-agent aggregates the skills that fit its specialised work.
 
-## Nguồn skill — ưu tiên nền tảng lớn
+## Skill sources — prefer large platforms
 
-Ưu tiên skill từ nền tảng lớn, có uy tín, vì có tác giả rõ, được review rộng, cập nhật theo sản phẩm thật:
+Prefer skills from large, reputable platforms, because they have a clear author, broad review, and updates that track the real product:
 
 - Cloudflare: `security-audit`, `cloudflare/skills` (13 skills).
-- Các nền tảng/framework lớn khác khi có skill chính thức cho đúng việc (test framework, lint, deploy, v.v.).
-- Sau đó mới tới marketplace tổng hợp: agentskill.sh / skills.sh (hơn 69.000 skill theo kết quả search 2026-11-22), pstack, v.v.
+- Other large platforms/frameworks when they have an official skill for the exact job (test framework, lint, deploy, etc.).
+- Only then aggregate marketplaces: agentskill.sh / skills.sh (over 69,000 skills per search results on 2026-11-22), pstack, etc.
 
-Uy tín không có nghĩa là cài mù. Skill nào cũng phải vet trước khi đưa vào repo.
+Reputable does not mean install blindly. Every skill must be vetted before it enters the repo.
 
-## Quy tắc lấy skill về (bắt buộc)
+## Rules for bringing a skill in (mandatory)
 
-1. Đọc `SKILL.md` gốc và các file companion, hiểu nó yêu cầu gì: tool nào, quyền nào, script nào.
-2. Vet script: đọc code script đi kèm, kiểm tra nó cài package nào (có pin version không), gọi network nào, ghi file nào, chạy code nào.
-3. Chỉ copy/adapt `SKILL.md` (và script đã vet) vào `~/workspace/custom-skills/` — trong Muse, đây là nơi custom skill sống.
-4. **Không cài bằng Claude Code plugin (`/plugin`) hay `npx skills` trong Muse.** Hai cơ chế đó thuộc Claude Code, không phải Muse.
-5. Ghi vào log vetting bên dưới: nguồn, version/commit, ngày vet, finding (nếu có), quyết định dùng/không dùng.
+1. Read the original `SKILL.md` and its companion files; understand what it requires: which tools, which permissions, which scripts.
+2. Vet the scripts: read the accompanying script code, check which packages it installs (are versions pinned?), which networks it calls, which files it writes, which code it runs.
+3. Only copy/adapt the `SKILL.md` (and vetted scripts) into `~/workspace/custom-skills/` — in Muse, this is where custom skills live.
+4. **Do not install via the Claude Code plugin (`/plugin`) or `npx skills` in Muse.** Those mechanisms belong to Claude Code, not Muse.
+5. Record it in the vetting log below: source, version/commit, vetting date, findings (if any), use / do-not-use decision.
 
-## Ví dụ đã vet (mẫu)
+## Vetted example (template)
 
-### Cloudflare `security-audit` — cho Security / Reviewer
+### Cloudflare `security-audit` — for Security / Reviewer
 
 - Repo: `cloudflare/security-audit-skill`.
-- Nội dung: security guidance và vulnerability review cho codebase, API, service, CLI, library, daemon.
-- Finding test (luật cốt lõi): một candidate chỉ tính là vulnerability khi nêu được actor ít tin cậy (lower-trust principal), input/action họ kiểm soát, control bị vượt, boundary bị crossed, principal/resource bị ảnh hưởng, và kết quả cụ thể quan sát được. Thiếu best practice mà không vi phạm boundary thì chỉ là hardening note.
-- Mỗi candidate đưa cho một agent thứ hai phản bác (refute) lại; chỉ record `confirmed` mới có severity.
-- Không chạy code của đối tượng audit nếu không có sandbox đầy đủ (OS-enforced sandbox).
-- Trạng thái: repo khoảng 76.000 star, khoảng 118.000 lượt cài (tháng 11/2026), commit mới nhất `c1c8a8c` (14/09/2026). Số liệu này là báo cáo từ catalog, không phải đo độc lập.
-- Cách lấy về Muse: copy/adapt `SKILL.md` + các file companion + 2 validator Node (đã vet) vào `~/workspace/custom-skills/security-audit/`, không dùng `npx skills add`.
+- Content: security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons.
+- Finding test (the core rule): a candidate only counts as a vulnerability when it names the lower-trust principal, the input/action they control, the control that was defeated, the boundary crossed, the affected principal/resource, and the concrete observable result. A missing best practice that violates no boundary is only a hardening note.
+- Every candidate goes to a second agent to be refuted; only records marked `confirmed` get a severity.
+- Do not run the audit target's code without a full OS-enforced sandbox.
+- Status: repo ~76,000 stars, ~118,000 installs (November 2026), latest commit `c1c8a8c` (2026-09-14). These figures come from catalog reports, not independent measurement.
+- How to bring it into Muse: copy/adapt `SKILL.md` + companion files + the 2 Node validators (once vetted) into `~/workspace/custom-skills/security-audit/`; do not use `npx skills add`.
 
 ### Cloudflare `skills` collection — 13 skills
 
 - Repo: `cloudflare/skills`.
-- Gồm các skill cho: Cloudflare platform tổng thể, Agents SDK, Durable Objects, Workers, Cloudflare One / Zero Trust, Email Service, migration, v.v.
-- Dùng khi role cần làm việc với Cloudflare platform (deploy, WAF, Workers). Không dùng bộ này thay cho skill review code hay test.
-- Cách lấy về: như trên — đọc, vet, copy/adapt từng skill cần, không cài cả plugin.
+- Covers: the Cloudflare platform overall, Agents SDK, Durable Objects, Workers, Cloudflare One / Zero Trust, Email Service, migrations, etc.
+- Use when a role needs to work with the Cloudflare platform (deploy, WAF, Workers). Do not use this collection as a substitute for a code-review or test skill.
+- How to bring it in: as above — read, vet, copy/adapt each needed skill individually; do not install the whole plugin.
 
-### pstack — state-chart skill (ghi chú)
+### pstack — state-chart skill (note)
 
-- pstack là bộ skill mã nguồn mở của Lauren Tan (SpaceXSI), lấy cảm hứng từ gstack, dạy agent làm engineering chặt chẽ qua static analysis, lint, dependency graph checker.
-- Phần liên quan trực tiếp tới repo này: **state-chart skill** — agent vẽ state chart cho một feature (states, transitions, guards) trước khi code, rồi dùng state chart đó để sinh property-based test và để verify bằng cách chạy app thật.
-- Trạng thái: ghi chú tham khảo, chưa vet chi tiết từng file. Khi cần dùng, áp dụng đúng quy tắc vet ở trên: đọc `SKILL.md`, vet script, copy/adapt vào `~/workspace/custom-skills/`, không cài mù.
-- Xem thêm: [docs/references/grok-bot.md](../references/grok-bot.md), [docs/gates/verification.md](../gates/verification.md).
+- pstack is Lauren Tan's open-source skill set (SpaceXSI, inspired by gstack), teaching agents rigorous engineering through static analysis, lint, and dependency-graph checkers.
+- The part directly relevant to this repo: the **state-chart skill** — the agent draws a state chart for a feature (states, transitions, guards) before coding, then uses it to generate property-based tests and to verify by running the real app.
+- Status: reference note, not vetted file by file. When needed, apply the same vetting rules above: read `SKILL.md`, vet scripts, copy/adapt into `~/workspace/custom-skills/`, do not install blindly.
+- See also: [docs/references/grok-bot.md](../references/grok-bot.md), [docs/gates/verification.md](../gates/verification.md).
 
-## Cảnh báo vetting — ngay cả skill của vendor lớn cũng phải vet
+## Vetting warning — even a large vendor's skill must be vetted
 
-Ví dụ: plugin Cloudflare (`cloudflare/skills`) khi scan bằng Waxell có 11 findings, mức cao nhất là high, phần lớn là "cài package không pin version" (unpinned packages). Đó không phải lỗi của nội dung skill, mà là rủi ro ở script/câu lệnh cài đặt đi kèm.
+Example: the Cloudflare plugin (`cloudflare/skills`) scored 11 findings in a Waxell scan, the highest severity high, mostly "installs unpinned packages". That is not a flaw in the skill's content, but a risk in its accompanying install scripts/commands.
 
-Bài học: uy tín của tác giả giảm rủi ro, không xóa rủi ro. Luôn vet script trước khi chạy.
+Lesson: the author's reputation reduces risk, it does not remove risk. Always vet scripts before running them.
 
-## Log vetting
+## Vetting log
 
-| Skill | Nguồn | Version / commit | Ngày vet | Finding | Quyết định |
-|-------|-------|------------------|----------|---------|------------|
-| security-audit | cloudflare/security-audit-skill | c1c8a8c (14/09/2026) | _chưa vet_ | _chưa vet_ | _chưa quyết_ |
-| cloudflare (platform) | cloudflare/skills | _chưa ghi_ | _chưa vet_ | 11 Waxell findings (unpinned packages) — theo scan bên ngoài | _chưa quyết_ |
-| pstack state-chart | pstack (Lauren Tan) | _chưa ghi_ | _chưa vet_ | _chưa vet_ | _chưa quyết_ |
+| Skill | Source | Version / commit | Vetting date | Findings | Decision |
+|-------|--------|------------------|--------------|----------|----------|
+| security-audit | cloudflare/security-audit-skill | c1c8a8c (2026-09-14) | _not vetted_ | _not vetted_ | _undecided_ |
+| cloudflare (platform) | cloudflare/skills | _not recorded_ | _not vetted_ | 11 Waxell findings (unpinned packages) — per external scan | _undecided_ |
+| pstack state-chart | pstack (Lauren Tan) | _not recorded_ | _not vetted_ | _not vetted_ | _undecided_ |
 
-Hàng nào chưa vet thì chưa được dùng. Điền đầy đủ trước khi đưa skill vào role card.
+A row that is not vetted must not be used. Fill in all fields before adding a skill to a role card.

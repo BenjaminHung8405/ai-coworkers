@@ -1,13 +1,13 @@
 # Memory — Reviewer
 
-Memory riêng của Reviewer. Ghi finding lặp lại, rule đã sinh ra từ correction→rule loop, và bài học. Không ghi chat dài — chỉ ghi kết luận + link file.
+The Reviewer's own memory. Record repeated findings, rules produced by the correction→rule loop, and lessons. Do not record long chat — conclusions + file links only.
 
-## Finding lặp lại → rule
+## Repeated finding → rule
 
-| Ngày | Finding | Rule sinh ra | Trạng thái |
+| Date | Finding | Rule produced | Status |
 |------|---------|--------------|------------|
 | | | | |
 
-## Bài học
+## Lessons
 
-- 
+-
