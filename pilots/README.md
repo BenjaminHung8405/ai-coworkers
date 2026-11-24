@@ -47,9 +47,18 @@ See [ADR-0006](../docs/decisions/ADR-0006-pilot-task-order.md). Gemini chose gat
 - `render.mjs` wraps `JSON.parse` in try/catch (`Invalid JSON in <path>`) and replaces the old `{date, caption, articles[]}` shape check with the validator, before any sanitize, render, or network work.
 - Tests in `test/validate-input.test.mjs` (17 new: 16 unit cases + 1 spawn test on malformed JSON).
 - Acceptance: `npm run verify` green; invalid JSON and missing-`image` inputs fail loudly (exit 1, field named, no output written); valid inputs render unchanged.
-- **Status — DONE 2026-11-24 (verified independently):** 34/34 tests pass (17 new), `npm run verify` 4.0s wall; both negative demos re-run by the orchestrator (malformed JSON + missing image → exit 1, no output dir). Uncommitted on branch `task3-schema-validation`. NOT merged.
+- **Status — DONE 2026-11-24 (verified independently):** 34/34 tests pass (17 new), `npm run verify` 4.0s wall; both negative demos re-run by the orchestrator (malformed JSON + missing image → exit 1, no output dir). MERGED into `main` 2026-11-24 (commit `cd431a5`; fast-forward from `1482704`; main pushed to the bare remote; task3 branch deleted; `npm run verify` 34/34 on main). Graph updated after the merge: 90 nodes, 126 edges, built from `cd431a5`.
 - Orchestrator fix: `node --check lib/validate-input.mjs` added to the `verify` script — the worker had left it out.
 - Open nits: whitespace-only strings pass as non-empty; date is format-checked only, no calendar validation.
+
+### Task 4 — Validator nits: whitespace-only strings + calendar date
+
+- Follow-up to Task 3, closing its two open nits. Whitespace-only strings are now empty (`v.trim().length > 0`, check-only, never mutates the value) for `title`/`image`/`link`/`time` and for `stt` when it is a string.
+- `date` is now calendar-validated (days-in-month table + leap rule, no `Date()` rollover; error `date: must be a valid calendar date (YYYY-MM-DD)`).
+- Tests extended in `test/validate-input.test.mjs` (4 new test blocks: whitespace-only fields invalid, `"  Apple  "` title still valid, impossible dates `2031-13-45`/`2031-02-30`/`2031-02-29`/`2031-04-31` invalid, leap day `2032-02-29` valid).
+- Acceptance: `npm run verify` green, `2031-02-30` fails loudly (exit 1, `date` named, no output written).
+- **Status — DONE 2026-11-24 (verified independently):** 38/38 tests pass (4 new), `npm run verify` 3.9s wall; negative demo re-run by the orchestrator (date `2031-02-30` → exit 1, no output dir). Uncommitted on branch `task4-validator-nits`. NOT merged.
+- How it finished: the worker did the lib edits, then hit the Zen free limit TWICE (`deepseek-v4.1-flash-free` + `mimo-v2.6-flash-free`, both HTTP 429 FreeUsageLimitError — account/pool-wide, not per-model); per the dispatch skill the orchestrator finished the tests itself after two failed attempts instead of a third dispatch.
 
 **Hosted CI is deferred** until a separate decision to create a private remote. Before pushing anywhere, check `render.mjs` and config contain no credentials or sensitive Sheet IDs.
 
@@ -70,3 +79,4 @@ The user chose the pilot. Do not choose a different pilot on behalf of the user.
 ## After the pilot
 
 Measure and record in [docs/cost-log.md](../docs/cost-log.md): tokens, gate pass rate, review rounds, reverts. Only then decide the next pilot and whether to add a role at Step 4.
+
