@@ -78,6 +78,7 @@ docs/
     code-mode.md           Anthropic Code Mode token savings (Claude Code)
     lloyd-factory.md       Zach Lloyd — self-improving software factory (Warp)
     yan-cognition.md       Walden Yan — 40x merged PRs (Cognition)
+    jev.md                 Jev (TypeSafe System One decision model) — free Zen route
     other-videos.md        Short entries + index of all video references
 templates/
   task.md                  Task template (with budget)
@@ -105,5 +106,6 @@ pilots/
 - [docs/references/code-mode.md](docs/references/code-mode.md) — Anthropic Code Mode token savings (Claude Code-specific; principle transfers, feature does not).
 - [docs/references/lloyd-factory.md](docs/references/lloyd-factory.md) — Zach Lloyd, "How to Build a Software Factory That Improves Itself" (Warp).
 - [docs/references/yan-cognition.md](docs/references/yan-cognition.md) — Walden Yan, "40x More Merged PRs With 2.7x the Engineers" (Cognition, self-reported).
+- [docs/references/jev.md](docs/references/jev.md) — Jev (TypeSafe AI System One decision model): typed decisions + calibrated confidence; free via OpenCode Zen (`jev-1.13-free`), verification status 2026-11-24.
 - [docs/references/other-videos.md](docs/references/other-videos.md) — short entries (Hung Kescy, KJ Rainey) and the index of all video references.
 - Earlier detailed plan: artifact "Phương án tối ưu Muse Orchestrator" (2026-11-22 version, corrected to 4 roles + CI first).
