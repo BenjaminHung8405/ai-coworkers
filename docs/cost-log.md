@@ -9,6 +9,7 @@ Fill in after every task. If the budget was exceeded, record why.
 | 2026-11-24 | pilot-task-1-attempt-1 | Coder (OpenCode, OmniRoute auto/smart) | n/a (call failed) | 0 | ~4 min | No (dispatch failed) | No | All OmniRoute fallbacks failed: OpenRouter 402 out of credits; Qwen 401 beta closed; Groq 413 TPM 8k; Groq Qwen 404. Branch created, no code changed. $0. |
 | 2026-11-24 | pilot-task-1-attempt-2 | Coder (OpenCode, Zen deepseek-v4.1-flash-free) | n/a (not reported by opencode run) | 0 | ~2 min | Yes (verified independently) | No | lib/sanitize-tiktok.mjs verbatim copy + export; render.mjs +1/-105; 13/13 tests pass; byte-identical 12/12 cases. Free model, no key. $0. |
 | 2026-11-24 | jev-trial-task-1 | Jev (jev-1.13-free, System One) | n/a | 0 | 2 attempts | N/A (no verdict) | No | Keyless request reached Jev validation (HTTP 400 asking for criteria), but upstream unavailable (HTTP 422) on both attempts. Free pool flaky. $0. |
+| 2026-11-24 | pilot-task-2 | Coder (OpenCode, Zen deepseek-v4.1-flash-free) | n/a (not reported by opencode run) | 0 | ~4 min | Yes (verified independently) | No | Bare remote ~/git-remotes/techdailyvn-render.git as origin; pre-push hook runs `npm run verify`; golden-master smoke test 1080x1920; 17/17 tests pass (13 sanitize + 4 smoke); verify 3.6s wall; gate proved by 2 negative demos (syntax-error push blocked, wrong-height verify failed). Free model, no key. $0. |
 
 ## Monthly summary (fill in at month end)
 

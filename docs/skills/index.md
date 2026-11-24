@@ -61,6 +61,21 @@ Reputable does not mean install blindly. Every skill must be vetted before it en
 - Status: reference note, not vetted file by file. When needed, apply the same vetting rules above: read `SKILL.md`, vet scripts, copy/adapt into `~/workspace/custom-skills/`, do not install blindly.
 - See also: [docs/references/grok-bot.md](../references/grok-bot.md), [docs/gates/verification.md](../gates/verification.md).
 
+### ponytail — YAGNI discipline for every worker
+
+- Repo: `DietrichGebert/ponytail` (197,711 stars, MIT, verified 2026-11-24).
+- Content: "lazy senior dev" rules — smallest change that fully solves the task; no speculative abstraction, no rewriting working code, no new dependency for a few lines; never cut validation, error handling, security, or accessibility. Levels: lite / full (default) / ultra.
+- The rules are already in the global `~/.config/opencode/AGENTS.md` (§2, verified 2026-11-24); this repo does not duplicate them. See [docs/tooling.md](../tooling.md) for the baseline.
+- Status: vetted 2026-11-24 — core SKILL.md is markdown-only (no scripts, no installs, no network). Vendor benchmark claims (-53% code, -45% tokens) are self-reported, not independently verified.
+- How to bring it in: do NOT install the Claude Code plugin. The rules already bind every worker through the global AGENTS.md; a role card may cite the ponytail rules by name.
+
+### graphify — knowledge graph before broad work
+
+- Repo: `safishamsi/graphify` (verified to exist 2026-11-24).
+- Content: builds a knowledge graph from a codebase (AST extraction + clustering) and writes `graphify-out/` with `GRAPH_REPORT.md`, `graph.json`, `graph.html`, `cache/`. The worker reads `GRAPH_REPORT.md` FIRST, before grep/search, so broad work starts from the graph instead of re-reading the whole tree.
+- Status: vetted 2026-11-24 — CLI-only adoption. Do NOT install the Claude Code skill (its install paths belong to Claude Code). The graphify CLI is currently NOT installed on the Mac; install it on first project onboarding. The "71.5x fewer tokens" claim is the author's, not measured here.
+- How to bring it in: run the existing `gmap` alias on the Mac to regenerate the graph; commit `.graphifyignore`, never commit `graphify-out/`. See [docs/tooling.md](../tooling.md).
+
 ## Vetting warning — even a large vendor's skill must be vetted
 
 Example: the Cloudflare plugin (`cloudflare/skills`) scored 11 findings in a Waxell scan, the highest severity high, mostly "installs unpinned packages". That is not a flaw in the skill's content, but a risk in its accompanying install scripts/commands.
@@ -74,5 +89,7 @@ Lesson: the author's reputation reduces risk, it does not remove risk. Always ve
 | security-audit | cloudflare/security-audit-skill | c1c8a8c (2026-09-14) | _not vetted_ | _not vetted_ | _undecided_ |
 | cloudflare (platform) | cloudflare/skills | _not recorded_ | _not vetted_ | 11 Waxell findings (unpinned packages) — per external scan | _undecided_ |
 | pstack state-chart | pstack (Lauren Tan) | _not recorded_ | _not vetted_ | _not vetted_ | _undecided_ |
+| ponytail | DietrichGebert/ponytail | main @ ebd8654c (2026-11-24) | 2026-11-24 | None in core SKILL.md (markdown-only, no scripts) | Use (rules via global AGENTS.md; no plugin install) |
+| graphify | safishamsi/graphify | v1 (README + skill read 2026-11-24) | 2026-11-24 | CLI not installed on Mac yet; skill is Claude Code-only | Use (CLI-only via gmap alias) |
 
 A row that is not vetted must not be used. Fill in all fields before adding a skill to a role card.

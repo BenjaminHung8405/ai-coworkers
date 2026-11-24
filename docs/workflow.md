@@ -35,7 +35,8 @@ The user gives a raw idea. Muse (orchestrator) discusses it, settles decisions, 
 
 ### 5. Code — via OpenCode on the Mac
 
-- Muse dispatches the task to OpenCode CLI on the Mac mini (`ssh -tt`, OmniRoute provider, model `omniroute/auto/smart`).
+- Muse dispatches the task to OpenCode CLI on the Mac mini (`ssh -tt`, OpenCode Zen provider, free models only — default `opencode/deepseek-v4.1-flash-free`).
+- Before dispatching on any project, run the pre-dispatch tooling checklist in [docs/tooling.md](tooling.md): fresh `graphify-out/GRAPH_REPORT.md`, committed `.graphifyignore`, `graphify-out/` ignored, ponytail YAGNI rules in force.
 - Each task: one branch, one PR, CI runs.
 - The Coder does not expand scope or change the contract on its own.
 

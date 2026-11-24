@@ -46,6 +46,7 @@ docs/
   principles.md            Principles (5-layer inverted pyramid, correction→rule, ...)
   feature-map.md           Feature-map template (user-facing feature map)
   workflow.md              End-to-end workflow
+  tooling.md               Project tooling baseline (ponytail + graphify, pre-dispatch checklist)
   trust-ladder.md          3 permission levels
   roles/
     ba.md                  BA role card
@@ -65,6 +66,7 @@ docs/
     ADR-0005-l3-threshold.md
     ADR-0006-pilot-task-order.md
     ADR-0007-formal-verification-experimental.md
+    ADR-0008-tooling-baseline.md
   status.md                Shared status board
   cost-log.md              Token / fix-round cost log
   memory/
@@ -109,4 +111,3 @@ pilots/
 - [docs/references/jev.md](docs/references/jev.md) — Jev (TypeSafe AI System One decision model): typed decisions + calibrated confidence; free via OpenCode Zen (`jev-1.13-free`), verification status 2026-11-24.
 - [docs/references/other-videos.md](docs/references/other-videos.md) — short entries (Hung Kescy, KJ Rainey) and the index of all video references.
 - Earlier detailed plan: artifact "Phương án tối ưu Muse Orchestrator" (2026-11-22 version, corrected to 4 roles + CI first).
-
