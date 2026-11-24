@@ -18,7 +18,7 @@ Enforceable architecture (pattern học từ Dune, dịch thành pattern chung, 
 
 - Cấm pattern nhiều nuance trong product code bằng lint, không bằng prose. Ví dụ: `useEffect` chỉ được dùng bên trong framework APIs, không dùng trực tiếp trong product code.
 - Một folder cho một feature.
-- Ranh giới thư mục enforce bằng dependency-graph analyser + lint import bans (cấm importข้าม ranh giới).
+- Ranh giới thư mục enforce bằng dependency-graph analyser + lint import bans (cấm import qua ranh giới).
 - Thay comment trong code dùng làm guidance bằng lint rule / diagnostic hiện ngay tại điểm vi phạm — comment không enforce được, lint thì có.
 
 ## 2. Correction → rule
