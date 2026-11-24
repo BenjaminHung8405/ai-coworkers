@@ -73,7 +73,7 @@ Reputable does not mean install blindly. Every skill must be vetted before it en
 
 - Repo: `safishamsi/graphify` (verified to exist 2026-11-24).
 - Content: builds a knowledge graph from a codebase (AST extraction + clustering) and writes `graphify-out/` with `GRAPH_REPORT.md`, `graph.json`, `graph.html`, `cache/`. The worker reads `GRAPH_REPORT.md` FIRST, before grep/search, so broad work starts from the graph instead of re-reading the whole tree.
-- Status: vetted 2026-11-24 — CLI-only adoption. Do NOT install the Claude Code skill (its install paths belong to Claude Code). The graphify CLI is currently NOT installed on the Mac; install it on first project onboarding. The "71.5x fewer tokens" claim is the author's, not measured here.
+- Status: vetted 2026-11-24 — CLI-only adoption. Do NOT install the Claude Code skill (its install paths belong to Claude Code). The CLI is installed at `~/.local/bin/graphify` (graphifyy v0.9.106) but NOT on the non-interactive SSH PATH — use the full path or export PATH first. The "71.5x fewer tokens" claim is the author's, not measured here.
 - How to bring it in: run the existing `gmap` alias on the Mac to regenerate the graph; commit `.graphifyignore`, never commit `graphify-out/`. See [docs/tooling.md](../tooling.md).
 
 ## Vetting warning — even a large vendor's skill must be vetted
@@ -90,6 +90,6 @@ Lesson: the author's reputation reduces risk, it does not remove risk. Always ve
 | cloudflare (platform) | cloudflare/skills | _not recorded_ | _not vetted_ | 11 Waxell findings (unpinned packages) — per external scan | _undecided_ |
 | pstack state-chart | pstack (Lauren Tan) | _not recorded_ | _not vetted_ | _not vetted_ | _undecided_ |
 | ponytail | DietrichGebert/ponytail | main @ ebd8654c (2026-11-24) | 2026-11-24 | None in core SKILL.md (markdown-only, no scripts) | Use (rules via global AGENTS.md; no plugin install) |
-| graphify | safishamsi/graphify | v1 (README + skill read 2026-11-24) | 2026-11-24 | CLI not installed on Mac yet; skill is Claude Code-only | Use (CLI-only via gmap alias) |
+| graphify | safishamsi/graphify | v1 (README + skill read 2026-11-24) | 2026-11-24 | CLI at ~/.local/bin/graphify; not on non-interactive PATH; skill is Claude Code-only | Use (CLI-only via full path / gmap alias) |
 
 A row that is not vetted must not be used. Fill in all fields before adding a skill to a role card.
