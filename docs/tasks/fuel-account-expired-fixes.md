@@ -124,6 +124,19 @@ state in red/orange.
   orchestrator verifies the diff first and decides about the branch
   push. Merge only after the user's release approval (Step 8).
 
+## Repo conventions (read before coding)
+
+- Architecture: feature-based Clean Architecture + Riverpod v2, as
+  defined in the target repo itself — `.github/copilot-instructions.md`
+  §2.1/§3.3, `lib/features/README.md`, `.agent/rules.md` §4,
+  `.agent/instructions.md` §9 (async/UX safety). The ai-coworkers
+  system rules do NOT define these; the fuel repo does.
+  (`.agent/instructions.md` mentions Riverpod only once — a search tip
+  for `ConsumerWidget` — and neither `.agent` file mentions Clean
+  Architecture at all; the full convention is in copilot-instructions.)
+- Code comments in English (`.agent/rules.md` §1). Never hardcode API
+  endpoints — use `ApiClient` with config URLs.
+
 ## Dependencies
 
 - Blocked by: F1 blocks F2 verification and F4.
@@ -144,10 +157,10 @@ your own.
 
 ## Actual cost (fill in when done)
 
-- Actual tokens:
-- Actual fix rounds:
-- Actual time:
-- Recorded in `docs/cost-log.md`: [ ] done
+- Actual tokens: n/a (F1 not reported by Coder)
+- Actual fix rounds: F1: 1
+- Actual time: F1: ~13 min (dispatched 11:20, completed 11:33)
+- Recorded in `docs/cost-log.md`: [x] done (F1 row 2026-11-25; F2/F3/F4 to follow)
 
 ## Role performing it
 

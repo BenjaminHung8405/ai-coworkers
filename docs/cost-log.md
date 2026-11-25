@@ -23,3 +23,4 @@ Fill in after every task. If the budget was exceeded, record why.
 | Month | Total tokens | Total tasks | Gate passes | Reverts | Notes |
 |-------|------------|-----------|-----------|--------|---------|
 | | | | | | |
+| 2026-11-25 | fuel-f1 | Coder (Muse subagent) | n/a (not reported by subagent) | 1 | ~13 min | Yes (verified independently) | No | B1 root cause: accessibleStoresProvider pre-filters by the *currently selected* tenant, so picking another tenant emptied the list; fix reads full /auth/me list in store_selection_screen.dart (2 lines + comments, 1 file). 3/3 new widget tests (red first: Found 0 widgets with text "KTC30"), 16/16 home tests, analyze 7 info / 0 errors / 0 warnings. Branch dd98b50, no push. $0. |
