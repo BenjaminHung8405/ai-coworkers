@@ -180,6 +180,35 @@ your own.
   `~/workspace/fuel-account-expired-fixes/ux-evidence/`.
 - Merge decision pending (Ben): merge F1+UX now, or wait for F2/F3.
 
+## Merge DONE (user approved 2026-11-25 11:54)
+
+- Fast-forward merge of `fix/account-expired-ux-proposals` into `dev`
+  (2 ahead / 0 behind, no conflicts; dev was up to date with origin/dev).
+  Post-merge on dev: 18/18 home tests, analyze 7 info / 0 errors, fix code
+  confirmed present. Pushed `dev` 9f0e7b3..8603402 to GitLab; both fix
+  branches deleted locally. Uncommitted `.gitignore` change (`graphs/` line)
+  left untouched.
+
+## AGENTS.md consolidation (user: "bám theo .agent + copilot-instructions.md", 2026-11-25 11:54)
+
+- Read all sources: `.agent/rules.md`, `.agent/instructions.md`,
+  `.github/copilot-instructions.md`, `MASTER.md` (104 lines) +
+  `pages/notifications.md`, `ui-ux-pro-max/SKILL.md` + both references.
+- Created repo-root `AGENTS.md` (159 lines, commit `4d7466f` on dev, pushed):
+  single entry point, deduplicated, details stay in source files (sources
+  authoritative in their scope), sync rule in the header (update AGENTS.md
+  in the same commit as any source change).
+- LANGUAGE CONFLICT found and recorded in the file (open, awaiting Ben):
+  `rules.md` says English (responses + code comments);
+  `copilot-instructions.md` + `MASTER.md` say Vietnamese. Codebase is mixed
+  (1214 VI `//` comment lines in `lib/`). Repo tie-breaker (skill: follow
+  `.agent/rules.md` on conflict) gives English. Interim rule in the file:
+  new comments match the language of the file being edited.
+- Also carried in: §9 async/UX safety (never await network cleanup in
+  critical paths), UI/UX routing (MASTER.md + page override first,
+  inheritance order, anchors, search script, guardrails, delivery
+  checklist), conflict-resolution order.
+
 ## Actual cost (fill in when done)
 
 - Actual tokens: n/a (F1 not reported by Coder)
