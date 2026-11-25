@@ -155,6 +155,31 @@ state in red/orange.
 Over budget → stop, report to the orchestrator, do not keep running on
 your own.
 
+## UX proposals (user-approved 2026-11-25, DONE by orchestrator directly)
+
+- Both F1 UX proposals approved by Ben 2026-11-25 11:41 and implemented
+  directly by the orchestrator (no subagent): (1) clear the store search
+  on tenant pick — the search stays empty so the full tenant list shows
+  immediately (first store still auto-selected, web parity); (2) scroll
+  the store list to the top on tenant pick (ScrollController +
+  post-frame jumpTo). Branch `fix/account-expired-ux-proposals`
+  `8603402` (stacked on F1), 2/2 new widget tests red-first
+  (search "KTC30", scroll offset 56.6), 18/18 home tests, analyze
+  7 info / 0 errors / 0 warnings. Verified live on the phone.
+- F2 and F3 are BLOCKED: both Coder results were removed by an automated
+  safety review (2026-11-25 11:35 and 11:38); no branch or code landed
+  for either (verified on disk); not re-dispatched, not done by the
+  orchestrator directly.
+- F4 QA (partial, orchestrator live on phone 2026-11-25 11:46–11:52,
+  profile build from `8603402`): TC-01/TC-02 login+home pass;
+  TC-03 pass (KTC-KG lists its stores; search empty on pick; list
+  jumps to top on pick); TC-04 PASS — confirm KTC30 → Home →
+  /extend-usage (gói N02, hạn 04/05/2026, 230.000đ, stray "đủ" text
+  as on web). B6 snackbar "Đã cập nhật sang: KTC-KG / KTC30" observed
+  live on the expired screen. TC-05–TC-08 need F2/F3. Evidence:
+  `~/workspace/fuel-account-expired-fixes/ux-evidence/`.
+- Merge decision pending (Ben): merge F1+UX now, or wait for F2/F3.
+
 ## Actual cost (fill in when done)
 
 - Actual tokens: n/a (F1 not reported by Coder)

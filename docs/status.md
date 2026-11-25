@@ -9,7 +9,7 @@ Update it whenever a task changes state. A task is not done until this board is 
 | Project | Phase | Owner (role) | Updated |
 |---------|-----------|------------------------|----------|
 | techdailyvn-render (pilot) | Step 4 — measure on real work (pilot paused) | Orchestrator (Muse) | 2026-11-25 |
-| fuel-mobile-app | Code — F1 done, F2 blocked, F3 in progress | Orchestrator (Muse) | 2026-11-25 |
+| fuel-mobile-app | Code — F1+UX done (verified live), F2/F3 blocked, merge decision pending | Orchestrator (Muse) | 2026-11-25 |
 
 ## Tasks
 
@@ -24,10 +24,11 @@ Update it whenever a task changes state. A task is not done until this board is 
 | pilot-task-7 | Extract parseUploadArgs + upload guard tests | Coder (Muse subagent) | done | main `94ca5df` | verify 66/66, mutation demo | 2026-11-25 |
 | pilot-task-8 | Extract slide-html layer + golden tests | Coder (Muse subagent) | done | main `6f09b38` | verify 73/73, mutation demo | 2026-11-25 |
 | pilot-task-9 | Extract render parseArgs + unit tests | Coder (Muse subagent) | done | main `a7ec3d5` | verify 85/85, mutation demo | 2026-11-25 |
-| fuel-f1 | B1: tenant KTC-KG loads zero stores (investigate + fix) | Coder (Muse subagent) | done | branch `fix/account-expired-b1-ktc-list` `dd98b50` | 3/3 new tests, 16/16 home tests, analyze 0 errors (verified independently; live QA pending F4) | 2026-11-25 |
+| fuel-f1 | B1: tenant KTC-KG loads zero stores (investigate + fix) | Coder (Muse subagent) | done | branch `fix/account-expired-b1-ktc-list` `dd98b50` | 3/3 new tests, 16/16 home tests, analyze 0 errors (verified independently + live: KTC-KG lists stores, TC-04 redirect passed) | 2026-11-25 |
+| fuel-ux | UX proposals (user-approved 2026-11-25): clear store search + scroll to top on tenant pick | Orchestrator (Muse, direct) | done | branch `fix/account-expired-ux-proposals` `8603402` | 2/2 new UX tests (red first), 18/18 home tests, analyze 0 errors; verified live | 2026-11-25 |
 | fuel-f2 | B2: expiry rendering in store list (web parity) | Coder (Muse subagent) | blocked | — | worker result removed by safety review 2026-11-25, no branch/code landed; not re-dispatched | 2026-11-25 |
-| fuel-f3 | B5+B4+B6: redirect hardening (listener guard, /extend-usage exemption, snackbar) | Coder (Muse subagent) | in progress | branch `fix/account-expired-f3-redirect-hardening` (stacked on F1) | — | 2026-11-25 |
-| fuel-qa | QA: profile build + live phone test TC-01–TC-08 | Orchestrator (Muse) | todo | — | — | 2026-11-25 |
+| fuel-f3 | B5+B4+B6: redirect hardening (listener guard, /extend-usage exemption, snackbar) | Coder (Muse subagent) | blocked | — | worker result removed by safety review 2026-11-25, no branch/code landed; not re-dispatched | 2026-11-25 |
+| fuel-qa | QA: profile build + live phone test TC-01–TC-08 | Orchestrator (Muse) | done (partial) | profile build 8603402 | TC-01–TC-04 passed live with F1+UX (TC-04 redirect to /extend-usage, B6 snackbar observed); TC-05–TC-08 need F2/F3 | 2026-11-25 |
 
 ## Decisions waiting on the user
 
