@@ -34,6 +34,7 @@ A finding only counts as a finding when it names: which actor/code caused it, wh
 - `docs/gates/verification.md`
 - Task file, architecture, API contract, related ADRs.
 - The `security-audit` skill (Cloudflare) for security reviews — see [docs/skills/index.md](../skills/index.md).
+- The `code-review-checklist` skill — see [docs/skills/index.md](../skills/index.md).
 
 ## Must-not-read
 

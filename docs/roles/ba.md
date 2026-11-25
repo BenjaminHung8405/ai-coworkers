@@ -33,6 +33,7 @@ Every requirement must have: ID, one-sentence description, measurable acceptance
 - `docs/workflow.md`
 - `docs/status.md`
 - Business documents of the target project.
+- The `srs-writing` skill (see [docs/skills/index.md](../skills/index.md)).
 
 ## Must-not-read
 

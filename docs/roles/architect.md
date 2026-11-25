@@ -33,6 +33,7 @@ Tasks must be bounded: one task = one small change, testable immediately when do
 - `docs/workflow.md`
 - Frozen SRS, existing ADRs.
 - `graphify-out/GRAPH_REPORT.md` of the target project (if any) before broad searching.
+- The `adr-writing` skill (see [docs/skills/index.md](../skills/index.md)).
 
 ## Must-not-read
 

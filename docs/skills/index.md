@@ -82,6 +82,30 @@ Reputable does not mean install blindly. Every skill must be vetted before it en
 - Content: the dispatch playbook for Muse-only execution. The orchestrator splits a task, writes a brief (exact files, commands, evidence, branch, budget, out of scope), and dispatches a Muse native subagent (`subagent.spawn`) as the worker; the worker operates on the Mac over SSH (`~/workspace/mac-ssh.sh`, Tailscale) and returns evidence. The orchestrator verifies the result itself — diff, tests, negative demos — and never trusts a bare completion claim. Safe file transfer (scp, or python via stdin — never TTY stdin redirect); read the graph before broad work and refresh it after a merge.
 - Status: written 2026-11-24 (ADR-0009). Replaces the retired `opencode_mac_dispatch` — same verification discipline, no OpenCode. There is no OpenCode, no OmniRoute, no OpenRouter in this setup; do not reintroduce any of them without the user's word.
 
+### srs-writing — SRS writing for the BA (Step 1, Discovery)
+
+- Location: `docs/skills/srs-writing/SKILL.md` (repo copy); mirrored to `~/workspace/custom-skills/srs-writing/SKILL.md` (where Muse loads custom skills).
+- Content: interview before writing (Grill-Me style, never guess), ubiquitous language, SRS structure (goals, users, scope, non-goals, numbered R-001… requirements each with measurable acceptance criteria + priority, NFRs), decision memos + ADRs for business decisions, spec-freeze rule (no silent edits after approval #1). BA deliverables to the user stay Vietnamese.
+- Status: written for this setup 2026-11-25. Markdown-only, no scripts. Decision: Use (BA role card cites it in Must-read).
+
+### adr-writing — ADR writing and task splitting for the Architect (Step 3)
+
+- Location: `docs/skills/adr-writing/SKILL.md` (repo copy); mirrored to `~/workspace/custom-skills/adr-writing/SKILL.md`.
+- Content: ADR format (context, decision, consequences, rejected alternatives — an ADR without alternatives is not done), ADRs immutable (supersede, never rewrite), architecture document + API contract, task splitting (bounded, testable immediately, one branch per task, budget fields + DO NOT TOUCH scope lock per `templates/task.md`).
+- Status: written for this setup 2026-11-25. Markdown-only, no scripts. Decision: Use (Architect role card cites it in Must-read).
+
+### code-review-checklist — review checklist for the Reviewer (Step 7)
+
+- Location: `docs/skills/code-review-checklist/SKILL.md` (repo copy); mirrored to `~/workspace/custom-skills/code-review-checklist/SKILL.md`.
+- Content: independent verification (read the diff, run tests/build/lint yourself in a sandbox, check QA's artefact — never approve on a red CI or a missing artefact), no write access on the branch under review, the finding test (actor/code + boundary violated + concrete consequence, else a hardening note), verdict + rejection cause tags (`missing-context` / `wrong-approach` / `failed-verification`), correction→rule on the 2nd repeat.
+- Status: written for this setup 2026-11-25. Markdown-only, no scripts. Decision: Use (Reviewer role card cites it in Must-read).
+
+### tdd-test-writing — TDD and test writing for QA (Step 6)
+
+- Location: `docs/skills/tdd-test-writing/SKILL.md` (repo copy); mirrored to `~/workspace/custom-skills/tdd-test-writing/SKILL.md`.
+- Content: Red-Before-Green (failing test + exact failure output BEFORE implementation), characterization tests for existing code (golden outputs, quirks recorded not fixed), fast-check property tests for pure functions (100 runs, fixed literals for boundaries, never weaken a false property — report the counterexample), spawn-only tests for modules that run `main()` on import, mutation demo (break one thing, exact expected tests fail, revert byte-identical), verification artefact from running the real app.
+- Status: written for this setup 2026-11-25. Markdown-only, no scripts. Decision: Use (QA role card cites it in Must-read).
+
 ### RETIRED — opencode_mac_dispatch
 
 - **RETIRED 2026-11-24 (ADR-0009). Do not use.**
@@ -105,5 +129,9 @@ Lesson: the author's reputation reduces risk, it does not remove risk. Always ve
 | graphify | safishamsi/graphify | v1 (README + skill read 2026-11-24) | 2026-11-24 | CLI at ~/.local/bin/graphify; not on non-interactive PATH; skill is Claude Code-only | Use (CLI-only via full path / gmap alias) |
 | muse_mac_work | written for this setup (ADR-0009) | SKILL.md written 2026-11-24 | 2026-11-24 | None (markdown-only dispatch playbook; no scripts, no installs) | Use (Muse-only dispatch) |
 | opencode_mac_dispatch | written for this setup (retired) | SKILL.md retired 2026-11-24 | 2026-11-24 | Flow dropped: OmniRoute pool failed, then Zen free pool 429'd twice | RETIRED — replaced by muse_mac_work |
+| srs-writing | written for this setup (ai-coworkers) | SKILL.md written 2026-11-25 | 2026-11-25 | None (markdown-only, no scripts) | Use |
+| adr-writing | written for this setup (ai-coworkers) | SKILL.md written 2026-11-25 | 2026-11-25 | None (markdown-only, no scripts) | Use |
+| code-review-checklist | written for this setup (ai-coworkers) | SKILL.md written 2026-11-25 | 2026-11-25 | None (markdown-only, no scripts) | Use |
+| tdd-test-writing | written for this setup (ai-coworkers) | SKILL.md written 2026-11-25 | 2026-11-25 | None (markdown-only, no scripts) | Use |
 
 A row that is not vetted must not be used. Fill in all fields before adding a skill to a role card.

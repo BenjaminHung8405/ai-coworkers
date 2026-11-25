@@ -35,7 +35,7 @@ Tests must run in CI. A test that only runs on one person's machine is not done.
 - `docs/workflow.md`
 - `docs/gates/verification.md`
 - Task file, SRS, API contract.
-- QA's TDD / test skill (see [docs/skills/index.md](../skills/index.md)).
+- The `tdd-test-writing` skill (see [docs/skills/index.md](../skills/index.md)).
 
 ## Must-not-read
 
