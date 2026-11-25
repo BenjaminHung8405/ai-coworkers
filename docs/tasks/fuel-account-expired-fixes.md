@@ -81,6 +81,12 @@ state in red/orange.
   your own: if the web does it, the mobile does the same; if the web
   has a quirk, the mobile mirrors it. Any deviation must be reported
   to the orchestrator, not silently "fixed".
+- Refinement (user, 2026-11-25): UX/UI suggestions that make the
+  mobile app more usable on the mobile platform than the web are
+  ALLOWED — as proposals listed in the report for the user to decide.
+  Do NOT implement them unilaterally. But logic, algorithm, flow,
+  processing, RESTful APIs, data and fetching must NOT depart from
+  the source of truth (web) in any way.
 - Concrete: F1 lists exactly the stores the web lists for the tenant
   (same set, same order); F2 renders red/orange text only (no badge,
   no per-row date, no re-sorting); F3 redirects exactly like the web
