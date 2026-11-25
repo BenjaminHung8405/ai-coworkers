@@ -74,6 +74,18 @@ state in red/orange.
   (TC-04 end-to-end is the deciding test), record screenshots + API log.
 - Depends on: F1, F2, F3. Done by the orchestrator, not the Coder.
 
+## Web parity rule (mandatory — user instruction 2026-11-25)
+
+- Follow the web's (`fuel-ui`, the source of truth) logic, algorithm,
+  flow and handling exactly. Do NOT improve beyond the web's scope on
+  your own: if the web does it, the mobile does the same; if the web
+  has a quirk, the mobile mirrors it. Any deviation must be reported
+  to the orchestrator, not silently "fixed".
+- Concrete: F1 lists exactly the stores the web lists for the tenant
+  (same set, same order); F2 renders red/orange text only (no badge,
+  no per-row date, no re-sorting); F3 redirects exactly like the web
+  interceptor (403 + `code == 'ACCOUNT_EXPIRED'` → `/extend-usage`).
+
 ## Acceptance criteria
 
 - [ ] F1: KTC-KG lists its stores; search finds KTC30.
