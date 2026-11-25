@@ -4,13 +4,14 @@
 
 - ID: pilot-step4-measurement
 - Role that just worked: Orchestrator (Muse)
-- Next role: Orchestrator (Muse) — Step 4 measurement continues
+- Next role: Orchestrator (Muse) — Step 4 measurement continues on real work (pilot paused)
 
 ## What was done
 
 - 9 pilot maintenance tasks on techdailyvn-render, all DONE + MERGED (2026-11-24–25). Each was independently verified by the orchestrator (diff read, own test run, mutation demo re-run) before merging without asking (standing rule: done + verified → merge, no user sign-off).
 - Goal reframe (user, 2026-11-25 09:29): the goal is to set up and complete the ai-coworkers SYSTEM. techdailyvn-render is only the pilot that produces Step 4 measurement data — not the thing to perfect. The pilot-task conveyor is paused while the system itself is completed.
 - Repo drift fixed 2026-11-25: Architect role card (OpenCode → Muse subagent), README Jev line (SUSPENDED), stale OpenCode/OmniRoute descriptions in 5 reference files, status board + per-role memory populated (they were empty templates).
+- Step 3 DONE 2026-11-25: the 4 role skills written as files (`docs/skills/*/SKILL.md`, mirrored to `~/workspace/custom-skills/`); instruction budget still PASS (largest scope C reviewer 2279 < 2500).
 
 ## Outputs — which files
 
@@ -25,24 +26,24 @@
 
 - ADR-0009 Muse-only execution (user decision 2026-11-24): drop OpenCode CLI, OpenCode Zen, OpenRouter, OmniRoute entirely.
 - Goal reframe (user decision 2026-11-25 09:29): complete the ai-coworkers system; the pilot is measurement only.
+- ADR-0010 L3 pure-move carve-out (user decision 2026-11-25): pure behaviour-preserving moves qualify for L3 auto-merge regardless of line/file count, given byte-identical characterization proof; ADR-0005 denylist still applies.
+- Step 4 reframed (user decision 2026-11-25 09:57, confirmed 10:00): the pilot runs only when a tuning need arises. Step 4 measurement continues on real work — the same metrics (session-drop rate, wall-clock waiting on coder, first-try CI green rate, review rounds, tokens/task, repeated-finding rule rate, verification-artefact rate) are measured on real tasks, and the AXME / parallelism triggers are evaluated when the real-task samples reach 15 / 20.
 
 ## Decision trace (mandatory for non-trivial architectural changes)
 
-- Muse-only execution satisfies ADR-0009; tooling baseline ADR-0008; L3 threshold ADR-0005; verification order ADR-0007; pilot order ADR-0006.
+- Muse-only execution satisfies ADR-0009; tooling baseline ADR-0008; L3 threshold ADR-0005; verification order ADR-0007; pilot order ADR-0006; L3 pure-move carve-out ADR-0010.
 
 ## Unfinished / remaining risks
 
-- Step 4 samples incomplete: 9/15 session-drop, 9/20 parallelism — 6 more tasks for the 15-sample, 11 more for the 20-sample, then measure and close.
-- Step 3 gap: the 4 named skills (srs-writing, adr-writing, code-review-checklist, tdd-test-writing) do not exist as files — open decision (see docs/status.md).
-- L3 pure-move carve-out open (user's call).
+- Step 4 samples on the pilot stay 9/15 session-drop, 9/20 parallelism — pilot paused (user 2026-11-25 09:57); the samples are completed on real work, not by grinding pilot tasks. 0 session-drop failures in 9 trials bounds the true rate only at ~33% (rule of three).
+- Step 3 gap: closed 2026-11-25 — 4 skills written as files (`docs/skills/*/SKILL.md`).
+- L3 pure-move carve-out: decided 2026-11-25 — ADR-0010.
 - Instruction-budget scope D uncapped (known gap, 3,748–3,821 tokens).
 - No handoff file was written per pilot task — briefs lived in /tmp (ephemeral). This consolidated handoff backfills the record; future work writes its handoff file into this directory.
-- 0 reverts, 0 escaped defects, 0 session-drop failures so far — the sample is still too small to conclude anything (rule of three: 0 failures in 9 trials bounds the true rate only at ~33%).
 
 ## What the next role needs to do
 
-- Complete the system gaps (Step 3 skills decision; open decisions in docs/status.md), then resume pilot tasks as measurement only until the 15/20 samples are full, measure (first-try CI green rate, review rounds, tokens/task, repeated-finding rule rate, verification-artefact rate, orchestrator overload), and decide on roles / trust ladder.
-- Or: the user decides Step 4 closes differently.
+- Use the system on real work. Measure the same metrics on real tasks (first-try CI green rate, review rounds, tokens/task, repeated-finding rule rate, verification-artefact rate, orchestrator overload); evaluate the AXME trigger (>15% session-drop failures in a 15-task sample) and the parallelism trigger (>30% wall-clock waiting on coder across ≥20 tasks) when the real-task samples reach 15 / 20. Run pilot tasks only if a tuning need arises.
 
 ## Out of scope / DO NOT TOUCH (mandatory)
 

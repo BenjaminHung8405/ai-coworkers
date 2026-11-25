@@ -8,7 +8,7 @@ Update it whenever a task changes state. A task is not done until this board is 
 
 | Project | Phase | Owner (role) | Updated |
 |---------|-----------|------------------------|----------|
-| techdailyvn-render (pilot) | Step 4 — measurement | Orchestrator (Muse) | 2026-11-25 |
+| techdailyvn-render (pilot) | Step 4 — measure on real work (pilot paused) | Orchestrator (Muse) | 2026-11-25 |
 
 ## Tasks
 
@@ -28,7 +28,7 @@ Update it whenever a task changes state. A task is not done until this board is 
 
 | Decision | Asked on | Status |
 |------------|----------|------------|
-| L3 pure-move carve-out: does ADR-0005's ≤50-line "small maintenance" rule need a carve-out for pure behaviour-preserving moves? (Task 1 moved ~105 lines.) | 2026-11-24 | open |
+| L3 pure-move carve-out: does ADR-0005's ≤50-line "small maintenance" rule need a carve-out for pure behaviour-preserving moves? (Task 1 moved ~105 lines.) | 2026-11-24 | decided 2026-11-25 — ADR-0010: pure-move carve-out adopted (byte-identical proof required; denylist still applies) |
 | Step 3 gap: the 4 named skills (srs-writing, adr-writing, code-review-checklist, tdd-test-writing) do not exist as files — do role cards + brief discipline suffice, or must the 4 skills be written? | 2026-11-25 | decided 2026-11-25 — 4 skills written as files (`docs/skills/*/SKILL.md`, mirrored to `~/workspace/custom-skills/`) |
 
 ## Recent bugs / reverts
