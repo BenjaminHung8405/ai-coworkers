@@ -1,0 +1,156 @@
+# Task — fuel ACCOUNT_EXPIRED fixes (mobile-only)
+
+## ID
+
+`fuel-account-expired-fixes`
+
+## Goal (1 sentence)
+
+Make the mobile app handle expired stores exactly like the web: selecting an
+expired store leads to the `/extend-usage` renewal screen via the first
+business API's 403 `ACCOUNT_EXPIRED`, with the store list showing expiry
+state in red/orange.
+
+## Input
+
+- Spec (frozen 2026-11-25 by the user's "Proceed plan" instruction):
+  `~/workspace/your_files/fuel-account-expired-test-plan.md` (on the
+  orchestrator VM; the Coder briefs quote the relevant sections).
+- Requirement IDs: B1–B7, TC-01–TC-14 in the spec.
+
+## Output (file + schema)
+
+- Code in `fuel-mobile-app` only, one branch per sub-task, each with
+  tests + a verification artefact (diff, analyzer output, test counts).
+- QA artefact: `docs/qa/fuel-account-expired.md` (written by the
+  orchestrator after the live phone test) + screenshots.
+
+## Sub-tasks (in order — each testable immediately when done)
+
+### F1 — B1 (BLOCKER): tenant KTC-KG loads zero stores
+
+- Fix the store-selection screen so tenant KTC-KG lists its ~25 stores
+  (incl. expired KTC30/KTC05/KTC02 and expiring-soon KTC09) and search
+  finds them. Today it shows "Không có cửa hàng phù hợp" with an empty
+  search and for "KTC30".
+- Files: `lib/features/home/presentation/screens/store_selection_screen.dart`,
+  `lib/features/home/presentation/providers/company_store_providers.dart`
+  (`accessibleStoresProvider`, `selectTenant`, `fetchStores`).
+- Acceptance: with account AbcAbcAbc, selecting KTC-KG lists the KTC
+  stores; searching "KTC30" finds KTC30. TC-03 becomes runnable.
+- Blocks: F2 verification, F4 (TC-04 needs an expired store selectable).
+
+### F2 — B2: expiry rendering in the store list (web parity)
+
+- Render expiry state in the store list per the web rule
+  (`TenantStoreSelector.tsx` getExpiryState): `daysLeft <= 0` → red
+  "Đã hết hạn"; `<= 7` days → orange "Sắp hết hạn (N ngày)". Compute
+  from `Store.expiredAt`; NEVER trust `is_expired` (backend returns
+  `false` for every store — verified live). Selection stays allowed,
+  exactly like the web.
+- Files: `store_selection_screen.dart` (row builder only).
+- Acceptance: KTC30/KTC05/KTC02 red, KTC09 orange, active stores black;
+  tapping a red store still selects it. TC-03 passes.
+
+### F3 — B5 + B4 + B6: redirect hardening
+
+- B5: guard the `AccountExpiredEvent` listener (`lib/main.dart:71-81`):
+  skip the event when already on `/extend-usage`; prefer `go` over
+  `push` (or debounce) so no stacked `/extend-usage` pages.
+- B4: exempt `/extend-usage` from the Tier-2 login redirect
+  (`lib/core/config/router.dart:122-128`) when the expired flag fired,
+  so a login-time 403 reaches the renewal screen instead of `/login`.
+- B6: suppress the success snackbar + pop in `_applyChanges` when the
+  expired event fired during confirm.
+- Files: `lib/main.dart`, `lib/core/config/router.dart`,
+  `lib/features/auth/widgets/auth_guards.dart`,
+  `store_selection_screen.dart`.
+- Acceptance: no duplicate `/extend-usage` pushes under a repeated 403;
+  no "Đã cập nhật sang: …" snackbar for an expired store.
+
+### F4 — QA (orchestrator-run): live verification
+
+- Profile build + install on the physical phone, run TC-01–TC-08
+  (TC-04 end-to-end is the deciding test), record screenshots + API log.
+- Depends on: F1, F2, F3. Done by the orchestrator, not the Coder.
+
+## Acceptance criteria
+
+- [ ] F1: KTC-KG lists its stores; search finds KTC30.
+- [ ] F2: red/orange rendering matches the web (text colour only, no
+  badge, no per-row date — verified on web 2026-11-25).
+- [ ] F3: no stacked `/extend-usage`, no success snackbar on expired
+  confirm, login-time 403 reaches `/extend-usage`.
+- [ ] F4: TC-04 passes live on the phone (select KTC30 → confirm →
+  Home loads → first business API 403s → `/extend-usage` shows KTC30
+  "Hết hạn").
+- [ ] `flutter analyze` clean on changed files; new + existing relevant
+  tests pass; no regressions in the store-selection flow.
+
+## Red-Before-Green (mandatory)
+
+- Each sub-task starts with a failing test reproducing the bug (widget
+  test for F1/F2, unit test for the F3 guards), with its exact failure
+  output recorded BEFORE any implementation code is written.
+- No implementation code until the test fails first.
+
+## Out of scope / DO NOT TOUCH (mandatory)
+
+- `fuel-ui` and `fuel-management-service` (read-only reference; the
+  backend `is_expired` gap B3 is backend backlog, NOT this task).
+- `lib/core/network/token_interceptor.dart` (dead code — do not "fix"
+  403 handling there).
+- Login/auth flow beyond F3's `/extend-usage` exemption.
+- No new dependencies. No refactoring outside the listed files.
+- Do NOT push any branch to the fuel repos; commit locally only — the
+  orchestrator verifies the diff first and decides about the branch
+  push. Merge only after the user's release approval (Step 8).
+
+## Dependencies
+
+- Blocked by: F1 blocks F2 verification and F4.
+- Blocks: the transaction-gaps endpoint switch and the fuel_type
+  stale-cache fix are separate goals; this task does not touch them.
+
+## Budget
+
+| Item | Limit |
+|----------|----------|
+| Tokens (estimated) | ~50k per sub-task |
+| Max steps / tool calls | 60 per sub-task |
+| Max fix rounds | 2 per sub-task |
+| Time | ~90 min per sub-task |
+
+Over budget → stop, report to the orchestrator, do not keep running on
+your own.
+
+## Actual cost (fill in when done)
+
+- Actual tokens:
+- Actual fix rounds:
+- Actual time:
+- Recorded in `docs/cost-log.md`: [ ] done
+
+## Role performing it
+
+- Role: Coder (Muse subagent on the Mac)
+- Trust ladder level: L2 (L3 not active — needs 40 merged L2 PRs)
+
+## Notes / risks
+
+- Verified facts the Coder must NOT re-derive wrongly: `GET /auth/me`
+  returns 200 even with `x-store-code: KTC30` (verified by direct API
+  call 2026-11-25) — the first 403 comes from the first *business* API
+  after returning Home (web: `POST /system/stat` on Dashboard). The
+  mobile `forceRefreshUser()` → `GET /auth/me` does NOT 403.
+- The KTC-KG empty-list bug (B1) is the only thing standing between
+  the app and a live TC-04. If F1's root cause turns out to be a
+  backend/data issue (not a mobile filtering bug), stop and report —
+  do not work around it in the UI.
+- Phone for live tests: "mr.ben" via adb over WiFi from the Mac
+  (`~/workspace/mac-ssh.sh`); scrcpy `scrcpy -m 1024 --max-fps 30
+  --video-bit-rate 2M --no-audio --stay-awake`. `pm clear` fails —
+  uninstall + reinstall for a clean state. Tap coordinates shift when
+  the keyboard opens — dump the UI with the keyboard open before
+  tapping. Profile build: `flutter build apk --profile` (release
+  build impossible — no `android/key.properties`).

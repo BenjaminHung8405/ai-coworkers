@@ -9,6 +9,7 @@ Update it whenever a task changes state. A task is not done until this board is 
 | Project | Phase | Owner (role) | Updated |
 |---------|-----------|------------------------|----------|
 | techdailyvn-render (pilot) | Step 4 — measure on real work (pilot paused) | Orchestrator (Muse) | 2026-11-25 |
+| fuel-mobile-app | Code — F1 in progress | Orchestrator (Muse) | 2026-11-25 |
 
 ## Tasks
 
@@ -23,6 +24,10 @@ Update it whenever a task changes state. A task is not done until this board is 
 | pilot-task-7 | Extract parseUploadArgs + upload guard tests | Coder (Muse subagent) | done | main `94ca5df` | verify 66/66, mutation demo | 2026-11-25 |
 | pilot-task-8 | Extract slide-html layer + golden tests | Coder (Muse subagent) | done | main `6f09b38` | verify 73/73, mutation demo | 2026-11-25 |
 | pilot-task-9 | Extract render parseArgs + unit tests | Coder (Muse subagent) | done | main `a7ec3d5` | verify 85/85, mutation demo | 2026-11-25 |
+| fuel-f1 | B1: tenant KTC-KG loads zero stores (investigate + fix) | Coder (Muse subagent) | in progress | branch `fix/account-expired-b1-ktc-list` | — | 2026-11-25 |
+| fuel-f2 | B2: expiry rendering in store list (web parity) | Coder (Muse subagent) | todo | — | — | 2026-11-25 |
+| fuel-f3 | B5+B4+B6: redirect hardening (listener guard, /extend-usage exemption, snackbar) | Coder (Muse subagent) | todo | — | — | 2026-11-25 |
+| fuel-qa | QA: profile build + live phone test TC-01–TC-08 | Orchestrator (Muse) | todo | — | — | 2026-11-25 |
 
 ## Decisions waiting on the user
 
