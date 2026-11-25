@@ -8,22 +8,32 @@ Update it whenever a task changes state. A task is not done until this board is 
 
 | Project | Phase | Owner (role) | Updated |
 |---------|-----------|------------------------|----------|
-| _none yet_ | | | |
+| techdailyvn-render (pilot) | Step 4 — measurement | Orchestrator (Muse) | 2026-11-25 |
 
 ## Tasks
 
 | ID | Task | Role | Status | PR/branch | Artefact | Updated |
 |----|------|------|------------|-----------|----------|----------|
-| | | | _todo / doing / in-review / done / blocked_ | | | |
+| pilot-task-1 | Extract sanitizeForTikTok + characterization tests | Coder (OpenCode, Zen deepseek-v4.1-flash-free) | done | main `844ff05` | verify 13/13, byte-identical 12/12 | 2026-11-24 |
+| pilot-task-2 | Bare remote + pre-push hook + golden-master smoke test 1080x1920 | Coder (OpenCode, Zen deepseek-v4.1-flash-free) | done | main `1482704` | verify 17/17, 2 negative demos | 2026-11-24 |
+| pilot-task-3 | lib/validate-input.mjs schema validation | Coder (OpenCode, Zen deepseek-v4.1-flash-free) | done | main `cd431a5` | verify 34/34, 2 negative demos | 2026-11-24 |
+| pilot-task-4 | Validator nits (whitespace-only strings, calendar dates) | Coder (OpenCode, Zen) then orchestrator finished the tests after two 429s | done | main `fa35335` | verify 38/38, 1 negative demo | 2026-11-24 |
+| pilot-task-5 | fast-check property tests for sanitizeForTikTok | Coder (Muse subagent) | done | main `e7fb04d` | verify 44/44, mutation demo | 2026-11-24 |
+| pilot-task-6 | fast-check property tests for validateInput | Coder (Muse subagent) | done | main `0467423` | verify 52/52, mutation demo | 2026-11-25 |
+| pilot-task-7 | Extract parseUploadArgs + upload guard tests | Coder (Muse subagent) | done | main `94ca5df` | verify 66/66, mutation demo | 2026-11-25 |
+| pilot-task-8 | Extract slide-html layer + golden tests | Coder (Muse subagent) | done | main `6f09b38` | verify 73/73, mutation demo | 2026-11-25 |
+| pilot-task-9 | Extract render parseArgs + unit tests | Coder (Muse subagent) | done | main `a7ec3d5` | verify 85/85, mutation demo | 2026-11-25 |
 
 ## Decisions waiting on the user
 
 | Decision | Asked on | Status |
 |------------|----------|------------|
-| | | |
+| L3 pure-move carve-out: does ADR-0005's ≤50-line "small maintenance" rule need a carve-out for pure behaviour-preserving moves? (Task 1 moved ~105 lines.) | 2026-11-24 | open |
+| Step 3 gap: the 4 named skills (srs-writing, adr-writing, code-review-checklist, tdd-test-writing) do not exist as files — do role cards + brief discipline suffice, or must the 4 skills be written? | 2026-11-25 | open |
 
 ## Recent bugs / reverts
 
 | Date | Task/PR | Bug | Rule produced (correction→rule) |
 |------|---------|-----|-------------------------------|
-| | | | |
+| 2026-11-25 | Task 7/8 pushes | Pre-push hook failed: the hook calls `npm`, but non-interactive SSH has no Homebrew PATH, so pushes were rejected as "verify failed" | `scripts/pre-push.sh` exports /opt/homebrew/bin when npm is missing (techdailyvn-render commit `77378f6`); hooks must not assume the caller's PATH |
+| — | — | Reverts: none across 9 pilot tasks. Escaped defects: none. | — |

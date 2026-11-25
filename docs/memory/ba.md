@@ -22,4 +22,4 @@ The BA's own memory. Record business decisions, domain vocabulary, ambiguity tha
 
 ## Lessons
 
--
+- No BA work in the pilot yet (2026-11-25): all 9 pilot tasks were maintenance on techdailyvn-render — no new feature, no SRS produced. The first raw idea through BA → Architect → docs has not happened; that is Step 3's acceptance test, still open.

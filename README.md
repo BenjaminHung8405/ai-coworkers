@@ -81,7 +81,7 @@ docs/
     code-mode.md           Anthropic Code Mode token savings (Claude Code)
     lloyd-factory.md       Zach Lloyd — self-improving software factory (Warp)
     yan-cognition.md       Walden Yan — 40x merged PRs (Cognition)
-    jev.md                 Jev (TypeSafe System One decision model) — free Zen route
+    jev.md                 Jev (TypeSafe System One decision model) — free Zen route — SUSPENDED 2026-11-24 (ADR-0009)
     other-videos.md        Short entries + index of all video references
 templates/
   task.md                  Task template (with budget, Red-Before-Green, DO NOT TOUCH)

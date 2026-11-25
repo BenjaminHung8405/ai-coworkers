@@ -2,7 +2,7 @@
 
 ## Goal
 
-Design the architecture and split technical tasks so the Coder (OpenCode) can do the work correctly, completely, and without technical debt — from a frozen SRS.
+Design the architecture and split technical tasks so the Coder (Muse subagent) can do the work correctly, completely, and without technical debt — from a frozen SRS.
 
 ## Inputs
 

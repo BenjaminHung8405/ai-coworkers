@@ -114,10 +114,11 @@ skills and to Superpowers.
   orchestrator to do the planning, the plan must be written down. Take the
   rigor (prototype before plan, evidence over abstract plans), not the
   no-planning rule.
-- **Model routing maps to OmniRoute.** pstack's per-role model split is the
+- **Model routing (was OmniRoute).** pstack's per-role model split was the
   same idea as this repo's OmniRoute routing (fast model for mechanical code,
-  strongest model for judgment/review); do not hard-code one model for
-  everything.
+  strongest model for judgment/review). OmniRoute was retired 2026-11-24
+  (ADR-0009); execution is now Muse-only. The transferable idea remains:
+  do not hard-code one model for everything.
 
 ## Scale figures — SELF-REPORTED, not benchmarks
 

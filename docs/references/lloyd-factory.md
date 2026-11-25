@@ -105,8 +105,10 @@ itself as infrastructure that can be measured and improved.
 - **This repo IS the factory definition, in code.** The whole point of
   keeping roles, skills, gates, and decisions in this repo (instead of in
   chat memory) is Lloyd's argument: the definition is versioned, reviewable,
-  and testable. The orchestrator + OpenCode + OmniRoute setup is this repo's
-  small-scale factory; Warp Factories is the growth-stage product version.
+  and testable. The orchestrator + Muse subagents setup is this repo's
+  small-scale factory (Muse-only execution since 2026-11-24, ADR-0009;
+  OpenCode/OmniRoute retired); Warp Factories is the growth-stage
+  product version.
 - **Measure on your own tasks.** Step 4 (measure before adding roles) and
   [docs/cost-log.md](../cost-log.md) are this repo's version of Lloyd's
   replay benchmarks. Do not pick models or harnesses from public
@@ -130,6 +132,6 @@ itself as infrastructure that can be measured and improved.
   equivalent. Do not build a dashboard before the pilot is measured.
 - **Security note to keep:** Lloyd's warning about local agents inheriting
   the signed-in user's privileges applies to this repo's setup too — the
-  OpenCode worker runs on the Mac mini with the user's credentials. Keep the
+  Muse subagent worker runs on the Mac mini with the user's credentials. Keep the
   trust ladder's limits (no merge/deploy at L2, no credentials in agent
   prompts) as the mitigation.

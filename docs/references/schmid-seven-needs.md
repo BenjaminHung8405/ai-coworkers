@@ -10,7 +10,7 @@ An autonomous coworker — human or AI — needs seven things:
 
 | # | Need | What it means | This repo's equivalent |
 |---|------|---------------|------------------------|
-| 1 | Brain | A model that can do the work | The model behind Muse / OpenCode via OmniRoute |
+| 1 | Brain | A model that can do the work | The model behind Muse (Muse-only execution, ADR-0009) |
 | 2 | Computer | Its own machine to save artefacts and iterate on | The Muse VM + the Mac mini; sub-agents are ephemeral, persistence is via files |
 | 3 | Playbooks | Skills and files for the team's particular workflows | Role cards + `SKILL.md` files (see below) |
 | 4 | Tools | Built-in tools and MCP servers | Connectors (GitHub, Gmail, etc.) |

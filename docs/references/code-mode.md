@@ -85,7 +85,7 @@ tools (file read, file write, edit, bash).
 ## What transfers to this repo — and what does not
 
 - **NOT directly applicable here. Code Mode is Claude Code-specific.** This
-  repo uses Muse (orchestrator) + OpenCode CLI on the Mac via OmniRoute. Do
+  repo uses Muse (orchestrator) + Muse native subagents on the Mac (Muse-only execution since 2026-11-24, ADR-0009). Do
   not try to enable Code Mode in this setup; it does not exist here.
 - **The transferable principle: batch tool calls in code and filter before
   context.** Never round-trip bulk data through the model. The model should
