@@ -19,6 +19,7 @@
 ## Decisions settled
 
 - Decision, date, who decided it:
+- Contract change (mandatory if applicable): if this task changed any API schema/contract, state the change here and notify the Reviewer; do NOT merge until the Reviewer agrees.
 
 ## Decision trace (mandatory for non-trivial architectural changes)
 
