@@ -43,3 +43,13 @@ Update it whenever a task changes state. A task is not done until this board is 
 |------|---------|-----|-------------------------------|
 | 2026-11-25 | Task 7/8 pushes | Pre-push hook failed: the hook calls `npm`, but non-interactive SSH has no Homebrew PATH, so pushes were rejected as "verify failed" | `scripts/pre-push.sh` exports /opt/homebrew/bin when npm is missing (techdailyvn-render commit `77378f6`); hooks must not assume the caller's PATH |
 | — | — | Reverts: none across 9 pilot tasks. Escaped defects: none. | — |
+
+## Inverted pyramid initiative
+
+| Item | Detail |
+|------|--------|
+| Plan | `docs/plans/inverted-pyramid.md` — overall plan to complete the inverted pyramid (5 layers per `docs/principles.md` §1; the reel tells it in 4, mapped in the plan §2). Plan only, no implementation yet. |
+| Status | Plan phase — awaiting user approval (workflow step 4, plan approval #2) before any implementation |
+| Phases | 0 plan → 1 finish Layer 4 prose gaps → 2 hosted CI (critical path; pays the ADR-0003 CI-first debt) → 3 Layer 1 guardrails on the fuel pilot → 4 Layer 3 runtime verification, systematic → 5 Layer 5 trust ladder, operational → 6 templating for new projects |
+| Decisions waiting | D1 CI hosts/runners (GitHub Actions vs GitLab shared/Mac runner) · D2 projects beyond fuel · D3 verification token-share cap or measure-only · D4 ADR-0007 vs statechart adoption (opt-in confirmed?) · D5 fuel comment-language conflict · D6 instruction-budget scope D cap or trigger · D7 QA video artefact storage · D8 orchestrator verification sampling — see plan §8 |
+| Updated | 2026-11-26 |
