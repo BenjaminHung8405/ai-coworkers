@@ -48,8 +48,8 @@ Update it whenever a task changes state. A task is not done until this board is 
 
 | Item | Detail |
 |------|--------|
-| Plan | `docs/plans/inverted-pyramid.md` — overall plan to complete the inverted pyramid (5 layers per `docs/principles.md` §1; the reel tells it in 4, mapped in the plan §2). Phase 1 underway — PYR-1.1 done 2026-11-26. |
-| Status | Phase 1 in progress — PYR-1.1–1.3 done 2026-11-26; PYR-1.4 not started |
+| Plan | `docs/plans/inverted-pyramid.md` — overall plan to complete the inverted pyramid (5 layers per `docs/principles.md` §1; the reel tells it in 4, mapped in the plan §2). Phase 1 done 2026-11-26 — PYR-1.1–1.4 all done. |
+| Status | Phase 1 done 2026-11-26 — PYR-1.1–1.4 all done |
 | Phases | 0 plan → 1 finish Layer 4 prose gaps → 2 hosted CI (critical path; pays the ADR-0003 CI-first debt) → 3 Layer 1 guardrails on the fuel pilot → 4 Layer 3 runtime verification, systematic → 5 Layer 5 trust ladder, operational → 6 templating for new projects |
 | Decisions waiting | D1–D8 all decided 2026-11-26 — see plan §8 (commits 241c62a D1, 4e9bd75 D2, 30ce047 D3, b131139 D4+D6+D8, 56432f2 D5, 98dca42 D7) |
 | Updated | 2026-11-26 |
@@ -61,4 +61,4 @@ Update it whenever a task changes state. A task is not done until this board is 
 | PYR-1.1 | done 2026-11-26 | 16 pstack markdown-only skills adopted, commit `34d3dc3`; sharpen folded into reframe, commits `65a7e36` + `a07b5d7`; all skills in `docs/skills/<name>/` + byte-identical mirrors; vetting-log rows "Adopted 2026-11-26" | Siblings in the same batch (not part of PYR-1.1 proper): Superpowers 6 (`460e5f8`), modern-web-guidance (`4555147`), Taste + Hallmark (`2b40db0`), Astryx as a skill (`bd11c9a`), coverage-gap rows (`775af4c`) |
 | PYR-1.2 | done 2026-11-26 | fuel branch `docs/pyr-1-2-english-comments` commit `0b246c5` (merged into dev 0b246c5, pushed 2026-11-26) | D5 applied: new code comments in English; instructions.md §1 + MASTER.md (header + checklist) updated with AGENTS.md §1 in one commit; existing VI comments legacy, left as-is (1,321 `//` lines in lib/, up from 1,214 on 2026-11-25) |
 | PYR-1.3 | done 2026-11-26 | Audit list (4 items, zero left) in ADR-0011 appendix; verification.md:35 + :46–51 fixed; plan §4 (4.3, Layer 3) reworded to past tense; ADR-0011 (statechart opt-in path, D4 option C, ADR-0007 stands) written, commit `9a23018` | Stale string lived under hyphenated "state-chart" — why the 26/11 grep for "statechart" missed it |
-| PYR-1.4 | not started | — | Instruction-budget re-measure after PYR-1.1–1.3; record the scope D cap (5000 tokens/role, D6 decided) in `docs/tooling.md`. Known state: scope C reviewer 2518 (+18 over the 2500 cap — PYR-1.4's separate job), scope D max 4167 < 5000 cap |
+| PYR-1.4 | done 2026-11-26 | commit `96fc445` | Budget re-measured; scope D cap 5000 recorded in `docs/tooling.md` (D6). Final: scope C BA 2442 / architect 2493 / reviewer 2488 / QA 2470 (PASS, all ≤ 2500); scope D BA 4091 / architect 4142 / reviewer 4137 / QA 4119 (max 4142 < 5000). Reviewer breach fixed by slimming the reviewer card 2518 → 2488 (−118 chars, 7 wording compressions, no requirement removed). |
