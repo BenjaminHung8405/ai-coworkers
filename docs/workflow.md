@@ -64,6 +64,23 @@ The user gives a raw idea. Muse (orchestrator) discusses it, settles decisions, 
 - A handoff records: what was done, which files hold the output, which decisions were made, what is unfinished, what the risks are.
 - The next agent reads only the handoff + status board + output files, not the whole chat.
 
+## Lost worker result — recovery protocol
+
+A worker's completed result can be lost (e.g. fuel F2/F3: an automated
+safety review removed the completion result; no branch/code landed).
+The system has a rule for this:
+
+- Workers checkpoint progress frequently: push small commits to their
+  branch plus a draft handoff as work proceeds — never hold one big
+  result until the end.
+- If a result is lost, the orchestrator verifies on disk first (a
+  result may actually have landed somewhere), then re-dispatches with
+  a NARROWED brief (a smaller slice of the original task) — never
+  re-run the whole original task.
+- Record every loss in `docs/status.md` + `docs/cost-log.md` as a
+  session-drop sample (feeds the AXME contingency measurement trigger
+  in `docs/tooling.md`).
+
 ## Budget and log
 
 - Every task has a token/step/time budget written in the task file itself (see [templates/task.md](../templates/task.md)).
