@@ -212,7 +212,7 @@ Tasks are listed here only — they are NOT written into the task queue yet. Eac
 | # | Decision | Why it blocks | Default if undecided |
 |---|---|---|---|
 | D1 | CI hosts and runners: GitHub Actions for ai-coworkers (private repo — minutes/plan?); GitLab CI for fuel — are shared runners available on gitlab.mitelai.com, or must a runner be hosted (e.g. on the Mac)? | PYR-2.1, and all of Phase 2 with it | Nothing is built; Phases 3–5 wait |
-| D2 | Which projects beyond fuel? techdailyvn-render is in Phase 2/4 already; is aeroponics-project the Phase 6 target, or another project? | PYR-6.2 | Only fuel + render are covered |
+| D2 | Which projects beyond fuel? techdailyvn-render is in Phase 2/4 already; is aeroponics-project the Phase 6 target, or another project? | PYR-6.2 | DECIDED 2026-11-26: fuel is the default test/pilot project; render stays in Phase 2/4; Phase 6 target still open |
 | D3 | Token-cost budget: is there a cap (or a trigger) for verification/review token share, or measure-only indefinitely? | PYR-5.4 | Measure-only; no cap |
 | D4 | ADR-0007 tension: formal verification was dropped from the roadmap, but the statechart skill (TLA+) is now adopted. Confirm statechart stays opt-in/experimental and no task may demand it — or supersede ADR-0007? | PYR-1.3, PYR-4.4 | ADR-0007 stands; statechart opt-in only |
 | D5 | Fuel comment-language conflict: English (`rules.md`) or Vietnamese (`instructions.md` + `MASTER.md`)? | PYR-1.2; criterion 4.2 | Interim rule stands (match the file being edited) |
