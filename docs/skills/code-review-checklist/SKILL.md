@@ -1,3 +1,12 @@
+---
+name: code-review-checklist
+description: >
+  Block bad code before merge through independent verification, not
+  skimming. Use in Step 7 when a PR or branch is ready, CI has run,
+  and QA has attached a verification artefact; never review a PR you
+  helped write.
+---
+
 # Code review checklist (Reviewer)
 
 Block bad code before merge — through independent verification, not

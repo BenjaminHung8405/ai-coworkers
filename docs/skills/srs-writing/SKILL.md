@@ -1,3 +1,11 @@
+---
+name: srs-writing
+description: >
+  Turn a raw idea into a frozen, verifiable SRS before the Architect
+  starts. Use in Step 1 (Discovery) when the user gave a raw idea and
+  no SRS exists yet; do not use after spec freeze.
+---
+
 # SRS writing (BA — Discovery)
 
 Turn a raw idea into a frozen, verifiable SRS — before the Architect starts.

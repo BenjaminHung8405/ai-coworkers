@@ -1,3 +1,12 @@
+---
+name: tdd-test-writing
+description: >
+  Prove a feature works with runnable tests and proof from running
+  the real app. Use in Step 6 when the task file and acceptance
+  criteria exist; QA both writes tests and verifies by running the
+  real app.
+---
+
 # TDD and test writing (QA)
 
 Prove the feature works as required, with runnable tests and proof from

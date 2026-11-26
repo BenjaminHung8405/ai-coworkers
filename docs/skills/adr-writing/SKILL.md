@@ -1,3 +1,12 @@
+---
+name: adr-writing
+description: >
+  Design the architecture and split it into bounded, verifiable tasks
+  from a frozen SRS. Use in Step 3 when the SRS is frozen (approval #1
+  given) and no architecture or task list exists yet; do not start
+  before the freeze.
+---
+
 # ADR writing and task splitting (Architect)
 
 Design the architecture and split it into bounded, verifiable tasks — from
