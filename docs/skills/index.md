@@ -45,6 +45,7 @@ Reputable does not mean install blindly. Every skill must be vetted before it en
 - Every candidate goes to a second agent to be refuted; only records marked `confirmed` get a severity.
 - Do not run the audit target's code without a full OS-enforced sandbox.
 - Status: repo ~76,000 stars, ~118,000 installs (November 2026), latest commit `c1c8a8c` (2026-09-14). These figures come from catalog reports, not independent measurement.
+- Vetting 2026-11-26: PASS on the merits (see vetting log). Adoption copy into `~/workspace/custom-skills/security-audit/` + `docs/skills/security-audit/` is pending user confirmation after an execution-risk check on the source clone — do not use until the files are in place.
 - How to bring it into Muse: copy/adapt `SKILL.md` + companion files + the 2 Node validators (once vetted) into `~/workspace/custom-skills/security-audit/`; do not use `npx skills add`.
 
 ### Cloudflare `skills` collection — 13 skills
@@ -122,7 +123,7 @@ Lesson: the author's reputation reduces risk, it does not remove risk. Always ve
 
 | Skill | Source | Version / commit | Vetting date | Findings | Decision |
 |-------|--------|------------------|--------------|----------|----------|
-| security-audit | cloudflare/security-audit-skill | c1c8a8c (2026-09-14) | _not vetted_ | _not vetted_ | _undecided_ |
+| security-audit | cloudflare/security-audit-skill | c1c8a8c (2026-09-14) | 2026-11-26 | Validators: 0 dependencies, Node built-ins only (fs/path/util), read-only, no network, no installs; no package.json. Skill forbids installing dependencies and requires an OS-enforced sandbox for running target code — the Mac has none, so no target code is executed in this setup (report the missing sandbox as a needs-validation blocker, per the skill). Finding test matches reviewer.md (skill states 6 elements, role card 3 — compatible). | Vetted — adoption copy PENDING user confirmation (source clone failed an execution-risk check; files not yet in place, do not use until copied) |
 | cloudflare (platform) | cloudflare/skills | _not recorded_ | _not vetted_ | 11 Waxell findings (unpinned packages) — per external scan | _undecided_ |
 | pstack state-chart | pstack (Lauren Tan) | _not recorded_ | _not vetted_ | _not vetted_ | _undecided_ |
 | ponytail | DietrichGebert/ponytail | main @ ebd8654c (2026-11-24) | 2026-11-24 | None in core SKILL.md (markdown-only, no scripts) | Use (rules via the brief; no plugin install) |
