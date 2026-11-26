@@ -47,8 +47,8 @@ Reputable does not mean install blindly. Every skill must be vetted before it en
 - Every candidate goes to a second agent to be refuted; only records marked `confirmed` get a severity.
 - Do not run the audit target's code without a full OS-enforced sandbox.
 - Status: repo ~76,000 stars, ~118,000 installs (November 2026), latest commit `c1c8a8c` (2026-09-14). These figures come from catalog reports, not independent measurement.
-- Vetting 2026-11-26: PASS on the merits (see vetting log). Adoption copy into `~/workspace/custom-skills/security-audit/` + `docs/skills/security-audit/` is pending user confirmation after an execution-risk check on the source clone — do not use until the files are in place.
-- How to bring it into Muse: copy/adapt `SKILL.md` + companion files + the 2 Node validators (once vetted) into `~/workspace/custom-skills/security-audit/`; do not use `npx skills add`.
+- Vetting 2026-11-26: PASS on the merits (see vetting log). Adopted 2026-11-26 (Ben approved the copy): `SKILL.md` + 14 companion files + 2 Node validators + `report-schema.json` in `docs/skills/security-audit/`, mirrored in `~/workspace/custom-skills/security-audit/`. No target code is executed in this setup (the Mac has no OS-enforced sandbox); report the missing sandbox as a needs-validation blocker, per the skill.
+- How to bring it into Muse: copy/adapt `SKILL.md` + companion files + the 2 Node validators (adopted 2026-11-26) into `~/workspace/custom-skills/security-audit/`; do not use `npx skills add`.
 
 ### Cloudflare `skills` collection — 13 skills
 
@@ -132,7 +132,7 @@ Lesson: the author's reputation reduces risk, it does not remove risk. Always ve
 
 | Skill | Source | Version / commit | Vetting date | Findings | Decision |
 |-------|--------|------------------|--------------|----------|----------|
-| security-audit | cloudflare/security-audit-skill | c1c8a8c (2026-09-14) | 2026-11-26 | Validators: 0 dependencies, Node built-ins only (fs/path/util), read-only, no network, no installs; no package.json. Skill forbids installing dependencies and requires an OS-enforced sandbox for running target code — the Mac has none, so no target code is executed in this setup (report the missing sandbox as a needs-validation blocker, per the skill). Finding test matches reviewer.md (skill states 6 elements, role card 3 — compatible). | Vetted — adoption copy PENDING user confirmation (source clone failed an execution-risk check; files not yet in place, do not use until copied) |
+| security-audit | cloudflare/security-audit-skill | c1c8a8c (2026-09-14) | 2026-11-26 | Validators: 0 dependencies, Node built-ins only (fs/path/util), read-only, no network, no installs; no package.json. Skill forbids installing dependencies and requires an OS-enforced sandbox for running target code — the Mac has none, so no target code is executed in this setup (report the missing sandbox as a needs-validation blocker, per the skill). Finding test matches reviewer.md (skill states 6 elements, role card 3 — compatible). | Vetted — adopted 2026-11-26 (Ben approved the copy; files in `docs/skills/security-audit/` + mirror, see section above) |
 | ui-ux-pro-max | nextlevelbuilder/ui-ux-pro-max-skill | main @ a0d04109 (2026-11-26) | 2026-11-26 | Scripts stdlib-only, no network/subprocess/installs; reads local CSVs; writes only under --output-dir with --persist. Fuel vendored copy's persist() overwrites MASTER.md unconditionally + no slug sanitization — copy must come from upstream main, re-check design_system.py at copy time. | Vetted — copy PENDING (conditions in the section above; do not use until files are in place) |
 | cloudflare (platform) | cloudflare/skills | _not recorded_ | _not vetted_ | 11 Waxell findings (unpinned packages) — per external scan | _undecided_ |
 | pstack state-chart | pstack (Lauren Tan) | _not recorded_ | _not vetted_ | _not vetted_ | _undecided_ |
