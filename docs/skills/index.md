@@ -34,6 +34,7 @@ Reputable does not mean install blindly. Every skill must be vetted before it en
 3. Only copy/adapt the `SKILL.md` (and vetted scripts) into `~/workspace/custom-skills/` — in Muse, this is where custom skills live.
 4. **Do not install via the Claude Code plugin (`/plugin`) or `npx skills` in Muse.** Those mechanisms belong to Claude Code, not Muse.
 5. Record it in the vetting log below: source, version/commit, vetting date, findings (if any), use / do-not-use decision.
+6. Sourcing per task: agents may source candidate skills per task from GitHub and agentskill.sh (a discovery directory, not a trust signal), preferring large reputable publishers. Match each candidate to the agent/role that will use it (a UI skill goes to the roles doing UI work, a security skill to the Reviewer) — do not collect skills indiscriminately for every agent. Every candidate must pass the vetting above before use, and every vetting outcome is recorded in the vetting log. Discovery is not trust.
 
 ## Vetted example (template)
 
