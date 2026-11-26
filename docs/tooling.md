@@ -62,28 +62,29 @@ No separate orchestration engine is adopted now, and "revisit later" is not a tr
 
 AXME is a contingency ONLY, as a stateless transport / message-bus primitive — NEVER an orchestrator, and never a replacement for Muse's dispatch. Install it ONLY if measured data shows the session itself is the failure mode: more than 15% of a 15-task sample fail because of SSH/session disconnects, orphaned background processes, or lost task-completion state — or sequential wall-clock time exceeds 2x the daily working window. Otherwise, keep plain SSH + Muse. If the trigger is ever met, AXME still needs its own vetting + a decision (ADR) before install. Bernstein and MagiC stay dropped entirely — they overlap directly with Muse's orchestration and task-dispatch job.
 
-## Instruction budget (measured 2026-11-24, manual gate)
+## Instruction budget (re-measured 2026-11-26, PYR-1.4, manual gate)
 
 Gemini proposed failing ai-coworkers PRs when total loaded instruction tokens exceed 1500. That number was NOT adopted as-is: it was unverified, and this repo has no CI, so nothing can "fail a PR" automatically.
 
-Measured with `scripts/check-instruction-budget.mjs` (estimator: tokens ≈ ceil(chars / 4); words reported for cross-check), on the current main after the three template fields above were added:
+Measured with `scripts/check-instruction-budget.mjs` (estimator: tokens ≈ ceil(chars / 4); words reported for cross-check), re-measured 2026-11-26 after PYR-1.1–1.3 (PYR-1.4), following the reviewer slim that fixed the scope C breach (reviewer 2518 → 2488):
 
-| role | A card | B +workflow | C +templates (capped) | D +principles |
-|------|--------|-------------|------------------------|---------------|
-| ba | 717 | 1475 | 2099 | 3748 |
-| architect | 766 | 1524 | 2148 | 3797 |
-| reviewer | 790 | 1548 | 2172 | 3821 |
-| qa | 761 | 1520 | 2143 | 3792 |
+| role | A card | B +workflow | C +templates (capped) | D +principles (capped) |
+|------|--------|-------------|------------------------|------------------------|
+| ba | 736 | 1774 | 2442 | 4091 |
+| architect | 786 | 1825 | 2493 | 4142 |
+| reviewer | 782 | 1820 | 2488 | 4137 |
+| qa | 763 | 1802 | 2470 | 4119 |
 
-Whole docs/ tree (36 files): ~34,839 tokens — reported for reference only; nobody loads all of it per task, so the cap never applies there.
+Whole docs/ tree (235 files): 1,953,240 chars / 302,244 words / ~488,310 tokens, as of the 2026-11-26 re-measure — reported for reference only; nobody loads all of it per task, so the cap never applies there.
 
-Why 1500 was not adopted: the measured per-task load (scope C) is 2099–2172 tokens, about 40–45% over 1500. Even scope B alone (role card + workflow) is 1475–1548, so a 1500 cap would fail every role on day one. Cross-check with words × 1.33 gives 1804–1877 for scope C, still over 1500.
+Why 1500 was not adopted: the measured per-task load (scope C) is 2442–2493 tokens, about 63–66% over 1500. Even scope B alone (role card + workflow) is 1774–1850, so a 1500 cap would fail every role on day one. Cross-check with words × 1.33 gives 2075–2143 for scope C, still over 1500.
 
-**Cap: 2500 tokens on scope C** (role card + workflow + templates), per role. 2500 is the measured maximum (reviewer, 2172) rounded up to a round number with ~15% headroom for small template/role-card growth. Run `node scripts/check-instruction-budget.mjs --cap 2500` before changing a role card, the workflow, or a template; if it fails, shrink the text — do not raise the cap silently (raising the cap needs a decision, recorded here).
+**Cap: 2500 tokens on scope C** (role card + workflow + templates), per role. Run `node scripts/check-instruction-budget.mjs --cap 2500` before changing a role card, the workflow, or a template; if it fails, shrink the text — do not raise the cap silently (raising the cap needs a decision, recorded here). Headroom is now thin: the largest scope C load is architect at 2493, only 7 tokens under the cap — the next role-card/workflow/template growth must slim in the same change, or the cap needs a re-decision.
 
-Scope D (+principles.md) is reported but NOT capped: the BA card lists principles.md as must-read, so the real BA load is ~3748. That is a known gap, not a hidden one — if principles.md is later folded into the standard per-task load, re-measure and re-cap.
+**Cap: 5000 tokens on scope D** (D6, decided 2026-11-26, commit b131139). Scope D is scope C + `docs/principles.md` — the real load when principles.md is must-read (the BA card lists it). 5000 is the measured maximum at decision time (reviewer, 4167) rounded up with ~20% headroom, same method as the scope C cap (max 2172 + ~15% → 2500). The ">4500" trigger arm is superseded by this cap; the instruction-confusion-failure trigger stays as the safety net. The script's `--cap` flag checks scope C only, so check the D column by hand when re-measuring: current max is architect at 4142, 858 tokens under the cap.
 
-This is a MANUAL / LOCAL gate. There is no CI in this repo yet, so the cap is enforced by running the script by hand — never claim CI enforcement.
+This is a MANUAL / LOCAL gate. There is no CI in this repo yet, so the caps are enforced by running the script by hand — never claim CI enforcement.
+
 
 ## Candidate improvements (not mandates)
 

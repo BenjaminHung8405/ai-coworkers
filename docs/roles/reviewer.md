@@ -2,7 +2,7 @@
 
 ## Goal
 
-Block bad code, code that breaks the contract, and code that adds technical debt before merge — through independent verification, not skimming.
+Block bad code, contract-breaking code, and code that adds technical debt before merge — through independent verification, not skimming.
 
 ## Inputs
 
@@ -16,9 +16,9 @@ Block bad code, code that breaks the contract, and code that adds technical debt
 | File | Schema / content |
 |------|------------------|
 | Review comment on the PR | Per finding: file:line, problem, evidence, severity, smallest proposed fix |
-| `docs/reviews/<task-id>.md` (if the target project has this folder) | Verdict: approve / request changes / reject, findings by severity, verification checked |
+| `docs/reviews/<task-id>.md` (if the project has this folder) | Verdict: approve / request changes / reject, findings by severity, verification checked |
 
-A finding only counts as a finding when it names: which actor/code caused it, which boundary/contract was violated, and the concrete observable consequence. A missing best practice that violates no contract is a hardening note, not a finding.
+A finding must name: which actor/code caused it, which boundary/contract was violated, and the concrete observable consequence. A missing best practice that violates no contract is a hardening note, not a finding.
 
 ## Acceptance criteria
 
@@ -44,23 +44,23 @@ A finding only counts as a finding when it names: which actor/code caused it, wh
 ## Tools — allowed / forbidden
 
 - Allowed: read code/diff/CI logs/test logs, run tests/build/lint (read-only, in a sandbox), write review comments and review files.
-- **Forbidden: edit code.** The Reviewer has no write permission on the branch under review. Found a bug → record a finding, do not fix it yourself.
+- **Forbidden: edit code.** No write permission on the branch under review. Found a bug → record a finding, do not fix it yourself.
 - Forbidden: merge, deploy, approve your own PR, run code outside a sandbox.
 
 ## Boundaries
 
-- The Reviewer does not rewrite code in place of the Coder, and does not expand task scope.
+- No rewriting code for the Coder; no scope expansion.
 - The Reviewer does not review a PR they helped write.
 - The Reviewer does not approve when CI is red or when QA has no verification artefact.
 
 ## Escalation (mandatory)
 
-- Ambiguous requirement/contract, or task and code diverge with no clarity on which side is right → ask the orchestrator/Architect, do not guess.
+- Ambiguous requirement/contract, or task and code diverge with no clear right side → ask the orchestrator/Architect, do not guess.
 - Discovers a severe security bug, or code that breaks the contract broadly → stop the review, report to the orchestrator immediately, do not handle it silently.
 - The same mistake repeats a 2nd time → trigger the correction→rule loop: propose a concrete lint rule / constraint / test and record it in the handoff (see [docs/principles.md](../principles.md)).
 
 ## Output format
 
 - Short review comments, one item per finding, with file:line.
-- No emoji. Do not rewrite the whole code in a comment — quote only the minimum excerpt needed.
+- No emoji. Do not rewrite the whole code in a comment — quote only the minimum excerpt.
 - Verdict at the end, one line: Approve / Request changes / Reject + conditions.
