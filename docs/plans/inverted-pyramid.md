@@ -76,7 +76,7 @@ Each criterion is measured the way stated, in the file stated. A layer is done w
 |---|---|---|
 | 4.1 | Every pstack skill vetted "Use (with conditions)" is either copied into `docs/skills/` + mirrored, or explicitly deferred with a recorded reason. | [docs/skills/index.md](skills/index.md) vetting log |
 | 4.2 | The fuel comment-language conflict is decided by the user and applied (see §8, D5). | fuel `.agent/AGENTS.md` §1 |
-| 4.3 | Zero known stale cross-references in ai-coworkers docs (checked by a doc-audit task; the known stale item is [docs/gates/verification.md](gates/verification.md) calling statechart "not vetted in detail, not mandatory"). | The audit task's list |
+| 4.3 | Zero known stale cross-references in ai-coworkers docs (checked by a doc-audit task; the known stale item — [docs/gates/verification.md](gates/verification.md) calling statechart "not vetted in detail, not mandatory" — was fixed by PYR-1.3 on 2026-11-26, see the audit list in [ADR-0011](../decisions/ADR-0011-statechart-opt-in-path.md)). | The audit task's list |
 | 4.4 | Instruction budget scope C ≤2500 tokens for every role after each prose change, enforced by CI (after Phase 2). Scope D has a decided cap or a recorded trigger (see §8, D6). | CI log + [docs/tooling.md](tooling.md) |
 
 ### Layer 5 — Human (trust ladder)
@@ -109,7 +109,7 @@ Verified against the repos on 2026-11-26 (ai-coworkers HEAD `bba4d88`; fuel-mobi
 ### Layer 3 — specified, followed ad hoc
 
 - The rule exists ([docs/gates/verification.md](gates/verification.md)): no artefact = no pass; UI tasks need screenshot/video, not just a test log. It is followed ad hoc: fuel live phone QA (TC-01–TC-04, scrcpy on physical phone "mr.ben", 2026-11-25) produced real artefacts, but there is no feature map in any project repo (the template in [docs/feature-map.md](feature-map.md) is unfilled) and no reusable driver/CLI — each verification invents its own adb/scrcpy commands.
-- Formal verification: ADR-0007 (2026-11-24) dropped TLA+/Lean from the roadmap, kept experimental only. Since then the pstack statechart skill (TLA+ harness) was vetted and adopted 2026-11-26 (commit `bba4d88`, toolchain on the Mac, test run byte-identical to shipped outputs). Tension: the adoption reintroduces a TLA+ tool the ADR dropped. This plan keeps ADR-0007 standing — statechart is available and opt-in, no task may demand it — and records the tension as decision D4 (§8). [docs/gates/verification.md](gates/verification.md) still calls the statechart skill "not vetted in detail, not mandatory" — stale since 2026-11-26.
+- Formal verification: ADR-0007 (2026-11-24) dropped TLA+/Lean from the roadmap, kept experimental only. Since then the pstack statechart skill (TLA+ harness) was vetted and adopted 2026-11-26 (commit `bba4d88`, toolchain on the Mac, test run byte-identical to shipped outputs). Tension: the adoption reintroduces a TLA+ tool the ADR dropped. This plan keeps ADR-0007 standing — statechart is available and opt-in, no task may demand it — and records the tension as decision D4 (§8). [docs/gates/verification.md](gates/verification.md) called the statechart skill "not vetted in detail, not mandatory" until PYR-1.3 fixed it on 2026-11-26 (see [ADR-0011](../decisions/ADR-0011-statechart-opt-in-path.md)).
 
 ### Layer 4 — the most complete, with known gaps
 

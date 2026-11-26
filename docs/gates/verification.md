@@ -32,7 +32,7 @@ An artefact is evidence, not an assertion. A screenshot/video/state-chart diagra
 
 - For a multi-state feature, QA/Architect draws the state chart before coding (states, transitions, guards).
 - The state chart is used to generate property-based tests (Bombadil-style: test properties on the UI, not just one fixed path).
-- Skill note: see the pstack state-chart skill in [docs/skills/index.md](../skills/index.md) — not vetted in detail, not mandatory.
+- Skill note: the pstack statechart skill is vetted and adopted 2026-11-26 (see [docs/skills/index.md](../skills/index.md), commit `bba4d88`; toolchain on the Mac: tla2tools.jar v1.7.4, Java 21, Node 26.10.0). It is opt-in per [ADR-0011](../decisions/ADR-0011-statechart-opt-in-path.md) — no task may demand it.
 
 ## Verification order by return on investment — DECIDED 2026-11-24
 
@@ -47,8 +47,8 @@ Decided 2026-11-24 (see [ADR-0007](../decisions/ADR-0007-formal-verification-exp
 
 Decided 2026-11-24 (see [ADR-0007](../decisions/ADR-0007-formal-verification-experimental.md)):
 
-- **TLA+ and Lean are dropped from the roadmap now.** They are experimental only, not required in Phase 1, and no task may demand them.
-- Revisit formal methods only on a trigger: concurrent workers or a queue writing shared state, multi-device sync, or a repeated bug class that cannot be expressed as a property.
+- **TLA+ and Lean are dropped from the roadmap now.** They are experimental only, not required in Phase 1, and no task may demand them. Opt-in use of the adopted statechart skill follows [ADR-0011](../decisions/ADR-0011-statechart-opt-in-path.md): a feature qualifies only if it meets the checkable eligibility criteria there, and a negative trial on a non-qualifying feature is not evidence against statechart.
+- Revisit formal methods only on a trigger: concurrent workers or a queue writing shared state, multi-device sync, or a repeated bug class that cannot be expressed as a property. Note: the IIoT portfolio (gateways, MQTT, multi-device state machines) may already meet the first two triggers — see ADR-0011.
 
 ## Token share for verification — a report, not a rule
 
