@@ -48,8 +48,17 @@ Update it whenever a task changes state. A task is not done until this board is 
 
 | Item | Detail |
 |------|--------|
-| Plan | `docs/plans/inverted-pyramid.md` — overall plan to complete the inverted pyramid (5 layers per `docs/principles.md` §1; the reel tells it in 4, mapped in the plan §2). Plan only, no implementation yet. |
-| Status | Plan phase — awaiting user approval (workflow step 4, plan approval #2) before any implementation |
+| Plan | `docs/plans/inverted-pyramid.md` — overall plan to complete the inverted pyramid (5 layers per `docs/principles.md` §1; the reel tells it in 4, mapped in the plan §2). Phase 1 underway — PYR-1.1 done 2026-11-26. |
+| Status | Phase 1 in progress — PYR-1.1 done 2026-11-26; PYR-1.2–1.4 not started |
 | Phases | 0 plan → 1 finish Layer 4 prose gaps → 2 hosted CI (critical path; pays the ADR-0003 CI-first debt) → 3 Layer 1 guardrails on the fuel pilot → 4 Layer 3 runtime verification, systematic → 5 Layer 5 trust ladder, operational → 6 templating for new projects |
-| Decisions waiting | D1 CI hosts/runners (GitHub Actions vs GitLab shared/Mac runner) · D2 projects beyond fuel · D3 verification token-share cap or measure-only · D4 ADR-0007 vs statechart adoption (opt-in confirmed?) · D5 fuel comment-language conflict · D6 instruction-budget scope D cap or trigger · D7 QA video artefact storage · D8 orchestrator verification sampling — see plan §8 |
+| Decisions waiting | D1–D8 all decided 2026-11-26 — see plan §8 (commits 241c62a D1, 4e9bd75 D2, 30ce047 D3, b131139 D4+D6+D8, 56432f2 D5, 98dca42 D7) |
 | Updated | 2026-11-26 |
+
+### Phase 1 — finish Layer 4 prose gaps
+
+| Task | Status | Evidence | Notes |
+|------|--------|----------|-------|
+| PYR-1.1 | done 2026-11-26 | 16 pstack markdown-only skills adopted, commit `34d3dc3`; sharpen folded into reframe, commits `65a7e36` + `a07b5d7`; all skills in `docs/skills/<name>/` + byte-identical mirrors; vetting-log rows "Adopted 2026-11-26" | Siblings in the same batch (not part of PYR-1.1 proper): Superpowers 6 (`460e5f8`), modern-web-guidance (`4555147`), Taste + Hallmark (`2b40db0`), Astryx as a skill (`bd11c9a`), coverage-gap rows (`775af4c`) |
+| PYR-1.2 | not started | — | Resolve the fuel comment-language conflict (D5 decided: English). Work: update fuel `.agent/AGENTS.md` §1 and reconcile source files in the same commit |
+| PYR-1.3 | not started | — | Fix stale prose cross-references (incl. `docs/gates/verification.md` statechart note "not vetted in detail, not mandatory" — a 26/11 grep found no "statechart" string in that file, so the audit must locate where the stale reference actually lives first); write the ADR-0007 option-C amendment (D4 decided) |
+| PYR-1.4 | not started | — | Instruction-budget re-measure after PYR-1.1–1.3; record the scope D cap (5000 tokens/role, D6 decided) in `docs/tooling.md`. Known state: scope C reviewer 2518 (+18 over the 2500 cap — PYR-1.4's separate job), scope D max 4167 < 5000 cap |
