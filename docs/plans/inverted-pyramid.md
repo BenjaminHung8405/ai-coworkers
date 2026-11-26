@@ -67,7 +67,7 @@ Each criterion is measured the way stated, in the file stated. A layer is done w
 |---|---|---|
 | 3.1 | Feature maps cover ≥80% of user-facing features on fuel (features in the map / features in the app, counted from the map). | `docs/feature-map.md` in the fuel repo |
 | 3.2 | A reusable driver/CLI exists for the top 10 fuel features (one command per feature; the agent does not invent a new way to run it each time). | The driver script + feature map |
-| 3.3 | 100% of UI tasks in a 10-task window carry a video/screenshot artefact of the real app running (not just a test log). | `docs/status.md` + `docs/cost-log.md` artefact-completeness count |
+| 3.3 | 100% of UI tasks in a 10-task window carry a screenshot artefact of the real app running (not just a test log). | `docs/status.md` + `docs/cost-log.md` artefact-completeness count |
 | 3.4 | The statechart skill is used on ≥1 multi-state fuel feature (model + check + diagram as QA artefact). Formal methods stay opt-in per ADR-0007 — no task may demand them. | The QA report for that task |
 
 ### Layer 4 — Prose
@@ -217,7 +217,7 @@ Tasks are listed here only — they are NOT written into the task queue yet. Eac
 | D4 | ADR-0007 tension: formal verification was dropped from the roadmap, but the statechart skill (TLA+) is now adopted. Confirm statechart stays opt-in/experimental and no task may demand it — or supersede ADR-0007? | PYR-1.3, PYR-4.4 | ADR-0007 stands; statechart opt-in only |
 | D5 | Fuel comment-language conflict: English (`rules.md`) or Vietnamese (`instructions.md` + `MASTER.md`)? | PYR-1.2; criterion 4.2 | DECIDED 2026-11-26: English. rules.md stands; instructions.md + MASTER.md to be updated (PYR-1.2); new comments in English; existing Vietnamese comments left as-is, no mass rewrite. |
 | D6 | Instruction-budget scope D: cap it (at what number?) or keep it uncapped with a trigger (scope D >4500 tokens or an instruction-confusion failure)? | PYR-1.4; criterion 4.4 | Uncapped with the existing trigger |
-| D7 | Artefact storage for videos: where do QA videos live (repo, Drive, Mac only)? Videos are large; the repo is not a video store. | PYR-4.3 | Mac only, paths linked from the QA report (current practice) |
+| D7 | Artefact storage for videos: where do QA videos live (repo, Drive, Mac only)? Videos are large; the repo is not a video store. | PYR-4.3 | DECIDED 2026-11-26: NO QA videos - too heavy and too token-costly. Screenshots remain the artefact; the storage question is moot; PYR-4.3 keeps artefact enforcement, storage part dropped. |
 | D8 | Verification sampling: may the orchestrator sample-verify instead of verifying 100% of tasks, and under what evidence threshold? | PYR-5.3 | 100% verification continues; no sampling |
 
 ## 9. What this plan deliberately does not do
