@@ -1,13 +1,13 @@
 # Workflow
 
-The user gives a raw idea. Muse (orchestrator) discusses it, settles decisions, updates docs, and dispatches role sub-agents. No step hands "one large plan" to a single agent.
+The user gives a raw idea. Muse discusses it, settles decisions, updates docs, and dispatches role sub-agents. No step hands "one large plan" to a single agent.
 
 ## Steps
 
-### 0. Raw idea
+### 0. Initiation — raw idea to charter
 
-- Input: raw idea from the user.
-- Output: short note about the idea, questions to clarify.
+- Sponsor + one decider per decision (DACI); outcome OKRs (baseline → target) + non-goals; 1-page charter; RACI/DACI; Definition of AI Use; data/privacy; kickoff + 24h summary.
+- Output: note, questions, signed charter, RACI/DACI, AI-use agreement. Detail: [initiation reference](references/project-initiation-2026.md).
 
 ### 1. Discovery / BA
 
@@ -24,7 +24,8 @@ The user gives a raw idea. Muse (orchestrator) discusses it, settles decisions, 
 ### 3. Architect
 
 - Designs the architecture, API contract, schema, ADRs.
-- Splits tasks into bounded tasks: each task is testable immediately when done.
+- Default: modular monolith (DDD contexts, vertical slices); extract only on measured pressure (Strangler Fig). C4 as code; append-only ADRs; API-first (OpenAPI 3.1, AsyncAPI); Well-Architected lens; golden path. Detail: see Step 0.
+- Splits tasks into bounded, immediately testable tasks.
 - Output: `docs/architecture.md`, `docs/tasks/*.md`.
 - Role card: [docs/roles/architect.md](roles/architect.md).
 
@@ -35,16 +36,17 @@ The user gives a raw idea. Muse (orchestrator) discusses it, settles decisions, 
 
 ### 5. Code — via a Muse subagent on the Mac
 
-- Muse dispatches the task to a Muse native subagent, which works on the Mac mini over SSH (`~/workspace/mac-ssh.sh`) with a written brief (exact files, exact commands, exact evidence to return, branch, budget, out of scope). The subagent runs the code, tests, and builds on the Mac; the orchestrator verifies the result itself (diff, tests, negative demos) and never trusts a bare completion claim. Dispatch rules: the `muse_mac_work` skill (`~/workspace/custom-skills/muse_mac_work/SKILL.md`).
-- Before dispatching on any project, run the pre-dispatch tooling checklist in [docs/tooling.md](tooling.md): fresh `graphify-out/GRAPH_REPORT.md`, committed `.graphifyignore`, `graphify-out/` ignored, ponytail YAGNI rules in force.
-- Each task: one branch, one PR, CI runs.
-- The Coder does not expand scope or change the contract on its own.
+- Dispatch to a Muse subagent on the Mac over SSH (`~/workspace/mac-ssh.sh`) with a written brief (files, commands, evidence, branch, budget, out of scope). The orchestrator verifies the result itself (diff, tests, negative demos); never trust a bare claim. Rules: the `muse_mac_work` skill.
+- Before dispatching, run the tooling checklist in [docs/tooling.md](tooling.md).
+- Each task: one branch, one PR, CI runs. The Coder does not expand scope or change the contract on its own.
+- Agentic loop: Explore → Plan (`SPEC.md`) → Code → Commit; `CLAUDE.md` <200 lines; procedures in skills; a check to run, with evidence; deterministic rules only for no-exception cases; fresh-context review; human merge approval mandatory. Detail: see Step 0.
 
 ### 6. QA
 
 - QA writes/runs tests (TDD), runs the real app, attaches a verification artefact.
 - Output: test code + `docs/qa/<task-id>.md` + artefact.
 - Role card: [docs/roles/qa.md](roles/qa.md).
+- Responsible-engineer rule: merger owns the next master CI run + verification. Detail: see Step 0.
 
 ### 7. Reviewer
 
@@ -52,6 +54,7 @@ The user gives a raw idea. Muse (orchestrator) discusses it, settles decisions, 
 - Output: review comment, verdict approve / request changes / reject.
 - Repeated mistakes → correction→rule loop.
 - Role card: [docs/roles/reviewer.md](roles/reviewer.md).
+- Review is the bottleneck: plan review capacity; measure DORA + adoption. Detail: see Step 0.
 
 ### 8. Release — human approval #3
 
@@ -60,29 +63,15 @@ The user gives a raw idea. Muse (orchestrator) discusses it, settles decisions, 
 
 ## Handoffs between steps
 
-- Each step ends with a handoff file following [templates/handoff.md](../templates/handoff.md), not a long chat message.
-- A handoff records: what was done, which files hold the output, which decisions were made, what is unfinished, what the risks are.
-- The next agent reads only the handoff + status board + output files, not the whole chat.
+- Each step ends with a handoff file ([templates/handoff.md](../templates/handoff.md)): what was done, files, decisions, unfinished work, risks. The next agent reads only the handoff + status board + output files, not the whole chat.
 
 ## Lost worker result — recovery protocol
 
-A worker's completed result can be lost (e.g. fuel F2/F3: an automated
-safety review removed the completion result; no branch/code landed).
-The system has a rule for this:
-
-- Workers checkpoint progress frequently: push small commits to their
-  branch plus a draft handoff as work proceeds — never hold one big
-  result until the end.
-- If a result is lost, the orchestrator verifies on disk first (a
-  result may actually have landed somewhere), then re-dispatches with
-  a NARROWED brief (a smaller slice of the original task) — never
-  re-run the whole original task.
-- Record every loss in `docs/status.md` + `docs/cost-log.md` as a
-  session-drop sample (feeds the AXME contingency measurement trigger
-  in `docs/tooling.md`).
+A worker's result can be lost (e.g. fuel F2/F3).
+- Checkpoint: small commits + a draft handoff as work proceeds — never hold one big result.
+- If a result is lost, verify on disk first, then re-dispatch with a NARROWED brief — never re-run the whole task.
+- Record every loss in `docs/status.md` + `docs/cost-log.md` as a session-drop sample (AXME trigger in `docs/tooling.md`).
 
 ## Budget and log
 
-- Every task has a token/step/time budget written in the task file itself (see [templates/task.md](../templates/task.md)).
-- Actual cost goes into [docs/cost-log.md](cost-log.md).
-- Over budget → stop, report to the orchestrator, do not keep running on your own.
+- Budget per task is in the task file; actual cost in [docs/cost-log.md](cost-log.md). Over budget → stop and report.

@@ -29,6 +29,7 @@ Update it whenever a task changes state. A task is not done until this board is 
 | fuel-f2 | B2: expiry rendering in store list (web parity) | Coder (Muse subagent) | blocked | — | worker result removed by safety review 2026-11-25, no branch/code landed; not re-dispatched | 2026-11-25 |
 | fuel-f3 | B5+B4+B6: redirect hardening (listener guard, /extend-usage exemption, snackbar) | Coder (Muse subagent) | blocked | — | worker result removed by safety review 2026-11-25, no branch/code landed; not re-dispatched | 2026-11-25 |
 | fuel-qa | QA: profile build + live phone test TC-01–TC-08 | Orchestrator (Muse) | done (partial) | profile build 8603402 | TC-01–TC-04 passed live with F1+UX (TC-04 redirect to /extend-usage, B6 snackbar observed); TC-05–TC-08 need F2/F3 | 2026-11-25 |
+| initiation-2026-11-29 | Project initiation + AI-assisted defaults (workflow Steps 0/3/5/6-7, reference doc, ADR-0012) | Orchestrator (Muse) | done | merged to main | workflow.md + references/project-initiation-2026.md + decisions/ADR-0012-project-initiation-ai-assisted-defaults.md; budget PASS scope C architect 2477, scope D 4126 | 2026-11-29 |
 
 ## Decisions waiting on the user
 
