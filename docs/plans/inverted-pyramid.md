@@ -1,7 +1,7 @@
 # Plan — Complete the inverted pyramid for ai-coworkers
 
 - Date: 2026-11-26
-- Status: plan — awaiting user approval before any implementation (workflow step 4, plan approval #2)
+- Status: plan — Phase 1 complete 2026-11-26; Phase 2 authorized for smart-irrigation 2026-11-29 (Ben) and PYR-2.2-smart-irrigation DONE + merged (smart-irrigation `main` `3e9f957`: GitHub Actions green run #1 + red negative-demo run #2 verified, median wall time 12s). PYR-2.3 (fuel GitLab CI) and PYR-2.4 (techdailyvn-render CI) still pending; Phases 3–6 not started.
 - Owner: Orchestrator (Muse)
 - Source of the idea: Lauren Tan's inverted pyramid — Lightcone podcast "The Rise Of AI Coworkers" (15/11/2026, Y Combinator) and the TechArk reel summary (25/11/2026); see [docs/references/grok-bot.md](grok-bot.md). User decision 2026-11-26: complete the pyramid for ai-coworkers, plan first, then one layer at a time.
 
