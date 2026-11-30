@@ -1,0 +1,241 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 85.0.0 (111.0.0 available)
+  analyzer 7.6.0 (14.7.0 available)
+  analyzer_plugin 0.12.0 (0.14.20 available)
+  archive 4.0.9 (4.7.1 available)
+  async 2.12.0 (2.13.1 available)
+  build 2.5.4 (5.0.0 available)
+  build_config 1.1.2 (1.4.0 available)
+  build_daemon 4.1.1 (4.1.7 available)
+  build_resolvers 2.5.4 (3.0.4 available)
+  build_runner 2.5.4 (2.17.1 available)
+  build_runner_core 9.1.2 (9.3.2 available)
+  built_collection 5.1.1 (6.0.0 available)
+  built_value 8.12.5 (8.13.0 available)
+  cached_network_image 3.4.1 (4.0.7 available)
+  cached_network_image_platform_interface 4.1.1 (5.0.4 available)
+  cached_network_image_web 1.3.1 (2.0.5 available)
+  checked_yaml 2.0.3 (2.0.4 available)
+  cli_util 0.4.2 (0.6.1 available)
+  clock 1.1.2 (1.1.3 available)
+  code_builder 4.11.1 (4.13.0 available)
+  connectivity_plus 6.1.5 (7.3.2 available)
+  connectivity_plus_platform_interface 2.0.1 (2.1.0 available)
+  cross_file 0.3.5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.8 (2.0.0 available)
+  custom_lint 0.7.3 (0.8.1 available)
+  custom_lint_builder 0.7.3 (0.8.1 available)
+  custom_lint_core 0.7.1 (0.8.2 available)
+  custom_lint_visitor 1.0.0+7.7.0 (1.0.0+9.0.0 available)
+  dart_style 3.1.1 (3.1.14 available)
+  dbus 0.7.12 (0.8.1 available)
+  decimal 3.2.4 (3.2.7 available)
+  dio 5.9.2 (5.11.1 available)
+  dio_web_adapter 2.1.2 (2.2.2 available)
+  equatable 2.0.8 (3.0.0 available)
+  flutter_cache_manager 3.4.1 (3.5.0 available)
+  flutter_dotenv 5.2.1 (6.0.2 available)
+  flutter_keyboard_visibility 6.0.0 (7.0.1 available)
+  flutter_keyboard_visibility_linux 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_macos 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_platform_interface 2.0.0 (3.0.0 available)
+  flutter_keyboard_visibility_web 2.0.0 (3.0.0 available)
+  flutter_keyboard_visibility_windows 1.0.0 (2.0.0 available)
+  flutter_lints 4.0.0 (6.0.0 available)
+  flutter_native_splash 2.4.6 (2.4.8 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
+  flutter_secure_storage 9.2.4 (11.2.0 available)
+  flutter_secure_storage_linux 1.2.3 (3.0.3 available)
+  flutter_secure_storage_macos 3.1.3 (4.0.0 available)
+  flutter_secure_storage_platform_interface 1.1.2 (2.1.1 available)
+  flutter_secure_storage_web 1.2.1 (2.1.1 available)
+  flutter_secure_storage_windows 3.1.2 (4.2.2 available)
+  flutter_typeahead 5.2.0 (7.0.1 available)
+  freezed 2.5.8 (4.0.3 available)
+  freezed_annotation 2.4.4 (3.1.0 available)
+  frontend_server_client 4.0.0 (4.2.0 available)
+  glob 2.1.3 (2.2.0 available)
+  go_router 16.3.0 (18.1.4 available)
+  hotreloader 4.3.0 (4.4.0 available)
+  html 0.15.6 (0.15.7 available)
+  http_multi_server 3.2.2 (3.2.3 available)
+  image 4.8.0 (4.13.1 available)
+  intl 0.19.0 (0.20.3 available)
+  io 1.0.5 (1.1.0 available)
+  js 0.6.7 (0.7.2 available)
+  json_annotation 4.9.0 (4.12.0 available)
+  json_serializable 6.9.5 (6.15.2 available)
+  lints 4.0.0 (6.1.0 available)
+  logger 2.7.0 (2.8.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  mime 2.0.0 (2.1.0 available)
+  mocktail 1.0.4 (1.0.5 available)
+  nm 0.5.0 (0.6.0 available)
+  octo_image 2.1.0 (2.1.5 available)
+  open_filex 4.7.0 (5.0.0 available)
+  package_config 2.2.0 (3.0.0 available)
+  package_info_plus 9.0.1 (10.2.2 available)
+  package_info_plus_platform_interface 3.2.1 (4.1.0 available)
+  path_provider 2.1.5 (2.1.6 available)
+  path_provider_android 2.2.19 (2.3.1 available)
+  path_provider_foundation 2.4.2 (2.6.0 available)
+  path_provider_linux 2.2.1 (2.2.2 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  petitparser 6.1.0 (7.1.0 available)
+  platform 3.1.6 (3.2.0 available)
+  pointer_interceptor 0.10.1+2 (0.10.1+3 available)
+  pointer_interceptor_ios 0.10.1 (0.10.1+1 available)
+  pool 1.5.2 (1.5.3 available)
+  posix 6.5.0 (6.5.4 available)
+  process 5.0.3 (5.0.6 available)
+  protobuf 4.2.0 (6.1.0 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  pubspec_parse 1.5.0 (1.7.0 available)
+  qr 3.0.2 (4.0.1 available)
+  retrofit 4.6.0 (4.10.0 available)
+  retrofit_generator 9.6.0 (10.3.3 available)
+  riverpod 2.6.1 (3.5.0 available)
+  riverpod_analyzer_utils 0.5.9 (1.0.0 available)
+  riverpod_lint 2.6.4 (3.2.0 available)
+  screen_brightness 2.1.8 (2.1.11 available)
+  screen_brightness_android 2.1.4 (2.1.6 available)
+  screen_brightness_ios 2.1.3 (2.1.4 available)
+  screen_brightness_macos 2.1.2 (2.1.4 available)
+  screen_brightness_ohos 2.1.3 (2.1.4 available)
+  screen_brightness_platform_interface 2.1.1 (2.1.2 available)
+  screen_brightness_windows 2.1.1 (2.1.2 available)
+  share_plus 11.1.0 (13.3.1 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  shared_preferences 2.5.3 (2.5.6 available)
+  shared_preferences_android 2.4.13 (2.5.5 available)
+  shared_preferences_foundation 2.5.4 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  shelf 1.4.2 (1.4.3 available)
+  source_gen 2.0.0 (4.3.1 available)
+  source_helper 1.3.7 (1.4.0 available)
+  source_span 1.10.1 (1.10.2 available)
+  sqflite 2.4.2+1 (2.4.6 available)
+  sqflite_android 2.4.2+3 (2.4.6 available)
+  sqflite_common 2.5.7 (2.5.17 available)
+  sqflite_darwin 2.4.2 (2.4.6 available)
+  sqflite_platform_interface 2.4.0 (2.4.4 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  stream_transform 2.1.1 (2.1.2 available)
+  syncfusion_flutter_core 26.2.14 (35.2.13 available)
+  syncfusion_flutter_datepicker 26.2.14 (35.2.13 available)
+  synchronized 3.4.0+1 (3.6.1+1 available)
+  test_api 0.7.10 (0.7.15 available)
+  url_launcher 6.3.2 (6.3.3 available)
+  url_launcher_android 6.3.30 (6.3.35 available)
+  url_launcher_ios 6.4.1 (6.4.2 available)
+  url_launcher_linux 3.2.1 (3.2.3 available)
+  url_launcher_macos 3.2.5 (3.2.6 available)
+  url_launcher_web 2.4.1 (2.4.3 available)
+  url_launcher_windows 3.1.4 (3.1.6 available)
+  uuid 4.5.3 (4.6.0 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 14.3.1 (15.4.0 available)
+  wakelock_plus 1.5.2 (1.8.2 available)
+  wakelock_plus_platform_interface 1.5.0 (1.7.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.0.4 (3.2.0 available)
+  win32 5.13.0 (6.4.0 available)
+  xml 6.5.0 (7.1.0 available)
+  yaml 3.1.3 (3.1.4 available)
+Got dependencies!
+146 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart
+00:00 +0: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/shared/constants/map_permission_parity_test.dart: MapPermission Web parity contains every permission key defined in fuel-ui
+00:00 +1: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/shared/constants/map_permission_parity_test.dart: MapPermission Web parity contains every permission key defined in fuel-ui
+00:00 +2: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/shared/constants/map_permission_parity_test.dart: MapPermission Web parity contains every permission key defined in fuel-ui
+00:00 +3: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/shared/constants/map_permission_parity_test.dart: MapPermission Web parity contains every permission key defined in fuel-ui
+00:00 +4: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/shared/constants/map_permission_parity_test.dart: MapPermission Web parity contains every permission key defined in fuel-ui
+00:00 +5: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/shared/constants/map_permission_parity_test.dart: MapPermission Web parity contains every permission key defined in fuel-ui
+00:00 +6: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/home/providers/role_based_access_test.dart: Role-based Access Control Logic Tests Transactions tool is visible with sale.read or einvoices.create
+🔐 PERMISSION Tool Filtering:
+  Super Admin: false
+  Permission Keys (1): sale.read
+  Tools: 1/4 visible
+    ❌ Giám sát (requires: [sensor.read])
+    ✅ Giao dịch (requires: [sale.read, einvoices.create])
+    ❌ Quản lý ca (requires: [shift.read])
+    ❌ Điều chỉnh giá (requires: [PriceChange.change])
+🔐 PERMISSION Tool Filtering:
+  Super Admin: false
+  Permission Keys (1): einvoices.create
+  Tools: 1/4 visible
+    ❌ Giám sát (requires: [sensor.read])
+    ✅ Giao dịch (requires: [sale.read, einvoices.create])
+    ❌ Quản lý ca (requires: [shift.read])
+    ❌ Điều chỉnh giá (requires: [PriceChange.change])
+🔐 PERMISSION Tool Filtering:
+  Super Admin: false
+  Permission Keys (1): shift.read
+  Tools: 1/4 visible
+    ❌ Giám sát (requires: [sensor.read])
+    ❌ Giao dịch (requires: [sale.read, einvoices.create])
+    ✅ Quản lý ca (requires: [shift.read])
+    ❌ Điều chỉnh giá (requires: [PriceChange.change])
+00:00 +7: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/integration/permission_flow_test.dart: Permission Flow Integration Tests Scenario 1: Login → Store Init → Permission Refresh → Tool Display
+🔐 PERMISSION Tool Filtering:
+  Super Admin: false
+  Permission Keys (5): sensor.read, sale.read, einvoices.create, shift.read, PriceChange.change
+  Tools: 4/4 visible
+    ✅ Giám sát (requires: [sensor.read])
+    ✅ Giao dịch (requires: [sale.read, einvoices.create])
+    ✅ Quản lý ca (requires: [shift.read])
+    ✅ Điều chỉnh giá (requires: [PriceChange.change])
+00:00 +8: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/integration/permission_flow_test.dart: Permission Flow Integration Tests Scenario 2: Empty permissions from backend
+⚠️ getToolsForUser: No permission keys found. Only tools without requirements will be shown.
+🔐 PERMISSION Tool Filtering:
+  Super Admin: false
+  Permission Keys (0): 
+  Tools: 0/4 visible
+    ❌ Giám sát (requires: [sensor.read])
+    ❌ Giao dịch (requires: [sale.read, einvoices.create])
+    ❌ Quản lý ca (requires: [shift.read])
+    ❌ Điều chỉnh giá (requires: [PriceChange.change])
+00:00 +9: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/integration/permission_flow_test.dart: Permission Flow Integration Tests Scenario 3: Platform mismatch - all permissions platform=1 (web)
+🔐 PERMISSION Tool Filtering:
+  Super Admin: false
+  Permission Keys (1): sensor.read
+  Tools: 1/4 visible
+    ✅ Giám sát (requires: [sensor.read])
+    ❌ Giao dịch (requires: [sale.read, einvoices.create])
+    ❌ Quản lý ca (requires: [shift.read])
+    ❌ Điều chỉnh giá (requires: [PriceChange.change])
+⚠️ PermissionHelper: User has 1 permissions but 0 valid for mobile.
+  Platform distribution: {99: 1} (Mobile expects: null, 1, 2, or 3)
+00:00 +10: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/integration/permission_flow_test.dart: Permission Flow Integration Tests Scenario 4: Permission refresh timeout
+00:00 +11: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/integration/permission_flow_test.dart: Permission Flow Integration Tests Scenario 5: Store switch triggers permission refresh
+🔐 PERMISSION Tool Filtering:
+  Super Admin: false
+  Permission Keys (1): sensor.read
+  Tools: 1/4 visible
+    ✅ Giám sát (requires: [sensor.read])
+    ❌ Giao dịch (requires: [sale.read, einvoices.create])
+    ❌ Quản lý ca (requires: [shift.read])
+    ❌ Điều chỉnh giá (requires: [PriceChange.change])
+🔐 PERMISSION Tool Filtering:
+  Super Admin: false
+  Permission Keys (1): PriceChange.change
+  Tools: 1/4 visible
+    ❌ Giám sát (requires: [sensor.read])
+    ❌ Giao dịch (requires: [sale.read, einvoices.create])
+    ❌ Quản lý ca (requires: [shift.read])
+    ✅ Điều chỉnh giá (requires: [PriceChange.change])
+00:00 +12: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart: TankListScreen tanks.read gate sensor.read-only user sees unauthorized and triggers no tank fetch
+00:00 +13: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart: TankListScreen tanks.read gate tanks.read user with a store loads tanks (empty state)
+00:00 +14: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart: TankListScreen tanks.read gate tanks.read user sees tank card but no write actions without create/update/delete
+00:00 +15: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart: TankListScreen tanks.read gate tanks.read + tanks.create user sees the add-tank action
+00:00 +16: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart: TankListScreen tanks.read gate super admin without tanks.read sees the tank list
+00:00 +17: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart: PumpMonitoringScreen BỒN CHỨA tab sensor.read-only user sees only the VÒI BƠM tab
+00:00 +18: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart: PumpMonitoringScreen BỒN CHỨA tab tanks.read user sees both tabs
+00:00 +19: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart: PumpMonitoringScreen BỒN CHỨA tab super admin sees both tabs
+00:00 +20: /Users/benjaminhung8405/Code/MitelAI/fuel-mobile-app/test/features/inventory_management/presentation/screens/tank_permission_gate_test.dart: TankStatusNotifier tripwire (non-vacuous proof) notifier loads tanks through the repository
+00:00 +21: All tests passed!
