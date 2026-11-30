@@ -36,20 +36,20 @@ Make the mobile app mark a pump "Mất kết nối" when its last sensor message
 
 ## Acceptance criteria
 
-- [ ] A pump whose last message/snapshot timestamp is older than 60s shows "Mất kết nối" (grey `#64748B`) in the Pump Monitoring cards.
-- [ ] The same pump shows "Mất kết nối" in the Home pump cards.
-- [ ] The summary counts (`PumpSummaryCard`) count a stale pump as offline.
-- [ ] A WS message with `state == 512` still shows "Mất kết nối" (unchanged behaviour).
-- [ ] A fresh message (<60s) shows the status-mapped text exactly as before (Ready → "Sẵn sàng", etc.).
-- [ ] A pump with `info.status == 112` (PowerOff) and a timestamp <1 day old still shows "Tắt nguồn", not "Mất kết nối".
-- [ ] The staleness derivation lives in ONE place consumed by both screens and the summary — no duplicated staleness logic in widgets.
-- [ ] The displayed status flips to "Mất kết nối" while the screen is open, with no new message arriving (periodic re-evaluation, interval ≤10s).
-- [ ] `now` for the staleness comparison uses the server clock when `serverClockProvider` is synchronized, device clock as fallback.
-- [ ] `_buildPumpData` receives the real outdated value (the hardcoded `false` is gone); the time indicator shows the outdated warning like web.
-- [ ] `flutter analyze` on changed files: no issues. Existing pump tests pass. New tests (below) pass.
-- [ ] QA report in `docs/qa/fuel-pump-stale-offline.md` with case table + artefact. (QA, after Coder.)
-- [ ] Reviewer verdict (approve / request changes / reject). (Reviewer, after QA.)
-- [ ] Human approval #3 before any commit/merge to `dev`. (Ben.)
+- [x] A pump whose last message/snapshot timestamp is older than 60s shows "Mất kết nối" (grey `#64748B`) in the Pump Monitoring cards. (Coder: test + implementation; orchestrator re-verified: 17/17 tests pass.)
+- [x] The same pump shows "Mất kết nối" in the Home pump cards. (Coder; orchestrator re-verified.)
+- [x] The summary counts (`PumpSummaryCard`) count a stale pump as offline. (Coder: test; orchestrator re-verified.)
+- [x] A WS message with `state == 512` still shows "Mất kết nối" (unchanged behaviour). (Coder: test; orchestrator re-verified.)
+- [x] A fresh message (<60s) shows the status-mapped text exactly as before (Ready → "Sẵn sàng", etc.). (Coder: test; orchestrator re-verified.)
+- [x] A pump with `info.status == 112` (PowerOff) and a timestamp <1 day old still shows "Tắt nguồn", not "Mất kết nối". (Coder: tests 23h/25h; orchestrator re-verified.)
+- [x] The staleness derivation lives in ONE place consumed by both screens and the summary — no duplicated staleness logic in widgets. (`resolveDisplayStatus` + `pumpDisplayStatusesProvider`; orchestrator read the diff.)
+- [x] The displayed status flips to "Mất kết nối" while the screen is open, with no new message arriving (periodic re-evaluation, interval ≤10s). (5s tick; real-time flip test 55s→6s; orchestrator re-verified 17/17.)
+- [x] `now` for the staleness comparison uses the server clock when `serverClockProvider` is synchronized, device clock as fallback. (Coder: tests for both; orchestrator re-verified.)
+- [x] `_buildPumpData` receives the real outdated value (the hardcoded `false` is gone); the time indicator shows the outdated warning like web. (Coder; orchestrator read the diff.)
+- [x] `flutter analyze` on changed files: no issues. Existing pump tests pass. New tests (below) pass. (Coder: analyze clean, 17/17 new; orchestrator re-ran both: analyze clean, 17/17; full pump_monitoring+home suite 74 pass / 4 fail — the 4 are pre-existing `pump_sensor_widget_small_screen_test.dart`, verified identical on clean dev via worktree.)
+- [x] QA report in `docs/qa/fuel-pump-stale-offline.md` with case table + artefact. (QA: Verified by tests — 11/11 Coder ACs Pass; mutation demo 8 tests fail on broken derivation, revert byte-identical sha256 `88e74e13…`; device artefact still open, waits for approval #3.)
+- [x] Reviewer verdict (approve / request changes / reject). (Reviewer: **Approve conditional** — merge into `dev` only after the device check passes. 0 blocking findings. Widget test NOT required before merge (render step covered by the device check; H1 follow-up). Device check REQUIRED before merge. Report `docs/reviews/fuel-pump-stale-offline.md`.)
+- [x] Human approval #3 before any commit/merge to `dev`. (Ben, 2026-11-30 16:05, "Merge fix pump vao dev luon".)
 
 ## Red-Before-Green (mandatory)
 
@@ -79,9 +79,9 @@ Over budget → stop, report to the orchestrator, do not keep running on your ow
 
 ## Actual cost (fill in when done)
 
-- Actual tokens:
-- Actual fix rounds:
-- Actual time:
+- Actual tokens: (not reported by subagent)
+- Actual fix rounds: 1 (flip test rewritten; fakeAsync does not fake DateTime.now())
+- Actual time: ~21 min (12:29 dispatch → 12:50 done)
 - Recorded in `docs/cost-log.md`: [ ] done
 
 ## Role performing it
@@ -94,3 +94,11 @@ Over budget → stop, report to the orchestrator, do not keep running on your ow
 - Pre-dispatch tooling checklist (`docs/tooling.md`) RUN before this dispatch: graph refreshed 2026-11-30 (`bb43be02`), `.graphifyignore` tracked, `graphify-out/` ignored, ponytail rules in the brief.
 - Same bug class as the 2026-11-12 fuel_type stale cache (last-known value shown forever, no TTL) — the fix must not introduce another "show forever" path: any place that reads `PumpMsg.timestamp` to decide display must go through the one shared derivation.
 - Device check at approval #3: the bug needs a pump silent for >60s to observe live; the orchestrator will arrange the check with Ben (a silent pump or a faked old snapshot timestamp in a profile build) — Coder/QA must make the state reproducible without the field pump going offline.
+
+- Coder evidence (2026-11-30 12:50 UTC): branch `fix/pump-stale-offline`, commits `ac4459a` (Red: tests only, +429, 3 files) + `f604570` (fix), diff 8 files +625/-20, tree clean, no push/merge. Red verified by orchestrator in a worktree at ac4459a (compile failure `Member not found: 'PumpStatusUtils.resolveDisplayStatus'`). 1 fix round used: flip test rewritten (fakeAsync fakes Timers but not DateTime.now(); replaced by server-clock-offset flip + real-time 6s flip). Pre-existing failures: `pump_sensor_widget_small_screen_test.dart` 4 tests fail with SharedPreferences-not-initialized on clean dev too (verified by orchestrator in a dev worktree: +0 -4), left untouched as out of scope. Lesson recorded: time-based tests must move `now` via the server-clock offset or real waiting, never fakeAsync.
+
+- QA evidence (2026-11-30 12:57 UTC): report `docs/qa/fuel-pump-stale-offline.md` + test log `fuel-pump-stale-offline-test.log`, both untracked (QA does not commit). Verdict: Verified (by tests), ready for Reviewer. Independently re-ran: analyze clean (8 files), 17/17 new tests, full suite 74 pass / 4 fail (4 pre-existing, re-confirmed on clean dev worktree). Mutation demo: `stale = false` breaks exactly 8 stale-sensitive tests (+9 -8), revert byte-identical (sha256 `88e74e13b5e7dbf54db06e36d68fe6e99476dc489af51d843a3cce2c10873c70`), diff back to 8 files +625/-20. OPEN CONDITIONS (not fails): (1) no widget test renders a stale card — AC1/AC2 proven at derivation + wiring level only (provider test + code read); orchestrator confirmed by grep: only the small-screen test mentions PumpSensorWidget/PumpStatusCard and no widget test references isStale/resolveDisplayStatus. Reviewer to decide whether a widget test is required before merge. (2) No device artefact — needs a pump silent >60s; QA did not touch the phone; reproducible via profile build with faked old snapshot timestamp at approval #3.
+
+- Reviewer evidence (2026-11-30 13:01 UTC): report `docs/reviews/fuel-pump-stale-offline.md` (9,407 bytes). Verdict: Approve conditional, 0 blocking findings. Verified independently: re-read the full product diff, re-checked the web rule against fuel-ui source (correction to the orchestrator's review: the `failed` flag in `usePumpData.ts` has NO consumer outside that file — the only user-visible web rule is the `PumpSensorItem` render override, which mobile mirrors exactly: strict `>`, 60s/1-day, ms epoch, server time as `now`), re-ran analyze (clean) + 17/17 tests, grep-confirmed one derivation (`resolveDisplayStatus` exactly one call site, `isStale` called only inside it). Hardening notes (non-blocking): H1 widget test as follow-up; N2 web prefers `lastSeen` over `timestamp` (mobile has no `lastSeen` — transit delay, negligible vs 60s); N3 web grey `#6b7280` vs mobile `#64748B` (task contract specifies `#64748B`); N4 5s tick only alive while Home/Monitoring/summary are listened to (all autoDispose). Orchestrator re-verified the one-derivation grep.
+
+- Device check + merge (2026-11-30, orchestrator): profile APK built 13:05 (61,586,348 bytes, sha256 `b57b519c...`, version 1.1.40 (69)) with uncommitted `FAKE_STALE_PUMP=4` (ages pump 4 timestamp by 2h in `_normalizeToSubscribedStore`); installed via adb (flaky WiFi, kill-server + reconnect needed; `flutter devices` showed offline between attempts). Ben tested on the physical phone himself and confirmed "da test xong, on" (~16:04). Nibbles verified the build installed (login screen, version 1.1.40 (69)) but did NOT capture a screenshot of the stale card - the pass is per Ben's confirmation, not Nibbles' observation. Fake discarded before merge (`git checkout -- lib/features/pump_monitoring/providers/realtime_providers.dart`, tree clean). Approval #3 granted by Ben 16:05. Merged into dev fast-forward `bb43be0..f604570` (8 files +625/-20), post-merge new tests 17/17 pass on dev. NOT pushed to GitLab remote (push never approved).

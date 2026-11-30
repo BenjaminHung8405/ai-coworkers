@@ -9,7 +9,7 @@ Update it whenever a task changes state. A task is not done until this board is 
 | Project | Phase | Owner (role) | Updated |
 |---------|-----------|------------------------|----------|
 | techdailyvn-render (pilot) | Step 4 — measure on real work (pilot paused) | Orchestrator (Muse) | 2026-11-25 |
-| fuel-mobile-app | Tank Phase 1 MERGED (211f164), 1.1.41+70 on Play Production under review; pump stale-offline in progress | Orchestrator (Muse) | 2026-11-30 |
+| fuel-mobile-app | Tank Phase 1 MERGED (211f164), 1.1.41+70 on Play Production under review; pump stale-offline MERGED into dev (f604570), device check pass (Ben) | Orchestrator (Muse) | 2026-11-30 |
 
 ## Tasks
 
@@ -30,7 +30,7 @@ Update it whenever a task changes state. A task is not done until this board is 
 | fuel-f3 | B5+B4+B6: redirect hardening (listener guard, /extend-usage exemption, snackbar) | Coder (Muse subagent) | blocked | — | worker result removed by safety review 2026-11-25, no branch/code landed; not re-dispatched | 2026-11-25 |
 | fuel-qa | QA: profile build + live phone test TC-01–TC-08 | Orchestrator (Muse) | done (partial) | profile build 8603402 | TC-01–TC-04 passed live with F1+UX (TC-04 redirect to /extend-usage, B6 snackbar observed); TC-05–TC-08 need F2/F3 | 2026-11-25 |
 | fuel-tank-permission-phase1 | Phase 1: gate tank list + BON CHUA tab behind tanks.read (mobile-only) | Coder (Muse subagent) -> QA -> Reviewer | done | MERGED into main `211f164`, version 1.1.41+70 (`2dd1685`); AAB 1.1.41 submitted to Play Production 2026-11-25 (under Google review) | 21/21 tests (9 new widget tests + mutation demo); device check cases (a)+(b) PASS on phone; Reviewer Approve conditional | 2026-11-25 |
-| fuel-pump-stale-offline | Mark stale pump 'Mat ket noi' (>60s, 1 day if status 112) in Home + Monitoring, derived once in shared provider | Coder (Muse subagent) | in progress (Coder dispatched) | branch `fix/pump-stale-offline` from dev `bb43be0` | task file `docs/tasks/fuel-pump-stale-offline.md`; graph refreshed `bb43be02` | 2026-11-30 |
+| fuel-pump-stale-offline | Mark stale pump 'Mat ket noi' (>60s, 1 day if status 112) in Home + Monitoring, derived once in shared provider | Coder (Muse subagent) -> QA -> Reviewer | done (merged into dev f604570; device check pass by Ben; approval #3 16:05) | branch `fix/pump-stale-offline` from dev `bb43be0`, commits `ac4459a` + `f604570` | Reviewer: 0 findings; device check pass (Ben); merged | 2026-11-30 |
 | initiation-2026-11-29 | Project initiation + AI-assisted defaults (workflow Steps 0/3/5/6-7, reference doc, ADR-0012) | Orchestrator (Muse) | done | merged to main | workflow.md + references/project-initiation-2026.md + decisions/ADR-0012-project-initiation-ai-assisted-defaults.md; budget PASS scope C architect 2477, scope D 4126 | 2026-11-29 |
 | PYR-2.2-smart-irrigation | Hosted CI for smart-irrigation (GitHub Actions: budget check + markdown lint + secret scan) | Coder (Muse subagent) | done (branch, not merged; run outcomes pending confirmation) | branch `ci/github-actions` commit `86942cb` | budget PASS (scope C max 2452, scope D max 3271), markdownlint 33 files 0 errors; green/red GitHub runs NOT yet confirmed (no workflow-run read tool); branch protection NOT set (manual step in smart-irrigation docs/ci.md) | 2026-11-29 |
 
