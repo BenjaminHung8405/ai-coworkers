@@ -40,7 +40,7 @@ Details and promotion/demotion criteria: [docs/trust-ladder.md](docs/trust-ladde
 
 ## Repo map
 
-```
+```text
 README.md
 docs/
   principles.md            Principles (5-layer inverted pyramid, correction→rule, ...)

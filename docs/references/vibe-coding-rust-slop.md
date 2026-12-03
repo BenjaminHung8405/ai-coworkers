@@ -9,7 +9,7 @@ than the reviewer's side.
 
 - Source post: Hỏi Dân IT Official (@askITwithERIC), Facebook carousel,
   2026-12-01 21:26, 534 likes, 26 comments.
-  https://www.facebook.com/askITwithERIC/posts/pfbid0wV7RPx84N3672Y72ocQbYKFy7up6krMWfrtFnWR6Htpo4vkWqJmDPRMMSJ2env3ol
+  <https://www.facebook.com/askITwithERIC/posts/pfbid0wV7RPx84N3672Y72ocQbYKFy7up6krMWfrtFnWR6Htpo4vkWqJmDPRMMSJ2env3ol>
 - Original: u/Old_Tax4792, r/rust, "Vibe-coding Rust slop at work is
   killing my motivation."
 

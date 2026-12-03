@@ -4,7 +4,7 @@ Việt Nguyễn (Senior AI engineer, Berlin), "Code Mode: Tính năng giúp Clau
 Code tiết kiệm 90% token" — a walkthrough of Anthropic's Code Mode feature
 in Claude Code, with a live on/off demo.
 
-- Video: https://www.youtube.com/watch?v=IZY72dM9bTA
+- Video: <https://www.youtube.com/watch?v=IZY72dM9bTA>
 
 ## What Code Mode is
 

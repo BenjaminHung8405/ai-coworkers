@@ -85,7 +85,6 @@ Why 1500 was not adopted: the measured per-task load (scope C) is 2442–2493 to
 
 This is a MANUAL / LOCAL gate. There is no CI in this repo yet, so the caps are enforced by running the script by hand — never claim CI enforcement.
 
-
 ## Candidate improvements (not mandates)
 
 - **Reviewer rejection cause tags.** Tag each Reviewer rejection by cause: missing context / wrong approach / failed verification. If "missing context" dominates the tags, a context score (Caliber-style) earns its place; until then, no context-score tool. This is a candidate to try, not a rule — do not enforce tags until the orchestrator says so.

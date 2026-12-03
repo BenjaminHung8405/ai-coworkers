@@ -9,8 +9,8 @@ lifecycle: planning, multi-model design, TDD, end-to-end verification,
 shipping the PR, and maintaining. Eric also compares pstack to Matt Pocock's
 skills and to Superpowers.
 
-- Video: https://www.youtube.com/watch?v=4wBVuj2an8E
-- Source: https://github.com/cursor/plugins (pstack plugin)
+- Video: <https://www.youtube.com/watch?v=4wBVuj2an8E>
+- Source: <https://github.com/cursor/plugins> (pstack plugin)
 
 ## What it is
 

@@ -13,7 +13,7 @@
 
 QA independently re-ran `git diff` on `dev` (uncommitted):
 
-```
+```diff
 .../presentation/screens/tank_list_screen.dart     | 47 ++++++++++++++++++++++
 .../screens/pump_monitoring_screen.dart            | 25 +++++++-----
 2 files changed, 63 insertions(+), 9 deletions(-)

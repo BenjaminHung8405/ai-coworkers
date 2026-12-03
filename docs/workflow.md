@@ -68,6 +68,7 @@ The user gives a raw idea. Muse discusses it, settles decisions, updates docs, a
 ## Lost worker result — recovery protocol
 
 A worker's result can be lost (e.g. fuel F2/F3).
+
 - Checkpoint: small commits + a draft handoff as work proceeds — never hold one big result.
 - If a result is lost, verify on disk first, then re-dispatch with a NARROWED brief — never re-run the whole task.
 - Record every loss in `docs/status.md` + `docs/cost-log.md` as a session-drop sample (AXME trigger in `docs/tooling.md`).

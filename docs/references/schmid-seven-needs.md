@@ -1,6 +1,6 @@
 # Reference — Schmid: 7 Things Your AI Coworker Needs
 
-- **Source:** `7 Things Your AI Coworker Needs` — Philipp Schmid, Google DeepMind, AI Engineer talk. Video: https://www.youtube.com/watch?v=EtZwTYahfek
+- **Source:** `7 Things Your AI Coworker Needs` — Philipp Schmid, Google DeepMind, AI Engineer talk. Video: <https://www.youtube.com/watch?v=EtZwTYahfek>
 - **Setup in the talk:** an autonomous AI coworker for finance, built with Gemini and the Gemini API's Managed Agents (Gemini 4 Argon + a remote sandbox as the agent's own computer). Demo: an 8:30 am portfolio audit — read a skill, check prices, update a Google Sheet, post context to Slack.
 - **Status of the product:** Managed Agents is in public preview, pay-as-you-go; webhooks were in progress at the time of the talk, only cron triggers were shown. Gemini 4 pricing and context figures in the talk are vendor claims, not independently verified.
 

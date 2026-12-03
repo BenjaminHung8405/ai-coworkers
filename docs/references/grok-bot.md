@@ -9,7 +9,7 @@ Two talks by Lauren Tan (SpaceXSI), from the same Grok Bot team. Use them as a r
 
 ## Talk 2 — "All Code Is Slop (Except Mine)" (AI Engineer, 11/11/2026)
 
-- Speaker: Lauren Tan. Video: https://www.youtube.com/watch?v=O_zcc6Xl12g
+- Speaker: Lauren Tan. Video: <https://www.youtube.com/watch?v=O_zcc6Xl12g>
 - Length: 17 minutes.
 - Main points:
   - **Poteto / inverse trust pyramid, 5 layers in order:** (1) codebase / API design / architecture — widest, deterministic; (2) lint / type system / compiler / tests; (3) runtime + formal verification; (4) prose rules / skills / AGENTS.md — thin; (5) human at the tip. Rule: the later a mistake is caught, the more it costs — first in tokens, then in human attention.
@@ -40,7 +40,7 @@ About 86 minutes of live viewer questions, posted by Matt Palmer on
 evidence, but directly relevant to how this repo's roles, skills, and
 schedules are operated day to day.
 
-- Video: https://www.youtube.com/watch?v=doLKqG8TefU
+- Video: <https://www.youtube.com/watch?v=doLKqG8TefU>
 
 ### How many bots should you have?
 
