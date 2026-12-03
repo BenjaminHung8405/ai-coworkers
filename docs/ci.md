@@ -53,11 +53,11 @@ The linter runs over `**/*.md` except `docs/skills/**` (set in the config `ignor
 
 ## Branch protection
 
-**To be set** — ruleset `main-ci-gate`, same shape as smart-irrigation (set 2026-11-29, ruleset `main-ci-gate`, Active). Target: branch `main` only. "Require status checks to pass" is on with exactly the three checks: `instruction-budget`, `markdown-lint`, `secret-scan`. "Require a pull request before merging" is OFF (this repo merges directly; the checks gate pull-request merges). "Restrict deletions" and "Block force pushes" are ON — they were defaults on the form, not a separate decision. The bypass list is empty.
+**Set 2026-12-03** — ruleset `main-ci-gate`, Active (https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172), same shape as smart-irrigation (set 2026-11-29, ruleset `main-ci-gate`, Active). Target: branch `main` only. "Require status checks to pass" is on with exactly the three checks: `instruction-budget`, `markdown-lint`, `secret-scan`. "Require a pull request before merging" is OFF (this repo merges directly; the checks gate pull-request merges). "Restrict deletions" and "Block force pushes" are ON — they were defaults on the form, not a separate decision. The bypass list is empty.
 
 Consequence (verified in smart-irrigation 2026-11-29): the ruleset gates direct pushes too, not only pull-request merges. A push to `main` is declined unless the pushed SHA already has all three checks green. So the workflow for every change is: push to a branch, wait for CI green on that SHA, then push the same SHA to `main`. The bypass list is empty, so the rule applies to everyone, including the owner/admin. "CI fails means no merge" is then enforced by GitHub itself, and the orchestrator still checks it by hand before merging (`docs/gates/ci.md`). If the repo adopts a PR-only flow later, turn on "Require a pull request" in this ruleset.
 
-How to set it: the agent that built this workflow had no GitHub CLI auth on the Mac (`gh` installed 2026-12-03, not logged in) and the GitHub MCP has no workflow-run or ruleset tool, so the ruleset could not be set from this agent. Set it in the repo Settings → Rules → Rulesets (or with `gh api` after `gh auth login`), then record the ruleset URL and date here and flip the PYR-2.2 status row to done.
+Set 2026-12-03 via the repo Settings → Rules → Rulesets (browser, GitHub sudo email code). The ruleset URL is recorded in the paragraph above and in the verification-runs section.
 
 ## What CI does not cover yet
 
@@ -66,9 +66,14 @@ No code exists in this repo, so there is no build, no language lint, no type-che
 ## Verification runs
 
 - Local pre-checks (2026-12-03, Mac): instruction-budget PASS (scope C max 2477 architect, scope D max 4126); markdownlint 68 files 0 errors; gitleaks `detect` over 80 commits: no leaks found.
-- First green run on branch `ci/pyr-2-2-ai-coworkers`: PENDING — the agent had no `gh` auth and no workflow-run tool, so the run could not be read from this agent. Verify in the Actions tab and record the run number/URL here.
-- Negative demo (seeded failing commit on a throwaway branch, CI red): PENDING — same reason. The demo commit is on branch `ci-negative-demo` (reviewer card padded, scope C breach, budget script exit 1 verified locally). Verify the red run and record it here, then delete the branch.
-- First green run on `main`: PENDING.
+- Run #1 — first green run on branch `ci/pyr-2-2-ai-coworkers`, commit `a2abf18`, push event: Success, all 3 jobs pass (instruction-budget 7s, markdown-lint 6s, secret-scan 8s). https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032333655
+- Run #2 — negative demo, branch `ci-negative-demo`, commit `387d209` (reviewer card padded, scope C 2684), push event: Failure; instruction-budget fails (exit 1), markdown-lint + secret-scan pass. Branch deleted after verification. https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032361243
+- Run #5 — PR #1, commit `6fcf8d3` (permission fix: `pull-requests: read` so gitleaks can scan PRs), pull_request event: Success, 14s, all checks green (secret-scan "No leaks detected"). https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076699966
+- Run #6 — first green run on `main` after the merge, commit `b395106`, push event: Success, 14s, all 3 jobs pass (instruction-budget 7s, markdown-lint 6s, secret-scan 12s, "No leaks detected"). https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076938655
+- Merge: PR #1 merged into `main` 2026-12-03 at commit `b395106` (parents `3a71f16` + `6fcf8d3`, 24 files +229/−57). Both branches (`ci/pyr-2-2-ai-coworkers`, `ci-negative-demo`) deleted from origin.
+- Ruleset `main-ci-gate`: Active since 2026-12-03. https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172
+
+Note (non-blocking): runs show Node.js 20 deprecation warnings in the markdown-lint and secret-scan jobs (2 warnings); the pinned actions still run on Node 20. A future pin bump will address it. Run #6 also produced a `gitleaks-results.sarif` artifact (6.62 KB).
 
 ## Run it locally
 
