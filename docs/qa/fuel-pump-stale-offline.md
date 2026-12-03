@@ -13,7 +13,7 @@
 
 QA independently re-ran `git diff` on branch `fix/pump-stale-offline` vs `dev`:
 
-```
+```diff
 .../widgets/pump_status_home_widget.dart           |  24 +-
 .../presentation/widgets/pump_sensor_widget.dart   |  25 +-
 .../providers/pump_state_providers.dart            |  22 +-

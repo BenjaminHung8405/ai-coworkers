@@ -19,7 +19,7 @@ This file is a template. Copy it into the target project repo (e.g. that project
 
 ## State chart (example for one feature)
 
-```
+```text
 Feature: F-001 Login
 
 States: LoggedOut -> LoggingIn -> LoggedIn

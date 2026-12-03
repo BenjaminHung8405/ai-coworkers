@@ -7,8 +7,8 @@ Engineer). Lloyd argues for moving from engineers prompting agents on their
 laptops to sandboxed cloud software factories — and for treating the factory
 itself as infrastructure that can be measured and improved.
 
-- Video: https://www.youtube.com/watch?v=nKjPBAw_N_0
-- Talk page: https://ai.engineer/talks/nKjPBAw_N_0-build-software-factory-that-improves-itself
+- Video: <https://www.youtube.com/watch?v=nKjPBAw_N_0>
+- Talk page: <https://ai.engineer/talks/nKjPBAw_N_0-build-software-factory-that-improves-itself>
 
 ## From interactive prompting to a software factory
 

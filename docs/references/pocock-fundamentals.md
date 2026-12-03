@@ -7,8 +7,8 @@ not make software fundamentals obsolete — they make them more important,
 because code generation is now cheap and design degradation is the
 bottleneck.
 
-- Video: https://www.youtube.com/watch?v=v4F1gFy-hqg
-- Talk page: https://ai.engineer/talks/v4F1gFy-hqg-software-fundamentals-matter-more-than-ever
+- Video: <https://www.youtube.com/watch?v=v4F1gFy-hqg>
+- Talk page: <https://ai.engineer/talks/v4F1gFy-hqg-software-fundamentals-matter-more-than-ever>
 
 ## Core claim: generated code is not a maintainable system
 

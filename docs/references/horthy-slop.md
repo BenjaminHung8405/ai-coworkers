@@ -7,8 +7,8 @@ He uses benchmark data to argue that software factories are not new — they
 are good engineering with agents doing the building — and that reviewing
 work still matters.
 
-- Video: https://www.youtube.com/watch?v=-NFMsM2y0Vk
-- Manifesto: https://slopmanifesto.com
+- Video: <https://www.youtube.com/watch?v=-NFMsM2y0Vk>
+- Manifesto: <https://slopmanifesto.com>
 
 ## The evidence: SlopCodeBench
 
@@ -77,7 +77,7 @@ work still matters.
 11. **What you can't buy.** Some things (judgment, ownership, taste) are not
     purchasable as a product.
 12. **Reviewing still matters.** The Anti-Slop Manifesto
-    (https://slopmanifesto.com) is the public form of this argument.
+    (<https://slopmanifesto.com>) is the public form of this argument.
 
 ## The fix practitioners converge on: hand-write the scaffold
 

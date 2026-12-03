@@ -10,7 +10,7 @@ Date: 2026-11-25. From: Orchestrator (Muse). To: whoever picks this up next.
   user to the expired screen. Scope: only `fuel-mobile-app` may be
   edited; `fuel-ui` is the source of truth; backend is read-only.
 - 10:25–11:00 — Investigation (3 read-only subagents) + live phone test
-  + API verification. Findings are in the spec below.
+  - API verification. Findings are in the spec below.
 - 11:06–11:09 — Web parity test on Ben's Chrome (phix): selector shows
   red text only; selecting KTC30 does not redirect immediately; the
   first business API (`POST /system/stat`) 403s and the interceptor

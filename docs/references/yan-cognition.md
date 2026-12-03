@@ -6,7 +6,7 @@ behind Devin), "40x More Merged PRs With 2.7x the Engineers" (AI Engineer,
 codebase and in how engineering teams are structured — to unlock a large
 throughput increase.
 
-- Video: https://www.youtube.com/watch?v=U92J5mCDLMc
+- Video: <https://www.youtube.com/watch?v=U92J5mCDLMc>
 
 ## The headline numbers — SELF-REPORTED, not independent
 

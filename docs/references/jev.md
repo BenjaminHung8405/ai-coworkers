@@ -15,9 +15,9 @@
 
 ## The two videos
 
-- **Video 13** — "What Is Jev? The AI Model That Doesn't Generate Text", IBM Technology, Martin Keen. https://www.youtube.com/watch?v=YGgNBcIgI4s
+- **Video 13** — "What Is Jev? The AI Model That Doesn't Generate Text", IBM Technology, Martin Keen. <https://www.youtube.com/watch?v=YGgNBcIgI4s>
   Jev vs LLMs and reasoning models, calibrated decisions, guardrails, combining with LLM workflows.
-- **Video 14** — "Jev Explained: How TypeSafe's System One Model Fits into Your Agents", LangChain (Sydney Runkle, PM open source, with Sasha Sheng, TypeSafe co-founder). https://www.youtube.com/watch?v=0vz5slHWAp8
+- **Video 14** — "Jev Explained: How TypeSafe's System One Model Fits into Your Agents", LangChain (Sydney Runkle, PM open source, with Sasha Sheng, TypeSafe co-founder). <https://www.youtube.com/watch?v=0vz5slHWAp8>
   Jev inside the LangChain agent loop (choosing which model/tools a step needs), Jev as a fast judge/guardrail in LangSmith evals, confidence thresholds, when to use Jev vs an LLM, context engineering for Jev, self-consistency, multimodal input.
 
 ## Free route

@@ -19,7 +19,7 @@
 
 ## Decision trace (mandatory for non-trivial architectural changes)
 
-- This decision satisfies ADR-___ / frozen-spec section ___ (cite the exact ADR or spec section; do not relitigate settled decisions).
+- This decision satisfies ADR-`___` / frozen-spec section `___` (cite the exact ADR or spec section; do not relitigate settled decisions).
 
 ## What we will NOT do (non-goals)
 
