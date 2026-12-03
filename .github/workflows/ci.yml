@@ -22,6 +22,11 @@ on:
 
 permissions:
   contents: read
+  # gitleaks in ScanPullRequest mode lists PR commits via the API
+  # (GET /repos/.../pulls/:number/commits), so the token needs
+  # pull-requests: read - without it the secret-scan job fails 403
+  # on pull_request events (PR #1, run #3).
+  pull-requests: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

@@ -15,6 +15,8 @@
 
 All three jobs must pass. CI fails means no merge, no review pass, no release (`docs/gates/ci.md`).
 
+The workflow runs with top-level permissions `contents: read` plus `pull-requests: read`. The second is required because gitleaks in ScanPullRequest mode lists the PR commits via the API (`GET /repos/.../pulls/:number/commits`); without it the secret-scan job fails 403 on `pull_request` events (found on PR #1, run #3, 2026-12-03).
+
 ## Triggers
 
 `push` on any branch plus `pull_request` to `main`. Push is deliberately not restricted to `main`: every branch push runs CI so a branch is proven green before it is merged (PYR-2.2 says "on every push + PR"). Pull requests to `main` re-run the same checks, and branch protection requires those PR checks (see the Branch protection section below).
