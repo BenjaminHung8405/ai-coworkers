@@ -12,6 +12,7 @@ Short entries for videos that are useful context but are not engineering evidenc
 | Matt Pocock, "Software Fundamentals Matter More Than Ever" | [pocock-fundamentals.md](pocock-fundamentals.md) |
 | Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop" | [horthy-slop.md](horthy-slop.md) |
 | u/Old_Tax4792, "Vibe-coding Rust slop at work is killing my motivation" (r/rust, via Hỏi Dân IT) | [vibe-coding-rust-slop.md](vibe-coding-rust-slop.md) |
+| EL4CTEO, "fast-anything: Don't rewrite it in Rust. Rewrite the 5% that's slow" (via Hỏi Dân IT) | [fast-anything.md](fast-anything.md) |
 | Việt Nguyễn, "Code Mode: Tính năng giúp Claude Code tiết kiệm 90% token" | [code-mode.md](code-mode.md) |
 | Zach Lloyd, "How to Build a Software Factory That Improves Itself" (Warp) | [lloyd-factory.md](lloyd-factory.md) |
 | Walden Yan, "40x More Merged PRs With 2.7x the Engineers" (Cognition) | [yan-cognition.md](yan-cognition.md) |

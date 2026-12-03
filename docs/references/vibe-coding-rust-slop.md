@@ -55,6 +55,14 @@ than the reviewer's side.
   reviewed because nobody can review it, and the debt compounds because
   the only maintainer is the model that wrote it.
 
+## The disciplined opposite
+
+- The same language adopted the opposite way — profile first, port only
+  the measured hot functions, prove parity on real recorded calls, keep it
+  reversible — is [fast-anything.md](fast-anything.md). The two files are a
+  pair: this one shows the failure, that one shows the discipline that
+  prevents it.
+
 ## What does NOT transfer
 
 - This is **one anecdote**, not measured evidence. Do not cite it as a

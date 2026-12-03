@@ -79,6 +79,7 @@ docs/
     pocock-fundamentals.md Matt Pocock — software fundamentals
     horthy-slop.md         Dex Horthy — SlopCodeBench, 12 factory rules
     vibe-coding-rust-slop.md  Field report: trend-driven Rust adoption + unreadable LLM code
+    fast-anything.md         EL4CTEO fast-anything — port only the slow 5% to Rust, verified
     code-mode.md           Anthropic Code Mode token savings (Claude Code)
     lloyd-factory.md       Zach Lloyd — self-improving software factory (Warp)
     yan-cognition.md       Walden Yan — 40x merged PRs (Cognition)
@@ -110,6 +111,7 @@ pilots/
 - [docs/references/pocock-fundamentals.md](docs/references/pocock-fundamentals.md) — Matt Pocock, "Software Fundamentals Matter More Than Ever".
 - [docs/references/horthy-slop.md](docs/references/horthy-slop.md) — Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop" (SlopCodeBench).
 - [docs/references/vibe-coding-rust-slop.md](docs/references/vibe-coding-rust-slop.md) — u/Old_Tax4792, "Vibe-coding Rust slop at work is killing my motivation" (r/rust, via Hỏi Dân IT) — field report corroborating Horthy from the developer's side.
+- [docs/references/fast-anything.md](docs/references/fast-anything.md) — EL4CTEO, "fast-anything: Don't rewrite it in Rust. Rewrite the 5% that's slow" (via Hỏi Dân IT) — the disciplined opposite of the slop report: measured, verified, reversible Rust ports.
 - [docs/references/code-mode.md](docs/references/code-mode.md) — Anthropic Code Mode token savings (Claude Code-specific; principle transfers, feature does not).
 - [docs/references/lloyd-factory.md](docs/references/lloyd-factory.md) — Zach Lloyd, "How to Build a Software Factory That Improves Itself" (Warp).
 - [docs/references/yan-cognition.md](docs/references/yan-cognition.md) — Walden Yan, "40x More Merged PRs With 2.7x the Engineers" (Cognition, self-reported).
