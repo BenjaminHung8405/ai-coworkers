@@ -111,3 +111,8 @@ work still matters.
   [docs/gates/verification.md](../gates/verification.md) requires.
 - **Correction → lint rule.** Horthy's "fight slop with lint rules" is the
   same loop as this repo's principle 5 (correction becomes a rule).
+- **Field corroboration.** A developer-side report of the same failure
+  mode — trend-driven Rust adoption, unreadable LLM code nobody can
+  review, motivation loss — is in
+  [vibe-coding-rust-slop.md](vibe-coding-rust-slop.md). It is anecdotal,
+  not measured evidence; it matches SlopCodeBench, it does not replace it.

@@ -11,6 +11,7 @@ Short entries for videos that are useful context but are not engineering evidenc
 | Eric, "Pstack: How a Cursor Engineer Ships Code With AI" (Lauren Tan's pstack) | [pstack.md](pstack.md) |
 | Matt Pocock, "Software Fundamentals Matter More Than Ever" | [pocock-fundamentals.md](pocock-fundamentals.md) |
 | Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop" | [horthy-slop.md](horthy-slop.md) |
+| u/Old_Tax4792, "Vibe-coding Rust slop at work is killing my motivation" (r/rust, via Hỏi Dân IT) | [vibe-coding-rust-slop.md](vibe-coding-rust-slop.md) |
 | Việt Nguyễn, "Code Mode: Tính năng giúp Claude Code tiết kiệm 90% token" | [code-mode.md](code-mode.md) |
 | Zach Lloyd, "How to Build a Software Factory That Improves Itself" (Warp) | [lloyd-factory.md](lloyd-factory.md) |
 | Walden Yan, "40x More Merged PRs With 2.7x the Engineers" (Cognition) | [yan-cognition.md](yan-cognition.md) |
