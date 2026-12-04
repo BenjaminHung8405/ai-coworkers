@@ -25,6 +25,8 @@ Fill in after every task. If the budget was exceeded, record why.
 | 2026-11-25 | fuel-merge | Orchestrator (Muse) | n/a | 0 | ~10 min | Yes | No | Merge F1+UX into dev per Ben approval 11:54. dev was up to date with origin/dev, UX branch 2 ahead / 0 behind (stacked on F1), fast-forward merge, no conflicts. Post-merge on dev: 18/18 home tests, analyze 7 info / 0 errors, fix code confirmed present (user.stores + _storeListController). Pushed dev 9f0e7b3..8603402 to GitLab; both fix branches deleted locally. Uncommitted .gitignore change (graphs/ line) left untouched. $0. |
 | 2026-11-25 | fuel-agents-md | Orchestrator (Muse) | n/a | 0 | ~15 min | Yes | No | Consolidated AGENTS.md (159 lines) at fuel-mobile-app repo root from .agent/rules.md + .agent/instructions.md + .github/copilot-instructions.md + MASTER.md (104 lines) + pages/notifications.md + ui-ux-pro-max SKILL.md + both references. Committed 4d7466f on dev, pushed. Found + recorded open language conflict (rules.md English vs copilot+MASTER Vietnamese; codebase mixed, 1214 VI comment lines in lib/); interim rule: match the file being edited. Sync rule in file header. $0. |
 
+| 2026-12-04 | PYR-2.5 | Orchestrator (Muse) + subagents | n/a | 1 (QA must-fix: ci.yml header comment) | ~3.5 h wall (incl. live verification waits + Ben decision) | Yes (run #28 green, demo #26 red as designed) | No | Mechanism + registry + process landed on main 5c95911; first-rule slot empty (Ben accepted 2026-12-04); demo branch deleted; ruleset update to 4th check pending. $0. |
+
 ## Monthly summary (fill in at month end)
 
 | Month | Total tokens | Total tasks | Gate passes | Reverts | Notes |
