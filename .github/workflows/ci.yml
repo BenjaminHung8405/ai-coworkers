@@ -1,7 +1,7 @@
 # CI for ai-coworkers — PYR-2.2 (inverted-pyramid plan section 6 Phase 2).
 # Pattern adapted from smart-irrigation PYR-2.2 (docs/ci.md there), which
 # proved this shape green on 2026-11-29. Docs-only repo, no code yet, so the
-# gates are the instruction-budget check, markdown lint, and secret scan
+# gates are the instruction-budget check, markdown lint, secret scan, and correction rules
 # (docs/gates/ci.md: build / lint / type-check / test / coverage do not
 # apply until code lands — add them to this file when they do).
 #
