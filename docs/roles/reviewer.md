@@ -57,7 +57,7 @@ A finding must name: which actor/code caused it, which boundary/contract was vio
 
 - Ambiguous requirement/contract, or task and code diverge with no clear right side → ask the orchestrator/Architect, do not guess.
 - Discovers a severe security bug, or code that breaks the contract broadly → stop the review, report to the orchestrator immediately, do not handle it silently.
-- The same mistake repeats a 2nd time → trigger the correction→rule loop: propose a concrete lint rule / constraint / test and record it in the handoff (see [docs/principles.md](../principles.md)).
+- The same mistake repeats a 2nd time → trigger the correction→rule loop: propose a concrete check (id, evidence, demo); Coder lands it in CI in the same task, QA proves it with the demo (see docs/gates/ci.md).
 
 ## Output format
 

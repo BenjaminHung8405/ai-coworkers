@@ -29,3 +29,32 @@ Coverage thresholds and the exact scan list are set by the Architect for each pr
 4. Step 4: Measure (tokens, gate pass rate, review rounds, reverts) before considering additional roles.
 
 Reversing the order — e.g. building the registry/skills before CI runs — is the wrong order.
+
+## Correction→rule loop in CI
+
+When the same mistake repeats a 2nd time, the Reviewer triggers the correction→rule loop (principle: [docs/principles.md](../principles.md) §2): the mistake becomes a check in CI in the same task that fixes it — never a note, never deferred.
+
+### What counts as a rule
+
+A rule is all three of the following, landed together in the same task that creates it. Any one alone is not a rule.
+
+1. **The check.** A deterministic, repo-owned script at `scripts/correction-rules/CR-NNN-<slug>.mjs` (Node, no dependencies, no network, no writes, runs in seconds). Exit 0 = pass; non-zero = fail, printing `CR-NNN: FAIL — <what is wrong> <file:line>`. Runnable locally with one command (`node scripts/correction-rules/CR-NNN-<slug>.mjs`) and in CI via the runner. It checks repo content at the pushed SHA only.
+2. **The registry entry.** One row in [docs/correction-rules/registry.md](../correction-rules/registry.md): rule id (`CR-NNN`, sequential, assigned by the Reviewer at proposal time); the originating mistake (2nd occurrence) with evidence (commit SHAs and/or file:line and/or cost-log row); the check script path; the negative demo (which seeded violation fails it, and the demo branch + run that proved it). The runner enforces registry↔script correspondence both ways: a script without a registry row fails the job, and a registry row without a script fails the job.
+3. **The same-task landing.** The check + registry entry + the fix for the originating mistake land in the same branch as the task that created them. The demo branch is deleted after verification (PYR-2.2 pattern).
+
+### Roles
+
+- **Reviewer proposes** — in the review comment + handoff, with file:line + evidence. The proposal names the rule id, the repeat evidence, and the seeded violation for the demo.
+- **Coder implements** the check in the same task (same branch as the fix).
+- **QA verifies** the negative demo: the seeded violation fails the `correction-rules` job locally and on the demo branch, and fails ONLY that job (other jobs green). Then the demo branch is deleted.
+- **Reviewer verifies** the registry entry is complete before approving. No artefact = no pass ([docs/gates/verification.md](verification.md)).
+
+### What is NOT a rule
+
+- A repeat that is **not CI-expressible**: agent environment (e.g. the Mac SSH PATH), local branch state (CI sees pushed content, not which local branch a commit was made on), or prose meaning that needs human judgment about the true state (e.g. status-board staleness). For these, the Reviewer records the verdict ("not CI-expressible, reason") in the registry's rejected-candidates section and in `docs/memory/reviewer.md`, and the fix is a process/API change ([docs/principles.md](../principles.md) §2 option 1), not a check.
+- A check for a mistake that never repeated. One occurrence is fixed + recorded in the handoff/cost-log; the loop triggers on the 2nd.
+- A weakened or scoped-down proxy that would not have caught the historical instances it claims to fix.
+
+### Retirement
+
+A rule is removed only by a recorded decision (ADR or decision memo) with reason + approver, with script + registry row removed in the same task. Never remove a rule just to make CI pass.

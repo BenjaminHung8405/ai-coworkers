@@ -8,9 +8,9 @@ language, opposite adoption logic — measured, verified, reversible.
 
 - Source post: Hỏi Dân IT Official (@askITwithERIC), Facebook image post,
   2026-12-01 21:40, 65 likes, 2 comments (screenshot of the project README).
-  https://www.facebook.com/askITwithERIC/posts/pfbid0PtnShbBNBJCSCQrPV3DCWccGUsfACEqYddM5nvJbNpNJakX3JBLkZ9rVT6GqmhdZl
+  <https://www.facebook.com/askITwithERIC/posts/pfbid0PtnShbBNBJCSCQrPV3DCWccGUsfACEqYddM5nvJbNpNJakX3JBLkZ9rVT6GqmhdZl>
 - Repo: EL4CTEO/fast-anything, MIT license.
-  https://github.com/EL4CTEO/fast-anything
+  <https://github.com/EL4CTEO/fast-anything>
 - The README in the screenshot shows npm v0.4.0; by 2026-12-03 the repo
   was at v0.8.8. The repo was created 2026-11-21 — days old at the time of
   writing, so treat all figures below as early, maintainer-reported claims.

@@ -52,9 +52,9 @@ The user gives a raw idea. Muse discusses it, settles decisions, updates docs, a
 
 - Independent Reviewer, no write permission, checks the diff + CI + QA's artefact.
 - Output: review comment, verdict approve / request changes / reject.
-- Repeated mistakes → correction→rule loop.
+- Repeated mistake (2nd time) → correction→rule loop: rule lands in CI in the same task (see [docs/gates/ci.md](gates/ci.md)).
 - Role card: [docs/roles/reviewer.md](roles/reviewer.md).
-- Review is the bottleneck: plan review capacity; measure DORA + adoption. Detail: see Step 0.
+- Review is the bottleneck: plan capacity; measure DORA + adoption.
 
 ### 8. Release — human approval #3
 

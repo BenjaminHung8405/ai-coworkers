@@ -12,10 +12,35 @@
 | `instruction-budget` | `node scripts/check-instruction-budget.mjs --cap 2500 --cap-d 5000` | Any role over scope C 2500 or scope D 5000 tokens |
 | `markdown-lint` | `DavidAnson/markdownlint-cli2-action` over `**/*.md` except `docs/skills/**` | Any markdownlint error under `.markdownlint-cli2.jsonc` |
 | `secret-scan` | `gitleaks/gitleaks-action` over the full checkout | Any secret found in any commit |
+| `correction-rules` | `node scripts/check-correction-rules.mjs` (runs every script in `scripts/correction-rules/`) | Any rule fails, or a rule script and the registry disagree |
 
-All three jobs must pass. CI fails means no merge, no review pass, no release (`docs/gates/ci.md`).
+All four jobs must pass. CI fails means no merge, no review pass, no release (`docs/gates/ci.md`).
 
 The workflow runs with top-level permissions `contents: read` plus `pull-requests: read`. The second is required because gitleaks in ScanPullRequest mode lists the PR commits via the API (`GET /repos/.../pulls/:number/commits`); without it the secret-scan job fails 403 on `pull_request` events (found on PR #1, run #3, 2026-12-03).
+
+## Correction-rules job
+
+The `correction-rules` job (PYR-2.5) runs the checks produced by the correction→rule loop ([docs/gates/ci.md](gates/ci.md)): one repo-owned Node script per rule, no dependencies, run by the runner `scripts/check-correction-rules.mjs` from the registry `docs/correction-rules/registry.md`. The job runs on every push like the other jobs; a failure names the rule id (`CR-NNN: FAIL …`).
+
+With an empty registry the job is green with 0 rules: the runner exits 0 printing `0 correction rules — registry awaiting next repeat`. The first rule lands with the next repeated mistake (see the registry's "awaiting next repeat" slot row and [docs/tasks/pyr-2-5.md](tasks/pyr-2-5.md) §3.6).
+
+How to add a rule (all in the same task as the fix — see [docs/gates/ci.md](gates/ci.md)):
+
+1. Add the check script `scripts/correction-rules/CR-NNN-<slug>.mjs` (exit 0 = pass, non-zero = fail, printing `CR-NNN: FAIL — <what is wrong> <file:line>`).
+2. Add its row to `docs/correction-rules/registry.md` (originating mistake + evidence, check path, negative demo, status, task).
+3. Prove the negative demo: a seeded violation fails the `correction-rules` job locally and on a demo branch, and fails ONLY that job; then delete the demo branch.
+
+Local run commands:
+
+```sh
+# All rules (same command CI runs)
+node scripts/check-correction-rules.mjs
+
+# One rule, directly
+node scripts/correction-rules/CR-NNN-<slug>.mjs
+```
+
+Ruleset note: the `main-ci-gate` ruleset still requires only the original three checks until it is updated to add `correction-rules` (PYR-2.5 §5: browser + Ben sudo code, after the merge). Until then the job runs but is advisory-only on `main`.
 
 ## Triggers
 
@@ -53,7 +78,7 @@ The linter runs over `**/*.md` except `docs/skills/**` (set in the config `ignor
 
 ## Branch protection
 
-**Set 2026-12-03** — ruleset `main-ci-gate`, Active (https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172), same shape as smart-irrigation (set 2026-11-29, ruleset `main-ci-gate`, Active). Target: branch `main` only. "Require status checks to pass" is on with exactly the three checks: `instruction-budget`, `markdown-lint`, `secret-scan`. "Require a pull request before merging" is OFF (this repo merges directly; the checks gate pull-request merges). "Restrict deletions" and "Block force pushes" are ON — they were defaults on the form, not a separate decision. The bypass list is empty.
+**Set 2026-12-03** — ruleset `main-ci-gate`, Active (<https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>), same shape as smart-irrigation (set 2026-11-29, ruleset `main-ci-gate`, Active). Target: branch `main` only. "Require status checks to pass" is on with exactly the three checks: `instruction-budget`, `markdown-lint`, `secret-scan`. "Require a pull request before merging" is OFF (this repo merges directly; the checks gate pull-request merges). "Restrict deletions" and "Block force pushes" are ON — they were defaults on the form, not a separate decision. The bypass list is empty.
 
 Consequence (verified in smart-irrigation 2026-11-29): the ruleset gates direct pushes too, not only pull-request merges. A push to `main` is declined unless the pushed SHA already has all three checks green. So the workflow for every change is: push to a branch, wait for CI green on that SHA, then push the same SHA to `main`. The bypass list is empty, so the rule applies to everyone, including the owner/admin. "CI fails means no merge" is then enforced by GitHub itself, and the orchestrator still checks it by hand before merging (`docs/gates/ci.md`). If the repo adopts a PR-only flow later, turn on "Require a pull request" in this ruleset.
 
@@ -66,12 +91,12 @@ No code exists in this repo, so there is no build, no language lint, no type-che
 ## Verification runs
 
 - Local pre-checks (2026-12-03, Mac): instruction-budget PASS (scope C max 2477 architect, scope D max 4126); markdownlint 68 files 0 errors; gitleaks `detect` over 80 commits: no leaks found.
-- Run #1 — first green run on branch `ci/pyr-2-2-ai-coworkers`, commit `a2abf18`, push event: Success, all 3 jobs pass (instruction-budget 7s, markdown-lint 6s, secret-scan 8s). https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032333655
-- Run #2 — negative demo, branch `ci-negative-demo`, commit `387d209` (reviewer card padded, scope C 2684), push event: Failure; instruction-budget fails (exit 1), markdown-lint + secret-scan pass. Branch deleted after verification. https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032361243
-- Run #5 — PR #1, commit `6fcf8d3` (permission fix: `pull-requests: read` so gitleaks can scan PRs), pull_request event: Success, 14s, all checks green (secret-scan "No leaks detected"). https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076699966
-- Run #6 — first green run on `main` after the merge, commit `b395106`, push event: Success, 14s, all 3 jobs pass (instruction-budget 7s, markdown-lint 6s, secret-scan 12s, "No leaks detected"). https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076938655
+- Run #1 — first green run on branch `ci/pyr-2-2-ai-coworkers`, commit `a2abf18`, push event: Success, all 3 jobs pass (instruction-budget 7s, markdown-lint 6s, secret-scan 8s). <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032333655>
+- Run #2 — negative demo, branch `ci-negative-demo`, commit `387d209` (reviewer card padded, scope C 2684), push event: Failure; instruction-budget fails (exit 1), markdown-lint + secret-scan pass. Branch deleted after verification. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032361243>
+- Run #5 — PR #1, commit `6fcf8d3` (permission fix: `pull-requests: read` so gitleaks can scan PRs), pull_request event: Success, 14s, all checks green (secret-scan "No leaks detected"). <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076699966>
+- Run #6 — first green run on `main` after the merge, commit `b395106`, push event: Success, 14s, all 3 jobs pass (instruction-budget 7s, markdown-lint 6s, secret-scan 12s, "No leaks detected"). <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076938655>
 - Merge: PR #1 merged into `main` 2026-12-03 at commit `b395106` (parents `3a71f16` + `6fcf8d3`, 24 files +229/−57). Both branches (`ci/pyr-2-2-ai-coworkers`, `ci-negative-demo`) deleted from origin.
-- Ruleset `main-ci-gate`: Active since 2026-12-03. https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172
+- Ruleset `main-ci-gate`: Active since 2026-12-03. <https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>
 
 Note (non-blocking): runs show Node.js 20 deprecation warnings in the markdown-lint and secret-scan jobs (2 warnings); the pinned actions still run on Node 20. A future pin bump will address it. Run #6 also produced a `gitleaks-results.sarif` artifact (6.62 KB).
 
