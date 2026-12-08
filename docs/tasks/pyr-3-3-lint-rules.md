@@ -302,7 +302,7 @@ Add to `docs/status.md`, Phase 2 table (step 6 of §7), in progress now:
 
 ### Hunt verdicts — backlog empty, no rule adopted
 
-Sources searched: `git log` (all branches), `docs/cost-log.md`, `docs/status.md` (Recent bugs / reverts + Tasks + Inverted-pyramid tables), `docs/memory/reviewer.md`, `docs/qa/` (fuel-only, unchanged since PYR-2.5). Only two commits landed since PYR-2.5 merged (`5c95911`, 2026-12-04): `0643c0e` (Factory reference doc, pure addition) and `9b90d97` (this design, pure addition). No fix of any kind landed in that window, so no new repeat could have arisen there.
+Sources searched: `git log` (all branches), `docs/cost-log.md`, `docs/status.md` (Recent bugs / reverts + Tasks + Inverted-pyramid tables), `docs/memory/reviewer.md`, `docs/qa/` (fuel-only, unchanged since PYR-2.5). Four commits landed since PYR-2.5 merged (`5c95911`, 2026-12-04): `63487ec` and `cf45586` (PYR-2.5 closeout docs only — status board, cost log, ruleset note), `0643c0e` (Factory reference doc, pure addition), and `9b90d97` (this design, pure addition). No fix of any kind landed in that window, so no new repeat could have arisen there.
 
 - **Bare URLs / MD034 (§3.1 of the registry, PYR-2.5 §3.1) — stands rejected, no new evidence.** No 3rd occurrence: the `docs/status.md` commits since the `600c53f` fix are PYR-2.5 closeout only (`fcda0c5`, `63487ec`, `cf45586`), and markdownlint run locally 2026-12-08 on `docs/tasks/pyr-3-3-lint-rules.md`, `docs/references/factory-workstreams.md`, `docs/status.md` reports 0 errors. Test 3 does not hinge on lint-all vs changed-only here — there is no new occurrence at all — so this is NOT recorded as blocked-pending-MD034-decision; the MD034 question itself stays pending for Ben, undecided.
 - **Status-board staleness (§3.4) — stands rejected, no new evidence.** No new stale-correction commit since `cc7fafd` (2026-12-04). The status-board edits since are PYR-2.5 closeout rows, not corrections of stale rows.
@@ -332,3 +332,5 @@ Verdict: **0 qualifying classes. Backlog empty** per the §6 fallback and the pl
 ### Acceptance status
 
 Partial, as stated in advance: the mechanism is extended (registry schema + both CI docs + cost-log row) but 0 checkers landed — the plan row's "backlog empty" fallback. Checker #1 comes from the next repeat, following §6.
+
+Incident note (Coder): an scp slip briefly created a stray `docs/pyr-3-3-lint-rules.md` on the Mac; it was moved before committing, and no such file exists on the branch.
