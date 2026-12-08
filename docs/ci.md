@@ -40,6 +40,10 @@ node scripts/check-correction-rules.mjs
 node scripts/correction-rules/CR-NNN-<slug>.mjs
 ```
 
+### Lint rules
+
+Lint rules run in this same job with zero workflow change (PYR-3.3, [docs/tasks/pyr-3-3-lint-rules.md](tasks/pyr-3-3-lint-rules.md)): a lint rule is a correction rule with `Kind: lint` in the registry — same script location, same runner, same job. To add one: write the script, add its registry row (with the Scope + pattern column), and prove the negative demo (§4 of the task file), all in the same task as the fix. The local run commands are the same as for check-kind rules above. No new linter is adopted: Oxlint does not fit this repo (JavaScript/TypeScript-only; the repo is Markdown — task file §5).
+
 Ruleset note: updated 2026-12-04 — the `main-ci-gate` ruleset now requires all four checks (`instruction-budget`, `markdown-lint`, `secret-scan`, `correction-rules`), verified live by browser (Active, target `main`); the `correction-rules` job is a required check, no longer advisory-only. Two earlier sudo codes were rejected because each 'Verify via email' click sends a newer code that invalidates the previous one; the accepted code was entered without resending.
 
 ## Triggers

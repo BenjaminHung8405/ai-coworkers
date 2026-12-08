@@ -23,13 +23,13 @@ Extend the correction→rule loop (PYR-2.5) to lint rules so a repeated mistake 
 
 ## Acceptance criteria
 
-- [ ] (1) Hunt done with verdicts recorded: each qualifying class adopted with evidence, or "backlog empty" recorded per the plan row's fallback. No synthetic rule to fill the count.
-- [ ] (2) Each adopted lint rule: script + registry row + fix for the originating mistake land in the same task branch; the script fails on a replay of BOTH historical occurrences and passes on current main.
-- [ ] (3) Each rule runs in CI in the existing `correction-rules` job (no workflow change); negative demo per §4 proves it fails on a seeded violation and fails ONLY that job; demo branch deleted after verification.
-- [ ] (4) The rule + its originating mistake recorded in the cost log (`docs/principles.md` §2 item 4).
-- [ ] (5) Instruction budget still PASS after implementation (§8 numbers, re-measured by the Coder).
-- [ ] (6) `docs/status.md` PYR-3.3 row added (in progress now, flipped to done at landing).
-- [ ] (7) No ruleset change, no scope-C file touched (or slimmed in the same change if touched — see §8).
+- [x] (1) Hunt done with verdicts recorded: each qualifying class adopted with evidence, or "backlog empty" recorded per the plan row's fallback. No synthetic rule to fill the count. — DONE: hunt below, backlog empty.
+- [ ] (2) Each adopted lint rule: script + registry row + fix for the originating mistake land in the same task branch; the script fails on a replay of BOTH historical occurrences and passes on current main. — N/A: no rule adopted (backlog empty), so no replay test exists.
+- [ ] (3) Each rule runs in CI in the existing `correction-rules` job (no workflow change); negative demo per §4 proves it fails on a seeded violation and fails ONLY that job; demo branch deleted after verification. — N/A: no rule adopted, so no demo branch was created.
+- [ ] (4) The rule + its originating mistake recorded in the cost log (`docs/principles.md` §2 item 4). — PARTIAL: no rule to record; the hunt outcome (backlog empty 2026-12-08) is recorded in the cost-log row instead.
+- [x] (5) Instruction budget still PASS after implementation (§8 numbers, re-measured by the Coder). — DONE, see Implementation section.
+- [ ] (6) `docs/status.md` PYR-3.3 row added (in progress now, flipped to done at landing). — DEFERRED to the parent agent (per dispatch: parent adds the status row after merge; this task does not edit `docs/status.md`).
+- [x] (7) No ruleset change, no scope-C file touched (or slimmed in the same change if touched — see §8). — DONE: no ruleset change; no scope-C file touched.
 
 Partial acceptance, stated in advance (PYR-2.5 precedent, §3.6 of that task file): PYR-3.3's full acceptance is 2–3 checkers. If the backlog yields 1 or 0 qualifying classes, the task reports partial against it — it does NOT lower the bar or land a synthetic rule to reach the count. Checker #1 (or #2, #3) then comes from the next repeat.
 
@@ -64,10 +64,10 @@ Over budget → stop, report to the orchestrator, do not keep running on your ow
 
 ## Actual cost (fill in when done)
 
-- Actual tokens:
-- Actual fix rounds:
-- Actual time:
-- Recorded in `docs/cost-log.md`: [ ] done
+- Actual tokens: n/a (not reported by subagent)
+- Actual fix rounds: 0
+- Actual time: ~1 h
+- Recorded in `docs/cost-log.md`: [x] done
 
 ## Role performing it
 
@@ -295,3 +295,40 @@ Add to `docs/status.md`, Phase 2 table (step 6 of §7), in progress now:
 ```
 
 (The Coder fills in `<design SHA>` with this file's commit.) Flip to done at landing, with: merge SHA, branch run (green, 4 jobs), adopted rules (or "backlog empty") with demo branch + run per rule, and the budget re-measurement (scope C max, must stay ≤2500).
+
+---
+
+## Implementation (Coder, 2026-12-08)
+
+### Hunt verdicts — backlog empty, no rule adopted
+
+Sources searched: `git log` (all branches), `docs/cost-log.md`, `docs/status.md` (Recent bugs / reverts + Tasks + Inverted-pyramid tables), `docs/memory/reviewer.md`, `docs/qa/` (fuel-only, unchanged since PYR-2.5). Only two commits landed since PYR-2.5 merged (`5c95911`, 2026-12-04): `0643c0e` (Factory reference doc, pure addition) and `9b90d97` (this design, pure addition). No fix of any kind landed in that window, so no new repeat could have arisen there.
+
+- **Bare URLs / MD034 (§3.1 of the registry, PYR-2.5 §3.1) — stands rejected, no new evidence.** No 3rd occurrence: the `docs/status.md` commits since the `600c53f` fix are PYR-2.5 closeout only (`fcda0c5`, `63487ec`, `cf45586`), and markdownlint run locally 2026-12-08 on `docs/tasks/pyr-3-3-lint-rules.md`, `docs/references/factory-workstreams.md`, `docs/status.md` reports 0 errors. Test 3 does not hinge on lint-all vs changed-only here — there is no new occurrence at all — so this is NOT recorded as blocked-pending-MD034-decision; the MD034 question itself stays pending for Ben, undecided.
+- **Status-board staleness (§3.4) — stands rejected, no new evidence.** No new stale-correction commit since `cc7fafd` (2026-12-04). The status-board edits since are PYR-2.5 closeout rows, not corrections of stale rows.
+- **SSH PATH (§3.3) — stands rejected, no new evidence.** No new instance in the cost log, status board, or reviewer memory since 2026-11-25.
+- **Status commit on local main (§3.2) — stands rejected, no new evidence.** No new instance; nothing in the log since 2026-12-04 suggests a repeat.
+- **Other singles checked — none is a repeat.** Typo fix `016b949` (1 instance), repo drift `4976ff2` (1), stale graph state `cbff692` (1), stale statechart cross-refs `9a23018` (1). The word "stale" also appears in the fuel pump task — different repo, out of scope. None meets test 1 (2nd occurrence), so tests 2–5 were not run for them.
+
+Verdict: **0 qualifying classes. Backlog empty** per the §6 fallback and the plan row's own acceptance. No synthetic rule was invented; no rule script, no replay test, and no negative demo exist for this task (there is nothing to demo). The registry slot row records "backlog empty as of 2026-12-08" with a pointer here, and the rejected-candidates section records the 2026-12-08 re-check so §3.1–§3.4 are not re-litigated without new evidence.
+
+### Files changed (branch `pyr-3-3-lint-rules`, design `9b90d97`)
+
+- `docs/correction-rules/registry.md` — table rewritten to the 8-column schema (§3); slot row rewritten to 8 columns, still containing no `CR-NNN` token, extended with the backlog-empty record; rejected-candidates section appended with the 2026-12-08 re-check line.
+- `docs/gates/ci.md` — "Lint rules" subsection added under "Correction→rule loop in CI".
+- `docs/ci.md` — "Lint rules" subsection added under "Correction-rules job".
+- `docs/cost-log.md` — PYR-3.3 row added.
+- `docs/tasks/pyr-3-3-lint-rules.md` — this section + acceptance checkboxes + actual cost.
+- NOT changed, per §7: `.github/workflows/ci.yml` (verified by reading, zero workflow change), `docs/workflow.md`, `docs/roles/reviewer.md`, `templates/*`, `docs/status.md` (parent adds the row after merge), `docs/plans/inverted-pyramid.md`, `docs/handoffs/FIX-MQTT-*.md`. No new script, no `scripts/correction-rules/` directory (it still does not exist — the runner handles a missing directory, exiting 0 with 0 rules).
+
+### Local gates (all must pass before push)
+
+- `node scripts/check-instruction-budget.mjs --cap 2500 --cap-d 5000` — PASS, exit 0. Scope C: BA 2442 / architect 2492 / reviewer 2491 / QA 2469 (max 2492, cap 2500). Scope D max 4141 (cap 5000). Identical to the §8 baseline — zero scope-C change, as designed.
+- `npx --yes markdownlint-cli2@0.20.0 "**/*.md"` — 74 files, 0 errors.
+- `gitleaks detect` — 102 commits scanned (~15.98 MB), no leaks found.
+- `node scripts/check-correction-rules.mjs` — exit 0, `0 correction rules — registry awaiting next repeat`. Note: the first run after the registry rewrite exited 1 — the intro sentence I added contained the mechanism-demo id token, tripping the runner's reverse check; the sentence was reworded to name no id and the re-run exits 0. That failure is itself evidence the reverse check works as designed.
+- `.github/workflows/ci.yml` — unchanged (no diff); YAML validity rests on the GitHub branch run, to be verified after push.
+
+### Acceptance status
+
+Partial, as stated in advance: the mechanism is extended (registry schema + both CI docs + cost-log row) but 0 checkers landed — the plan row's "backlog empty" fallback. Checker #1 comes from the next repeat, following §6.

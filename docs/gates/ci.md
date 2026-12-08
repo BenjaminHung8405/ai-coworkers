@@ -58,3 +58,11 @@ A rule is all three of the following, landed together in the same task that crea
 ### Retirement
 
 A rule is removed only by a recorded decision (ADR or decision memo) with reason + approver, with script + registry row removed in the same task. Never remove a rule just to make CI pass.
+
+### Lint rules
+
+A lint rule is a correction rule with `Kind: lint` in the registry ([docs/correction-rules/registry.md](../correction-rules/registry.md)): same id sequence, same script location, same runner, same `correction-rules` job — no new file type, no new job, no new linter (see [docs/tasks/pyr-3-3-lint-rules.md](../tasks/pyr-3-3-lint-rules.md) §1–§2, §5). A lint rule differs from a check-kind rule only in what it scans: a repeated code/prose pattern instead of a repeated process mistake.
+
+It qualifies only if it meets all five tests in the task file §6: repeated (2nd occurrence, both evidenced); CI-expressible as repo content at the pushed SHA; not already enforced (tested by running the existing checks the way CI runs them); pattern-precise (fails on reconstructed pre-fix content of both historical occurrences, passes on current main with zero false positives); scoped, one class = one rule, excluding `docs/skills/**`.
+
+Its negative demo seeds a real violation in one real file inside the rule's Scope (copied from the 2nd occurrence's offending lines) on a demo branch from the task branch; the run must fail ONLY the `correction-rules` job, naming the rule and the seeded file:line. Fixture files and temporary always-fail scripts are not valid demos for a lint rule (task file §4).
