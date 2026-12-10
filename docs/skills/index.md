@@ -147,7 +147,7 @@ Reputable does not mean install blindly. Every skill must be vetted before it en
 
 - Location: `docs/skills/vn-law-check/SKILL.md` (repo copy); mirrored to `~/workspace/custom-skills/vn-law-check/SKILL.md`.
 - Content: checks Vietnamese legal compliance for a software feature — 8 law areas (personal data protection, cybersecurity, e-transactions and digital transformation, e-commerce, consumer protection, IP, advertising, a narrow labor slice) — with a citation and validity procedure (Điều/Khoản, in-force check on the check date, amendment check via consolidated text), a source hierarchy (Công báo / government portals primary; thuvienphapluat / luatvietnam secondary only), a hard no-fabrication rule, a seed set of 12 verified in-force documents (checked 2026-12-10) plus a repealed list (24/2018, 86/2015, 67/2006, 13/2023), LIMITS (research/support aid, not legal advice; escalate to a lawyer), and a compliance-note template. Securities / investment-advice law is out of scope by Ben's decision 2026-12-10; sector-specific regulated law is flag-and-escalate only.
-- Status: written for this setup 2026-12-10. Markdown-only, no scripts. Decision: Use (BA / Architect / Reviewer role cards cite it in Must-read — see §4.1).
+- Status: written for this setup 2026-12-10. Markdown-only, no scripts. Decision: Use (BA / Architect / Reviewer). Role-card Must-read citations deferred — instruction budget is at max 2488/2500; needs a separate slimming/budget decision (see docs/tasks/vn-law-check.md §4.1).
 
 ### ui-ux-pro-max — UI/UX design skill
 
