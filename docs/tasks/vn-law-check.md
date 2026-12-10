@@ -387,7 +387,7 @@ The design names BA / Architect / Reviewer as users (§1.3),
 but the one-line Must-read citations in
 `docs/roles/{ba,architect,reviewer}.md` are NOT changed by this
 task. Reason: role cards are scope C, and the instruction
-budget is at max 2492 / cap 2500 (8 tokens of headroom, per
+budget is at max 2488 / cap 2500 (12 tokens of headroom, per
 PYR-3.4 §3) — a citation line does not fit without slimming
 another scope-C line. The parent decides separately: either a
 scope-C slimming round or a budget re-decision from Ben. The

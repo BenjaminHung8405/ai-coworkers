@@ -73,7 +73,7 @@ Checked on 2026-12-10. Every document below was verified on that date; all 12 we
 | 8 | Luật Bảo vệ quyền lợi người tiêu dùng, số 19/2023/QH15 | 01/07/2024 | VBHN 47/VBHN-VPQH 2026 (thuvienphapluat.vn) + Công báo PDF (congbao.cdnchinhphu.vn): eff. 01/07/2024; amended by Luật An ninh mạng 116/2025 (eff. 01/07/2026). |
 | 9 | Luật Sở hữu trí tuệ, số 50/2005/QH11, as amended by Luật 07/2022/QH15 (sửa đổi, bổ sung một số điều) | Amendment eff. 01/01/2023 | Wikisource full text + luatvietnam.vn (Luật số 07/2022/QH15, 16/06/2022, Điều 3: eff. 01/01/2023, except sound-mark 14/01/2022 and agrochemical test-data 14/01/2024). Cite the base law WITH the 2022 amendment, never the 2005 text alone. |
 | 10 | Bộ luật Lao động, số 45/2019/QH14 | 01/01/2021 | thuvienphapluat.vn consolidated text + Tuyên Quang Sở Tư pháp outline (passed 20/11/2019, eff. 01/01/2021); amended by Luật Công nghiệp công nghệ số 71/2025/QH15 (eff. 01/01/2026) — skill cites labour articles as amended. |
-| 11 | Luật Quảng cáo, số 16/2012/QH13 | 01/01/2013 | WIPO Lex + VBHN 04/VBHN-VPQH 2025 (luatvietnam.vn): eff. 01/01/2013; amended by Luật 35/2018, Luật 42/2024, Luật 47/2024. |
+| 11 | Luật Quảng cáo, số 16/2012/QH13 | 01/01/2013 | WIPO Lex + VBHN 04/VBHN-VPQH 2025 (luatvietnam.vn): eff. 01/01/2013; amended by Luật 35/2018, Luật 42/2024, Luật 47/2024, Luật 75/2025/QH15 (eff. 01/01/2026). |
 | 12 | Luật Viễn thông, số 24/2023/QH15 | 01/07/2024 | Cited in VBHN 39/VBHN-VPQH 2023 (luatminhkhue.vn): "Luật Viễn thông số 24/2023/QH15 ngày 24 tháng 11 năm 2023... có hiệu lực kể từ ngày 01 tháng 7 năm 2024". QA to confirm against a primary source at spot-check. |
 
 ### Repealed — do NOT cite as in force
