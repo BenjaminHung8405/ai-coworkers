@@ -28,6 +28,7 @@ do not invent one; add a row here in the same task that creates it.
 
 | File | Source of truth for what | Reads | Writes |
 |------|--------------------------|-------|--------|
+| `README.md` | Repo purpose and model: what AI Coworkers is, the orchestrator model, entry point | All roles + orchestrator (+ humans) | Orchestrator only |
 | `docs/status.md` | Task and project state: status, branch, artefact | All roles + orchestrator | Orchestrator only — role agents report state in their handoff / task record; the orchestrator transcribes it to the board |
 | `docs/cost-log.md` | Actual cost per task: tokens, fix rounds, time, gate passed | Orchestrator + all roles (precedent) | The role that performed the task (its own actuals, via its task file / handoff); the orchestrator merges them into the log; never edit another task's row |
 | `docs/tasks/<task-id>.md` | The task: brief, design decisions, gates run | Performing role, QA, Reviewer, orchestrator | Architect (brief) + the role performing the task (decisions, actuals, gates) |
@@ -45,12 +46,14 @@ do not invent one; add a row here in the same task that creates it.
 | `docs/gates/verification.md` | What counts as verification proof | Reviewer + QA (must-read), all roles | Orchestrator / Architect |
 | `docs/gates/pr-walkthrough.md` | Review presentation order | Reviewer (must-read) | Orchestrator / Architect |
 | `docs/gates/guardrail-template.md` | Guardrail template for new projects | Architect, orchestrator | Orchestrator / Architect |
+| `scripts/guardrail-template.mjs` | Runnable guardrail-checker skeleton for new projects | Architect, orchestrator, target-project setup | Orchestrator / Architect |
 | `docs/workflow.md` | The workflow steps (0–8) | All roles (must-read) | Orchestrator only; scope C cap applies |
 | `docs/roles/*.md` | One role card per role | That role + orchestrator | Orchestrator only; scope C cap applies |
 | `templates/*.md` | Task, handoff, decision-memo templates | All roles (loaded per task) | Orchestrator only; scope C cap applies |
 | `docs/principles.md` | Principles | All roles | Orchestrator only |
 | `docs/tooling.md` | Tooling baseline, checklists, triggers | Orchestrator + roles (Step 5 checklist) | Orchestrator only |
 | `docs/trust-ladder.md` | Trust ladder levels | Orchestrator + roles (task template names the level) | Orchestrator only |
+| `pilots/README.md` | Pilot selection criteria and pilot task order | All roles + orchestrator | Orchestrator only |
 | `docs/feature-map.md` | Feature-map template for target projects | QA / Reviewer as a template | Nobody in this repo — copy it into the target project and fill it there; do not fill fake features into the template |
 | `scripts/check-*.mjs` + `scripts/correction-rules/` | Deterministic checkers CI runs | CI + all roles | Coder lands them in the same task as the fix; Reviewer proposes; the runner enforces registry↔script correspondence |
 | `.github/workflows/ci.yml` | The CI workflow itself | CI | Orchestrator / Coder in a CI task; a pin bump needs a recorded reason |
