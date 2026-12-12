@@ -9,6 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HK-001 quarantine + stale-branch housekeeping | ai-coworkers | Coder: delete VM quarantine + 3 stale branches, status rows resolved; local CI replication, then leader QA | Coder (subagent) | running | 2026-12-12 17:56 +07 | Deletions + status committed on branch, expected 2026-12-12 18:25 +07 | `docs/tasks/hk-001-housekeeping.checkpoint.md` | None |
 
 ## Decisions waiting on Ben
 
