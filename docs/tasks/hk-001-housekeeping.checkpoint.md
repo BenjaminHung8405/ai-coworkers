@@ -56,11 +56,27 @@ irreversible deletions.
 | --- | --- |
 | Task id | HK-001 |
 | Owner | Coder (subagent) |
-| State | running |
-| Current step | Coder deletions done; local CI replication, then commit + push branch |
+| State | done |
+| Current step | Closed: QA PASS, leader closure, merge to main |
 | Done | Quarantine deleted (27 dirs + README, 50M); mirror still 10 dirs, check-mirror exit 0; 3 stale local branches deleted, no remote copies; skills/rust-anything kept at 8cb5e51; 2 status decision rows removed |
-| Last activity | 2026-12-12 17:56 +07 |
-| Next milestone | Leader QA verification, expected 2026-12-12 18:26 +07 |
+| Last activity | 2026-12-12 18:00 +07 |
+| Next milestone | None; pending-14d revisit 2026-12-26 |
 | Checkpoint pointer | `docs/tasks/hk-001-housekeeping.checkpoint.md` |
 | Blocker | None |
 | Artefact | Branch `task/hk-001-housekeeping`; status + checkpoint commit (this commit) |
+
+## Closure (leader, 2026-12-12 18:00 +07)
+
+- QA PASS all 5 items (quarantine absent, mirror 10 dirs
+  check-mirror exit 0, branches, diff faithfulness, 4 CI
+  jobs rerun, negative sanity). One wording minor fixed
+  in this closure.
+- Leader verified deletions + gates independently before
+  QA (quarantine gone, mirror 10, check-mirror exit 0,
+  branch lists, status diff exactly 2 rows).
+- Measurement row #2 written; status Now row removed,
+  snapshot updated (2 measured tasks, housekeeping done).
+- Merge: same-SHA fast-forward to main under standing
+  repo authority (Ben 2026-11-24); live CI parent-
+  verified post-merge. Skill verdict: none pulled,
+  nothing to judge.

@@ -9,7 +9,6 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HK-001 quarantine + stale-branch housekeeping | ai-coworkers | Coder: delete VM quarantine + 3 stale branches, status rows resolved; local CI replication, then leader QA | Coder (subagent) | running | 2026-12-12 17:56 +07 | Deletions + status committed on branch, expected 2026-12-12 18:25 +07 | `docs/tasks/hk-001-housekeeping.checkpoint.md` | None |
 
 ## Decisions waiting on Ben
 
@@ -21,12 +20,16 @@ enforced in CI.
 
 ## Measurement snapshot
 
-1 measured task under the rebuilt harness: CAT-001
-(2026-12-12), T9 row #1; Ben reviewed the row #1 summary
+2 measured tasks under the rebuilt harness: CAT-001
+(2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
-rebuild complete — declaration and gate checklist in
-[measurement.md](measurement.md), plan section 11.
-Escaped-defect `pending-14d` revisit 2026-12-26 still open.
+rebuild complete; HK-001 housekeeping row #2
+(2026-12-12): mirror quarantine deleted, 3 stale
+branches deleted, `skills/rust-anything` kept, per Ben
+verbatim "làm cả 2" 17:53 +07. Declaration and gate
+checklist in [measurement.md](measurement.md), plan
+section 11. Escaped-defect `pending-14d` revisits
+2026-12-26 (rows #1, #2) still open.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Artefact completeness %, first-pass acceptance %, escaped
 defects: pending first 10-task review. Catalog: 21 full
