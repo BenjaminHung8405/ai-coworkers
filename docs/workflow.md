@@ -1,79 +1,76 @@
 # Workflow
 
-The user gives a raw idea. Muse discusses it, settles decisions, updates docs, and dispatches role sub-agents. No step hands "one large plan" to a single agent.
+Ben gives a raw idea; Muse (leader) settles decisions and
+dispatches role sub-agents. No "one large plan" to one agent.
+Agent files English; deliverables to Ben Vietnamese.
 
 ## Steps
 
-### 0. Initiation — raw idea to charter
+0. **Initiation:** sponsor, decider per decision, outcome +
+   non-goals, charter, data/privacy.
+1. **Discovery / BA** ([roles/ba.md](roles/ba.md)) →
+   `docs/srs.md` + decision memo.
+2. **Spec freeze — approval #1 (Ben).** Scope change → 1.
+3. **Architect** ([roles/architect.md](roles/architect.md)):
+   architecture/contract/schema/ADRs, bounded tasks.
+4. **Plan approval — approval #2 (Ben, big work);** small
+   tasks leader ready-check only.
+5. **Selection** (leader, pre-dispatch). Name task class +
+   failure mode a skill must prevent; none → no skill.
+   Consult [catalog.md](catalog.md); ≤1 primary skill/job;
+   could a checker/test/lint rule prevent it cheaper? Brief
+   records skill or "none", pin, why, rejected alternatives,
+   cost vs 8000 soft cap, where it lands. Implement into the
+   project first, then use.
+6. **Code.** Coder subagent on the Mac (SSH), written brief:
+   files, commands, evidence, branch, budget, allowed scope
+   + DO NOT TOUCH, checkpoint milestones + path. Leader
+   verifies itself (diff, tests, negative demos). One task,
+   one branch, CI runs; no scope/contract change alone.
+   Checklist: [tooling.md](tooling.md).
+7. **QA** ([roles/qa.md](roles/qa.md)): tests + real-app
+   artefact.
+8. **Reviewer** ([roles/reviewer.md](roles/reviewer.md)):
+   independent, no write permission; repeat → correction→rule.
+9. **Release — approval #3 (Ben)** before merge/deploy,
+   except earned L3 ([trust-ladder.md](trust-ladder.md)).
 
-- Sponsor + one decider per decision (DACI); outcome OKRs (baseline → target) + non-goals; 1-page charter; RACI/DACI; AI-use definition; data/privacy; kickoff + 24h summary.
-- Output: note, questions, signed charter, RACI/DACI, AI-use agreement. Detail: [initiation reference](references/project-initiation-2026.md).
+## Closure rule
 
-### 1. Discovery / BA
+Not done until one update writes: handoff
+([templates/handoff.md](../templates/handoff.md)); skill
+verdict (helped/neutral/hurt + evidence → catalog Usage);
+measurement row ([measurement.md](measurement.md); escaped
+defect `pending-14d` + revisit); Now row removed
+([status.md](status.md)). No verdict/row = not closed.
 
-- The orchestrator + BA discuss unclear points/decisions with the user.
-- Output: `docs/srs.md` (target project), decision memo.
-- Role card: [docs/roles/ba.md](roles/ba.md).
+## Checkpoint / watchdog / escalation
 
-### 2. Spec freeze — human approval #1
+Checkpoint per task (path in brief + Now row; default
+`docs/tasks/<task-id>.checkpoint.md`): step, done, next
+milestone + time, blocker, artefact, last-activity. Update
+per milestone, ≥ every 15 min; commit/push small. Activity = checkpoint, commit, artefact,
+declared long run (ETA+10, cap 60). Silence 20 min = breach;
+watchdog polls every 5 min while a Now row runs, marks
+`stale`, alerts leader. Ladder: self-check → nudge (10-min
+deadline) → at 30 min take over / re-spawn narrowed (original
+superseded, branch preserved). Interrupt Ben only if leader
+does not acknowledge, blocker is Ben's, or re-spawn breaches.
+Milestone >10 min late without revised estimate + reason
+triggers the ladder; second revision → leader review. No Now
+row + checkpoint = not dispatched.
 
-- The user approves the SRS + scope + non-goals.
-- After the freeze, do not change scope alone. A scope change → back to step 1, with a new decision memo.
-- This approval is mandatory; do not skip it.
+## Authority matrix
 
-### 3. Architect
+Ben approves only: #1, #2 (big), #3, denylist,
+decisions-table entries, spending, production. Else standing
+authority: leader dispatches, verifies, merges verified work
+within trust level. Small decisions batch into the decisions
+table (recommendation + safe default + need date);
+outside-matrix requests return there, logged.
 
-- Designs the architecture, API contract, schema, ADRs.
-- Default: modular monolith (DDD contexts, vertical slices); extract only on measured pressure (Strangler Fig). C4 as code; append-only ADRs; API-first (OpenAPI 3.1, AsyncAPI); Well-Architected lens; golden path. Detail: Step 0.
-- Splits tasks into bounded, immediately testable tasks.
-- Output: `docs/architecture.md`, `docs/tasks/*.md`.
-- Role card: [docs/roles/architect.md](roles/architect.md).
+## Lost result / budget
 
-### 4. Plan approval — human approval #2
-
-- The user approves the architecture + task list + order of work.
-- This approval is mandatory before coding.
-
-### 5. Code — via a Muse subagent on the Mac
-
-- Dispatch to a Muse subagent on the Mac over SSH (`~/workspace/mac-ssh.sh`) with a written brief (files, commands, evidence, branch, budget, out of scope). The orchestrator verifies the result itself (diff, tests, negative demos); never trust a bare claim. Rules: the `muse_mac_work` skill.
-- Before dispatching, run the checklist in [docs/tooling.md](tooling.md).
-- Each task: one branch, one PR, CI runs. The Coder does not expand scope or change the contract alone.
-- Agentic loop: Explore → Plan (`SPEC.md`) → Code → Commit; `CLAUDE.md` <200 lines; procedures in skills; a check to run, with evidence; deterministic rules only for no-exception cases; fresh-context review; human merge approval mandatory. Detail: Step 0.
-
-### 6. QA
-
-- QA writes/runs tests (TDD), runs the real app, attaches a verification artefact.
-- Output: test code + `docs/qa/<task-id>.md` + artefact.
-- Role card: [docs/roles/qa.md](roles/qa.md).
-- Responsible-engineer rule: merger owns the next master CI run + verification. Detail: Step 0.
-
-### 7. Reviewer
-
-- Independent Reviewer, no write permission, checks the diff + CI + QA's artefact.
-- Output: review comment, verdict approve / request changes / reject.
-- Repeated mistake (2nd time) → correction→rule loop: rule lands in CI in the same task (see [docs/gates/ci.md](gates/ci.md)).
-- Role card: [docs/roles/reviewer.md](roles/reviewer.md).
-- Review is the bottleneck: plan capacity; measure DORA + adoption.
-
-### 8. Release — human approval #3
-
-- The user approves the release: scope, artefacts, log.
-- Merge/deploy only after this approval (except L3, defined separately).
-
-## Handoffs between steps
-
-- Each step ends with a handoff file ([templates/handoff.md](../templates/handoff.md)): what was done, files, decisions, unfinished work, risks. The next agent reads only the handoff + status board + output files, not the whole chat.
-- Shared files: `docs/gates/shared-context.md`.
-
-## Lost worker result — recovery protocol
-
-A worker's result can be lost (fuel F2/F3).
-
-- Checkpoint: small commits + a draft handoff as work proceeds; never hold one big result.
-- If a result is lost, verify on disk first, then re-dispatch with a NARROWED brief, never re-run the whole task.
-- Record every loss in `docs/status.md` + `docs/cost-log.md` as a session-drop sample (AXME trigger in `docs/tooling.md`).
-
-## Budget and log
-
-- Budget per task is in the task file; actual cost in [docs/cost-log.md](cost-log.md). Over budget → stop, report.
+Small commits + draft handoff. Lost result: verify on disk,
+re-dispatch narrowed, record session-drop. Over budget →
+stop, report.

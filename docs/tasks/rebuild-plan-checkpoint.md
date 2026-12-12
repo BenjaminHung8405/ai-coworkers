@@ -11,10 +11,10 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Current step | RB-3 budget script dual mode DONE 2026-12-12 15:31 +07; committed and pushed on `discovery/rebuild` |
-| Done | RB-3: dual-mode budget script (old scope C `--cap 2500` unchanged; new H1 1800/H2 3400/catalog 6000/status 4000/description sub-cap 350, unknown flags exit 2, per-component output, counted descriptions = 6); `--cap-d` dropped from CI, `docs/ci.md` scope-D claim corrected; demos (a)-(e) all as specified, catalog by script 5581 = interim 5581, entry average 150.6 reported; gates pass locally, live CI unverified from coordinator; `A3` = 0; 10 untracked FIX-MQTT handoffs untouched, unstaged |
-| Timestamp | 2026-12-12 15:31 +07 (RB-3 complete) |
-| Next milestone | Leader/QA verification of RB-3, then RB-4 harness slimming; RB-4 not started |
+| Current step | RB-4a principles/workflow/tooling DONE 2026-12-12 15:44 +07; committing + pushing on `discovery/rebuild` |
+| Done | RB-4a: principles 566, workflow 831 (selection/closure/checkpoint/authority rules in), tooling budget = spec §4.2; H1 1669/1800 PASS with largest pre-RB-4b template; old-mode cap exit 0 (architect 2286); lint 0 (3 files); gitleaks clean; correction-rules exit 0; FIX-MQTT untouched |
+| Timestamp | 2026-12-12 15:44 +07 (RB-4a complete) |
+| Next milestone | RB-4b role cards + templates + template moves, ETA 2026-12-12 16:10 +07 |
 
 ## Milestone log
 
@@ -35,3 +35,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-2a fix round 1 DONE | 2026-12-12 15:20 +07 | Catalog QA gaps fixed (5 entries); interim 3393 tokens, headroom 2607, entry average 149.9; gates pass locally; QA verification, then RB-2b |
 | RB-2b candidate/parked/indexes DONE | 2026-12-12 15:26 +07 | Catalog complete (candidates + parked + source indexes); accounting 58/58; interim 5581 tokens, headroom 419; gates pass locally; QA verification, then RB-3 |
 | RB-3 budget script dual mode DONE | 2026-12-12 15:31 +07 | Dual-mode script + CI flag drop + ci.md correction; demos (a)-(e) pass, catalog 5581 by script, descriptions counted 6; gates pass locally; QA verification, then RB-4 |
+| RB-4a principles/workflow/tooling DONE | 2026-12-12 15:44 +07 | H1 1669/1800 PASS; gates pass locally; RB-4b next, ETA 16:10 +07 |

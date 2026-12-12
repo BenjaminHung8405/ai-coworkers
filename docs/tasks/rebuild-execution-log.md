@@ -638,3 +638,40 @@ merge and are not part of the RB-9 count.
   changed files, no leaks; token-shaped-string grep over
   the diff clean.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-4a — Principles, workflow, tooling (2026-12-12)
+
+- Started 2026-12-12 15:40 +07 on `discovery/rebuild` at
+  `79ca2ea` (fetch verified local = origin; `main` unmoved at
+  `e492e72`). Parent SHA recorded here; this commit's SHA is
+  recorded in the RB-4b entry (the log rides in the commit it
+  describes). Checkpoint Now row updated at start/completion.
+- `docs/principles.md` slimmed to one page (1649 → 566
+  tokens): 8 sections kept, prose cut; correction record now
+  points at the measurement log, reference-file link removed
+  (sweep rows principles:33/:53 zeroed).
+- `docs/workflow.md` rewritten (1033 → 831 tokens): steps
+  0–9 with the §4.4 selection step between plan approval and
+  code, §4.6 closure rule, §4.8 pain-11 checkpoint/watchdog/
+  escalation (15/5/20/30/+10 numbers), pain-14 authority
+  matrix; cost-log and target-project QA-path references
+  removed (sweep rows workflow:47/:75/:79 zeroed).
+- `docs/tooling.md` corrected: stale "no CI yet" claim, old
+  budget table, and 2026-11-24 project state removed; budget
+  section replaced by spec §4.2 (H1/H2/descriptions/catalog/
+  status/soft cap, enforcement pointer to `docs/ci.md`).
+- Budget, new mode on this tree: H1 1669/1800 PASS
+  (workflow 831 + principles 566 + largest pre-RB-4b template
+  handoff 272; task 255, decision-memo 143) — RB-4a
+  criterion met. Descriptions counted 6, sub-cap 291/350.
+  H2: ba 3337, architect 3311, qa 3364 PASS; reviewer 3408
+  FAIL by 8 (card slimming is RB-4b). Catalog 5581/6000
+  PASS. Status 7615/4000 FAIL (rebuild is RB-4c). Both
+  failures are the pre-existing tree state this step does
+  not own; no rule was deleted to fit tokens.
+- Gates, local CI replication: budget old-mode `--cap 2500`
+  exit 0 (largest architect 2286); markdownlint-cli2 0.20.0
+  on the 3 changed files, 0 errors (1 MD004 wrap fixed);
+  correction-rules exit 0; `gitleaks git --redact .` 155
+  commits, no leaks; token-shaped grep over the diff clean.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
