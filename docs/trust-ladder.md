@@ -12,7 +12,7 @@ An agent's permissions rise by level, only when measured. No level is skipped on
 
 ## Promotion criteria (must be measurable)
 
-A level is only reached when all its criteria are met, with numbers recorded in `docs/cost-log.md` and `docs/status.md`:
+A level is only reached when all its criteria are met, with numbers recorded in `docs/measurement.md` and `docs/status.md`:
 
 - L1 → L2: completed at least one read-only task whose output was accepted (analysis / SRS / review), with no boundary violations.
 - L2 → L3: see below. Promotion is **per scope, in a rolling window** — never a global streak and never a global promotion.
@@ -58,7 +58,7 @@ These limits must be enforced in CI/branch rules where possible, not only writte
 - **1 revert of an auto-merged PR** → that scope goes back to L2 and its counter resets.
 - **2 reverts in 30 days** → that scope goes down to L1.
 - A revert, a merged change that breaks production, an alert/cron failure traced to that commit, or 2 consecutive CI retries to get green also demotes.
-- Demotion is recorded in `docs/status.md` and `docs/cost-log.md`. Re-promotion requires measuring from scratch; it is not automatic.
+- Demotion is recorded in `docs/status.md` and `docs/measurement.md`. Re-promotion requires measuring from scratch; it is not automatic.
 - To re-promote after a demotion: 15 clean L2 PRs in that scope **plus** one new lint rule or regression test that records exactly the failure that happened (correction → rule, per the inverted pyramid).
 
 ## Sample review
@@ -68,4 +68,4 @@ During the first 60 days of L3 auto-merge, the founder (or Reviewer) sample-revi
 ## Applying it to the pilot
 
 - The first pilot runs at L1 → L2, not L3.
-- See [pilots/README.md](../pilots/README.md).
+- Pilot baseline (9 tasks, 0 reverts, 0 escaped defects) is recorded in [measurement.md](measurement.md); trust-ladder counters start at the first measured task.

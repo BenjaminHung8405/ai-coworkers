@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| rebuild RB-4 | ai-coworkers | RB-4c status/measurement/pain/README/core skill | Coder subagent | running | 2026-12-12 15:50 +07 | RB-4d CI flip pushed by 2026-12-12 16:35 +07 | `docs/tasks/rebuild-plan-checkpoint.md` | none |
+| rebuild RB-5 | ai-coworkers | RB-5 CR-001 + watchdog contract | Coder subagent | running | 2026-12-12 15:53 +07 | RB-5 commit pushed by 2026-12-12 16:40 +07 | `docs/tasks/rebuild-plan-checkpoint.md` | none |
 
 ## Decisions waiting on Ben
 

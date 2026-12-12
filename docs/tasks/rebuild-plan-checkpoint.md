@@ -11,10 +11,15 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Current step | RB-4d CI flip DONE 2026-12-12 15:54 +07; committing + pushing; RB-4 complete |
-| Done | RB-4d: CI budget flipped to H1/H2/catalog/status + expect-descriptions 7, dual-mode code deleted; local gates pass, live CI parent-verifies; RB-4 commits 7d3cffc/2156ba6/f1ddf4e + this |
-| Timestamp | 2026-12-12 15:54 +07 (RB-4 complete) |
-| Next milestone | Leader/QA verification of RB-4 + live CI on flipped SHA, then RB-5 CR-001 + watchdog |
+| Task id | rebuild RB-5 |
+| Owner | Coder subagent |
+| State | running |
+| Current step | QA carry-forward trust-ladder reference fix, then RB-5 CR-001 + watchdog contract |
+| Done | RB-4 complete at 842c182 (QA PASS); RB-5 started 2026-12-12 15:53 +07 |
+| Last activity | 2026-12-12 15:53 +07 |
+| Next milestone | Trust-ladder fix commit pushed by 2026-12-12 16:05 +07; RB-5 commit pushed by 2026-12-12 16:40 +07 |
+| Checkpoint pointer | `docs/tasks/rebuild-plan-checkpoint.md` |
+| Blocker | none |
 
 ## Milestone log
 
@@ -39,3 +44,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-4b cards/templates DONE | 2026-12-12 15:48 +07 | H1 1757, H2 PASS all roles; RB-4a SHA 7d3cffc; RB-4c next ETA 16:20 +07 |
 | RB-4c status/measurement/pain DONE | 2026-12-12 15:52 +07 | All caps PASS, sweep 0; RB-4b SHA 2156ba6; RB-4d next ETA 16:10 +07 |
 | RB-4d CI flip DONE | 2026-12-12 15:54 +07 | Budget job flipped, old scopes deleted; RB-4c SHA f1ddf4e; QA + live CI next |
+| RB-5 started; QA carry-forward fix | 2026-12-12 15:53 +07 | Trust-ladder cost-log/pilots references repointed to measurement log before RB-6a deletions; Now row shows RB-5 running; RB-5 ETA 16:40 +07 |

@@ -829,3 +829,24 @@ merge and are not part of the RB-9 count.
   watchdog. Mirror sync owed at RB-7: muse_mac_work
   frontmatter + vn-law header, repo → mirror.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## QA carry-forward fix — trust-ladder references (2026-12-12)
+
+- Preliminary commit before RB-5, on RB-4 tip `842c182`;
+  this commit SHA is recorded in the RB-5 entry. QA found
+  live rules in `docs/trust-ladder.md` pointing at
+  `docs/cost-log.md` (promotion + demotion recording) and
+  `pilots/README.md`, both deleted at RB-6a with no later
+  step owning trust-ladder.
+- Fix: both cost-log references now point at
+  `docs/measurement.md`; the pilots link is replaced by the
+  measurement-log pilot baseline (9 tasks, 0 reverts,
+  0 escaped defects; counters start at first measured
+  task), which is the evidence the ladder rule needs
+  post-rebuild.
+- Status Now row refreshed from RB-4c running to RB-5
+  running (last activity 2026-12-12 15:53 +07, milestone
+  RB-5 commit pushed by 16:40 +07); checkpoint Now record
+  now carries task id, owner, state, last activity, next
+  milestone, and checkpoint pointer fields for CR-001.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
