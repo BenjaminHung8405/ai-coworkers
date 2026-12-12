@@ -11,10 +11,10 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Current step | RB-0 preflight and baseline DONE 2026-12-12 15:08 +07; execution log committed and pushed on `discovery/rebuild` |
-| Done | Approval #2 closed 2026-12-12 15:03 +07. RB-0: main unmoved at `e492e72`, branch base `0221dbf`; baseline B=2037 files / 48649295 bytes in `docs/tasks/rebuild-execution-log.md` (A0=+1); docs/skills 1957 files; mirror manifest 37 dirs / 1964 files; core-skill lint 0 errors (7 dirs, 8 files); budget scope C architect 2488/2500, scope D 4137/5000 reported; local CI replication 4/4 pass (live CI unverified from coordinator, recorded in log); reference sweep 60 hit lines (CATALOG skill 2, REMOVE skill 1, REMOVE path 57) as RB-4 checklist; 10 untracked FIX-MQTT handoffs present, untouched, unstaged |
-| Timestamp | 2026-12-12 15:08 +07 (RB-0 complete) |
-| Next milestone | RB-1 ADR-0013, expected complete 2026-12-12 16:15 +07 |
+| Current step | RB-1 ADR-0013 DONE 2026-12-12 15:12 +07; committed and pushed on `discovery/rebuild` |
+| Done | RB-1: `docs/decisions/ADR-0013-rebuild-lean-harness.md` written (A1=+1 recorded in execution log); standing ADRs 0001/0003/0005/0008/0009/0010/0011 verified by title; classification and caps by reference to frozen spec; Approvals #1 and #2 (both 2026-12-12) and deletion authority (27 skill dirs + REMOVE archive, git history as archive, RB-6a before RB-6b) recorded; spec not edited; markdownlint 0 errors on changed files, instruction-budget exit 0, correction-rules exit 0, targeted gitleaks clean, token grep clean; live CI unverified from coordinator (private repo), recorded in log; 10 untracked FIX-MQTT handoffs untouched, unstaged |
+| Timestamp | 2026-12-12 15:12 +07 (RB-1 complete) |
+| Next milestone | RB-2a catalog (21 entries), expected start after leader verification of RB-1 |
 
 ## Milestone log
 
@@ -30,3 +30,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | Architect fix round 2 — amendments done, gates pass, pushed | 2026-12-12 14:30 +07 | Must-fix: exact byte total dropped for exact D6a/D6b deleted-bytes check (option b, trade-off in §3 RB-6); minors: watchdog fetch ref → `main` at RB-9, conditional gitleaks allowlist as recorded +1 in A7. Plan 1,280 lines; spec/main untouched; QA narrow re-check next |
 | QA narrow re-check verdict — PASS | 2026-12-12 14:31 +07 | Fix round 2 verified: deleted-bytes discipline (option b, rationale §3 RB-6), watchdog fetch ref → `main` at RB-9, `A7` conditional allowlist term; no regressions; gates pass. Plan ready for Ben Approval #2 |
 | RB-0 preflight and baseline DONE | 2026-12-12 15:08 +07 | Execution log created (A0); B=2037, mirror manifest 37 dirs, sweep 60 lines, local CI replication 4/4; main untouched, FIX-MQTT untouched; RB-1 next |
+| RB-1 ADR-0013 DONE | 2026-12-12 15:12 +07 | ADR-0013 landed (A1=+1); gates pass locally; RB-2 next |

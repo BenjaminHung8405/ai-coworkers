@@ -327,7 +327,7 @@ the estimate.
 | Term | Definition (plan §3 RB-6) | Recorded |
 | --- | --- | --- |
 | `A0` | +1 execution log (RB-0) | +1, this file, RB-0 |
-| `A1` | +1 ADR-0013 (RB-1) | pending |
+| `A1` | +1 ADR-0013 (RB-1) | +1, `docs/decisions/ADR-0013-rebuild-lean-harness.md`, RB-1 |
 | `A2` | +1 `docs/catalog.md` (RB-2a; RB-2b edits, +0) | pending |
 | `A3` | 0 (RB-3 rewrites existing files) | pending |
 | `A4` | +1 measurement log, +1 pain register, +`N_mac` `muse_mac_work` core file(s) (RB-4c) | pending |
@@ -339,3 +339,32 @@ the estimate.
 
 RB-10 retirements (checkpoint + this log, -2) happen after
 merge and are not part of the RB-9 count.
+
+## RB-1 — ADR-0013 (2026-12-12)
+
+- Started 2026-12-12 15:10 +07 on `discovery/rebuild` at
+  `19d7541` (local = origin after fetch; `main` unmoved at
+  `e492e72`). Checkpoint Now row updated at start and
+  completion.
+- Wrote `docs/decisions/ADR-0013-rebuild-lean-harness.md`
+  (addition `A1` = +1, this path): rebuild decision superseding
+  the banking premise; standing ADRs 0001/0003/0005/0008/0009/
+  0010/0011 named with titles verified against
+  `docs/decisions/` (highest existing number was 0012, no
+  collision); frozen classification (spec §5/§6) and caps
+  (spec §4.2, §10 Q3) cited by reference, not copied;
+  Approval #1 and #2 both 2026-12-12; deletion authority scope
+  (27 skill dirs repo + mirror, §5 REMOVE archive files, git
+  history as archive, RB-6a archive before RB-6b skills,
+  mirror prune at RB-7). Spec not edited.
+- Count ledger: `A1` recorded +1 (table above updated).
+- Gates, local CI replication for affected jobs (live CI
+  unverified from coordinator, private repo, as at RB-0):
+  markdownlint-cli2 0.20.0 on the changed files (ADR +
+  checkpoint + this log), 0 errors; instruction-budget
+  `--cap 2500 --cap-d 5000` exit 0 (architect scope C
+  2488/2500, unchanged); correction-rules exit 0; targeted
+  secret scan `gitleaks dir --redact` on the new ADR, no
+  leaks (full history was clean at RB-0); token-shaped-string
+  grep over the new content clean (only the word "tokens").
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
