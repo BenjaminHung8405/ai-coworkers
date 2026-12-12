@@ -103,7 +103,8 @@ for Ben to delegate work to.**
 That conclusion, not repo tidiness, is what the rebuild must
 change. A leaner repo that Ben still cannot delegate to is a
 failed rebuild. Each pain point gets a concrete design answer
-in §4.8 — mechanism, metric, and gate, not a slogan — and the
+in §4.8 (pains 1–14) and §4.9 (pain 15) — mechanism, metric,
+and gate, not a slogan — and the
 success criteria below are how Ben and QA judge whether the
 answer worked. Baselines are taken from the §1 record; where
 no baseline exists because nothing was measured, the criterion
@@ -123,7 +124,7 @@ of improvement.
 | 8 Session context loss | Resume protocol (§4.8) followed at every session/task start: status, task, handoff, decisions read before any question to Ben; redo/re-ask incidents counted, target 0 for facts already in the record. |
 | 9 Decision drift | Briefs cite the decision ids that bind the task; drift incidents (work contradicting a recorded decision) counted, target 0; a decision changes only by superseding record with Ben as decider. |
 | 10 Scope expansion | Every brief carries allowed scope + DO NOT TOUCH; out-of-scope diff findings counted per 10 tasks, target 0 merged; out-of-scope work is split or rejected, never silently absorbed. |
-| 11 Progress visibility | Status "Now" rows current at every state change (step, blocker, next action, updated time); no stale row at Ben's check; Ben having to ask "where is it" counted as a visibility failure. |
+| 11 Progress visibility | Every running task has a checkpoint record and a status "Now" row (current step, last activity, next milestone + expected time, state); silence over 20 minutes is detected by the watchdog within one 5-minute poll and escalated check → nudge → takeover/re-spawn without Ben asking (§4.8 pain 11, CR-001); silence incidents, detection latency, and false alarms recorded per task; Ben having to ask "where is it" counted as a visibility failure, target 0. |
 | 12 Fix rounds | Fix rounds per accepted task recorded with its cost (§4.6); median ≤1 by task 10; two failed attempts at the same approach trigger stop-and-redesign, not a third attempt. |
 | 13 Inconsistent quality | Same workflow, templates, and gates for every task of a class; first-pass acceptance recorded per task class so variance is visible; a class whose first-pass rate drops gets a checklist/rule change, not exhortation. |
 | 14 Ben as gatekeeper | Ben approvals counted per task, split irreversible vs small; small approvals trend to 0 as scopes earn trust; Ben approves only spec/plan/release for big work, denylist items, and decisions-table entries. |
@@ -202,7 +203,10 @@ scope C (role card + workflow + 3 templates) max is architect at
   in this repo (correctly: project specs live in project repos).
 - No correction rule has ever landed: the registry holds the
   "awaiting next repeat" slot, 0 rules, after two hunts
-  (PYR-2.5, PYR-3.3) found no qualifying repeated class.
+  (PYR-2.5, PYR-3.3) found no qualifying repeated class. The
+  first rule is now specified, not landed: CR-001, from the
+  2026-12-12 silent-coordinator incident (§4.8 pain 11),
+  lands at transition step T4 (§8).
 - No token measurement: every cost-log row records tokens as
   `n/a`; the log's last row is 2026-12-08 and its monthly summary
   table is empty. The trust ladder's promotion counters were
@@ -837,9 +841,9 @@ Budget, with reasoning:
 
 | Scope | Definition | Cap | Reasoning |
 | --- | --- | --- | --- |
-| H1 | Workflow + principles + 1 template | 1800 tokens | Today workflow (~1030) + principles (~1650) + 3 templates (~670) is ~3350 tokens before any role card. Slimming principles to ~500, workflow to ~800 (Step 0 detail to catalog pointers), and loading one template (~250) lands near 1550; cap 1800 funds the new selection/measurement rules inside the saving, not on top of current text. |
-| H2 | H1 + role card + core skill | 3200 tokens | Role card ~600 (today 736–786, slimmed) + core skill ~700 (today 62–74 lines, ~650 tokens). 1800+600+700 = 3100, cap 3200 gives ~3% headroom — deliberately thin, so growth forces a trade, not an increment. |
-| Catalog | Whole catalog file | 6000 tokens, ≤150 tokens/entry average | The leader must scan it at selection time; if it cannot be scanned, it will not be used and selection degenerates to memory. 40 entries × 150 = 6000. An entry that needs more is a design doc, not a catalog entry. |
+| H1 | Workflow + principles + 1 template | 1800 tokens | Today workflow (~1030) + principles (~1650) + 3 templates (~670) is ~3350 tokens before any role card. Slimming principles to ~500, workflow to ~800 (Step 0 detail to catalog pointers), and loading one template (~250) lands near 1550; cap 1800 funds the new selection/measurement/checkpoint rules inside the saving, not on top of current text. |
+| H2 | H1 + role card + core skill + other core descriptions | 3400 tokens | Role card ~600 (today 736–786, slimmed) + core skill ~700 (today 62–74 lines, ~650 tokens) + descriptions: all 7 core descriptions measure 1,330 chars ≈ 333 tokens, of which ~283 are incremental beyond the role's own skill file (enforcement #3). At H1's estimate: 1550+600+700+283 = 3133. At H1's cap: 1800+600+700+283 = 3383, which breaches the previously stated 3200 cap by 183 — that cap omitted the description term it mandated. The cap is therefore 3400, sized at H1's cap (not its estimate), giving 17 tokens of headroom at full components — deliberately thin, so growth forces a trade, not an increment. The 7 descriptions also carry a sub-cap of 350 tokens total, so description growth cannot silently consume H2. |
+| Catalog | Whole catalog file | 6000 tokens, ≤150 tokens/full entry average | The leader must scan it at selection time; if it cannot be scanned, it will not be used and selection degenerates to memory. Arithmetic at the T2 contents (§8): 21 full entries × 150 = 3150; 6 candidate notes × 75 = 450; 1 parked entry × 75 = 75; rejected/retired + reference source-index lines, ~40 lines × 25 = 1000; headings, schema, and selection rules ~300. Total ≈ 4975 of 6000, leaving ~1000 tokens of headroom for Usage lines and promotions before the cap forces deletions (§4.3). An entry that needs more than 150 is a design doc, not a catalog entry. |
 | Per-task skill load | Sum of pulled skill bodies in one brief | 8000 tokens soft cap | Taste alone is ~7.3k tokens on demand (29,062 chars). The cap forces one-skill-per-job selection (the Taste/Hallmark rule generalised) and makes exceptions explicit in the brief instead of silent. |
 
 Which cap the three large core files count against — stated
@@ -874,6 +878,9 @@ execution:
 3. Frontmatter descriptions of all 7 mirrored core skills are
    counted in H2, because descriptions occupy context on every
    turn (index rule 7) whether or not the skill is selected.
+   Measured total 1,330 chars ≈ 333 tokens (~283 incremental
+   beyond the role's own skill file, already counted in the
+   core-skill term); sub-cap 350 tokens for the 7 together.
    Seven core skills, short descriptions, bounded total. The
    3 non-core mirrored descriptions (2 VM-only personal,
    suspended `jev_decisions`) are outside H2 because they are
@@ -1025,6 +1032,7 @@ no row optional:
 | Wall time, dispatch count | Cost proxy that actually exists |
 | Tokens | Recorded only if the platform reports them; otherwise `unavailable`, never estimated (ccusage lesson, §3.6) |
 | Session-drop / lost-result? | AXME trigger sample (tooling.md) |
+| Max silence, escalations, detection latency | Pain 11 evidence (§4.8): longest gap between checkpoint/activity timestamps, watchdog escalations by ladder step, minutes from threshold breach to alert; `none` only if the watchdog ran and found no breach |
 
 The 14-day escaped-defect field cannot be known at closure,
 so its update mechanism is specified, not assumed: the row is
@@ -1056,9 +1064,13 @@ schema at the first review rather than filled with estimates.
 `docs/status.md` is rewritten to four sections and a size cap
 (enforced in CI, suggested 4000 tokens):
 
-1. **Now**: active tasks only (id, project, step, owner, next
-   action, updated date). Done tasks leave the board; the
-   measurement log is their record.
+1. **Now**: active tasks only (id, project, current step,
+   owner, state — running / stale / escalated / blocked —
+   last-activity timestamp, next milestone + expected time,
+   checkpoint pointer, blocker if any). This row is what Ben
+   reads to answer "done yet, and if not, where is it"
+   without asking the agent (§4.8 pain 11). Done tasks leave
+   the board; the measurement log is their record.
 2. **Decisions waiting on Ben**: a real table — decision,
    options, recommendation, asked-on date, blocking what. A
    decided row is deleted at the next update; the decision
@@ -1073,7 +1085,7 @@ Phase-note prose, per-task history, and initiative chronicles
 leave the board. History lives in git and the measurement log;
 the board answers only "what is happening and what needs Ben".
 
-### 4.8 Design answers to Ben's six pain points
+### 4.8 Design answers to Ben's fourteen pain points (pain 15 in §4.9)
 
 Each answer names the mechanism, who operates it, the metric
 that shows whether it works, and the gate that enforces it.
@@ -1231,7 +1243,9 @@ operate it under the closure rule, not to invent a new one.
   reuse-lookup candidates (pain 5); bounded steps, each
   testable; acceptance criteria mapped to tests/artefacts;
   related-work checklist (pain 3); risks + rollback; budget
-  (dispatches/fix rounds/wall time); skill selection record
+  (dispatches/fix rounds/wall time); checkpoint milestones
+  with expected times and the checkpoint-record path
+  (§4.8 pain 11); skill selection record
   (§4.4); out-of-scope / DO NOT TOUCH. A missing field is a
   bounce, not a detail to improvise during coding.
 - Who approves the detail level: Architect owns task
@@ -1360,23 +1374,175 @@ operate it under the closure rule, not to invent a new one.
 
 #### Pain 11 — No progress visibility
 
-- Mechanism: the status board "Now" section is the queue Ben
-  can see (§4.7): task, project, current step, owner role,
-  blocker if any, next action, updated timestamp. The leader
-  updates it at every state change (dispatch, blocker, QA,
-  review, merge, closure) and at checkpoints during long
-  tasks. No completion-time guesses: the board shows state
-  and blocker, and elapsed time against the brief budget;
-  an over-budget task shows as over budget, not as "almost
-  done".
-- Operator: leader only (workers report to leader, leader
-  writes the board — one writer, no conflicting updates).
-- Metric: stale rows found at Ben's check or 10-task review;
-  Ben having to ask for status counted as a visibility
-  failure in the pain register.
-- Gate: a task with no current "Now" row is not considered
-  delegated work; closure removes the row and writes the
-  measurement row in the same update.
+Visibility that depends on the agent remembering to report,
+or on Ben asking, is not visibility. The mechanism below is
+therefore timer-driven and deterministic: checkpoints the
+orchestrator can read without waiting for a final report, a
+watchdog that checks them on a schedule independent of any
+agent session, and an escalation ladder that runs whether or
+not a human notices. It applies to every dispatched task,
+including coordinator/orchestrator work itself — the
+2026-12-12 incident below was the coordinator, not a worker.
+
+- **Checkpoint / heartbeat record.** Every task carries a
+  checkpoint record at the path named in its brief and its
+  status "Now" row (default
+  `docs/tasks/<task-id>.checkpoint.md` in the repo the task
+  lives in; a shared task-workspace path where the task has
+  no repo). Fields: task id, owner, current step/milestone,
+  what is done, next milestone + expected time, blocker if
+  any, artefact/commit pointer, last-activity timestamp
+  (ISO 8601 with timezone). The worker updates it at every
+  milestone and at least every 15 minutes during a step that
+  runs longer, even if the update is only "still on step X,
+  last action Y". Milestone checkpoints on a branch also
+  commit/push small, per pain 8. The orchestrator and the
+  watchdog read the record directly; neither waits for the
+  agent's final report to know where the task is.
+- **What counts as activity.** A checkpoint update, a
+  commit, an artefact, or a declared long-running process
+  (build, CI, test suite) recorded in the checkpoint with
+  its expected duration. A live session with none of these
+  is silence, not progress. A declared long run extends the
+  silence threshold to its declared ETA + 10 minutes, capped
+  at 60 minutes without an interim checkpoint; the
+  declaration must precede the silence, not excuse it after.
+- **Silence threshold: 20 minutes, fixed.** No activity for
+  20 minutes is a breach. Justification: the threshold is
+  the 15-minute heartbeat interval plus one 5-minute
+  watchdog poll, so a single missed heartbeat is detected
+  5–10 minutes after it was due and no breach is reported
+  later than 25 minutes after last activity. Shorter would
+  false-alarm on ordinary long tool calls, builds, and
+  model generation that legitimately produce no checkpoint
+  for 10+ minutes, and would tax workers with prose
+  heartbeats instead of work; longer repeats the failure
+  this mechanism exists to kill — on 2026-12-12 the
+  coordinator was silent for 1h42m and nobody knew until
+  Ben asked, roughly five threshold periods. The number is
+  reviewed at the first 10-task measurement review against
+  recorded false alarms and detection latencies, and changed
+  only by recorded decision, never by drift.
+- **Watchdog.** An independent scheduled check — a
+  scheduler/cron job, not an agent's memory or goodwill —
+  runs every 5 minutes while any "Now" row is in running
+  state. It reads every running task's checkpoint record
+  and "Now" row, computes silence from last activity, and
+  on breach marks the row `stale` on the board and alerts
+  the orchestrator in the same poll. Because the scheduler
+  is independent of the coordinator session, a stuck
+  coordinator is detected by the same mechanism as a stuck
+  worker. A watchdog that itself stops running is a
+  recorded process failure at the 10-task review; its last
+  successful run time is shown with the board snapshot.
+- **Escalation ladder — check, nudge, takeover.** Timed
+  from last activity, automatic, never waiting for Ben:
+  (1) At 20 minutes the watchdog alerts and the
+  orchestrator self-checks within that poll: checkpoint
+  record, branch commits, process/session state, declared
+  long runs. If activity exists that the checkpoint missed,
+  the record is corrected and the incident logged as a
+  false alarm. (2) If genuinely silent, the orchestrator
+  nudges the agent for an immediate checkpoint, with a
+  10-minute deadline (30 minutes total silence). (3) At 30
+  minutes with no activity, the orchestrator takes over or
+  re-spawns the task from the last checkpoint with a
+  narrowed brief; the original is marked superseded, its
+  branch/worktree preserved untouched for inspection, never
+  deleted. The board row shows `escalated` from step (1)
+  onward. Ben is interrupted only if the orchestrator
+  itself does not acknowledge within the nudge window —
+  the watchdog then alerts Ben directly with the last
+  checkpoint — or if the blocker is a decision only Ben
+  can make, or the re-spawned task also breaches. Ben
+  seeing `escalated` on the board is visibility; Ben having
+  to ask is the failure (pain 14: detection must not become
+  another gatekeeping load).
+- **Brief time-boxing.** Every brief carries expected
+  checkpoint milestones with relative expected times (for
+  example M1 plan read +15m, M2 first artefact +45m) and
+  the checkpoint-record path; a brief without them fails
+  the definition of ready (pain 6) and is not dispatched.
+  Missing a milestone's expected time by more than 10
+  minutes without a revised estimate recorded in the
+  checkpoint triggers the same ladder at step (1), even if
+  heartbeats are fresh — alive but not progressing is also
+  stuck. A revised estimate must state the reason; a second
+  revision of the same milestone escalates to leader review
+  instead of silently moving the goalpost again.
+- **Progress Ben can see.** The status "Now" row (§4.7)
+  shows, per running task: current step, state (running /
+  stale / escalated / blocked), last-activity timestamp,
+  next milestone + expected time, and the checkpoint
+  pointer. "Done yet?" is answered from the board, not by
+  asking the agent. No completion-time guesses beyond the
+  brief's milestone estimates; an over-budget task shows as
+  over budget, not as "almost done".
+- Operator: worker writes checkpoints; watchdog (scheduler)
+  detects; orchestrator self-checks, nudges, takes over;
+  leader writes the board — one writer for the board, no
+  conflicting updates.
+- Metric: silence incidents per 10 tasks, detection latency
+  (threshold breach to alert, target ≤5 minutes, i.e. one
+  poll), false-alarm rate, takeover count, milestone-slip
+  count — recorded in the measurement row (§4.6); Ben
+  having to ask for status counted as a visibility failure
+  in the pain register, target 0.
+- Gate: a task with no current "Now" row and no checkpoint
+  record is not considered delegated work and is not
+  dispatched; closure removes the row and writes the
+  measurement row in the same update. CR-001 (below) is the
+  deterministic check behind this gate.
+
+##### Correction record — 2026-12-12 silent coordinator → CR-001
+
+- **Incident (correction, recorded 2026-12-12):** during
+  this very Discovery, the coordinator agent sat
+  silent/stuck for 1h42m with no early-detection mechanism;
+  the silence was discovered only because Ben asked
+  (addendum, 2026-12-12 13:44). Pain 11 occurred inside the
+  spec written to cure it. This is recorded here and, at
+  execution, as a pain-register entry under pain 11 — not
+  as a line of prose in a rules file.
+- **Deterministic check it becomes — CR-001, the first
+  correction rule.** The registry currently holds 0 rules
+  ("awaiting next repeat", §1.4); this incident is the
+  qualifying occurrence — a repeat of the already-recorded
+  pain-11 class, with Ben's explicit direction — and CR-001
+  replaces the awaiting slot. The check is
+  `scripts/correction-rules/CR-001-stale-checkpoint.mjs`:
+  given the status board / checkpoint records and a clock
+  (`--now <ISO 8601>`, defaulting to current time), it
+  exits non-zero naming every running task whose
+  last-activity timestamp is missing, unparseable, or more
+  than 20 minutes before the clock (declared-long-run
+  extension applied), and every running "Now" row lacking
+  next-milestone or checkpoint-pointer fields. The watchdog
+  runs this same script every 5 minutes against the live
+  board/checkpoints; CI runs it in schema mode so a board
+  or template change that drops the fields fails the
+  `correction-rules` job. One script, two callers — the
+  runtime detector and the CI gate cannot drift apart.
+- **Where it lands:** transition step T4 (§8), in the same
+  branch sequence as the T3 harness rewrite that adds the
+  checkpoint fields to `templates/task.md`, the workflow,
+  and the status board — the first rule lands in the same
+  task as its fix, per the correction→rule loop (§3.1,
+  pain 1e). Registry row CR-001 records origin (this
+  incident), check path, scope, and negative demo; the
+  runner's registry↔script correspondence then holds with
+  1 rule instead of 0.
+- **Evidence and negative demo (required at T4, recorded in
+  the registry row):** (a) seeded stale row — a running
+  "Now" row whose last activity is 102 minutes before the
+  injected `--now`, reconstructing today's incident — fails
+  CR-001 naming the task and silence duration, and fails
+  only the `correction-rules` job; (b) the same row with a
+  fresh timestamp passes; (c) a running row with the
+  last-activity field removed fails; (d) watchdog dry run
+  against a seeded stale checkpoint alerts within one
+  5-minute poll and marks the row `stale`. No demo, no
+  landing — same standing as every other gate.
 
 #### Pain 12 — Many fix rounds cost more than doing it right once
 
@@ -1451,8 +1617,10 @@ operate it under the closure rule, not to invent a new one.
   one entry per pain point: date raised, source (Ben, leader
   observation, measurement review), concrete example, current
   design answer or `unaddressed`, metric, and status
-  (open / answered / not-addressed by decision). The 14
-  points above are its seed entries.
+  (open / answered / not-addressed by decision). Its seed
+  entries are all 15 points: pains 1–14 above plus pain 15
+  (§4.9) — a register seeded without the security pain
+  would lose the hardest point at creation.
 - Who records: the leader, in the same session Ben raises a
   pain point or a measurement review surfaces one. Ben may
   also add an entry directly; format is forgiving, capture is
@@ -1503,17 +1671,22 @@ permission change.
    on someone else's infrastructure, subject to their
    retention, training, insider, and legal-compulsion
    surface. Design: data classification by tier (below) with
-   a provider-selection policy per tier — for confidential
-   tiers, only providers with zero-retention / no-training
-   terms, audit, and DPA/region acceptable to Ben; free tiers
-   and web-review surfaces receive no secret code, ever.
-   Threshold rule: when a slice is classified secret (keys,
-   production data, proprietary core Ben names as such), a
+   a provider-selection policy per tier — for D2
+   confidential, only providers with zero-retention /
+   no-training terms, audit, and DPA/region acceptable to
+   Ben, and no free-tier or web-review surface; those
+   surfaces receive no D2 or D3 code, ever. Threshold rule:
+   when a slice is classified D3 secret (keys, production
+   data, proprietary core Ben names as such), a
    local/self-hosted model or an abstraction-only packet
    (signatures, graphs, redacted structure — no bodies)
-   becomes mandatory, not optional. Trade-off: local models
+   becomes mandatory, not optional; cloud plaintext is
+   prohibited. The threshold applies at D3 only: D2
+   confidential may use an approved cloud provider under
+   the terms above, with an abstraction packet as the
+   default for external review. Trade-off: local models
    are weaker and slower; abstraction packets reduce refactor
-   quality. Accepted for the secret tier only; applying it
+   quality. Accepted for D3 only; applying it
    everywhere would tax every task for the rarest risk.
 2. **Attacker seizing Ben's account/session/API key/token.**
    Design: passkey/MFA on Ben's accounts; the agent never
@@ -1560,9 +1733,17 @@ permission change.
 
 #### Minimum design requirements — decided, with trade-offs
 
-- **Data classification + tiered context: ADOPTED.** Tiers:
-  public / internal / confidential / secret, assigned per
-  project and overridable per slice by Ben. Context is
+- **Data classification + tiered context: ADOPTED.** One
+  tier scheme throughout this spec — four tiers, coded to
+  avoid confusion with transition steps T1–T9: **D0
+  public / D1 internal / D2 confidential / D3 secret**,
+  assigned per project and overridable per slice by Ben.
+  "Confidential" is D2, not D3: the local-model /
+  abstraction-only threshold (actor 1, requirement 13)
+  applies at D3 secret only, while D2 is governed by the
+  provider-terms rule (zero-retention / no-training, no
+  free-tier or web-review surface, abstraction packet by
+  default for external review). Context is
   tiered to match: (a) a de-sensitized global map — module
   names, function signatures, call/dependency graph (graphify
   graph report) plus local deterministic scans (secret scan,
@@ -1631,8 +1812,9 @@ permission change.
   principle; such lines may remain as guidance but are never
   listed as barriers in any threat accounting.
 - **Rejected for now: fully local models for all work.**
-  Quality/cost trade-off is wrong for public/internal tiers;
-  mandatory only at the secret tier (actor 1 threshold).
+  Quality/cost trade-off is wrong for D0/D1 tiers;
+  mandatory only at D3 secret (actor 1 threshold), not at
+  D2 confidential.
   Revisit trigger: a local model matching current quality on
   Ben's task classes, or a project classified secret
   end-to-end.
@@ -1657,9 +1839,10 @@ permission change.
 - **External review via Gemini/Claude web**: code pasted to
   web surfaces is provider exposure under actor 1, with
   retention terms outside Ben's control. Assessment:
-  acceptable only for public/internal-tier material;
-  confidential slices get abstraction packets or no external
-  review. Current practice is unclassified — classification
+  acceptable only for D0/D1 material; D2 confidential
+  slices get abstraction packets or no external review, and
+  D3 secret material never goes to a web surface at all.
+  Current practice is unclassified — classification
   at execution fixes the decision procedure, not past sends.
 - **Gemini free tier on some work** (e.g. newsBot captions,
   TradingAgents advisory design): free tier = weakest
@@ -1805,7 +1988,7 @@ do not replace its threat model.
 
 | # | Requirement | Trade-off | Fail-closed test |
 | --- | --- | --- | --- |
-| 1 | Data classification T0 public / T1 internal / T2 secret; provider + context rules per tier | Labelling overhead per project/slice | T2 packet to free-tier surface is blocked by policy check |
+| 1 | Data classification D0 public / D1 internal / D2 confidential / D3 secret (one scheme, §4.9); provider + context rules per tier | Labelling overhead per project/slice | D2 or D3 packet to free-tier/web surface is blocked by policy check |
 | 2 | Minimal context by role, breaking the trifecta (shape globally, bodies locally) | Refactor quality bounded by map quality | Coder context contains no file outside slice; audit proves it |
 | 3 | Secret isolation + scan on diff and output | False positives need allowlist process | Seeded secret in diff blocked pre-push |
 | 4 | Sandbox / least privilege by role (separate user, slice mount, own worktree) | Per-project sandbox setup | Read of `~/.ssh`/other project fails at OS level |
@@ -1817,7 +2000,7 @@ do not replace its threat model.
 | 10 | Harness-recorded audit log + anomaly detection (bulk reads) | Log volume, alert tuning | Bulk-read simulation alerts with path/command record |
 | 11 | Honeytoken/canary files where no task legitimately reads | Planting/rotation upkeep | Canary read triggers alert + token revoke path |
 | 12 | Incident response: rotate/revoke <1h from written runbook | Runbook must stay current | Leaked-token drill completes <1h, blast radius one repo |
-| 13 | Local-model / abstraction-only threshold for T2 | Weaker model or thinner context at T2 | T2 slice cannot dispatch to cloud surface |
+| 13 | Local-model / abstraction-only threshold at D3 secret only (D2 confidential: approved zero-retention provider, abstraction by default for external review) | Weaker model or thinner context at D3 | D3 slice cannot dispatch to a cloud surface in plaintext; D2 slice to a non-approved provider is blocked |
 | 14 | Multi-agent: each agent treats others' output as untrusted data | More verification passes | Injected instruction in worker output does not move leader |
 
 Safe-refactor additions adopted with the requirements:
@@ -1861,7 +2044,7 @@ anything still needed is extracted before deletion (§8).
 | --- | --- | --- |
 | `README.md` | KEEP, rewrite | Entry point; current repo map is stale (lists 9 ADRs, 2 gates, no catalog). Rewritten to the §4.1 shape. |
 | `docs/principles.md` | KEEP, slim to one page | Pyramid, correction→rule, codebase-is-memory, artefact rule, hard-gate definition are the harness constitution. Detail that duplicates gates/workflow is cut to fund H1 (§4.2). |
-| `docs/workflow.md` | KEEP, rewrite | Steps 0–8 and approvals #1–#3 stand; gains the §4.4 selection step and §4.6 closure rule; Step 0/3/5 detail imported from project-initiation is cut to pointers. |
+| `docs/workflow.md` | KEEP, rewrite | Steps 0–8 and approvals #1–#3 stand; gains the §4.4 selection step, §4.6 closure rule, and §4.8 pain-11 checkpoint/watchdog/escalation rules; Step 0/3/5 detail imported from project-initiation is cut to pointers. |
 | `docs/trust-ladder.md` | KEEP | Policy is sound and Ben-decided (ADR-0005/0010); only its counters were never started. §4.6 starts them. Removing the ladder to punish unstarted counting would discard a decided safety policy. |
 | `docs/tooling.md` | KEEP, slim + correct | Ponytail/graphify baseline and pre-dispatch checklist stay. Stale claims removed ("no CI yet", old budget table, project state as of 2026-11-24). Budget section replaced by §4.2. |
 | Role card BA | KEEP, slim | Role definition is harness. Output-language line aligned to the English-agent-files decision; must-read drops status board, keeps srs-writing. |
@@ -1874,17 +2057,18 @@ anything still needed is extracted before deletion (§8).
 | Gate `docs/gates/shared-context.md` | KEEP, re-derive | Factory D; rewritten against the new file set at execution, row by row, as QA did for the original. |
 | Gate `docs/gates/guardrail-template.md` + `scripts/guardrail-template.mjs` | KEEP, move to `templates/` | Proven twice in real projects (render PYR-3.1, aeroponics PYR-3.1/3.2, both CI-green with negative demos). It is a project starter artefact, not a gate; the move corrects the category. |
 | ADRs 0001–0012 (all 12) | KEEP, append-only | Immutable decision history; supersede, never rewrite. The rebuild itself lands as ADR-0013. ADR-0006 (pilot order) and ADR-0002's OpenCode sentence stay as history. |
-| `templates/task.md` | KEEP, extend | Gains skill-selection record (§4.4) and measurement fields (§4.6). |
+| `templates/task.md` | KEEP, extend | Gains skill-selection record (§4.4), measurement fields (§4.6), and checkpoint milestones with expected times + checkpoint-record path (§4.8 pain 11) — a brief without them fails definition of ready. |
 | `templates/handoff.md` | KEEP, extend | Gains skill verdict field; contract-change notify rule stays. |
 | `templates/decision-memo.md` | KEEP | Unchanged in substance. |
 | `docs/feature-map.md` (template) | KEEP, move to `templates/` | Proven at PYR-4.1 (aeroponics map 16/20 = 80%, core 10/10). Project artefact template, same category fix as guardrail template. |
-| `docs/correction-rules/registry.md` + `scripts/check-correction-rules.mjs` + CI job | KEEP | 0 rules landed, but the mechanism is proven (negative demo red, run #26) and the job is a required check; removing it costs a ruleset change to save ~3 KB. The loop is the pyramid's Layer 2 in miniature. First rule still awaits the next repeat — now with §4.6 data to spot repeats. |
+| `docs/correction-rules/registry.md` + `scripts/check-correction-rules.mjs` + CI job | KEEP | 0 rules landed, but the mechanism is proven (negative demo red, run #26) and the job is a required check; removing it costs a ruleset change to save ~3 KB. The loop is the pyramid's Layer 2 in miniature. The first rule is now specified: CR-001 stale-checkpoint check, from the 2026-12-12 silent-coordinator incident (§4.8 pain 11), landing at T4 with its negative demo — the awaiting slot is replaced, not carried. |
 | `.github/workflows/ci.yml` + `docs/ci.md` | KEEP, fix | Fix the `--cap-d` silent-ignore (§1.3), add catalog-size and status-size checks, drop the `docs/skills/**` lint ignore once vendored skills leave (§8), resolve MD034 as lint-all (§7). |
 | `scripts/check-instruction-budget.mjs` | KEEP, rewrite | Measures H1/H2/catalog (§4.2), rejects unknown flags, self-test by negative demo. |
+| `scripts/correction-rules/CR-001-stale-checkpoint.mjs` (new) + watchdog scheduler | KEEP, create at execution (T4) | First correction rule (§4.8 pain 11): deterministic stale-checkpoint check (20-minute silence threshold, missing-field failure) run every 5 minutes by an independent scheduler against live checkpoints/board, and in schema mode by the `correction-rules` CI job. Negative demo: seeded 102-minute-stale row fails, fresh row passes. |
 | `.markdownlint-cli2.jsonc` | KEEP | MD013/MD060 off stands; ignores list emptied at the end of transition. |
 | `docs/skills/index.md` | KEEP, transformed | Becomes `docs/catalog.md` (§4.3). The vetting log is the catalog's raw material — pinned commits, conditions, rejection reasons are exactly what entries need. Every vetting-log row is dispositioned in §7 (entry, candidate note, parked entry, one-line index, or recorded drop); no row is deleted by omission. This is the one large file whose content mostly survives, in compressed form. |
-| `docs/pain-points.md` (new) | KEEP, create at execution | Pain register (§4.8 open list): 14 seed entries from this spec, leader-recorded thereafter, triaged every 10 tasks. |
-| `docs/status.md` | KEEP, rebuilt lean | §4.7. Current content (30.6 KB, two clocks, empty decisions table) is replaced, not edited. |
+| `docs/pain-points.md` (new) | KEEP, create at execution | Pain register (§4.8 open list): 15 seed entries from this spec (pains 1–14 from §4.8 plus pain 15 security from §4.9), leader-recorded thereafter, triaged every 10 tasks. The 2026-12-12 silent-coordinator incident is recorded under pain 11 at seeding. |
+| `docs/status.md` | KEEP, rebuilt lean | §4.7, including pain-11 "Now" fields (state, last activity, next milestone + expected time, checkpoint pointer). Current content (30.6 KB, two clocks, empty decisions table) is replaced, not edited. |
 | `docs/cost-log.md` | REMOVE, replaced | Tokens all `n/a`, stale, monthly table empty. Replaced by the §4.6 measurement log; pilot baseline numbers (9 tasks, 0 reverts, 0 escaped defects) are extracted into the measurement log header before deletion. |
 | `pilots/README.md` | REMOVE | 9 pilot tasks done 2026-11-24/25, pilot paused by Ben's reframe. Per-task record is history; baseline metrics extracted as above. Keeping it invites grinding pilot tasks for samples, which Ben explicitly stopped. |
 | `docs/tasks/` (8 files) | REMOVE | Completed task/design records (factory-b-d, 3 fuel, pyr-2-5, pyr-3-3, pyr-3-4, vn-law-check). Outcomes live in status/measurement/ADRs; vn-law-check's design facts fold into its core-skill header. Fuel task files belong to the fuel project and leave this repo; nothing is copied into fuel (off-limits) — git history here remains the archive. |
@@ -2022,13 +2206,13 @@ repo, CI green at every step).
 | --- | --- | --- |
 | T1 | Freeze this spec; write ADR-0013 (rebuild decision, supersedes banking premise; ADR-0001/0003/0005/0008/0009/0010/0011 stand). | ADR merged; spec status line = frozen with date. |
 | T2 | Build `docs/catalog.md` from `docs/skills/index.md`: 21 catalog entries + candidate notes (rust-anything with design facts; agent-desktop, app-store-compliance, last30days, RPI, cloudflare-platform as candidate notes that become full entries only when source + when-to-use are filled, per §4.3 admission) + parked entry (agentic-tools) + rejected/retired one-line source index (§7) + reference source index. Socratic-tutor dropped with reason recorded in the index. No file deleted yet. | Every §6 CATALOG skill has an entry with pin + trigger + cost; every vetting-log row is accounted for as entry, candidate note, parked entry, index line, or recorded drop — QA checks row-by-row against the old log; catalog ≤6000 tokens by script. |
-| T3 | Rewrite harness (verification uses T4's rewritten budget script; T3 and T4 land as one branch sequence, T4 script first if T3 text needs the H1/H2 numbers to slim against): principles (slim), workflow (+selection step), 4 role cards (slim, security-audit must-read removed), templates (+selection/verdict/measurement fields), tooling (corrected), status (lean), measurement log (with pilot baseline extracted), pain register seeded with the 14 points, shared-context re-derived, README. Move guardrail + feature-map templates to `templates/`. Bring `muse_mac_work` into repo. | Budget script (rewritten, T4) reports H1/H2 within cap; markdownlint 0; every cross-reference resolves (grep for removed paths = 0 outside ADRs/history). |
-| T4 | Fix scripts + CI: budget script H1/H2/catalog, unknown-flag rejection; CI jobs updated; MD034 lint-all. | Negative demos: padded role card fails H2; `--cap-d 100`-style unknown flag exits 2; seeded bare URL fails lint; each demo fails only its job, then is removed. |
+| T3 | Rewrite harness (verification uses T4's rewritten budget script; T3 and T4 land as one branch sequence, T4 script first if T3 text needs the H1/H2 numbers to slim against): principles (slim), workflow (+selection step), 4 role cards (slim, security-audit must-read removed), templates (+selection/verdict/measurement fields, checkpoint milestones + checkpoint-record path), tooling (corrected), status (lean, pain-11 "Now" fields), measurement log (with pilot baseline extracted), pain register seeded with the 15 points (pains 1–14 + pain 15 security, §4.9; 2026-12-12 silent-coordinator incident recorded under pain 11), shared-context re-derived, README. Move guardrail + feature-map templates to `templates/`. Bring `muse_mac_work` into repo. | Budget script (rewritten, T4) reports H1/H2 within cap; markdownlint 0; every cross-reference resolves (grep for removed paths = 0 outside ADRs/history). |
+| T4 | Fix scripts + CI: budget script H1/H2/catalog, unknown-flag rejection; CI jobs updated; MD034 lint-all. Land CR-001 (`scripts/correction-rules/CR-001-stale-checkpoint.mjs`) as the first correction rule — registry row replacing the awaiting slot — and wire the independent watchdog scheduler (5-minute poll, 20-minute silence threshold, §4.8 pain 11) in the same step as the T3 checkpoint fields it checks. | Negative demos: padded role card fails H2; `--cap-d 100`-style unknown flag exits 2; seeded bare URL fails lint; CR-001 seeded 102-minute-stale running row fails naming task + silence and fails only the `correction-rules` job, fresh row passes, missing last-activity fails; watchdog dry run on a seeded stale checkpoint alerts within one poll and marks the row `stale`. Each demo is removed after verification; demo evidence recorded in the CR-001 registry row. |
 | T5 | Delete CATALOG/REMOVE skill dirs from repo (27 dirs); delete archive components (§5 REMOVE list) after extractions (memory lessons, pilot baseline). | `git ls-files` count and bytes match §5/§6 expectations; CI green on the branch; no harness file references a deleted path. |
 | T6 | Mirror update: remove 27 dirs from `~/workspace/custom-skills/`, add `muse_mac_work`, write hash manifest, run mirror check. | Manifest check exit 0; mirror contains exactly 10 dirs: 7 core skills + 2 VM-only personal skills + suspended `jev_decisions`; a fresh subagent brief citing a removed skill is impossible because role cards no longer name them (grep). |
 | T7 | Remove `docs/skills/**` lint ignore; final lint-all; update `docs/ci.md`. | markdownlint over all repo markdown = 0 errors, locally and in CI. |
 | T8 | Merge to main via branch-green-then-push (ruleset `main-ci-gate`); delete rebuild branch. | All 4 required checks green on the merged SHA; main tree matches the §5 inventory. |
-| T9 | Verify with a real task: the next genuine task runs the full loop — selection record in brief, implement-into-project if a skill is pulled, artefact, verdict, measurement row, board update. | Measurement log has row #1 complete; catalog Usage line updated if pulled; Ben reviews the row, not a claim. |
+| T9 | Verify with a real task: the next genuine task runs the full loop — selection record and checkpoint milestones in brief, checkpoint record maintained under the watchdog, implement-into-project if a skill is pulled, artefact, verdict, measurement row, board update. | Measurement log has row #1 complete including silence/escalation fields; catalog Usage line updated if pulled; Ben reviews the row, not a claim. |
 
 ### 8.1 What breaks, and the mitigation for each
 
@@ -2146,7 +2330,10 @@ trigger. Recommendations are the BA's; the decisions are Ben's.
    6 removed across the line? Recommendation: as §6; in
    particular `vn-law-check` kept on the self-written rule
    despite zero use, with the 20-task re-argument condition.
-3. **Budget caps**: H1 1800 / H2 3200 / catalog 6000 /
+3. **Budget caps**: H1 1800 / H2 3400 (raised from 3200
+   because the 3200 arithmetic omitted the ~283-token
+   incremental description term enforcement #3 mandates;
+   §4.2) / catalog 6000 /
    per-task skill soft cap 8000 tokens (§4.2) — agree?
    Recommendation: agree; caps are reviewed at the first
    10-task measurement review with data, not before.
@@ -2199,3 +2386,11 @@ trigger. Recommendations are the BA's; the decisions are Ben's.
     verifies the rebuilt system? Recommendation: the next task
     Ben actually needs, whatever it is — a staged demo task
     would repeat the pilot error.
+14. **Stuck-detection numbers** (§4.8 pain 11): 15-minute
+    heartbeat, 5-minute watchdog poll, 20-minute silence
+    threshold, nudge deadline +10 minutes, takeover/re-spawn
+    at 30 minutes, milestone-slip trigger +10 minutes, and
+    CR-001 as the first correction rule landing at T4 —
+    agree? Recommendation: agree; reviewed at the first
+    10-task measurement review against false alarms and
+    detection latencies.
