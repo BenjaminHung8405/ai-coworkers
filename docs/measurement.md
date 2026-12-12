@@ -36,33 +36,49 @@ missed; RB-10 fixed RB-9 QA minors (gitleaks commit-count
 wording, checkpoint main SHA). No other fix round is
 recorded in the execution log.
 
-Demo evidence (seeded, scratch-only unless named; seeds
-removed and removal verified by diff in each entry): RB-3
-negative demos (a)-(e) — padded H2, catalog, and
-description sub-cap each failed alone, unknown/wrong-mode
-flags exit 2, catalog measured 5581/6000 by script matching
-the interim count. RB-5 CR-001 local demos 35/35; demo (f)
-watchdog PASS on a seeded 102-min silence (row marked
-stale); job-level demo seed `789e3f4` on a throwaway branch
+Demo evidence (seeded, scratch-only unless named; seed
+handling as recorded per demo below): RB-3 negative demos
+(a)-(e) — padded H2, catalog, and description sub-cap each
+failed alone, unknown/wrong-mode flags exit 2, catalog
+measured 5581/6000 by script matching the interim count,
+and (e) old-mode `--cap 2500` passed on the real tree
+(largest scope C 2488) while the ba card padded +1000
+chars in place failed scope C at 2687, then was restored
+byte-identical; seed removal verified by `git status`/
+`git diff` (only RB-3 files modified, ba/catalog diffs
+empty). RB-5 CR-001 local demos 35/35, seeds only in
+scratch trees, removal verified by diff (no seed in the
+RB-5 diff); demo (f) watchdog PASS on a seeded 102-min
+silence (row marked stale); job-level demo seed `789e3f4`
+on a throwaway branch (deleted remote + local after)
 failed only `correction-rules` (CI run #110, recorded in
 [ci.md](ci.md)). RB-7 mirror pre-check 37/37 aggregate
 hashes matched, quarantine 27/27 matched, mirror check
-exit 0 on 39 core files, seeded drift/missing/extra each
-exit 1 naming the file. RB-8 seeded bare URL failed the
+exit 0 on 39 core files; seeded drift on a scratch copy
+exit 1 naming the file, scratch removed after; seeded
+missing/extra in a second scratch demo each exit 1 naming
+the file (the log records no removal or diff for that
+demo). RB-8 seeded bare URL in a scratch copy failed the
 exact CI lint command naming MD034 (49 files, 1 error),
-then 49 files 0 errors after seed removal. RB-10 CR-001
-runtime proof with `--now` seven days out exit 0, 0 running
-rows. Live CI on each step SHA was parent-verified; local
-replication of the affected jobs is recorded per step in
-the retired log, summarized here.
+then 49 files 0 errors after seed removal by restoring
+the file, diff against the repo file clean, scratch
+deleted; the seed was never in the repo working tree and
+not pushed. RB-10 CR-001 runtime proof (no seed) with
+`--now` seven days out exit 0, 0 running rows. Live CI
+on each step SHA was parent-verified per chunk
+(runs #99-#125); that verification is the parent's
+record, not traceable to the retired log alone. The log
+records local replication of the affected jobs per step,
+summarized here.
 
 Count ledger result: baseline `B` 2037 tracked files;
 additions +9 (`A0` +1 execution log, `A1` +1 ADR-0013,
 `A2` +1 catalog, `A3` 0, `A4` +3 measurement/pain/
 `muse_mac_work`, `A5` +1 CR-001 script, `A7` +2 mirror
 manifest + check script, `A8` 0); deletions `D6a` 39
-archive files (394510 bytes vs baseline) and `D6b` 1919
-skill files (47622253 bytes vs baseline), 1958 deleted in
+archive files (394510 bytes vs baseline) and `D6b` 1918
+skill files + `docs/skills/index.md` (1919 D6b files,
+47622253 bytes vs baseline), 1958 deleted in
 total; 2037 + 9 - 1958 = 88 tracked files at the RB-9 merge
 (`a412d80`, same SHA, no squash, no merge commit, ruleset
 accepted first attempt). Mirror pruned 37 to 10 dirs; the
