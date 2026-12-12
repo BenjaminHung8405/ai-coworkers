@@ -11,13 +11,13 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Task id | rebuild RB-9 |
+| Task id | rebuild RB-10 |
 | Owner | Coordinator + Coder/QA subagents |
 | State | running |
-| Current step | RB-8 lint-all + `docs/ci.md` done, RB-9 merge to main next |
-| Done | RB-0 to RB-8 complete; RB-8 config ignores empty, lint-all 49 files 0 errors, `docs/ci.md` rewritten, mirror check exit 0, tracked count 88 |
+| Current step | RB-9 merged to main at `a412d80`, RB-10 T9 gate definition next |
+| Done | RB-0 to RB-9 complete; main = `a412d80` same SHA (no squash), tracked count 88, inventory verified vs spec section 5 keep set; `discovery/rebuild` kept until watchdog fetch-ref switch to `main` |
 | Last activity | 2026-12-12 16:38 +07 |
-| Next milestone | RB-9 merge to main by 2026-12-12 18:00 +07, after live CI green on the RB-8 SHA |
+| Next milestone | RB-10 T9 gate definition by 2026-12-12 18:00 +07; T9 verification is Ben's next real task under the rebuilt harness |
 | Checkpoint pointer | `docs/tasks/rebuild-plan-checkpoint.md` |
 | Blocker | none |
 
@@ -53,3 +53,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-6b skill deletions DONE | 16:17 | 1919 files deleted in `f868dca` (deletions only, pushed); count 2005 to 86; D6b deleted bytes 47622253 vs baseline `0221dbf`; keep set 7 dirs / 39 files verified; gates pass locally; RB-7 mirror pruning next |
 | RB-7 mirror pruning DONE | 2026-12-12 16:25 +07 | Pre-manifest 37/37 match, 2 syncs repo to mirror, 27 dirs quarantined (1918 files), mirror exactly 10 dirs; manifest + check-mirror `3f6dd93` pushed, A7=+2, count 88; check exit 0, seeded drift exit 1; gates pass locally; chunk 4 RB-8 next |
 | RB-8 lint-all + ci.md DONE | 2026-12-12 16:38 +07 | Config ignores empty; lint-all 49 tracked markdown 0 errors (2 MD034 in statechart render.md fixed repo+mirror+manifest, mirror check exit 0); seeded bare URL failed MD034 in scratch, seed removed; ci.md rewritten to actual 4 jobs, catalog tense fixed, 4 dead ADR links de-linked; A8=0, count 88; gates pass locally; RB-9 next |
+| RB-9 merge to main DONE | 2026-12-12 16:38 +07 | Same-SHA push `a412d80` to main accepted by ruleset `main-ci-gate` first attempt; origin/main verified = `a412d80`, count 88 = 2037 + (1+1+1+0+3+1+2+0) - 39 - 1919; branch kept pending watchdog fetch-ref switch; RB-10 next |

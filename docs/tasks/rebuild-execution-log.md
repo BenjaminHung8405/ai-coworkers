@@ -164,6 +164,9 @@ run from outside the repo so the ignore cannot mask files:
   0 errors.
 - Total for the 7 core dirs: 8 files, 0 errors. RB-8 starts
   from zero known core-skill lint debt.
+  Correction (annotated at RB-9, history not rewritten):
+  RB-8 found 2 MD034 errors in statechart
+  `references/render.md` that this count missed; see RB-8.
 
 ### Instruction budget (current)
 
@@ -1276,4 +1279,71 @@ merge and are not part of the RB-9 count.
 - Status Now row and checkpoint Now/milestone refreshed:
   RB-8 done, next milestone RB-9 merge to main by
   2026-12-12 18:00 +07 after live CI green on the RB-8 SHA.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-9 — Merge to main, same SHA (2026-12-12)
+
+- Pre-merge verification: fetch showed
+  `origin/discovery/rebuild` =
+  `a412d80887e4bed69e188da9192e26519fb256b5` and
+  `origin/main` =
+  `e492e7219061363933cfed45db182d27d45fe212`;
+  `git merge-base --is-ancestor e492e72 a412d80` exit 0, so
+  the merge is a pure fast-forward of the branch pointer.
+- Count arithmetic, term by term from the ledger above:
+  `B` = 2037; additions `A0` +1 (execution log), `A1` +1
+  (ADR-0013), `A2` +1 (catalog), `A3` 0 (budget rewrite),
+  `A4` +3 (measurement, pain register, `muse_mac_work`),
+  `A5` +1 (CR-001 script), `A7` +2 (mirror manifest +
+  check script), `A8` 0 (lint-all edits); deletions `D6a`
+  -39 (archive), `D6b` -1919 (27 skill dirs + skills
+  index). Total: 2037 + (1+1+1+0+3+1+2+0) - 39 - 1919
+  = 2037 + 9 - 1958 = 88. Actual tracked files at
+  `a412d80`: 88. Match.
+- Merge: `git push origin a412d80...:main` (full SHA, no
+  squash, no merge commit) accepted first attempt:
+  `e492e72..a412d80 -> main`. The ruleset `main-ci-gate`
+  accepting the push is evidence the required checks were
+  green on that SHA; live CI green on the merged SHA is
+  parent-verified via browser, not claimed here.
+- Main verification after fetch: `origin/main` =
+  `a412d80887e4bed69e188da9192e26519fb256b5`, tree count
+  88. Inventory spot-check vs spec section 5 keep set:
+  7 core skill dirs present (`adr-writing`,
+  `code-review-checklist`, `muse_mac_work`, `srs-writing`,
+  `statechart`, `tdd-test-writing`, `vn-law-check`);
+  `docs/catalog.md`, `docs/measurement.md`,
+  `docs/pain-points.md`,
+  `scripts/correction-rules/CR-001-stale-checkpoint.mjs`,
+  `scripts/mirror-manifest.json` and
+  `scripts/check-mirror.mjs` present; no archive paths,
+  no `docs/skills/index.md`, no deleted skill dirs.
+- `discovery/rebuild` NOT deleted (remote or local):
+  deletion waits for the watchdog job fetch-ref switch
+  from the branch to `main` (plan section 9.4), done by
+  the parent. The branch is a redundant pointer at the
+  same SHA as main until then.
+- RB-0 annotation above corrects the "zero known
+  core-skill lint debt" line per the RB-8 finding (QA
+  minor); original text kept.
+- This record commit lands on `discovery/rebuild` first,
+  then the same SHA is pushed to `main` once its checks
+  are green (branch-first flow); its SHA and landing
+  attempts are reported in the RB-9 handoff and recorded
+  in the RB-10 entry.
+- Gates, local CI replication on this record tree (all 4
+  jobs, exact workflow commands): budget
+  `--expect-descriptions 7` exit 0 (H1 1757/1800, H2
+  3260/3206/3342/3295 per role cap 3400, catalog
+  5574/6000, status 843/4000 after this record,
+  descriptions counted 7, sub-cap 331/350);
+  markdown-lint 49 files 0 errors (scratch CI-checkout
+  equivalent excluding the untracked handoffs);
+  secret-scan gitleaks exit 0, 168 commits scanned, no
+  leaks; correction-rules `--mode=schema` exit 0
+  (CR-001 PASS, 1 running row). Live CI on the record
+  SHA is parent verification.
+- Status Now row and checkpoint Now/milestone refreshed:
+  RB-9 done, next milestone RB-10 T9 gate definition by
+  2026-12-12 18:00 +07.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.

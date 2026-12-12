@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| rebuild RB-9 | ai-coworkers | RB-8 lint-all + `docs/ci.md` done (config ignores empty, 49 tracked markdown linted 0 errors, mirror check exit 0; tracked count 88), RB-9 merge to main next (RB-0 to RB-8 done) | Coordinator + Coder/QA subagents | running | 2026-12-12 16:38 +07 | RB-9 merge to main by 2026-12-12 18:00 +07, after live CI green on the RB-8 SHA | `docs/tasks/rebuild-plan-checkpoint.md` | none |
+| rebuild RB-10 | ai-coworkers | RB-9 merged to main at `a412d80` (same SHA, no squash; tracked count 88); RB-10 T9 gate definition next, T9 itself is Ben's next real task | Coordinator + Coder/QA subagents | running | 2026-12-12 16:38 +07 | RB-10 T9 gate definition by 2026-12-12 18:00 +07; branch `discovery/rebuild` deleted only after watchdog fetch-ref switch to `main` | `docs/tasks/rebuild-plan-checkpoint.md` | none |
 
 ## Decisions waiting on Ben
 
