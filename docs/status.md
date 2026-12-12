@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CAT-001 muse4ai candidate note | ai-coworkers | Coder: candidate note in [catalog.md](catalog.md) + checkpoint; local CI replication, then leader QA | Coder (subagent) | running | 2026-12-12 17:01 +07 | Leader QA verification of branch diff, expected 2026-12-12 17:30 +07 | `docs/tasks/cat-001-muse4ai.checkpoint.md` | None |
+| rebuild RB-10 / T9 gate | ai-coworkers | T9 row #1 recorded (CAT-001, measurement.md); RB-10 closes only after Ben reviews row #1 | Leader | blocked | 2026-12-12 17:10 +07 | Ben review of row #1; then checkpoint/execution-log retirement + quarantine-deletion proposal (plan 9.5-9.6) | `docs/tasks/cat-001-muse4ai.checkpoint.md` | Waiting for Ben review; do not stage tasks |
 
 ## Decisions waiting on Ben
 
@@ -18,21 +18,20 @@ enforced in CI.
 | F1 thumbnail fallback (render): decided 2026-12-12, remove fallback + fail loudly. Caveat: this understanding was stated to Ben for correction if wrong; if Ben corrects it, that correction is a superseding decision, not a silent edit. Execution is a separate render task after the rebuild, brief carries this caveat. | Dispatch as next real task / later | Good first real-task candidate; Ben's call when | 2026-12-12 | Nothing in rebuild |
 | npm/pnpm (aeroponics): decided 2026-12-12, choose what the aeroponics UI side uses; regenerate lockfile, frozen install in CI. Execution is a separate aeroponics task, outside the rebuild. | Dispatch after rebuild / defer with recorded risk (`npm install` in CI, lockfile out of sync) | Dispatch after rebuild | 2026-12-12 | Nothing in rebuild |
 | Smart-irrigation `ci/github-actions` tip commit `52b121b` not on main | Merge the one docs commit / drop it | Merge; it records the CI run | 2026-12-12 | Nothing |
-| T9 / RB-10 closure: gate defined in [measurement.md](measurement.md); closes after row #1 + Ben review, then checkpoint/execution-log retirement and quarantine-deletion proposal (plan sections 9.5-9.6) | Ben names next real task / later | Next real task Ben needs, unstaged | 2026-12-12 | RB-10 closure only |
+| T9 / RB-10 closure: row #1 recorded 2026-12-12 (CAT-001 muse4ai catalog candidate, first real task); closes after Ben reviews the row, then checkpoint/execution-log retirement and quarantine-deletion proposal (plan sections 9.5-9.6) | Ben reviews row #1 / later | Review when convenient; nothing else blocks | 2026-12-12 | RB-10 closure only |
 | Mirror quarantine deletion (27 dirs, RB-7): proposal only after RB-10 closure | Delete / keep quarantined | Propose deletion at closure; Ben decides then | 2026-12-12 | Nothing until closure |
-| Watchdog fetch-ref switch `discovery/rebuild` to `main`, then branch deletion | Parent switches ref, then delete branch / keep branch | Switch, verify one poll on `main`, then delete | 2026-12-12 | Branch deletion only |
 | Stale-branch housekeeping (ai-coworkers): `ci-negative-demo` `387d209` (upstream gone), `docs/pyr-2-2-closeout` `67cdf5b`, `docs/pyr-2-3-status` `a0a96cb`, `skills/rust-anything` `8cb5e51` (design distilled into catalog) | Delete all / keep named ones | Delete; git history + catalog hold the content | 2026-12-12 | Nothing; deletion is Ben's call, no rebuild step deletes branches |
 
 ## Measurement snapshot
 
-No measured tasks yet under the rebuilt harness; counting
-starts at Ben's next real task, which is also the T9 gate
-task — checklist in [measurement.md](measurement.md),
-plan section 11. Pilot baseline:
+1 measured task under the rebuilt harness: CAT-001
+(2026-12-12), T9 row #1, awaiting Ben review — gate
+checklist in [measurement.md](measurement.md), plan
+section 11. Pilot baseline:
 9 tasks, 0 reverts, 0 escaped defects. Artefact completeness
 %, first-pass acceptance %, escaped defects: pending first
 10-task review. Catalog: 21 full entries + candidates/parked,
-5574/6000 tokens. Core skills: 7. Pain register: 15 entries,
+5907/6000 tokens (muse4ai candidate added CAT-001). Core skills: 7. Pain register: 15 entries,
 0 untriaged. Watchdog: CR-001 landed at RB-5; Muse scheduled job
 ai-coworkers-watchdog polling every 5 min since 2026-12-12
 16:02 +07, demo (f) PASS (seeded 102-min silence alerted,

@@ -37,3 +37,14 @@ no merge (leader merges after QA).
 | Checkpoint pointer | `docs/tasks/cat-001-muse4ai.checkpoint.md` |
 | Blocker | None |
 | Artefact | Branch `task/cat-001-muse4ai`; commit `deed981` |
+
+## Closure (leader, 2026-12-12 17:10 +07)
+
+- QA PASS all 5 items (faithfulness, format, scope, gates
+  rerun, cap negative demo 6408 FAIL naming catalog).
+- Leader verified diff + gates independently before QA.
+- Measurement row #1 written (T9 gate); status Now row
+  back to RB-10 blocked awaiting Ben review of row #1.
+- Merge: same-SHA fast-forward to main under standing repo
+  authority (Ben 2026-11-24); live CI parent-verified
+  post-merge. Skill verdict: none pulled, nothing to judge.
