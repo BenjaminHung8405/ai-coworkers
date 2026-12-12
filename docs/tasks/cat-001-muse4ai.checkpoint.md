@@ -30,10 +30,10 @@ no merge (leader merges after QA).
 | Task id | CAT-001 |
 | Owner | Coder (subagent) |
 | State | running |
-| Current step | Candidate note + Now row + checkpoint written; local CI replication, commit, push |
+| Current step | Candidate note + Now row + checkpoint written; local CI replication green, committed, pushing branch |
 | Done | Branch `task/cat-001-muse4ai` from main `1c03a26`; entry drafted inside catalog headroom |
 | Last activity | 2026-12-12 17:01 +07 |
 | Next milestone | Leader QA verification of branch diff, expected 2026-12-12 17:30 +07 |
 | Checkpoint pointer | `docs/tasks/cat-001-muse4ai.checkpoint.md` |
 | Blocker | None |
-| Artefact | Branch `task/cat-001-muse4ai`; commit recorded after first commit |
+| Artefact | Branch `task/cat-001-muse4ai`; commit `deed981` |
