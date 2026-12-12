@@ -3,7 +3,11 @@
 - Date: 2026-12-12
 - Author: Architect (Discovery step 2 of 3: BA → Architect → QA)
 - Status: DRAFT for Ben Approval #2 — nothing in this plan is
-  executed until Ben approves it
+  executed until Ben approves it. Amended 2026-12-12 after QA
+  FAIL (3 must-fix: RB-6b/RB-9 count arithmetic, CR-001
+  `--mode` contract, RB-2a/RB-4a-b checkable criteria; plus
+  3 minor observations) — QA re-check of the amended lines
+  pending before Approval #2.
 - Frozen spec: `docs/tasks/discovery-rebuild.md` (2,466 lines,
   Approval #1 closed 2026-12-12, spec §11). This plan is written
   against that spec and does not edit it. Any change to the spec
@@ -214,8 +218,14 @@ Actions:
 - Baseline inventory, written to
   `docs/tasks/rebuild-execution-log.md` (created here, deleted
   at RB-10 closure after its summary moves to the measurement
-  log — §9.6): tracked file count and bytes (`git ls-files`),
-  per-directory counts for `docs/skills/`, mirror directory
+  log — §9.6): tracked file count `B` and total bytes
+  (`git ls-files`), measured **before** the execution log
+  itself is created (the log is addition `A0`, §3 RB-6), so
+  the baseline never contains its own record; every later
+  step records its added/deleted file counts and bytes in
+  the log under the `A*`/`D*` terms defined at RB-6, at the
+  step where they happen. Also: per-directory counts for
+  `docs/skills/`, mirror directory
   list (37) with SHA-256 manifest of all 37 dirs taken on the
   VM, branch inventory (local + remote), lint error count for
   the 7 core skill dirs specifically (they survive the
@@ -293,16 +303,38 @@ files briefly claim overlapping authority. Mitigation: the
 catalog header states it supersedes the index at RB-6 and
 the index is frozen from RB-2 onward (no edits; a vetting
 fact discovered during execution goes in the catalog entry).
+The catalog header also states both lifecycle rules from
+spec §4.3, verbatim in substance, so they are read at every
+selection, not only at review time: an entry pulled 3 times
+with positive verdicts is promoted to core-file candidacy at
+the next catalog review (promote-after-3; the Usage line is
+the evidence, so a pull without a recorded verdict cannot
+count toward promotion), and an entry never pulled after 20
+measured tasks is deleted from the catalog (delete-after-20).
+Promotion is candidacy, not automatic core status: it still
+needs the review decision and, if it becomes a core file,
+its description enters the H2 sub-cap accounting (§6.3).
 
 ### RB-3 — Budget script, dual mode (spec T4, script half)
 
 Depends on: RB-2 (catalog must exist for the catalog cap to
 measure anything). Rewrite `scripts/check-instruction-budget.mjs`
 to measure H1/H2/catalog/status per spec §4.2, reject unknown
-flags with exit 2, and count the 7 core frontmatter
-descriptions in H2 with the 350-token sub-cap. Estimator
-stays chars/4 — changing the estimator and the scopes in one
-step would make every before/after number incomparable.
+flags with exit 2, and count the core frontmatter
+descriptions in H2 with the 350-token sub-cap (6 descriptions
+exist in the repo at RB-3; the 7th, `muse_mac_work`, lands at
+RB-4c — §6.3). The script prints per-component numbers (each
+H1/H2 term, catalog, status, description total) and how many
+descriptions it counted, because RB-4's per-commit criteria
+(§4) are stated against those components, not only against
+the totals. Estimator stays chars/4 — changing the estimator
+and the scopes in one step would make every before/after
+number incomparable. RB-3 is also where the catalog cap is
+first measured **by script** on the real catalog (demo (c),
+§4): RB-2's interim chars/4 count (below) is superseded here,
+and any disagreement between the interim count and the
+script is a finding against one of them, recorded before
+RB-4 starts.
 
 The sequencing problem, stated plainly: the slimmed harness
 (RB-4) is what fits H1 1800 / H2 3400; today's harness does
@@ -406,15 +438,60 @@ negotiable). Lands: `scripts/correction-rules/CR-001-stale-checkpoint.mjs`
 (one script, two callers: watchdog runtime + CI schema mode,
 spec §4.8), registry row replacing the "awaiting next
 repeat" slot (origin incident, check path, scope, negative
-demo evidence), and the watchdog scheduler wiring (§9.4:
-Muse scheduled job, 5-minute poll while any Now row is
-running, alerting the orchestrator, marking rows `stale`).
-Numbers are Ben's (§10 Q14): heartbeat 15, poll 5, silence
-threshold 20, nudge +10, takeover 30, late-milestone +10.
-The watchdog is created at RB-5 but its first live duty is
-watching RB-6…RB-9 themselves — the rebuild's own remaining
-steps are its first real workload, which is deliberate: a
-watchdog first exercised at T9 has never been exercised.
+demo evidence), the runner/CI invocation contract below, and
+the watchdog scheduler wiring (§9.4: Muse scheduled job,
+5-minute poll while any Now row is running, alerting the
+orchestrator, marking rows `stale`). Numbers are Ben's
+(§10 Q14): heartbeat 15, poll 5, silence threshold 20,
+nudge +10, takeover 30, late-milestone +10. The watchdog is
+created at RB-5 but its first live duty is watching
+RB-6…RB-9 themselves — the rebuild's own remaining steps are
+its first real workload, which is deliberate: a watchdog
+first exercised at T9 has never been exercised.
+
+Mode contract (decided here; the current runner spawns rule
+scripts with no arguments and CI invokes it bare, so without
+this contract "schema mode" is a phrase, not a mechanism).
+CR-001 and the runner both take an explicit, required
+`--mode=schema|runtime` flag; there is no default. Missing
+or unknown mode, or any unknown flag, exits 2 (same
+fail-closed rule as the budget script). `--now <ISO 8601>`
+is required in runtime mode and rejected (exit 2) in schema
+mode, so a schema run can never silently become a staleness
+run. Schema mode checks structure only: every running Now
+row and checkpoint record carries task id, state,
+last-activity (present and parseable), next milestone, and
+checkpoint pointer; template/board schema fields exist. It
+never compares timestamps against a clock, so an aged but
+well-formed Now row passes — normal CI stays green between
+pushes no matter how old the row is. Runtime mode checks
+everything schema mode checks, plus staleness against
+`--now`: silence over 20 minutes (declared-long-run
+extension applied) fails, naming task and silence duration.
+Who passes what, all in the RB-5 commit: (1) the runner
+`scripts/check-correction-rules.mjs` is changed to accept
+`--mode`/`--now`, validate them, and forward exactly those
+arguments to each rule script it spawns (today it forwards
+none); every future rule script must accept and may ignore
+these flags — that obligation is written in the runner
+header and the registry, so the forwarding contract cannot
+surprise the next rule's author. (2) CI
+(`.github/workflows/ci.yml`, `correction-rules` job) changes
+in the same commit from the bare invocation to
+`node scripts/check-correction-rules.mjs --mode=schema`.
+(3) The watchdog invokes CR-001 directly, never via the
+runner: `node scripts/correction-rules/CR-001-stale-checkpoint.mjs --mode=runtime --now <poll time>`.
+Trade-off, stated: requiring the flag is a breaking change
+to the runner's invocation, deliberately — a default would
+pick a failure mode silently (default-schema makes the
+stale-row demo unable to turn CI red; default-runtime makes
+CI red whenever a Now row ages past 20 minutes between
+pushes, training everyone to ignore a required check).
+Explicit mode makes each caller's intent visible in the
+command line and in the CI diff. The cost is that all three
+callers change in one commit; RB-5's demos (§4) prove each
+caller, and reverting RB-5 reverts script, runner, and CI
+invocation together (§8).
 
 ### RB-6 — Deletions (spec T5)
 
@@ -433,6 +510,38 @@ deletions only:
 - RB-6b: 27 skill dirs (21 CATALOG + 6 REMOVE) +
   `docs/skills/index.md`. 1,918 of 1,957 skill files,
   ~47.6 MB (spec §6.4).
+
+Count terms, defined here so §4's arithmetic is checkable
+at execution time and not reconstructed from memory. Let
+`B` = tracked file count at RB-0, recorded in the execution
+log before any content change (the branch tree at that
+point, spec/plan/checkpoint included). Additions before
+RB-6, each recorded in the execution log at its step:
+`A0` = +1 execution log (RB-0); `A1` = +1 ADR-0013 (RB-1);
+`A2` = +1 `docs/catalog.md` (RB-2a; RB-2b edits it, +0);
+`A3` = 0 (RB-3 rewrites existing script/CI/docs files);
+`A4` = +1 measurement log, +1 pain register, +`N_mac`
+`muse_mac_work` core file(s) at RB-4c (expected 1; the
+actual count is recorded at RB-4c and used here — template
+moves at RB-4b are `git mv`, net 0; every other RB-4 change
+edits existing files); `A5` = +1 CR-001 script (RB-5;
+runner/CI/registry edits +0; the watchdog is a scheduled
+job outside the repo, +0). Deletions: `D6a` = exact RB-6a
+deleted-file count recorded at RB-6a (expected ~39, per the
+list above; the recorded exact number governs, not the
+estimate); `D6b` = 1,918 skill files in the 27 dirs + 1
+`docs/skills/index.md` = 1,919. Expected count after RB-6b:
+`B + A0+A1+A2+A3+A4+A5 - D6a - D6b`. The same form, extended
+with later terms, is used at RB-9 (§3/§4): `A7` = +2 at RB-7
+(mirror manifest + `check-mirror.mjs`), `A8` = 0 at RB-8
+(config/`docs/ci.md` edits; core-skill lint fixes edit
+existing files), and the RB-10 retirements (checkpoint +
+execution log, -2) happen after merge and are not part of
+the RB-9 count. Bytes follow the same discipline: the
+expected byte total is the RB-0 recorded total plus the
+recorded bytes of added files minus the recorded bytes of
+deleted files; "~47.6 MB drop" is a sanity expectation for
+the RB-6b term only, never the pass/fail number.
 
 Split basis: archive deletion is small, human-auditable file
 by file; skill deletion is 1,918 files auditable only by
@@ -506,8 +615,9 @@ exact SHA, push the same SHA to `main` (ruleset
 `docs/ci.md`). No squash: the per-step commits are the
 rollback units (§8) and the audit trail; squashing them into
 one merge destroys both to save nothing. After merge: verify
-main tree against spec §5 inventory (counts from RB-0
-baseline minus RB-6 deletions plus RB-2/RB-4 additions —
+main tree against spec §5 inventory (count =
+`B + A0+A1+A2+A3+A4+A5+A7+A8 - D6a - D6b` with every term as
+defined at RB-6 and recorded in the execution log —
 arithmetic shown in the handoff, not asserted), delete the
 `discovery/rebuild` branch (remote + local) only after main
 is verified, record merged SHA in status board + execution
@@ -541,18 +651,18 @@ with a promise to fix forward.
 | --- | --- | --- | --- |
 | RB-0 | Baseline recorded in execution log; mirror manifest of 37 dirs; core-skill lint count; reference sweep list generated from spec §5/§6 | Log committed; counts present for every later comparison | Any later step unable to state its "before" number — RB-0 is redone, not patched from memory |
 | RB-1 | ADR-0013 exists, names superseded premise + standing ADRs + approvals; markdownlint on file | Lint 0; leader reads ADR against spec §8 T1 | ADR copies spec wholesale or omits a standing ADR — rewrite before RB-2 |
-| RB-2a | QA row-by-row: each of 21 entries vs `docs/skills/index.md` vetting row + spec §6.2 (pin, conditions, trigger, cost, pull procedure, Usage) | 21/21 entries complete; catalog tokens by script ≤6000 with headroom shown | Missing pin or invented trigger — entry fixed from source; a pin that cannot be found in the index stops the step (source is wrong or entry is wrong; either is a finding, not a detail) |
+| RB-2a | QA row-by-row: each of 21 entries vs `docs/skills/index.md` vetting row + spec §6.2 (pin, conditions, trigger, cost, pull procedure, Usage); catalog header carries promote-after-3 + delete-after-20 (spec §4.3) | 21/21 entries complete; **interim** catalog size ≤6000 tokens by chars/4 of the whole file (`ceil(chars/4)`, command and headroom `6000 - ceil(chars/4)` recorded) — interim because the measuring script lands at RB-3; the by-script re-check on the real catalog is RB-3 demo (c), and CI enforcement starts at RB-4d | Missing pin or invented trigger — entry fixed from source; a pin that cannot be found in the index stops the step (source is wrong or entry is wrong; either is a finding, not a detail) |
 | RB-2b | Every vetting-log row accounted: entry / candidate note / parked / index line / recorded drop (spec §8 T2); candidate notes without source+trigger say so | QA checklist 100%, zero rows unaccounted | A row deleted by omission — the exact failure spec §5 forbids; step does not land |
-| RB-3 | Negative demos, recorded: (a) padded role card in new mode fails H2; (b) `--cap-d 100` and any unknown flag exit 2; (c) catalog padded past 6000 fails; (d) description sub-cap breach fails; (e) old-mode `--cap 2500` still passes on current tree and fails on padded card | Each demo fails/passes as specified, exit codes recorded; CI green with `--cap 2500` invocation | Any demo passing when it must fail = script certifies fiction (the §1.3 disease); script is fixed and demos re-run, RB-4 does not start |
-| RB-4a/b | H1/H2 measured by RB-3 script in new mode on the draft text (local run, recorded per commit); reference sweep re-run: CATALOG/REMOVE names outside catalog/spec/ADRs trending to zero; lint 0 on changed files | Numbers recorded and within cap trajectory; no new dangling reference introduced | Text slimmed by deleting rules instead of prose — QA checks workflow still contains selection, closure, checkpoint, authority rules (checklist from spec §4.4/§4.6/§4.8); a missing rule is a failure even if tokens fit |
-| RB-4c | Measurement schema vs spec §4.6 field table; pain register 15/15 with incident under pain 11; status decisions table contains F1 + caveat, npm/pnpm, tip commit, stale branches; extractions checked against `docs/memory/` + vn-law task file while they exist; `muse_mac_work` repo copy hash = VM copy hash | All present; hashes equal | Extraction that copies stale figures verbatim, or a decisions table missing the F1 caveat — fixed before RB-6 deletes the sources |
-| RB-4d | CI invocation flipped; CI green on flipped SHA; old-scope code removed from script (grep for scope C/D = 0 outside spec/ADRs/history) | `instruction-budget` job green enforcing H1 1800 / H2 3400 / catalog 6000 / status 4000 / description sub-cap 350 | Red budget job after flip = RB-4a–c text does not fit; fix text, never raise cap (caps change only at 10-task review, §10 Q3) |
-| RB-5 | CR-001 demos (spec §4.8): (a) seeded running row, last activity 102 min before injected `--now`, fails naming task + silence, and fails **only** `correction-rules` job; (b) fresh row passes; (c) missing last-activity fails; (d) missing next-milestone / checkpoint-pointer fails; (e) declared-long-run extension honoured, undeclared silence not excused; (f) watchdog dry run on seeded stale checkpoint alerts within one 5-min poll and marks row `stale` | All six as specified; demo seeds removed, removal verified by diff; evidence in registry row | Demo (a) passing, or failing a second job, or watchdog alerting late/never — CR-001 does not land; a stuck-detector that cannot detect the incident it was built from is worse than none |
+| RB-3 | Negative demos, recorded: (a) padded role card in new mode fails H2; (b) `--cap-d 100` and any unknown flag exit 2; (c) catalog measured **by script** on the real RB-2 catalog (superseding RB-2a's interim chars/4 count; both numbers recorded, disagreement is a finding) and catalog padded past 6000 fails; (d) description sub-cap breach fails, with the counted-descriptions assertion = 6 at this step (7th lands RB-4c; re-checked at RB-4d); (e) old-mode `--cap 2500` still passes on current tree and fails on padded card | Each demo fails/passes as specified, exit codes and per-component numbers recorded; real catalog ≤6000 by script; CI green with `--cap 2500` invocation | Any demo passing when it must fail = script certifies fiction (the §1.3 disease); script is fixed and demos re-run, RB-4 does not start |
+| RB-4a/b | H1/H2 measured by RB-3 script in new mode on the draft text (local run, per-component numbers recorded per commit); reference sweep re-run: CATALOG/REMOVE names outside catalog/spec/ADRs trending to zero; lint 0 on changed files | Concrete milestones, no trajectory language. After RB-4a: H1 ≤1800 (final cap, measured with the largest pre-RB-4b template). After RB-4b: H1 ≤1800 **and** H2 ≤3400 for each of the 4 roles (6 descriptions counted), **and** recorded H2 headroom per role ≥ the `muse_mac_work` description tokens measured chars/4 from the VM copy, **and** 6-description sub-cap total + that same `muse_mac_work` description ≤350 — so RB-4c adding the 7th description cannot breach H2 or the sub-cap by surprise. No new dangling reference introduced | Text slimmed by deleting rules instead of prose — QA checks workflow still contains selection, closure, checkpoint, authority rules (checklist from spec §4.4/§4.6/§4.8); a missing rule is a failure even if tokens fit |
+| RB-4c | Measurement schema vs spec §4.6 field table; pain register 15/15 with incident under pain 11; status decisions table contains F1 + caveat, npm/pnpm, tip commit, stale branches; extractions checked against `docs/memory/` + vn-law task file while they exist; `muse_mac_work` repo copy hash = VM copy hash, its file count recorded as `N_mac` for the RB-6 arithmetic; budget numbers by RB-3 script in new mode on the full tree | All present; hashes equal; H1 ≤1800, H2 ≤3400 per role with **7** descriptions counted, description sub-cap ≤350 across all 7, catalog ≤6000, status ≤4000 — every final cap met locally before the RB-4d flip | Extraction that copies stale figures verbatim, or a decisions table missing the F1 caveat — fixed before RB-6 deletes the sources |
+| RB-4d | CI invocation flipped; CI green on flipped SHA; old-scope code removed from script (grep for scope C/D = 0 outside spec/ADRs/history); description counting re-checked with all 7 core descriptions present (RB-3's demo ran with 6) | `instruction-budget` job green enforcing H1 1800 / H2 3400 / catalog 6000 / status 4000 / description sub-cap 350, with the script's counted-descriptions assertion = exactly 7 and the 7-description sub-cap total ≤350 shown in the job output | Red budget job after flip = RB-4a–c text does not fit; fix text, never raise cap (caps change only at 10-task review, §10 Q3) |
+| RB-5 | CR-001 demos (spec §4.8), each in its named mode (§3 RB-5 contract): (a) seeded running row, last activity 102 min before injected `--now`: `--mode=runtime` fails naming task + silence, the same seeded tree under `--mode=schema` **passes** (aged but well-formed — this is the normal-CI-stays-green proof), and on a throwaway demo branch whose only changes are the seed plus the `correction-rules` CI line flipped to `--mode=runtime --now <seed time + 102 min>`, CI fails **only** the `correction-rules` job (other three green, run link recorded, demo branch then deleted); seed is lint-clean and within the status cap so no other job can fail on it. (b) fresh row passes runtime; (c) missing/unparseable last-activity fails in **both** modes; (d) missing next-milestone / checkpoint-pointer fails in both modes; (e) declared-long-run extension honoured in runtime, undeclared silence not excused; (f) watchdog dry run on seeded stale checkpoint alerts within one 5-min poll and the row is marked `stale` by the leader as single board writer (§9.4 mechanism); (g) missing/unknown `--mode`, `--now` in schema mode, and runtime without `--now` each exit 2, via both CR-001 directly and the runner | All seven as specified; demo seeds removed, removal verified by diff; demo branch deleted; evidence in registry row | Demo (a) runtime passing, schema failing on the aged row, a second job failing on the demo branch, or watchdog alerting late/never — CR-001 does not land; a stuck-detector that cannot detect the incident it was built from is worse than none |
 | RB-6a | Deleted file list vs spec §5 REMOVE list, file by file; protected files (`discovery-rebuild.md`, checkpoint, execution log, FIX-MQTT untracked) present and unstaged-as-deleted; CI green | Exact match, deletions only in diff | Any extra or missing file — commit is amended/reverted before RB-6b; "close enough" on a deletion list is how the wrong file dies |
-| RB-6b | `git ls-files` count = RB-0 baseline − 1,918 skill files − index; bytes drop ~47.6 MB; grep harness for deleted paths/names = 0 outside spec/plan/ADRs/catalog; 6 core dirs + `muse_mac_work` present; CI green | Arithmetic shown and matching | Count mismatch or a surviving reference — revert RB-6b (§8), find the reference, redo; do not patch forward on a half-deleted tree |
+| RB-6b | `git ls-files` count = `B + A0+A1+A2+A3+A4+A5 - D6a - D6b` (terms defined at RB-6, §3: baseline, RB-0…RB-5 additions incl. ADR-0013/catalog/measurement log/pain register/CR-001/`muse_mac_work`, RB-6a deletions, 1,918 skill files + index); byte total = RB-0 bytes + recorded added bytes − recorded deleted bytes (~47.6 MB RB-6b drop is sanity only); grep harness for deleted paths/names = 0 outside spec/plan/ADRs/catalog; 6 core dirs + `muse_mac_work` present; CI green | Every term itemised from the execution log, arithmetic shown and matching exactly | Count mismatch or a surviving reference — revert RB-6b (§8), find the reference, redo; do not patch forward on a half-deleted tree |
 | RB-7 | Pre-manifest re-verified before pruning; after: exactly 10 mirror dirs, named; `check-mirror.mjs` exit 0; seeded drift (touch one core file in a scratch copy of the mirror) makes the check fail naming the file; quarantine contains the 27 dirs with manifest | All as specified; outputs in execution log | Drift at pre-check, wrong dir count, or check passing on seeded drift — stop, restore from quarantine, report; mirror state is never "fixed" by re-copying from repo without recording why it drifted |
 | RB-8 | markdownlint over all repo markdown, local and CI, 0 errors; seeded bare URL fails `markdown-lint` only (MD034 lint-all proof), seed removed; `docs/ci.md` contains no `spec-freeze.md`, no scope-D claim, no `docs/skills/**` ignore claim; config ignores empty | All as specified | Lint errors in core skills beyond RB-0 count (new errors introduced during execution) — fix source, not config; re-adding an ignore needs Ben's decision |
-| RB-9 | Four required checks green on merged SHA (observed, run links recorded); main tree inventory vs spec §5; branch deleted only after verification | Green run on main SHA; inventory arithmetic shown | Red check on main — main is not left red while people think; revert merge commit or fix-forward within the same session with Ben notified, per §8 |
+| RB-9 | Four required checks green on merged SHA (observed, run links recorded); main tree inventory vs spec §5, count = `B + A0+A1+A2+A3+A4+A5+A7+A8 - D6a - D6b` (§3 RB-6 terms); branch deleted only after verification | Green run on main SHA; inventory arithmetic shown term by term and matching | Red check on main — main is not left red while people think; revert merge commit or fix-forward within the same session with Ben notified, per §8 |
 | RB-10 | §11 gate checklist on the real task | Row #1 complete, Ben reviewed | Any field `n/a` without spec-sanctioned reason (tokens `unavailable` is sanctioned; silence fields are not) — task is not closed |
 
 General failure rule: a verification failure is recorded in
@@ -587,7 +697,7 @@ Per-step CI expectations and break risks:
 | RB-3 | instruction-budget (script rewrite), correction-rules (untouched, must stay green — a red here means the diff touched something it should not have) | Old invocation retained; demos local first; CI diff reviewed to confirm only script + invocation flag + `docs/ci.md` claim changed |
 | RB-4a–c | markdown-lint (largest prose churn), instruction-budget (still old scopes — slimming only helps), secret-scan | Lint per commit; budget old-mode run per commit recorded even though slimming cannot breach it, to catch accidental template growth |
 | RB-4d | instruction-budget (the flip — highest-risk single commit for a red branch) | New-mode numbers proven locally on the exact tree before push (§4 RB-4a/b); flip commit changes invocation + deletes dead scope code only, no prose, so a red job has exactly one possible cause |
-| RB-5 | correction-rules (first real rule; schema mode must pass on the real board/templates), markdown-lint (registry row) | Demos (a)–(f) local before push; seeded rows never pushed to the execution branch — the "fails only correction-rules" proof is done on a throwaway demo branch or local runner invocation, recorded, and the demo branch deleted (precedent: `ci-negative-demo` run #2, `docs/ci.md`). Pushing a seeded stale row to the execution branch would make the branch red by design and train everyone to ignore red |
+| RB-5 | correction-rules (first real rule; CI invocation changes in this commit to `--mode=schema`, §3 RB-5 contract; schema mode must pass on the real board/templates including an aged Now row), markdown-lint (registry row) | Demos (a)–(g) local before push; seeded rows never pushed to the execution branch. The "fails only `correction-rules` **job**" proof requires CI itself, so it is done on a throwaway demo branch (seed + CI line flipped to `--mode=runtime --now <fixed>`, nothing else), run link recorded, demo branch deleted (precedent: `ci-negative-demo` run #2, `docs/ci.md`). A local runner invocation alone does **not** prove the job-level claim and is not accepted as a substitute. Pushing a seeded stale row to the execution branch would make the branch red by design and train everyone to ignore red |
 | RB-6a/b | markdown-lint (deleting files cannot add lint errors, but shared-context/status links to deleted files become dangling references — lint does not check links, so the grep in §4 is the real check), secret-scan (full-history scan unaffected by deletion), instruction-budget (templates unchanged), correction-rules (board unchanged) | Reference sweep zeroed at RB-4, re-run at RB-6; deletions-only diffs |
 | RB-7 | none directly (mirror is outside the repo; manifest + check script are new repo files — markdown-lint if manifest is markdown, secret-scan on hashes: SHA-256 hex strings can false-positive secret scanners) | Manifest format chosen at RB-7 with this in mind (§9.5): if gitleaks flags hashes, the fix is a recorded gitleaks allowlist entry for the manifest path with reason, never disabling the scan (spec §4.9 actor 5 rule) |
 | RB-8 | markdown-lint (ignore removal — the step designed to surface errors), instruction-budget (`docs/ci.md` is not in H1/H2, but status/catalog unchanged) | Core-skill error count known since RB-0; fixes prepared before the ignore-removal commit; ignore removal + fixes in one commit so no pushed tree is red-by-design |
@@ -718,12 +828,15 @@ mitigated by the board entry naming them stale with dates.
 Catalog entries written for completeness, harness prose
 growing back, quarantine never deleted, execution log
 becoming a second status board. Mitigations are structural,
-not exhortative: catalog cap 6000 with entry deletion rule
-(never pulled after 20 tasks → deleted, spec §4.3);
+not exhortative: catalog cap 6000 with both lifecycle rules
+in the catalog header (promote-after-3-positive-verdicts to
+core-file candidacy; never pulled after 20 measured tasks →
+deleted, spec §4.3);
 no-additions rule during execution (§2.6); quarantine has a
 deletion proposal date tied to RB-10; execution log has a
 retirement step (§9.6); 10-task review must record
-promote/delete actions (§10). Failure signal: catalog token
+promote-after-3 / delete-after-20 actions by entry name
+(§10). Failure signal: catalog token
 count rising between RB-2 and RB-9 without a pull to justify
 it — leader checks at RB-9, any growth is explained in the
 handoff or reverted.
@@ -803,7 +916,7 @@ items have explicit guards instead of rollback promises.
 | RB-2 | Revert catalog commits; index still authoritative | None — index untouched until RB-6b by design |
 | RB-3 | Revert script + invocation; old script returns | The corrected `docs/ci.md` scope-D claim would revert to false — if RB-3 is reverted, the claim correction is re-landed alone; a known-false gate claim is never restored for tidiness |
 | RB-4 | Revert per sub-commit (4a/4b/4c/4d independently) | 4d revert alone re-opens dual mode — script dual-mode code was deleted at 4d, so reverting 4d without 4a–c leaves CI invoking caps the slimmed tree already meets; safe direction. Reverting 4a–c without 4d turns budget job red (old text, new caps) — rollback order is 4d first, stated here so nobody discovers it live |
-| RB-5 | Revert CR-001 + registry; disable watchdog job | Watchdog alerts already sent / rows marked stale — board corrected by leader, incident stays in execution log; disabling the watchdog is a Ben-notified act, never silent (a disabled watchdog with no record is pain 11 with paperwork) |
+| RB-5 | Revert CR-001 + registry + runner `--mode` forwarding + CI `--mode=schema` invocation together (one commit, §3 RB-5 contract — reverting only some of them leaves CI invoking a flag the runner rejects, or a runner forwarding a mode no script accepts); disable watchdog job | Watchdog alerts already sent / rows marked stale — board corrected by leader, incident stays in execution log; disabling the watchdog is a Ben-notified act, never silent (a disabled watchdog with no record is pain 11 with paperwork) |
 | RB-6a/b | Revert deletion commit; files return byte-identical from history | Nothing, provided no history rewrite ever happens (§6.6) — this is why deletion authority could be granted at all |
 | RB-7 | Restore 27 dirs from quarantine; revert manifest commit | **Mirror pruning is the one step revert cannot undo** — the mirror is not in git. Guards: RB-0 manifest, pre-prune re-verification, quarantine instead of `rm` (§9.5), quarantine held until after RB-10 + Ben-notified deletion. If quarantine is deleted and mirror restore is later needed, repo history at pre-RB-6b SHA still contains all 27 dirs byte-identical (mirror was verified identical to repo, spec §1.2) — restore path exists, it is just slower; stated so the guard's value is honest, not theatrical |
 | RB-8 | Revert config + `docs/ci.md`; core-skill formatting fixes revert in repo, mirror re-synced + manifest regenerated in same rollback | Mirror/repo divergence if rollback forgets the mirror half — rollback checklist names both, check-mirror run proves it |
@@ -866,10 +979,48 @@ alerting Ben/orchestrator from launchd needs a notification
 path built and maintained, and it dies with the Mac's sleep
 state (currently sleep 0, but that is a setting, not a
 guarantee). Chosen: Muse scheduled job (independent of any
-coordinator session — the property spec §4.8 requires),
-5-minute poll while a Now row is running, running CR-001
-against board + checkpoints, alerting orchestrator, marking
-`stale`, escalating per ladder. Trade-off stated: the
+coordinator session — the property spec §4.8 requires).
+Mechanism, concrete enough to brief from. The job is
+created at RB-5 as an always-scheduled 5-minute poll; it is
+not enabled/disabled per task, because an enable step owned
+by the coordinator reintroduces exactly the silence it
+guards against. Each poll: (1) fetch the execution branch
+and read the status board Now rows plus the checkpoint
+record each running row points at, from the fetched tree —
+never from a worker's uncommitted local state, so what the
+watchdog sees is what Ben could see; (2) if no Now row is
+running, record the poll time as last-successful-run in the
+job output and stop (no alert, no commit); (3) if a row is
+running, run CR-001 directly in runtime mode
+(`--mode=runtime --now <poll time>`, §3 RB-5 contract)
+against that tree. On breach, the alert is the scheduled
+job's result delivered to the orchestrator in the main
+chat, naming task id, silence duration, last-activity
+timestamp, next milestone + expected time, and checkpoint
+pointer, and stating the row state as `stale` (then
+`escalated` per the ladder). The watchdog itself never
+commits to the repo: a 5-minute commit cadence would race
+worker commits, churn CI, and break the single-board-writer
+rule (spec §4.8: leader writes the board). Marking the row
+`stale`/`escalated` on the board is therefore the
+orchestrator/leader's write, made in the same poll cycle
+the alert arrives, as part of the self-check step (1) of
+the ladder; the watchdog repeats the alert every poll
+until the board row state changes or last activity
+advances, so an unacted alert cannot go quiet. If the
+orchestrator has not acknowledged — no board state change,
+no checkpoint correction, no nudge recorded — within the
+10-minute nudge window, the next poll's alert is addressed
+to Ben directly in the main chat with the last checkpoint
+attached, per spec §4.8. Demo (f) at RB-5 exercises this
+whole path once against a seeded stale checkpoint in a
+scratch tree: alert received within one poll, leader marks
+the seeded row `stale`, both timestamps recorded. Cost
+stated: an always-on 5-minute poll runs even with no task
+running (step (2) is a fetch + board read, nothing more);
+that cost is reviewed against false-alarm/detection data
+at the 10-task review, and any change to the poll cadence
+is a recorded decision, not drift. Trade-off stated: the
 watchdog shares fate with the Muse platform; if the
 platform is down, tasks are down too, and last-successful-
 run visibility (§6.9) covers silent watchdog death.
@@ -991,7 +1142,11 @@ promotion blocked while a row is overdue-pending.
 
 10-task review (first at row 10): artefact completeness %,
 first-pass acceptance %, escaped defects to status board;
-catalog promote/delete; caps reviewed with data (Q3);
+catalog lifecycle by entry name — every entry with 3
+positive-verdict pulls promoted to core-file candidacy or
+explicitly not promoted with reason, every entry never
+pulled after 20 measured tasks deleted (spec §4.3); caps
+reviewed with data (Q3);
 stuck-detection numbers reviewed against false alarms and
 detection latencies (Q14); Factory C interim (§9.8);
 pain-register triage. This plan's job is to make that review
@@ -1050,7 +1205,7 @@ depends on Ben's approval latency, which is not estimated.
 | RB-2 | 2–3 | 21 entries + index; QA row-by-row is the long pole (every vetting row) |
 | RB-3 | 1–2 | Script rewrite (140-line script today) + 5 demos |
 | RB-4 | 3–4 | Largest prose surface: ~10 files rewritten/slimmed + extractions + QA rule checklist |
-| RB-5 | 1–2 | CR-001 script + 6 demos + watchdog creation |
+| RB-5 | 1–2 | CR-001 script + runner/CI mode contract + 7 demos (incl. demo-branch CI proof) + watchdog creation |
 | RB-6 | 1 | Deletions only; verification arithmetic is the work |
 | RB-7 | 1 | Mirror move + manifest + drift demo |
 | RB-8 | 1 | Lint fixes bounded by RB-0 count + `docs/ci.md` rewrite |
@@ -1082,7 +1237,9 @@ by this plan.
       (§9.5); spec/plan kept, checkpoint/execution-log
       retired at RB-10 (§9.6).
 - [ ] Watchdog as Muse scheduled job, created at RB-5
-      (§9.4); status cap 4000 enforced (§9.7); Factory C
+      (§9.4), CR-001 explicit `--mode=schema|runtime`
+      contract with runner + CI changed at RB-5 (§3 RB-5);
+      status cap 4000 enforced (§9.7); Factory C
       counting from first post-merge docs/design task (§9.8).
 - [ ] Stale branches: housekeeping proposal after RB-9,
       not deleted by execution (§6.7).
