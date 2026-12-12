@@ -1,61 +1,53 @@
 # Task
 
-## ID
+- ID: `TASK-___` | Project: | Role: | Trust level:
+- Goal (1 sentence):
+- Input (files/links, SRS requirement IDs):
+- Output (file + schema):
+- Acceptance (mapped to tests/artefacts): [ ]
 
-`TASK-___`
+## Selection record
 
-## Goal (1 sentence)
+- Task class + failure mode to prevent:
+- Skill: name or "none" | Catalog pin: | Why this one:
+- Rejected alternatives + why:
+- Token cost vs 8000 soft cap: | Lands in project at:
+- Brief style: prescriptive / direction-first | Load est.:
 
-## Input
+## Reuse lookup
 
-- File / link:
-- Requirement ID (SRS):
+- Graph read: | Searches (name/synonyms/domain):
+- Existing utilities found: | Decision: reuse/extend/new, why:
 
-## Output (file + schema)
+## Scope
 
-- File:
-- Content / schema:
+- Allowed scope (files/areas):
+- DO NOT TOUCH (mandatory, never blank):
+- Contracts / data changes (or "none"):
+- Dependencies: blocked by / blocks:
+- Risks + rollback:
 
-## Acceptance criteria
+## Checkpoint
 
-- [ ]
-- [ ]
-
-## Red-Before-Green (mandatory)
-
-- Failing test command + its exact failure output, recorded BEFORE any implementation code is written:
-- No implementation code until the test fails first. (Extends the QA/Reviewer runnable-artefact rule.)
-
-## Out of scope / DO NOT TOUCH (mandatory)
-
-- Files / paths this task must NOT touch (fill in — do not leave blank):
-
-## Dependencies
-
-- Blocked by:
-- Blocks:
+- Record path: | Milestones (relative expected times):
+  - M1 +__m: | M2 +__m:
 
 ## Budget
 
-| Item | Limit |
-|----------|----------|
-| Tokens (estimated) | |
-| Max steps / tool calls | |
-| Max fix rounds | |
-| Time | |
+Dispatches: | Fix rounds: | Wall time: | Over → stop, report.
 
-Over budget → stop, report to the orchestrator, do not keep running on your own.
+## Red-Before-Green (mandatory)
 
-## Actual cost (fill in when done)
+Failing command + exact failure, before code:
 
-- Actual tokens:
-- Actual fix rounds:
-- Actual time:
-- Recorded in `docs/cost-log.md`: [ ] done
+## Definition of ready (or waiver + reason)
 
-## Role performing it
+- [ ] Goal/scope/files/contracts/data; selection + reuse done
+- [ ] Testable steps; criteria + related work named
+- [ ] Milestones + path; budget; DO NOT TOUCH
 
-- Role:
-- Trust ladder level:
+## Measurement (fill at closure)
 
-## Notes / risks
+Skill verdict: | Artefact link: | First-pass CI: | Fix rounds:
+Review verdict/rounds: | Wall time/dispatches: | Tokens:
+Session-drop: | Max silence/escalations: | Row written: [ ]

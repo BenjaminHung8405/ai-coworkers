@@ -7,6 +7,21 @@ description: "Check Vietnamese legal compliance for a software feature — data 
 
 > **Muse adaptation:** all work runs on Muse (no plugin install, no model routing). Law lookups are web reads of the official sources in "Source hierarchy" (the agent's own browser/search tools), never a paid legal database. No scripts are shipped with this skill.
 
+**Design facts (extracted at rebuild RB-4 from the design
+task record):** self-written 2026-12-10 on Ben's decision —
+Vietnamese law, general, for software compliance; explicitly
+NOT securities/investment-advice law. Markdown-only, no
+scripts. 12 seed citations verified 2026-12-10; **re-verify
+by 2027-06-10** and after any National Assembly session
+passing a law in a covered area (see Maintenance). Kept as
+core on the self-written rule despite no recorded use yet:
+first pull is logged like a catalog pull, and if unused
+after 20 measured tasks it is re-argued at catalog review.
+Verify-before-citing (not in the seed set, never assert):
+the PDP/cybersecurity sanctions decree (number unverified —
+cite no fine amounts from it) and Nghị định 224/2026/NĐ-CP
+(decree text unread at design time).
+
 ## When to use
 
 Use this skill when a software feature, requirement, or data flow touches any of the areas below. Triggers: the feature touches personal data, payments, ads, user content, employee data, or a cross-border transfer.

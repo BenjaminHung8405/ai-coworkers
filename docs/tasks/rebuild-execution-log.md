@@ -675,3 +675,58 @@ merge and are not part of the RB-9 count.
   correction-rules exit 0; `gitleaks git --redact .` 155
   commits, no leaks; token-shaped grep over the diff clean.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-4b — Role cards, templates, template moves (2026-12-12)
+
+- RB-4a landed as `7d3cffc`, pushed. RB-4b started on that
+  tip; parent SHA `7d3cffc`, this commit's SHA recorded in
+  the RB-4c entry.
+- 4 role cards slimmed (ba 736→531, architect 786→553,
+  reviewer 774→580, qa 763→566 tokens): must-read drops the
+  status board (leader puts rows in the brief), core skill
+  cited by repo path (index references zeroed), Reviewer
+  security must-read removed (security review is a catalog
+  pull at selection), output-language aligned (agent files
+  English, deliverables to Ben Vietnamese).
+- Memory extraction (`docs/memory/`, 4 files, sources still
+  present for QA): durable lessons folded into each card's
+  Lessons section — BA unproven-output note, Architect
+  verbatim-extract/characterize + supersede-never-rewrite,
+  QA golden-output/mutation/spawn-only/realpath, Reviewer
+  false-assertion + independent verification + PATH. Stale
+  figures and reversed decisions (hosted-CI rejection,
+  November budget numbers) dropped, not copied.
+- Templates extended: task (selection record, reuse lookup,
+  allowed scope + DO NOT TOUCH, checkpoint milestones + path,
+  definition-of-ready, measurement fields incl. brief style)
+  255→360 tokens; handoff (skill verdict, definition-of-done,
+  contract-change notify retained) 272→306. Cost-log
+  reference removed (sweep row task:54 zeroed).
+- `git mv` (history preserved, net 0 files):
+  `docs/gates/guardrail-template.md` →
+  `templates/guardrail-template.md` (plan/task references in
+  it removed, sweep rows guardrail:9/:10/:381/:401 zeroed),
+  `docs/feature-map.md` → `templates/feature-map.md`.
+- `vn-law-check` extraction: design facts folded into the
+  core-skill header — self-written 2026-12-10, general VN
+  law not securities, 12 seed citations, re-verify by
+  2027-06-10, first-pull logging + 20-task re-argument,
+  verify-before-citing items (sanctions decree, decree
+  224/2026). Repo copy only; mirror sync owed at RB-7
+  (recorded here so the RB-0 manifest drift is expected,
+  not a stop condition — sync repo → mirror at RB-7).
+- Budget, new mode: H1 1757/1800 PASS (831 + 566 + largest
+  template task 360). H2 PASS all roles, 6 descriptions:
+  ba 3220 (headroom 180), architect 3166 (234), reviewer
+  3302 (98), qa 3255 (145). Planned `muse_mac_work`
+  description (RB-4c) is 160 chars = 40 tokens: every
+  headroom ≥ 40, and sub-cap 291 + 40 = 331 ≤ 350 — RB-4c
+  cannot breach by surprise. Catalog 5581/6000 PASS. Status
+  7615/4000 FAIL (RB-4c rebuild, pre-existing).
+- Gates: old-mode `--cap 2500` exit 0 (largest reviewer
+  2219); markdownlint 0 errors on 8 changed files (1 MD004
+  fixed) plus vn-law skill linted outside the skills ignore,
+  0 errors (1 MD028 fixed); correction-rules exit 0;
+  gitleaks 156 commits, no leaks; token-shaped grep clean
+  (only the word "secrets" in must-not-read lines).
+- 10 untracked FIX-MQTT handoffs untouched, never staged.

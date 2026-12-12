@@ -6,9 +6,9 @@ those boundaries. Copy this template into a new project, fill in the
 project's real classes and imports, and prove it with a negative demo
 before relying on it.
 
-This template is the PYR-3.4 deliverable of the inverted-pyramid plan
-(`docs/plans/inverted-pyramid.md` §6 Phase 3). It feeds Phase 6: the
-PYR-6.1 starter kit wires this file in as the guardrail template.
+This template is the guardrail template for new projects: copy
+it (with `scripts/guardrail-template.mjs`) into the project and
+fill in the project's real boundaries.
 
 ## 1. What a guardrail is
 
@@ -377,8 +377,8 @@ that loop are adjacent, not the same thing:
   carries a `CR-NNN` id from the registry, and runs in the
   `correction-rules` job via the runner
   (`scripts/check-correction-rules.mjs`). A lint rule is a correction
-  rule with `Kind: lint` in the registry (PYR-3.3,
-  `docs/tasks/pyr-3-3-lint-rules.md`): same id sequence, same runner,
+  rule with `Kind: lint` in the registry: same id sequence,
+  same runner,
   same job — no new file type, no new job, no new linter.
 - If a guardrail boundary is later found to be the wrong enforcement
   for a repeated mistake class, the fix goes through the loop: the
@@ -398,7 +398,7 @@ that loop are adjacent, not the same thing:
 The render checker is the worked example this template is built
 from. It is the only shipped guardrail in the team repos at the time
 of writing; the plan row originally named the fuel checker, which was
-never built — fuel is off-limits (see `docs/tasks/pyr-3-4.md` §2).
+never built — fuel is off-limits.
 
 - Repo: `BenjaminHung8405/techdailyvn-render`, `main` at `baa0161`
   ("fix(qa): correct two stale citations in docs/architecture.md").

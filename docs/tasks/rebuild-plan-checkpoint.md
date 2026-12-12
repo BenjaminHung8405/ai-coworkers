@@ -11,10 +11,10 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Current step | RB-4a principles/workflow/tooling DONE 2026-12-12 15:44 +07; committing + pushing on `discovery/rebuild` |
-| Done | RB-4a: principles 566, workflow 831 (selection/closure/checkpoint/authority rules in), tooling budget = spec §4.2; H1 1669/1800 PASS with largest pre-RB-4b template; old-mode cap exit 0 (architect 2286); lint 0 (3 files); gitleaks clean; correction-rules exit 0; FIX-MQTT untouched |
-| Timestamp | 2026-12-12 15:44 +07 (RB-4a complete) |
-| Next milestone | RB-4b role cards + templates + template moves, ETA 2026-12-12 16:10 +07 |
+| Current step | RB-4b cards/templates/moves DONE 2026-12-12 15:48 +07; committing + pushing |
+| Done | RB-4b: cards 531-580, templates extended, guardrail+feature-map git mv to templates/, memory lessons + vn-law header extracted; H1 1757/1800, H2 PASS all (headroom 98-234), sub-cap with planned 7th description 331/350; gates pass locally; FIX-MQTT untouched |
+| Timestamp | 2026-12-12 15:48 +07 (RB-4b complete) |
+| Next milestone | RB-4c status/measurement/pain/shared-context/README/muse_mac_work, ETA 2026-12-12 16:20 +07 |
 
 ## Milestone log
 
@@ -36,3 +36,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-2b candidate/parked/indexes DONE | 2026-12-12 15:26 +07 | Catalog complete (candidates + parked + source indexes); accounting 58/58; interim 5581 tokens, headroom 419; gates pass locally; QA verification, then RB-3 |
 | RB-3 budget script dual mode DONE | 2026-12-12 15:31 +07 | Dual-mode script + CI flag drop + ci.md correction; demos (a)-(e) pass, catalog 5581 by script, descriptions counted 6; gates pass locally; QA verification, then RB-4 |
 | RB-4a principles/workflow/tooling DONE | 2026-12-12 15:44 +07 | H1 1669/1800 PASS; gates pass locally; RB-4b next, ETA 16:10 +07 |
+| RB-4b cards/templates DONE | 2026-12-12 15:48 +07 | H1 1757, H2 PASS all roles; RB-4a SHA 7d3cffc; RB-4c next ETA 16:20 +07 |

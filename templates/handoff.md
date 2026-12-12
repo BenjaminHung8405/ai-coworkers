@@ -1,50 +1,56 @@
 # Handoff
 
-## Task
-
-- ID:
-- Role that just worked:
-- Next role:
+- Task ID: | Role done: | Next role:
 
 ## What was done
 
 -
 
-## Outputs — which files
+## Outputs
 
 | File | Content |
-|------|----------|
+| --- | --- |
 | | |
 
 ## Decisions settled
 
-- Decision, date, who decided it:
-- Contract change (mandatory if applicable): if this task changed any API schema/contract, state the change here and notify the Reviewer; do NOT merge until the Reviewer agrees.
+- Decision, date, decider:
+- Contract change: if any API schema/contract changed, state
+  it here and notify the Reviewer; do NOT merge until the
+  Reviewer agrees.
+- Decision trace: non-trivial changes cite ADR-XXXX or
+  frozen-spec section satisfied.
 
-## Decision trace (mandatory for non-trivial architectural changes)
+## Skill verdict
 
-- Each non-trivial architectural change cites the exact ADR-XXXX or frozen-spec section it satisfies (do not relitigate settled decisions):
+Skill: | helped / neutral / hurt | Evidence:
+Artefact implemented in project at:
 
-## Unfinished / remaining risks
+## Definition of done (each: done / n-a + reason / debt entry)
+
+- [ ] Callers updated; tests added/updated; docs/contract done
+- [ ] Duplicates removed or ledgered; reuse record honoured
+- [ ] Migration/rollback considered; observability if changed
+- [ ] Debt entries have trigger + owner; no silent deferral
+
+## Unfinished / risks
 
 -
+
+## Next role needs to
+
 -
 
-## What the next role needs to do
+## DO NOT TOUCH (mandatory)
 
--
+Files not touched here that the next role must not touch:
 
-## Out of scope / DO NOT TOUCH (mandatory)
+## Verification artefact
 
-- Files / paths not touched by this task and that the next role must NOT touch:
+Test log / screenshot / video / API response:
+Red-Before-Green: failing command + exact failure, pre-code:
 
-## Verification artefact (if any)
+## Cost / measurement
 
-- Test log / screenshot / video / API response: link or path
-- Red-Before-Green (mandatory): failing test command + exact failure output, recorded BEFORE any implementation code was written:
-
-## Cost of this task
-
-- Tokens:
-- Fix rounds:
-- Time:
+Tokens (or unavailable): | Fix rounds: | Time: | Dispatches:
+First-pass CI: | Session-drop: | Max silence/escalations:

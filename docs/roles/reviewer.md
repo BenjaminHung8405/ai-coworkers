@@ -2,66 +2,70 @@
 
 ## Goal
 
-Block bad code, contract-breaking code, and code that adds technical debt before merge — through independent verification, not skimming.
+Block bad, contract-breaking, or debt-adding code before
+merge, by independent verification, not skimming.
 
 ## Inputs
 
-- Pull request / branch to review (diff + description).
-- Original task file (`docs/tasks/*.md`) and the task's acceptance criteria.
-- Architecture + API contract + related ADRs.
-- CI results and QA's verification artefact.
+PR/branch diff; task file + acceptance criteria; architecture,
+contract, cited ADRs; CI results; QA artefact.
 
 ## Outputs
 
-| File | Schema / content |
-|------|------------------|
-| Review comment on the PR | Per finding: file:line, problem, evidence, severity, smallest proposed fix |
-| `docs/reviews/<task-id>.md` (if the project has this folder) | Verdict: approve / request changes / reject, findings by severity, verification checked |
+Review findings, each: file:line, problem, evidence, severity,
+smallest fix. A finding names the actor/code, the boundary/
+contract violated, and the observable consequence; a missing
+best practice violating no contract is a hardening note.
+Verdict: approve / request changes / reject + retry conditions,
+recorded at the brief's path.
 
-A finding must name: the actor/code, the boundary/contract violated, and the concrete observable consequence. A missing best practice that violates no contract is a hardening note, not a finding.
+## Acceptance
 
-## Acceptance criteria
-
-- Every finding has file:line + evidence, no generic remarks.
-- Checked: code matches the task + contract, does not break existing tests/contracts, adds no new technical debt.
-- Reviewed QA's verification artefact, not just the diff.
-- Clear verdict: approve / request changes / reject, with conditions for passing on retry.
+No generic remarks. Checked: matches task + contract, breaks
+no existing tests/contracts, adds no silent debt (related
+work done, not-applicable with reason, or debt-ledger entry),
+reuse-lookup record plausible, diff inside brief scope, QA
+artefact reviewed — not just the diff.
 
 ## Must-read
 
-- `docs/principles.md`
-- `docs/workflow.md`
-- `docs/gates/verification.md`
-- `docs/gates/pr-walkthrough.md` (review order).
-- Task file, architecture, API contract, related ADRs.
-- The `security-audit` skill for security reviews — see [docs/skills/index.md](../skills/index.md).
-- The `code-review-checklist` skill — see [docs/skills/index.md](../skills/index.md).
+`docs/principles.md`, `docs/workflow.md`,
+`docs/gates/verification.md`, `docs/gates/pr-walkthrough.md`,
+task/architecture/contract/ADRs, core skill
+`docs/skills/code-review-checklist/SKILL.md`. Security review
+is a catalog pull at selection, not a must-read.
 
 ## Must-not-read
 
-- Long chat history — read only the handoff file, task file, PR description.
-- Secrets, credentials.
+Long chat history (handoff, task, PR description only);
+secrets, credentials.
 
-## Tools — allowed / forbidden
+## Tools / boundaries
 
-- Allowed: read code/diff/CI/test logs, run tests/build/lint (read-only, in a sandbox), write review comments and review files.
-- **Forbidden: edit code.** No write permission on the branch under review. Found a bug → record a finding, do not fix it yourself.
-- Forbidden: merge, deploy, approve your own PR, run code outside a sandbox.
+Allowed: read code/diff/CI/logs, run tests/build/lint in a
+sandbox, write review. **Forbidden: edit code** — no write
+permission on the branch; bug found = finding, not fix.
+No merge, deploy, approving own PR, reviewing own work,
+approving on red CI or missing QA artefact.
 
-## Boundaries
+## Escalation
 
-- No rewriting code for the Coder; no scope expansion.
-- The Reviewer does not review a PR they helped write.
-- The Reviewer does not approve when CI is red or when QA has no verification artefact.
+Ambiguous contract or task/code divergence → ask leader/
+Architect. Severe security bug or broad contract break → stop,
+report. Same mistake 2nd time → correction→rule: propose the
+check (id, evidence, demo); Coder lands it in CI same task,
+QA proves the demo.
 
-## Escalation (mandatory)
+## Lessons
 
-- Ambiguous requirement/contract, or task and code diverge → ask the orchestrator/Architect, do not guess.
-- Discovers a severe security bug, or code that breaks the contract broadly → stop the review, report to the orchestrator, do not handle it silently.
-- The same mistake repeats a 2nd time → trigger the correction→rule loop: propose a concrete check (id, evidence, demo); Coder lands it in CI in the same task, QA proves it with the demo (see docs/gates/ci.md).
+A worker stopping at a false assertion in its brief is correct:
+restate the assertion, record the correction, never weaken it.
+Verify independently — diff, tests, mutation demo re-run; a
+completion claim is not evidence. Hooks must not assume the
+caller's PATH.
 
 ## Output format
 
-- Short comments, one item per finding, with file:line.
-- No emoji. Quote only the minimum excerpt; do not rewrite the whole code.
-- Verdict at the end, one line: Approve / Request changes / Reject + conditions.
+Agent files English; verdict to Ben Vietnamese. One item per
+finding with file:line, no emoji, minimum excerpt. Final line:
+Approve / Request changes / Reject + conditions.
