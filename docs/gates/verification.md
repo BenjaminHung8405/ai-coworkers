@@ -21,7 +21,7 @@ Learned from Tan (SpaceXSI, second talk): the agent is given the running app + t
 
 Process:
 
-1. **Feature map** — a user-facing feature map (a site map of features, shared vocabulary between the requester and the agent). Template: [docs/feature-map.md](../feature-map.md). The feature map lives in the project repo and is updated when a feature is added/changed.
+1. **Feature map** — a user-facing feature map (a site map of features, shared vocabulary between the requester and the agent). Template: [templates/feature-map.md](../../templates/feature-map.md). The feature map lives in the project repo and is updated when a feature is added/changed.
 2. **Reusable driver/CLI** — a single command to run a feature (open the app, walk the flow, capture state). The agent does not invent a new way to run it each time.
 3. **Run and record** — the agent drives the app via CDP, walks the flow, takes screenshots/video, records state at each step.
 4. **Check against the state chart** — if the feature has a state chart (states, transitions, guards), the artefact must show the app following those transitions, not just "the screen appeared".
@@ -32,7 +32,7 @@ An artefact is evidence, not an assertion. A screenshot/video/state-chart diagra
 
 - For a multi-state feature, QA/Architect draws the state chart before coding (states, transitions, guards).
 - The state chart is used to generate property-based tests (Bombadil-style: test properties on the UI, not just one fixed path).
-- Skill note: the pstack statechart skill is vetted and adopted 2026-11-26 (see [docs/skills/index.md](../skills/index.md), commit `bba4d88`; toolchain on the Mac: tla2tools.jar v1.7.4, Java 21, Node 26.10.0). It is opt-in per [ADR-0011](../decisions/ADR-0011-statechart-opt-in-path.md) — no task may demand it.
+- Skill note: `statechart` is a core skill (`docs/skills/statechart/SKILL.md`; toolchain on the Mac: tla2tools.jar v1.7.4, Java 21, Node 26). It is opt-in per [ADR-0011](../decisions/ADR-0011-statechart-opt-in-path.md) — no task may demand it.
 
 ## Verification order by return on investment — DECIDED 2026-11-24
 
@@ -52,10 +52,10 @@ Decided 2026-11-24 (see [ADR-0007](../decisions/ADR-0007-formal-verification-exp
 
 ## Token share for verification — a report, not a rule
 
-Tan reports that about 70% of her team's daily tokens go into verification. This is their self-reported figure, not a rule for this repo. This repo sets no fixed token share for verification. Measure the real cost in [docs/cost-log.md](../cost-log.md) first, then decide.
+Tan reports that about 70% of her team's daily tokens go into verification. This is their self-reported figure, not a rule for this repo. This repo sets no fixed token share for verification. Measure the real cost in [docs/measurement.md](../measurement.md) first, then decide.
 
 ## Rules
 
-- Artefacts are stored with the QA report (`docs/qa/<task-id>.md`), with a clear link/path, not just described in words.
+- Artefacts are stored with the QA report (path in the brief), with a clear link/path, not just described in words.
 - Artefacts must be reproducible: record the exact command, environment, and version.
 - The Reviewer checks the artefact, not just the QA report.

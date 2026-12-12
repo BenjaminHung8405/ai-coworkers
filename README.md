@@ -1,120 +1,79 @@
 # AI Coworkers
 
-This repo is the **source of truth** for setting up a multi-agent software team (AI Coworkers), orchestrated by Muse.
+Lean harness + skill catalog for a multi-agent software team
+orchestrated by Muse. The harness guides agents; skills are
+pulled per real task, implemented into the project, then
+used. Nothing is banked ahead of need (ADR-0013).
 
-It is not `MEMORY.md`. `MEMORY.md` is only the assistant's personal memory — not versioned, not reviewable, and sub-agents cannot read it reliably. Every decision, role, skill, workflow, and gate for this team lives here, in files, with versions and diffs.
+Ben works only with Muse. Muse (leader) settles decisions
+with Ben, writes briefs, dispatches role sub-agents (Coder on
+the Mac over SSH, Muse-only execution, ADR-0009), and
+verifies results itself — diff, tests, negative demos, never
+a bare claim.
 
-## Model
+## Shape
 
-- **Orchestrator: Muse** (muse.ai). The user works only with Muse. Muse discusses unclear points / decisions with the user, writes and updates documentation in the repo's `docs/`, then dispatches the right role sub-agent.
-- **Coder: a Muse native subagent on the Mac mini** (over SSH, `~/workspace/mac-ssh.sh`). Muse dispatches the subagent with a written brief and verifies the result itself (diff, tests, negative demos). Execution is Muse-only — dropped 2026-11-24: OpenCode CLI, OpenCode Zen, OpenRouter, OmniRoute (see [ADR-0009](docs/decisions/ADR-0009-muse-only-execution.md)). Do not reintroduce any of them without the user's word.
-- **Phase 1 — exactly 4 roles:** BA, Architect, Reviewer, QA (tester = QA: writes tests + verifies).
-- **Not Phase 1:** UX/UI, Security, DevOps, Data, Planner, Docs-Keeper, a separate Coder. These are on-demand specialists, only considered at Step 4 once measured.
+| Tier | Contents | Loaded |
+| --- | --- | --- |
+| Harness | Workflow, principles, 4 role cards, templates, gates, tooling, trust ladder, 7 core skills, catalog, status, measurement, CI + scripts | Core every task; role card + core skill by role |
+| Catalog | One entry per pullable skill: pin, vetting, trigger, cost, pull procedure, Usage | Leader only, at selection |
+| Project | Pulled skill implemented in the target project + its spec/ADR/task/QA artefacts | Per task, in the project repo |
 
-## Core principles
+A skill file exists here only if core (role-defining, proven,
+or non-refetchable). Everything else is catalog knowledge
+until a task pulls it; vetting happens on first pull.
+Promote-after-3 positive verdicts; delete-after-20 unpulled.
 
-1. **CI gate first.** Build/lint/type-check/test/coverage/security scan must actually block before any talk of agents.
-2. **Frozen spec → ADR → test-first → CI → independent reviewer → human approval.** Technical debt is prevented with artefacts and gates, not by adding more agents.
-3. **Codebase is memory.** Standards, API contracts, and lint rules live in the repo, not in chat prompts.
-4. **Verification artefacts, not just diff reading.** Reviewer/QA must run the real app like a user and attach runnable proof.
-5. **Correction becomes a rule.** A repeated mistake must become a lint rule / architecture constraint / test, not a note.
+## Rules that bind every task
 
-Details: [docs/principles.md](docs/principles.md)
-
-## Trust ladder
-
-| Level | Permission | Note |
-|-------|-----------|------|
-| L1 | Read-only | Read the repo, no writing |
-| L2 | Branch/PR only | Write a branch + PR, no merge/deploy |
-| L3 | Auto-merge small maintenance tasks | Only when measurable criteria are met |
-
-Details and promotion/demotion criteria: [docs/trust-ladder.md](docs/trust-ladder.md). The L3 threshold was decided 2026-11-24 — see that file and [ADR-0005](docs/decisions/ADR-0005-l3-threshold.md).
-
-## Build order
-
-1. Step 1: CI gate
-2. Step 2: Registry of the 4 roles
-3. Step 3: Skills for the 4 roles
-4. Step 4: Measure (tokens, gate pass rate, review rounds, reverts) before considering additional roles
+- Approvals: Ben approves spec freeze (#1), plan (#2, big
+  work), release (#3), denylist, spending, production.
+  Everything else is standing authority (workflow matrix).
+- Selection before dispatch: named failure mode or no skill;
+  record in the brief; implement first, then use.
+- Closure: handoff + skill verdict + measurement row + board
+  update in one update, or the task is not done.
+- Checkpoints every 15 min, silence threshold 20 min,
+  watchdog + escalation ladder; progress is read from the
+  board, not asked.
+- No artefact = no pass. Repeated mistake → CI check in the
+  same task. Instruction budget caps (H1/H2/catalog/status)
+  enforced in CI; growth forces a trade, not a cap raise.
 
 ## Repo map
 
 ```text
-README.md
 docs/
-  principles.md            Principles (5-layer inverted pyramid, correction→rule, ...)
-  feature-map.md           Feature-map template (user-facing feature map)
-  workflow.md              End-to-end workflow
-  tooling.md               Project tooling baseline (ponytail + graphify, pre-dispatch checklist)
-  trust-ladder.md          3 permission levels
-  roles/
-    ba.md                  BA role card
-    architect.md           Architect role card
-    reviewer.md            Reviewer role card
-    qa.md                  QA role card (= tester)
-  skills/
-    index.md               Sub-agent ≠ Skill ≠ Connector; skill sources, vetting rules
-  gates/
-    ci.md                  CI gate
-    verification.md        Verification artefact
-  decisions/
-    ADR-0001-muse-as-orchestrator.md
-    ADR-0002-four-roles-phase-1.md
-    ADR-0003-ci-first.md
-    ADR-0004-file-based-handoffs.md
-    ADR-0005-l3-threshold.md
-    ADR-0006-pilot-task-order.md
-    ADR-0007-formal-verification-experimental.md
-    ADR-0008-tooling-baseline.md
-    ADR-0009-muse-only-execution.md
-  status.md                Shared status board
-  cost-log.md              Token / fix-round cost log
-  memory/
-    ba.md / architect.md / reviewer.md / qa.md   Per-role memory
-  references/
-    grok-bot.md            Grok Bot video reference (YC Lightcone + AI Engineer + Q&A)
-    schmid-seven-needs.md  Philipp Schmid — 7 things a coworker needs
-    pstack.md              Lauren Tan's pstack skill pack (via Eric's video)
-    pocock-fundamentals.md Matt Pocock — software fundamentals
-    horthy-slop.md         Dex Horthy — SlopCodeBench, 12 factory rules
-    vibe-coding-rust-slop.md  Field report: trend-driven Rust adoption + unreadable LLM code
-    fast-anything.md         EL4CTEO fast-anything — port only the slow 5% to Rust, verified
-    code-mode.md           Anthropic Code Mode token savings (Claude Code)
-    lloyd-factory.md       Zach Lloyd — self-improving software factory (Warp)
-    yan-cognition.md       Walden Yan — 40x merged PRs (Cognition)
-    jev.md                 Jev (TypeSafe System One decision model) — free Zen route — SUSPENDED 2026-11-24 (ADR-0009)
-    other-videos.md        Short entries + index of all video references
-templates/
-  task.md                  Task template (with budget, Red-Before-Green, DO NOT TOUCH)
-  handoff.md               Handoff template between agents (Red-Before-Green, DO NOT TOUCH, decision trace)
-  decision-memo.md         Decision memo template (decision trace)
-scripts/
-  check-instruction-budget.mjs   Measure per-task instruction tokens; cap 2500 on role card + workflow + templates (manual gate, no CI yet)
-pilots/
-  README.md                Pilot selection criteria and rules
+  workflow.md        Steps, selection, closure, checkpoint, authority
+  principles.md      One-page principles
+  tooling.md         Ponytail + graphify baseline, budget caps
+  catalog.md         Pullable skills (21 entries + candidates)
+  status.md          Now / decisions waiting / snapshot / pointers
+  measurement.md     One row per task, pilot baseline
+  pain-points.md     Pain register (15 entries)
+  trust-ladder.md    L1/L2/L3, promotion/demotion
+  ci.md              Hosted CI: jobs, pins, ruleset
+  roles/             ba, architect, qa, reviewer cards
+  gates/             ci, verification, pr-walkthrough, shared-context
+  decisions/         ADR-0001..0013, append-only
+  skills/            7 core skills only, mirrored to the VM
+  correction-rules/  Registry (CR-001 lands with the watchdog)
+  plans/             Execution plans
+  tasks/             Specs, checkpoint, execution log (transient)
+templates/           task, handoff, decision-memo,
+                     guardrail-template, feature-map
+scripts/             Budget + correction-rule checkers,
+                     guardrail skeleton
 ```
 
 ## How to use
 
-1. The user gives a raw idea.
-2. Muse (orchestrator) discusses unclear points and settles decisions with the user.
-3. Muse updates the spec/architecture/tasks in the target project's repo `docs/`.
-4. Muse dispatches a role sub-agent using the role card in `docs/roles/`; the agent reads skills in `docs/skills/`; its output is files, handed off with `templates/handoff.md`.
-5. Every task must have a token/step/time budget, recorded in `docs/cost-log.md`.
-
-## References
-
-- [docs/references/grok-bot.md](docs/references/grok-bot.md) — Lauren Tan, Grok Bot: "The Rise Of AI Coworkers" (YC Lightcone), "All Code Is Slop (Except Mine)" (AI Engineer), and the Grok Bot Q&A with Matt Palmer.
-- [docs/references/schmid-seven-needs.md](docs/references/schmid-seven-needs.md) — Philipp Schmid, "7 Things Your AI Coworker Needs" (Google DeepMind).
-- [docs/references/pstack.md](docs/references/pstack.md) — Lauren Tan's pstack skill pack, via Eric's "Pstack: How a Cursor Engineer Ships Code With AI".
-- [docs/references/pocock-fundamentals.md](docs/references/pocock-fundamentals.md) — Matt Pocock, "Software Fundamentals Matter More Than Ever".
-- [docs/references/horthy-slop.md](docs/references/horthy-slop.md) — Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop" (SlopCodeBench).
-- [docs/references/vibe-coding-rust-slop.md](docs/references/vibe-coding-rust-slop.md) — u/Old_Tax4792, "Vibe-coding Rust slop at work is killing my motivation" (r/rust, via Hỏi Dân IT) — field report corroborating Horthy from the developer's side.
-- [docs/references/fast-anything.md](docs/references/fast-anything.md) — EL4CTEO, "fast-anything: Don't rewrite it in Rust. Rewrite the 5% that's slow" (via Hỏi Dân IT) — the disciplined opposite of the slop report: measured, verified, reversible Rust ports.
-- [docs/references/code-mode.md](docs/references/code-mode.md) — Anthropic Code Mode token savings (Claude Code-specific; principle transfers, feature does not).
-- [docs/references/lloyd-factory.md](docs/references/lloyd-factory.md) — Zach Lloyd, "How to Build a Software Factory That Improves Itself" (Warp).
-- [docs/references/yan-cognition.md](docs/references/yan-cognition.md) — Walden Yan, "40x More Merged PRs With 2.7x the Engineers" (Cognition, self-reported).
-- [docs/references/jev.md](docs/references/jev.md) — Jev (TypeSafe AI System One decision model): typed decisions + calibrated confidence; free Zen route SUSPENDED 2026-11-24 with the Muse-only switch (ADR-0009) — paid TypeSafe direct needs explicit approval.
-- [docs/references/other-videos.md](docs/references/other-videos.md) — short entries (Hung Kescy, KJ Rainey) and the index of all video references.
-- Earlier detailed plan: artifact "Phương án tối ưu Muse Orchestrator" (2026-11-22 version, corrected to 4 roles + CI first).
+1. Ben gives a raw idea; leader + BA settle it into an SRS.
+2. Ben freezes the spec (#1); Architect designs and splits
+   tasks; Ben approves the plan (#2) for big work.
+3. Leader selects a skill from the catalog (or none),
+   records it, dispatches with checkpoint milestones.
+4. Coder implements in the project; QA proves with an
+   artefact; Reviewer verifies independently.
+5. Ben approves release (#3); closure writes handoff,
+   verdict, measurement row, and board update together.

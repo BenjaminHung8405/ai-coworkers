@@ -100,12 +100,12 @@ Proof and record:
 
 - Tests added or changed, with results (counts, not "tests pass").
 - Docs updated (architecture, ADR, task file, contract).
-- Handoff, cost-log, and status-board entries made or deferred.
+- Handoff, measurement-row, and status-board entries made or deferred.
 
 Evidence each item must carry:
 
 - The test log (counts + command), linked, not pasted in full.
-- The QA report (`docs/qa/<task-id>.md`) and its artefact links.
+- The QA report (path in the brief) and its artefact links.
 - The handoff file for this step.
 
 ## 5. Findings and verdict (unchanged rules)
@@ -138,9 +138,8 @@ apply, as written in the reviewer card (`docs/roles/reviewer.md`):
 - [verification.md](verification.md) is the proof rule (run it, attach
   the artefact). This file is the presentation rule (walk it in this
   order). Both must hold.
-- Validation videos for UI PRs are rejected (decision D7, see
-  [factory-workstreams.md](../references/factory-workstreams.md) "What
-  does NOT transfer"): too heavy and too token-costly. Screenshots
+- Validation videos for UI PRs are rejected (decision D7):
+  too heavy and too token-costly. Screenshots
   remain the artefact. The walkthrough structure is adopted without
   video.
 - A repeated mistake found during the walkthrough still triggers the

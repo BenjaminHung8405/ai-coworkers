@@ -330,7 +330,7 @@ the estimate.
 | `A1` | +1 ADR-0013 (RB-1) | +1, `docs/decisions/ADR-0013-rebuild-lean-harness.md`, RB-1 |
 | `A2` | +1 `docs/catalog.md` (RB-2a; RB-2b edits, +0) | +1, `docs/catalog.md`, RB-2a |
 | `A3` | 0 (RB-3 rewrites existing files) | pending |
-| `A4` | +1 measurement log, +1 pain register, +`N_mac` `muse_mac_work` core file(s) (RB-4c) | pending |
+| `A4` | +1 measurement log, +1 pain register, +`N_mac` `muse_mac_work` core file(s) (RB-4c) | +3 recorded at RB-4c: measurement + pain register + `N_mac` = 1 |
 | `A5` | +1 CR-001 script (RB-5) | pending |
 | `D6a` | exact RB-6a deleted-file count (expected ~39) + exact deleted bytes vs this baseline tree | pending |
 | `D6b` | 1918 skill files in 27 dirs + 1 `docs/skills/index.md` = 1919 + exact deleted bytes vs this baseline tree | pending |
@@ -729,4 +729,66 @@ merge and are not part of the RB-9 count.
   0 errors (1 MD028 fixed); correction-rules exit 0;
   gitleaks 156 commits, no leaks; token-shaped grep clean
   (only the word "secrets" in must-not-read lines).
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-4c — Status, measurement, pain, README, core skill (2026-12-12)
+
+- RB-4b landed as `2156ba6`, pushed. RB-4c on that tip;
+  this commit's SHA recorded in the RB-4d entry.
+- Status board rebuilt lean (7615 → 760 tokens): Now (pain-11
+  fields), Decisions waiting on Ben, Measurement snapshot,
+  Pointers. Decisions seeded: F1 remove-fallback with the
+  correction caveat verbatim, npm/pnpm UI-side decision,
+  smart-irrigation tip `52b121b`, stale-branch housekeeping
+  (4 branches with tips). History prose removed.
+- `docs/measurement.md` created: §4.6 schema + brief-style
+  field (Factory C), instruction-load estimate, silence/
+  escalation/latency fields, Ben-approval counts, data-tier
+  and security fields (out-of-scope touched, secrets in
+  context/diff); pilot baseline in header (9 tasks, 0
+  reverts, 0 escaped defects); `pending-14d` revisit rule.
+- `docs/pain-points.md` seeded: 15/15 entries with design
+  answer + metric + status; silent-coordinator incident
+  (1h42m, 2026-12-12) under pain 11.
+- Shared-context gate re-derived row by row against the new
+  file set (measurement/pain/catalog/templates/core skills
+  in; cost-log/memory/references/pilots/index rows out;
+  budget rule now H1/H2). README rewritten to the §4.1
+  three-tier shape. Remaining gate sweep rows fixed
+  (gates ci/pr-walkthrough/verification).
+- `muse_mac_work` brought in as 7th core skill at
+  `docs/skills/muse_mac_work/SKILL.md`, `N_mac` = 1 file.
+  **Deviation, stated plainly:** the VM copy has no
+  frontmatter at all, so a byte-identical copy would fail
+  the budget script's description parse and the 7-counted
+  criterion. The repo copy is the VM body byte-identical
+  (VM file 4959 bytes, SHA-256
+  `881474ecbb1862ea70aed42d5072e6bc3212f7423d900d1c2f4da4a5338e21c1`)
+  plus a frontmatter block (name + 160-char description);
+  repo file 5164 bytes, SHA-256
+  `ad0f023d08d2cfb7b4b8684d47df8a78094ffe2e2045073ec3984352d85cd57e`,
+  verified on the Mac after transfer. Hash equality VM =
+  repo therefore does NOT hold yet; RB-7 must sync repo →
+  mirror (frontmatter included, same for the vn-law header
+  from RB-4b) instead of treating the RB-0 manifest drift
+  as a stop condition. Spec §4.2's 1330-char description
+  total assumed a description that did not exist; actual
+  total is 1324 chars.
+- Count ledger: `A4` = +3 (+1 measurement, +1 pain register,
+  +`N_mac` 1), table updated.
+- Budget, new mode `--expect-descriptions 7`, exit 0 — every
+  final cap met before the RB-4d flip: H1 1757/1800, H2 ba
+  3260 / architect 3206 / reviewer 3342 / qa 3295 (cap
+  3400, 7 descriptions), description sub-cap 331/350,
+  catalog 5581/6000, status 760/4000.
+- Reference sweep re-run over 20 harness files (original 17
+  minus moved guardrail path, plus measurement/pain/
+  templates): CATALOG names 0, REMOVE names 0, REMOVE paths
+  0. The RB-0 checklist (60 lines) is zeroed; no new
+  dangling reference introduced.
+- Gates: old-mode `--cap 2500` exit 0 (largest reviewer
+  2219); markdownlint 0 errors on 8 changed files plus
+  muse_mac_work skill linted outside the skills ignore, 0
+  errors; correction-rules exit 0; gitleaks 157 commits, no
+  leaks; token-shaped grep clean.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
