@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| rebuild RB-5 | ai-coworkers | RB-5 CR-001 + watchdog contract | Coder subagent | running | 2026-12-12 15:53 +07 | RB-5 commit pushed by 2026-12-12 16:40 +07 | `docs/tasks/rebuild-plan-checkpoint.md` | none |
+| rebuild RB-5 | ai-coworkers | RB-5 CR-001 + watchdog contract | Coder subagent | running | 2026-12-12 15:59 +07 | RB-5 commit pushed by 2026-12-12 16:40 +07 | `docs/tasks/rebuild-plan-checkpoint.md` | none |
 
 ## Decisions waiting on Ben
 
@@ -28,8 +28,8 @@ starts at the first task after merge. Pilot baseline:
 %, first-pass acceptance %, escaped defects: pending first
 10-task review. Catalog: 21 full entries + candidates/parked,
 5581/6000 tokens. Core skills: 7. Pain register: 15 entries,
-0 untriaged. Watchdog last successful run: not yet wired
-(RB-5).
+0 untriaged. Watchdog: CR-001 landed at RB-5; scheduler
+creation + first poll by coordinator (demo f).
 
 ## Pointers
 

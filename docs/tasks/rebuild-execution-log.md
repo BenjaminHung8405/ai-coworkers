@@ -331,7 +331,7 @@ the estimate.
 | `A2` | +1 `docs/catalog.md` (RB-2a; RB-2b edits, +0) | +1, `docs/catalog.md`, RB-2a |
 | `A3` | 0 (RB-3 rewrites existing files) | pending |
 | `A4` | +1 measurement log, +1 pain register, +`N_mac` `muse_mac_work` core file(s) (RB-4c) | +3 recorded at RB-4c: measurement + pain register + `N_mac` = 1 |
-| `A5` | +1 CR-001 script (RB-5) | pending |
+| `A5` | +1 CR-001 script (RB-5) | +1 recorded at RB-5: `scripts/correction-rules/CR-001-stale-checkpoint.mjs` |
 | `D6a` | exact RB-6a deleted-file count (expected ~39) + exact deleted bytes vs this baseline tree | pending |
 | `D6b` | 1918 skill files in 27 dirs + 1 `docs/skills/index.md` = 1919 + exact deleted bytes vs this baseline tree | pending |
 | `A7` | +2 at RB-7 (mirror manifest + `check-mirror.mjs`; +1 more if a gitleaks allowlist file is needed) | pending |
@@ -849,4 +849,99 @@ merge and are not part of the RB-9 count.
   RB-5 commit pushed by 16:40 +07); checkpoint Now record
   now carries task id, owner, state, last activity, next
   milestone, and checkpoint pointer fields for CR-001.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-5 — CR-001 + watchdog contract (2026-12-12)
+
+- QA carry-forward fix landed as `192b7d6`, pushed;
+  gates: budget `--expect-descriptions 7` exit 0 (status
+  755/4000), markdownlint 0 errors on 4 changed files,
+  correction-rules (pre-flip bare) exit 0, gitleaks 159
+  commits no leaks, token-shaped grep clean.
+- Lands in one commit: `scripts/correction-rules/`
+  `CR-001-stale-checkpoint.mjs` (new, `A5` = +1, count
+  ledger updated); runner accepts/validates/forwards
+  `--mode`/`--now`; CI correction-rules job flipped to
+  `node scripts/check-correction-rules.mjs --mode=schema`
+  in the same commit; registry awaiting slot replaced by
+  CR-001 row (origin 102-min silent coordinator
+  2026-12-12, check path, scope, demo evidence) plus the
+  future-rule obligation in the registry intro and runner
+  header. Watchdog invocation documented in both:
+  `node scripts/correction-rules/CR-001-stale-checkpoint.mjs
+  --mode=runtime --now <poll time>` against a fetched
+  tree, direct, never via runner. Scheduler creation is
+  the coordinator act (plan section 9.4), not this commit.
+- Contract as implemented: explicit required mode, no
+  default; missing/unknown mode, unknown or duplicate
+  flag exit 2; `--now` required in runtime, rejected in
+  schema. Schema: board Now columns, template Checkpoint
+  Record path + Milestones, every Now row task id/owner/
+  state/last-activity (parseable, timezone required)/next
+  milestone/checkpoint pointer to an existing file, and
+  the checkpoint record task id/owner/state/last-activity/
+  next milestone/checkpoint pointer fields; never compares
+  against a clock. Runtime: schema plus silence over
+  20 min in board row or checkpoint record fails naming
+  task + duration. Declared long run field
+  `declared <ts>; eta <ts>` extends deadline to ETA +10
+  capped at declared +60; declaration after checkpoint
+  last activity fails schema (must precede silence).
+  Numbers: heartbeat 15, poll 5, threshold 20, nudge +10,
+  takeover 30, late-milestone +10.
+- Local demos in scratch trees (seeded copies, never on
+  the execution branch), 35/35 as expected: (a) row last
+  activity 2026-12-12 14:00 +07, checkpoint 15:40, injected
+  `--now 2026-12-12T15:42:00+07:00` runtime exit 1 naming
+  `rebuild RB-5` + silence 102 min, same tree schema
+  exit 0, runner runtime exit 1; (b) fresh 15:40 row
+  runtime exit 0; (c) missing/unparseable last-activity
+  (row and checkpoint) exit 1 both modes; (d) missing
+  next-milestone/checkpoint-pointer (row and checkpoint)
+  exit 1 both modes; (e) declared 15:00 eta 15:40 honoured
+  at 15:35 (silence 35) exit 0, undeclared exit 1, late
+  declaration 15:25 exit 1 both modes, expired extension
+  at 15:55 exit 1; (g) missing/unknown mode, `--now` in
+  schema, runtime without `--now`, unknown flag,
+  unparseable `--now` each exit 2 via CR-001 and runner.
+  Demo seeds lived only in scratch trees; removal verified
+  by diff before commit (no seed in the RB-5 diff).
+- Demo (f) watchdog dry run is coordinator-owned (cron
+  creation + alert path). Fixture: scratch tree with Now
+  row last activity 2026-12-12 14:00 +07 and checkpoint
+  last activity 15:40 +07, then
+  `node scripts/correction-rules/CR-001-stale-checkpoint.mjs
+  --mode=runtime --now 2026-12-12T15:42:00+07:00`
+  exits 1 naming the task + 102 min silence; coordinator
+  exercises alert + leader marks row `stale`.
+- Demo (a) job-level proof: throwaway branch
+  `rb5-cr001-negative-demo` from the RB-5 tree, only
+  changes seed row last activity 2026-12-12 14:30 +07
+  (checkpoint 15:56, silence 16 at injected clock) plus
+  correction-rules CI line flipped to
+  `--mode=runtime --now 2026-12-12T16:12:00+07:00`
+  (seed + 102 min). Seed commit `789e3f4` pushed
+  2026-12-12 15:57 +07; local replication on the seeded
+  tree: correction-rules exit 1 naming task + 102 min,
+  budget exit 0 (status 765/4000), markdownlint seed
+  0 errors. Waited ~100 s, then deleted the demo branch
+  remote + local. **Deviation, stated plainly:** job
+  conclusions were not observed in the coder session
+  (no browser; `gh` unauthenticated on the Mac), so
+  "only correction-rules red, other three green" is
+  parent verification against the Actions run for seed
+  `789e3f4` at
+  <https://github.com/BenjaminHung8405/ai-coworkers/actions>,
+  not a coder-observed result. This evidence paragraph
+  was amended into the RB-5 commit before the execution
+  branch was pushed (demo parent tree differed only in
+  this evidence text + timestamps); no force-push.
+- Gates on the RB-5 tree: budget
+  `--expect-descriptions 7` exit 0 (H1 1757/1800, H2
+  3260/3206/3342/3295, catalog 5581/6000, status
+  765/4000); markdownlint 0 errors on 4 changed markdown
+  files; correction-rules `--mode=schema` exit 0 on the
+  real tree; gitleaks 160 commits no leaks;
+  token-shaped diff grep clean. Live CI on the RB-5 SHA
+  is parent verification.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.

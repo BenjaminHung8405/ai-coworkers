@@ -15,9 +15,9 @@ timestamp. Silence past the threshold is a defect, not a state.
 | Owner | Coder subagent |
 | State | running |
 | Current step | QA carry-forward trust-ladder reference fix, then RB-5 CR-001 + watchdog contract |
-| Done | RB-4 complete at 842c182 (QA PASS); RB-5 started 2026-12-12 15:53 +07 |
-| Last activity | 2026-12-12 15:53 +07 |
-| Next milestone | Trust-ladder fix commit pushed by 2026-12-12 16:05 +07; RB-5 commit pushed by 2026-12-12 16:40 +07 |
+| Done | RB-4 complete at 842c182 (QA PASS); trust-ladder fix 192b7d6 pushed; CR-001 + runner + CI flip written, local demos 35/35 |
+| Last activity | 2026-12-12 15:59 +07 |
+| Next milestone | Parent live-CI verification (demo seed 789e3f4 + RB-5 SHA), coordinator watchdog creation + demo (f), QA RB-5; RB-5 commit pushed by 2026-12-12 16:40 +07 |
 | Checkpoint pointer | `docs/tasks/rebuild-plan-checkpoint.md` |
 | Blocker | none |
 
@@ -45,3 +45,5 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-4c status/measurement/pain DONE | 2026-12-12 15:52 +07 | All caps PASS, sweep 0; RB-4b SHA 2156ba6; RB-4d next ETA 16:10 +07 |
 | RB-4d CI flip DONE | 2026-12-12 15:54 +07 | Budget job flipped, old scopes deleted; RB-4c SHA f1ddf4e; QA + live CI next |
 | RB-5 started; QA carry-forward fix | 2026-12-12 15:53 +07 | Trust-ladder cost-log/pilots references repointed to measurement log before RB-6a deletions; Now row shows RB-5 running; RB-5 ETA 16:40 +07 |
+| RB-5 local demos pass | 2026-12-12 15:56 +07 | Demos (a)-(e),(g) 35/35 in scratch trees; demo-branch CI proof + commit/push next, ETA 16:40 +07 |
+| RB-5 demo branch pushed + deleted | 2026-12-12 15:59 +07 | Seed 789e3f4 on rb5-cr001-negative-demo pushed 15:57, waited ~100 s, conclusions unobservable in coder session (no browser, gh unauthenticated), branch deleted remote+local; parent verifies run jobs |

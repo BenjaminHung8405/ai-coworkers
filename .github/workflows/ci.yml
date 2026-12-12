@@ -85,5 +85,9 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 26
-      - name: Correction rules (registry checks)
-        run: node scripts/check-correction-rules.mjs
+      # Schema mode only: structure, never a clock, so an aged
+      # but well-formed Now row stays green between pushes.
+      # Runtime staleness is the watchdog job, invoking CR-001
+      # directly (docs/correction-rules/registry.md).
+      - name: Correction rules (schema mode)
+        run: node scripts/check-correction-rules.mjs --mode=schema
