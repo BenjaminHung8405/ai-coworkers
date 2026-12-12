@@ -314,6 +314,154 @@ their contents are not invented here.
   an investment ordering, not an inventory verdict; §6 decides
   per skill on evidence.
 
+#### "All Code Is Slop (Except Mine)" — the same source, deepened
+
+Lauren Tan (poteto), SpaceXSI, AI Engineer. Video:
+<https://youtu.be/O_zcc6Xl12g>. Original transcript read in
+full for this spec:
+<https://ai.engineer/code/2026/talks/lauren-tan> (machine-
+generated transcript; names such as Grokbot/Dune are
+recognition-garbled in places, claims below were checked
+against the transcript text, not a summary). This is the same
+person as the Grok Bot / inverted-pyramid / pstack material;
+it deepens §3.1 and maps directly onto pains 1, 2, 3, 5, 7,
+13, and 14. Each point states its influence here; none is
+listed for show.
+
+- **Thesis: trust is built by investing in the agent's
+  environment, not by blind trust.** "Not blind trust, but
+  investing in your agent's environment so you can trust that
+  your agents are going to do the right thing"; it took her
+  six months to reach shipping thousands of PRs, many in her
+  sleep. Influence: this is the rebuild's definition of
+  delegation (§4.8 trust ladder) — Ben dares to delegate when
+  the environment (gates, checkers, artefacts, counters)
+  makes the right thing the default, not when an agent
+  promises. It also sets expectation honestly: foundation
+  work is months-scale investment, so the rebuild sequences
+  harness + measurement first and automation later.
+- **Inverse pyramid, first two layers deterministic.** Code
+  itself (API design, architecture, refactoring) plus lint
+  rules, type systems, compilers, testing constrain agents
+  to "do the right thing by default"; runtime/formal
+  verification next; prose (rules, skills, AGENTS.md) last
+  and thinnest. Influence: confirms §4.1 tiering and the
+  §4.4 selection test — a skill (prose) is pulled only after
+  asking whether a deterministic check in the project
+  prevents the failure instead. The current repo's inversion
+  (99% prose bytes) is exactly the anti-pattern named here.
+- **Codebase as garden; existing code is the agent's biggest
+  input.** Workarounds, anti-patterns, deprecated code, and
+  tech debt "are now likely to be just copied by the next
+  agent since it looks like the established pattern"; weeds
+  spread. Her closing prescription: start with a lint rule
+  preventing new occurrences, then clean up the old patterns.
+  Influence: strengthens pain 5 beyond lookup — the
+  definition of done (pain 3) includes removing or ledgering
+  the workaround a task touches, because leaving it teaches
+  the next agent to copy it; debt repayment priority goes to
+  patterns agents imitate, not to cosmetic debt. Cleaning
+  the garden is anti-duplication at the source.
+- **Every correction becomes a deterministic check, not
+  another rules line.** "Whenever you're correcting your
+  agent, think about how you can make that a deterministic
+  check instead of adding another line to your rules or your
+  agents.md"; lint rules carry helpful error messages telling
+  the agent to fix the root cause. Agents use markdown and
+  comments "as a place to write down their justifications for
+  not doing the right thing" (the imperative-timer example:
+  comments justifying a quick fix let timers spread until
+  performance suffered); Grokbot bans ~99% of comments
+  because they go stale and are not enforceable. Influence:
+  the correction→rule loop (pain 1e) is promoted from
+  "second occurrence" bookkeeping to the default response to
+  any correction — check, API change, or architecture change
+  first, prose last. A comment or doc note justifying a
+  workaround is a review finding, not documentation. This
+  spec does **not** adopt a blanket 99% comment ban: Ben's
+  projects include firmware and regulated logic where
+  why-comments carry safety rationale; the adopted rule is
+  narrower — comments may explain why, never justify
+  skipping the right thing, and never substitute for a check.
+- **Ban APIs that need finesse in product code.** Anything
+  requiring nuance to use well "often leads to slop";
+  `useEffect` is banned in product code, allowed only inside
+  Dune framework APIs, so the problem is "categorically
+  eliminated and we never need to catch that during code
+  review again". Directory structure carries context the
+  same way (electron-main vs electron-renderer imports banned
+  by dependency-graph analyser + lint). Influence: validates
+  the guardrail template + boundary checkers already proven
+  in render/aeroponics (PYR-3.1) as the right shape, and adds
+  a selection criterion for project work — when a slop class
+  recurs, prefer banning the finesse API at the boundary
+  over reviewing its uses forever. Each banned class is one
+  less thing Ben or the Reviewer must gatekeep (pain 14).
+- **Dune / organic architecture: mechanism, not prose.**
+  Constraints and lint rules encode lessons; architecture is
+  enforced by dependency analysis, not described in documents
+  agents may or may not read. Influence: §5 keeps the
+  guardrail template as a core template and §4.4 asks the
+  mechanism question before the prose question; architecture
+  docs in projects list boundaries with their checker named,
+  prose-only rules marked with a reason (the PYR-3.2 pattern).
+- **Runtime verification + feature maps + reusable drivers.**
+  Review "has now really shrunk into looking at verification
+  artifacts instead" (videos, screenshots, diagrams, formal
+  verification); feature maps give shared user-vocabulary;
+  custom CLIs/drivers are reused every time, which "cuts
+  down on token usage and is also testable". Influence:
+  confirms artefact-first review (pain 7) and the feature-map
+  template's KEEP verdict; driver reuse is also a token-cost
+  mechanism (pain 2), not only a quality one — a driver built
+  once replaces per-task re-derivation. PYR-4.5 (render map +
+  driver) is justified on exactly this ground.
+- **Formal verification as one layer, not a silver bullet.**
+  TLA+ model-checking of multi-device flows, Lean for
+  algorithms (their virtualization library), property-based
+  UI testing (Bombadil) — "still experimenting", bugs found,
+  "not a silver bullet", another layer in the environment.
+  Her statechart skill visualises state machines for review
+  alongside videos/screenshots. Influence: matches ADR-0007/
+  0011 opt-in eligibility and the statechart KEEP verdict
+  (§3.5); property-based testing stays in the verification
+  ROI order (tdd-test-writing). Lean is not adopted: no
+  current task class needs proof over model-checking, and
+  adopting it ahead of need would repeat the banking error.
+- **Verification tokens are spent deliberately.**
+  A teammate (Cindy) went from distrusting agents over subtle
+  merged bugs to spending 70% of daily tokens on
+  verification; Tan reports most of her own token usage goes
+  to verification. "Foundation first": automating a
+  slop-producing inner loop "just produces more slop and you
+  need to throw more and more tokens at the problem".
+  Influence: verification share is a measured decision here,
+  not an imported constant — §4.6 records fix rounds,
+  first-pass rate, and cost per accepted task so Ben can see
+  what verification buys; the D3 trigger (>70% share forces a
+  push-down review) already encodes the ceiling side. The
+  rebuild deliberately does **not** target 70%: see caveats.
+- **Reported results, with limits stated.** Self-reported in
+  the talk: she shipped 3,000 PRs to production in a month;
+  the Grokbot team shipped 11,000 PRs in a month, ~227
+  contributors in October, daily stable releases, revert
+  rate steady at ~0.5%, performance improved; most product
+  code "no longer really requires deep human review", and
+  release fuzzing auto-opens and auto-merges fix PRs.
+  **Limits: these figures are self-reported, from a team
+  with effectively unlimited tokens and six months of
+  foundation investment, in one Electron product.** They are
+  evidence that the environment-first direction can compound,
+  not a forecast for Ben's context, where token budget is a
+  real constraint, projects are heterogeneous (firmware,
+  dashboards, render pipeline), and review capacity is one
+  person. What transfers is the ordering — deterministic
+  foundation, artefact review, then automation — and the
+  revert-rate style metric (§4.6 escaped defects/reverts).
+  What does not transfer wholesale: auto-merge of fuzz-fix
+  PRs, 70% verification-token share, and deep-review removal
+  ahead of the trust ladder earning it per scope.
+
 ### 3.2 Dex Horthy / Factory — proposals A to E
 
 - In repo: `docs/references/factory-workstreams.md` (proposals
@@ -794,6 +942,12 @@ operate it under the closure rule, not to invent a new one.
   wall time) stated in the brief with a stop-and-report rule
   on breach; verification sampling only for L3-earned scopes
   (D8), never as a cost shortcut before evidence.
+- Verification share is deliberate and measured, not copied:
+  Tan's team reports ~70% of daily tokens on verification
+  (§3.1, self-reported, unlimited tokens). Here the share is
+  observed via fix rounds and cost per accepted task, with
+  the D3 >70% push-down trigger as ceiling; Ben sets the
+  target share from that data at the 10-task review.
 - Trade-off stated: measurement itself costs leader attention
   per closure. Capped by schema: one row, fixed fields, filled
   from artefacts that already exist. If a field cannot be
@@ -873,6 +1027,13 @@ operate it under the closure rule, not to invent a new one.
   brief (smallest change, no speculative abstraction) is the
   prose layer; lookup + review + checker are the enforced
   layers beneath it — pyramid order (§3.1).
+- Garden rule (Tan, §3.1): existing code is the agent's
+  biggest input, so a workaround left in place teaches the
+  next agent to copy it. A task that touches a workaround or
+  anti-pattern either removes it, bans new occurrences with a
+  check, or ledgers it as debt with a trigger (pain 3);
+  a comment justifying the workaround is a finding, not
+  documentation.
 - Metric: duplicate-function findings per 10 tasks; repeat
   classes; correction rules landed. Target in the success
   table: 0 repeat classes.
