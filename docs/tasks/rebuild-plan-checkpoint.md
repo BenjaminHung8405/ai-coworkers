@@ -11,10 +11,10 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Current step | Architect fix round 2 DONE 2026-12-12 14:30 +07: plan amended for 1 must-fix + 2 minors; QA narrow re-check next (byte discipline, watchdog fetch ref, A7 allowlist term only), then Ben Approval #2 |
+| Current step | QA narrow re-check of fix round 2 IN PROGRESS 2026-12-12 14:30 +07: byte discipline, watchdog fetch ref, A7 allowlist term, regressions, gates only; verdict ETA within ~25 min |
 | Done | `docs/plans/rebuild-plan.md` amended (1,249 lines): RB-6b/RB-9 count arithmetic itemised (B+A0..A5/A7/A8-D6a-D6b); CR-001 explicit `--mode=schema` / `--mode=runtime` contract (runner forwards, CI schema at RB-5, watchdog runtime direct, demo-branch job proof); RB-2a interim chars/4 + RB-3 by-script re-check, RB-4a/b concrete cap milestones; minors: promote-after-3 in catalog header, watchdog mechanism in §9.4, 7-description sub-cap re-check at RB-4c/RB-4d. Gates: instruction-budget exit 0 (architect 2488/2500), markdownlint 0 errors on plan + checkpoint. Spec untouched, main untouched. QA re-check: count formula, CR-001 mode contract, checkable criteria and 3 minors verified fixed; byte-total formula still wrong (edit deltas omitted). Fix round 2: exact byte total dropped (option b — edit-delta term rejected as identity, trade-off stated §3 RB-6); exact check now on recorded D6a/D6b deleted bytes vs RB-0 baseline tree, consistent at RB-0 recording, §3 RB-6 terms, §4 RB-6b criterion; minors: watchdog fetch ref switches to `main` at RB-9 (§9.4 + §3 RB-9), `A7` = +2 (+1 if gitleaks allowlist needed, recorded; §3 RB-6 + §5 RB-7). Plan now 1,280 lines. Gates: instruction-budget exit 0 (architect 2488/2500), markdownlint 0 errors on plan + checkpoint. Spec untouched (2,466 lines), main untouched (e492e72) |
-| Timestamp | 2026-12-12 14:30 +07 (Architect fix round 2 amendments + gates done; committed and pushed on `discovery/rebuild`) |
-| Next milestone | QA narrow re-check of fix round 2 (byte discipline, watchdog fetch ref, A7 term), then Ben Approval #2. No execution before Approval #2 |
+| Timestamp | 2026-12-12 14:30 +07 (QA narrow re-check started; branch verified at a830936, main e492e72) |
+| Next milestone | QA verdict PASS/FAIL on fix round 2, then Ben Approval #2 if PASS. No execution before Approval #2 |
 
 ## Milestone log
 
