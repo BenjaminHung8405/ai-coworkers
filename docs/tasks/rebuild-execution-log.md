@@ -412,3 +412,46 @@ merge and are not part of the RB-9 count.
   leaks; token-shaped-string grep over the new catalog clean
   (entries carry commit SHAs, no credentials).
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+### RB-2a fix round 1 — catalog corrections (2026-12-12)
+
+- Started 2026-12-12 15:18 +07 on `discovery/rebuild` at
+  `0b1555a` after QA FAIL on RB-2a; checkpoint Now row
+  updated at start and completion. Fix round 1 for RB-2a
+  (plan section 4 general rule). Each gap re-verified
+  against the frozen `docs/skills/index.md` (not edited)
+  before editing `docs/catalog.md` only; RB-2b not started.
+- ui-ux-pro-max: Source corrected to MIT, Basic/free
+  version only, Premium excluded (index line 154; the
+  RB-2a note above claiming its license was unrecorded is
+  superseded — security-audit license remains genuinely
+  unrecorded, unchanged). Vetting/Pull now carry: never
+  copy `__pycache__/*.pyc`; replace `${CLAUDE_PLUGIN_ROOT}`
+  with `<skill-dir>`; drop `/plugin`+`npx` routes; exclude
+  `cli/`, `.claude-plugin/`, `design`/`brand`/`banner`
+  subskills, Premium; lean copy only, never whole repo.
+- astryx Vetting: prefer pnpm, no global install, no
+  `init --user`; fonts per project (neutral local woff2,
+  re-check Google Fonts for non-neutral themes); no
+  swizzle unless a prop cannot express the need.
+- modern-web-guidance Vetting: Step 4 disclosure adapted
+  to handoff/QA-report format; no `npx skills`/plugin
+  explicit.
+- brainstorming Vetting: map `writing-plans` cross-ref.
+  design-taste-frontend Vetting: web-UI only explicit;
+  waivers in `.taste-skill/waivers.json` with reason.
+- Wording trimmed elsewhere in the five affected entries
+  only, no condition dropped, to hold the entry average.
+  New interim size: chars 13569, tokens `ceil(chars/4)` =
+  3393, headroom 6000 - 3393 = 2607 (was 3368/2632).
+  Entry average 149.9 tokens (cap 150; was 148.7).
+- Gates, local CI replication for affected jobs (live CI
+  unverified from coordinator, private repo, as before):
+  markdownlint-cli2 0.20.0 on the changed files (catalog +
+  checkpoint + this log), 0 errors; instruction-budget
+  `--cap 2500 --cap-d 5000` exit 0 (architect scope C
+  2488/2500, unchanged); correction-rules exit 0; targeted
+  secret scan `gitleaks dir --redact` on the catalog, no
+  leaks; token-shaped-string grep over the catalog diff
+  clean.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.

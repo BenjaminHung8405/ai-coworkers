@@ -11,10 +11,10 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Current step | RB-2a catalog (21 full entries) DONE 2026-12-12 15:15 +07; committed and pushed on `discovery/rebuild` |
-| Done | RB-2a: `docs/catalog.md` created (A2=+1 recorded in execution log); header carries supersede-at-RB-6 + index-frozen + promote-after-3/delete-after-20; 21/21 entries match spec 6.2, all pins found in frozen index (not edited), Usage never pulled (astryx trial as evidence); interim size 3368 tokens by ceil(chars/4), headroom 2632, entry average 148.7; markdownlint 0 errors on changed files, instruction-budget exit 0, correction-rules exit 0, targeted gitleaks clean, token grep clean; live CI unverified from coordinator (private repo), recorded in log; 10 untracked FIX-MQTT handoffs untouched, unstaged |
-| Timestamp | 2026-12-12 15:15 +07 (RB-2a complete) |
-| Next milestone | RB-2b catalog candidate notes + parked entry + source indexes, expected start after leader verification of RB-2a |
+| Current step | RB-2a fix round 1 (catalog corrections after QA FAIL) DONE 2026-12-12 15:20 +07; committed and pushed on `discovery/rebuild` |
+| Done | RB-2a fix round 1: `docs/catalog.md` gaps fixed and re-verified against frozen index (ui-ux-pro-max MIT Basic/free only + Premium excluded, pycache/CLAUDE_PLUGIN_ROOT/plugin-npx/exclusions/lean-copy; astryx pnpm/no-global/no-init--user/fonts/swizzle; modern-web-guidance Step 4 disclosure + no npx skills/plugin; brainstorming writing-plans map; design-taste-frontend web-UI only + waivers.json with reason); interim size 3393 tokens by ceil(chars/4), headroom 2607, entry average 149.9; markdownlint 0 errors on changed files, instruction-budget exit 0, correction-rules exit 0, targeted gitleaks clean, token grep clean; live CI unverified from coordinator (private repo), recorded in log; 10 untracked FIX-MQTT handoffs untouched, unstaged |
+| Timestamp | 2026-12-12 15:20 +07 (RB-2a fix round 1 complete) |
+| Next milestone | Leader/QA verification of RB-2a fix round 1, then RB-2b catalog candidate notes + parked entry + source indexes |
 
 ## Milestone log
 
@@ -32,3 +32,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-0 preflight and baseline DONE | 2026-12-12 15:08 +07 | Execution log created (A0); B=2037, mirror manifest 37 dirs, sweep 60 lines, local CI replication 4/4; main untouched, FIX-MQTT untouched; RB-1 next |
 | RB-1 ADR-0013 DONE | 2026-12-12 15:12 +07 | ADR-0013 landed (A1=+1); gates pass locally; RB-2 next |
 | RB-2a catalog (21 entries) DONE | 2026-12-12 15:15 +07 | `docs/catalog.md` landed (A2=+1); interim 3368 tokens, headroom 2632; gates pass locally; RB-2b next |
+| RB-2a fix round 1 DONE | 2026-12-12 15:20 +07 | Catalog QA gaps fixed (5 entries); interim 3393 tokens, headroom 2607, entry average 149.9; gates pass locally; QA verification, then RB-2b |

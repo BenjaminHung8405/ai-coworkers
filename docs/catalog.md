@@ -44,11 +44,11 @@ Lifecycle rules (spec §4.3):
 ### brainstorming
 
 - Source: obra/superpowers @ `22f0b46` (MIT, v7.0.2)
-- Vetting: 2026-11-26, adopted: drop visual-companion server + telemetry; shorten frontmatter; design docs to repo `docs/`.
-- Use when: raw-idea intake needs governed discovery before an SRS.
-- Do not use when: requirements already suit `srs-writing` (core, wins); must beat its interview on a real intake to earn promotion.
-- Cost: body ~3.7k tokens (15.7 KB); no server/network after adaptation.
-- Pull procedure: fetch at pin into project; apply exclusions; builder-check = Muse native subagent.
+- Vetting: 2026-11-26: drop visual companion+telemetry; shorten frontmatter; design docs to `docs/`; map `writing-plans` cross-ref.
+- Use when: raw-idea intake: governed discovery pre-SRS.
+- Do not use when: requirements suit `srs-writing` (core, wins); must beat its interview on real intake.
+- Cost: body ~3.7k tokens; no server/network post-adaptation.
+- Pull procedure: fetch at pin; apply above; builder-check = native subagent.
 - Usage: never pulled
 
 ### writing-plans
@@ -183,22 +183,22 @@ Lifecycle rules (spec §4.3):
 
 ### modern-web-guidance
 
-- Source: GoogleChrome/modern-web-guidance @ `2b4aa13a` (Apache-2.0 CLI, pinned 1.0.2)
-- Vetting: 2026-11-26, conditions: CLI `@1.0.2` only, never `@latest` (re-verify at pull); `DISABLE_TELEMETRY=1`; shorten frontmatter; web UI only; MCP/chrome-extensions unvetted.
-- Use when: web UI needs platform-API correctness, fallbacks, Baseline data.
-- Do not use when: taste/process (`hallmark`/`ui-ux-pro-max` win) or backend/infra.
-- Cost: body ~2.7k tokens + median ~1.7k/guide; Node 22+, `npx` at pin.
-- Pull procedure: copy/adapt SKILL.md only into project; guides stay in pinned CLI; legacy-scan read-only QA, findings via Reviewer test.
+- Source: GoogleChrome/modern-web-guidance @ `2b4aa13a` (Apache-2.0, CLI 1.0.2)
+- Vetting: 2026-11-26: CLI `@1.0.2` only, never `@latest` (re-verify at pull); `DISABLE_TELEMETRY=1`; shorten frontmatter; web UI only; MCP/chrome-extensions unvetted; Step 4 disclosure adapted to handoff/QA-report format; no `npx skills`/plugin.
+- Use when: web UI API correctness, fallbacks, Baseline data.
+- Do not use when: taste/process (`hallmark`/`ui-ux-pro-max`), backend/infra.
+- Cost: body ~2.7k + ~1.7k/guide median tokens; Node 22+, `npx` at pin.
+- Pull procedure: copy/adapt SKILL.md only; guides in pinned CLI; legacy-scan read-only QA, findings via Reviewer test.
 - Usage: never pulled
 
 ### design-taste-frontend
 
 - Source: Leonxlnx/taste-skill @ `d1a2bb4` (MIT, v2.5.1)
-- Vetting: 2026-11-26, conditions: drop Stop hook/plugin/installers; shorten frontmatter; gate = explicit QA step, ≤3 rounds, waivers recorded; 0-dep, network confined to documented hosts.
-- Use when: building a public landing/marketing page (selection rule, Ben 2026-11-26).
-- Do not use when: app screens/redesign/audit (`hallmark` wins); one builder per job.
-- Cost: body ~7.3k tokens; assets re-fetched at pull (36.6 MB, 1631 files); Node + Chrome, optional ffmpeg.
-- Pull procedure: fetch at pin into project (SKILL.md + scripts + refs + assets); project design system overrides.
+- Vetting: 2026-11-26: web-UI only; drop Stop hook/plugin/installers; shorten frontmatter; gate: explicit QA, ≤3 rounds, waivers in `.taste-skill/waivers.json` with reason; 0-dep, network: documented hosts only.
+- Use when: public landing/marketing page (Ben, 2026-11-26).
+- Do not use when: app screens/redesign/audit (`hallmark`); one builder/job.
+- Cost: body ~7.3k tokens; assets at pull (36.6 MB/1631 files); Node+Chrome, opt. ffmpeg.
+- Pull procedure: fetch at pin (SKILL.md+scripts+refs+assets); project system overrides.
 - Usage: never pulled
 
 ### hallmark
@@ -213,20 +213,20 @@ Lifecycle rules (spec §4.3):
 
 ### astryx
 
-- Source: meta/astryx @ `286b4a1` (MIT, CLI 0.7.17 pinned)
-- Vetting: 2026-11-26, conditions: exact pin `@astryxdesign/*`, never `@latest`/`^`/`~`; per-project only; `--ignore-scripts` until postinstall inspected; local MCP only; re-evaluate at 1.0. Trial (not a pull): `trial/astryx-setup` `1735c22`, doctor 22/0/0, build green, unmerged; Ben stopped it.
-- Use when: new UI in a React 19 project needs the component library beneath taste/process skills.
-- Do not use when: React 18/Flutter (React 19 required), or taste/process alone (`hallmark`/`ui-ux-pro-max` win).
-- Cost: pointer ~1.4k tokens; CLI + project packages; React 19+, Node ≥22.13.
-- Pull procedure: install into project only when a task calls for it, never proactively; codemods on clean tree, diff reviewed.
+- Source: meta/astryx @ `286b4a1` (MIT, CLI 0.7.17)
+- Vetting: 2026-11-26: exact pin `@astryxdesign/*` (never `@latest`/`^`/`~`); per-project only, prefer pnpm, no global install/`init --user`; `--ignore-scripts` till postinstall inspected; local MCP only; fonts per project (neutral: local woff2; non-neutral: re-check Google Fonts); no swizzle unless a prop cannot express the need; re-evaluate at 1.0. Trial (not pull) `trial/astryx-setup` `1735c22`: 22/0/0, green, unmerged, Ben stopped.
+- Use when: new React 19 UI component library under taste/process.
+- Do not use when: React 18/Flutter; taste/process alone (`hallmark`/`ui-ux-pro-max`).
+- Cost: pointer ~1.4k tokens; CLI+packages; React 19+, Node ≥22.13.
+- Pull procedure: install on task demand only, never proactively; codemods clean-tree, diff reviewed.
 - Usage: never pulled
 
 ### ui-ux-pro-max
 
-- Source: nextlevelbuilder/ui-ux-pro-max-skill @ `a0d04109` (license unrecorded; verify at pull)
-- Vetting: 2026-11-26, adopted: upstream only (vendored copy overwrote `MASTER.md`, no slug sanitisation; upstream `safe_slug` confirmed, re-check at pull); stdlib-only; never `--persist`/`--force` without Ben.
-- Use when: design task needs searchable design data/process beyond builders.
-- Do not use when: building the page (`hallmark`/`design-taste-frontend` win) or API correctness (`modern-web-guidance`); project design system overrides.
-- Cost: body ~4.5k tokens; 3.4 MB/48 files re-fetched at pull.
-- Pull procedure: fetch at pin from upstream into project; re-check slug sanitisation before writes.
+- Source: nextlevelbuilder/ui-ux-pro-max-skill @ `a0d04109` (MIT, Basic/free version only — Premium excluded)
+- Vetting: 2026-11-26: upstream only, not vendored (overwrote `MASTER.md`, unsanitised slug; `safe_slug` confirmed upstream, re-check); stdlib-only; no `--persist`/`--force` without Ben; never copy `__pycache__/*.pyc`; replace `${CLAUDE_PLUGIN_ROOT}` with `<skill-dir>`; drop `/plugin`+`npx` routes; exclude `cli/`, `.claude-plugin/`, `design`/`brand`/`banner` subskills, Premium.
+- Use when: searchable design data/process beyond builders.
+- Do not use when: building page (`hallmark`/`design-taste-frontend` win), API correctness (`modern-web-guidance`); project system overrides.
+- Cost: body ~4.5k tokens; 3.4 MB/48 files.
+- Pull procedure: lean copy at pin from upstream only, never whole repo; apply exclusions/replacement; re-check slug first.
 - Usage: never pulled
