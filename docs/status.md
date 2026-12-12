@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| rebuild RB-7 | ai-coworkers | RB-6b skill deletions done (`f868dca`, 1919 files; tracked count 86), RB-7 mirror pruning next (RB-0 to RB-6 done) | Coordinator + Coder/QA subagents | running | 2026-12-12 16:17 +07 | RB-7 mirror pruning by 2026-12-12 17:40 +07 | `docs/tasks/rebuild-plan-checkpoint.md` | none |
+| rebuild RB-8 | ai-coworkers | RB-7 mirror pruning done (`3f6dd93`, mirror 37 to 10, quarantine held; tracked count 88), chunk 4 RB-8 lint-all next (RB-0 to RB-7 done) | Coordinator + Coder/QA subagents | running | 2026-12-12 16:25 +07 | RB-8 lint-all + `docs/ci.md` by 2026-12-12 18:00 +07 | `docs/tasks/rebuild-plan-checkpoint.md` | none |
 
 ## Decisions waiting on Ben
 

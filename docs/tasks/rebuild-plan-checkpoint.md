@@ -11,13 +11,13 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Task id | rebuild RB-7 |
+| Task id | rebuild RB-8 |
 | Owner | Coordinator + Coder/QA subagents |
 | State | running |
-| Current step | RB-6b skill deletions done, RB-7 mirror pruning next |
-| Done | RB-0 to RB-6 complete; RB-6b deletions `f868dca` (1919 files) + record pushed, tracked count 86 |
-| Last activity | 2026-12-12 16:17 +07 |
-| Next milestone | RB-7 mirror pruning by 2026-12-12 17:40 +07 |
+| Current step | RB-7 mirror pruning done, chunk 4 RB-8 lint-all next |
+| Done | RB-0 to RB-7 complete; RB-7 manifest + check-mirror `3f6dd93` pushed, mirror 37 to 10 with 27 dirs quarantined, tracked count 88 |
+| Last activity | 2026-12-12 16:25 +07 |
+| Next milestone | RB-8 lint-all + `docs/ci.md` by 2026-12-12 18:00 +07 |
 | Checkpoint pointer | `docs/tasks/rebuild-plan-checkpoint.md` |
 | Blocker | none |
 
@@ -51,3 +51,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | Chunk 3 started; pre-RB-6 cleanup | 2026-12-12 16:07 +07 | Dead pyr-2-5/pyr-3-3 links dropped from registry + ci.md, CR-001 demo run #110 evidence recorded, Now rows synced to RB-6; RB-6a deletions next |
 | RB-6a archive deletions DONE | 2026-12-12 16:12 +07 | 39 files deleted in `d11e893` (deletions only, pushed); count 2044 to 2005; D6a deleted bytes 394510 vs baseline `0221dbf`; gates pass locally; record commit next, then RB-6b |
 | RB-6b skill deletions DONE | 16:17 | 1919 files deleted in `f868dca` (deletions only, pushed); count 2005 to 86; D6b deleted bytes 47622253 vs baseline `0221dbf`; keep set 7 dirs / 39 files verified; gates pass locally; RB-7 mirror pruning next |
+| RB-7 mirror pruning DONE | 2026-12-12 16:25 +07 | Pre-manifest 37/37 match, 2 syncs repo to mirror, 27 dirs quarantined (1918 files), mirror exactly 10 dirs; manifest + check-mirror `3f6dd93` pushed, A7=+2, count 88; check exit 0, seeded drift exit 1; gates pass locally; chunk 4 RB-8 next |

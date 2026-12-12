@@ -334,7 +334,7 @@ the estimate.
 | `A5` | +1 CR-001 script (RB-5) | +1 recorded at RB-5: `scripts/correction-rules/CR-001-stale-checkpoint.mjs` |
 | `D6a` | exact RB-6a deleted-file count (expected ~39) + exact deleted bytes vs this baseline tree | 39 files, 394510 deleted bytes vs baseline `0221dbf`, recorded at RB-6a |
 | `D6b` | 1918 skill files in 27 dirs + 1 `docs/skills/index.md` = 1919 + exact deleted bytes vs this baseline tree | 1919 files, 47622253 deleted bytes vs baseline `0221dbf`, recorded at RB-6b |
-| `A7` | +2 at RB-7 (mirror manifest + `check-mirror.mjs`; +1 more if a gitleaks allowlist file is needed) | pending |
+| `A7` | +2 at RB-7 (mirror manifest + `check-mirror.mjs`; +1 more if a gitleaks allowlist file is needed) | +2 recorded at RB-7: manifest + check script, no gitleaks allowlist needed |
 | `A8` | 0 at RB-8 (config/`docs/ci.md` edits) | pending |
 
 RB-10 retirements (checkpoint + this log, -2) happen after
@@ -1107,8 +1107,9 @@ merge and are not part of the RB-9 count.
   331/350); correction-rules `--mode=schema` exit 0;
   markdownlint-cli2 0.20.0 0 errors (deletion commit
   removed vendored markdown under the still-active
-  `docs/skills/**` lint ignore, kept until RB-8; all 51
-  surviving markdown files linted clean, and the 3 changed
+  `docs/skills/**` lint ignore, kept until RB-8; 49 tracked
+  markdown files, 41 of them linted under that ignore, all
+  clean, and the 3 changed
   markdown files in this record commit linted clean);
   gitleaks exit 0, 164 commits scanned, no
   leaks. Live CI on both RB-6b SHAs is parent verification.
@@ -1116,4 +1117,84 @@ merge and are not part of the RB-9 count.
   RB-6b done, next milestone RB-7 mirror pruning by
   2026-12-12 17:40 +07. The VM mirror was not touched in
   this step; RB-7 owns it.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-7 — Mirror pruning 37 to 10 + hash manifest (2026-12-12)
+
+- Started on `discovery/rebuild` at `2f78061` (RB-6b record,
+  local = origin after fetch; `main` unmoved at `e492e72`).
+  Tracked count before: 86. The RB-6b record commit is
+  `2f78061`.
+- Pre-manifest re-verification FIRST, before touching the
+  mirror: all 37 dirs recomputed on the VM against the RB-0
+  manifest above — 37/37 aggregate SHA-256 match, 1964 files,
+  47752767 bytes, zero drift. Aggregate lines are sorted by
+  path components (tree order); a flat string sort orders
+  `foo-bar` vs `foo/bar` differently and mismatches
+  `design-taste-frontend` and `hallmark` on ordering alone
+  (counts and bytes identical either way).
+- Repo-to-mirror sync for the 2 known divergences, verified
+  file by file over all 7 core dirs (39 files): the other 5
+  core dirs (`adr-writing`, `code-review-checklist`,
+  `srs-writing`, `statechart` 33 files, `tdd-test-writing`)
+  were already byte-identical repo vs mirror. Synced
+  `muse_mac_work/SKILL.md` (mirror 4959 bytes to repo 5164,
+  the 205-byte frontmatter) and `vn-law-check/SKILL.md`
+  (mirror 13838 bytes to repo 14647, the RB-4b re-verify
+  header). After sync: 39/39 core files byte-identical.
+- Quarantine: the 27 dirs (21 CATALOG + 6 REMOVE, same list
+  as RB-6b) MOVED, not deleted, to
+  `~/workspace/custom-skills-quarantine-2026-12-12/` on the
+  VM, with a `QUARANTINE-README.md` pointer carrying the
+  RB-0 manifest table. Post-move re-verification in
+  quarantine: 27/27 aggregates match, 1918 files,
+  47552620 bytes. Quarantine deletion is not in this step;
+  it is proposed to Ben after RB-10 (plan section 9.5).
+- Mirror end state: exactly 10 dirs in
+  `~/workspace/custom-skills/` — `adr-writing`,
+  `beamer_overleaf_deck`, `code-review-checklist`,
+  `jev_decisions`, `muse_mac_work`,
+  `pipedream_workflow_maintenance`, `srs-writing`,
+  `statechart`, `tdd-test-writing`, `vn-law-check`
+  (7 core + the 3 VM-only dirs that stay).
+- Repo additions landed as `3f6dd93`
+  (`feat: RB-7 mirror manifest + check-mirror (mirror pruned
+  37 to 10)`), pushed: `scripts/mirror-manifest.json`
+  (7 core skills, SHA-256 per file, 39 files) and
+  `scripts/check-mirror.mjs` (leader-run check, deliberately
+  not a CI job; exit 1 naming drifted/missing/extra files
+  inside the core dirs, exit 2 on usage error). This record
+  is the second RB-7 commit; its SHA is recorded in the
+  RB-8 entry.
+- `A7` = +2: gitleaks did not flag the manifest SHA-256 hex
+  (working-tree scan of the manifest and full-history scan
+  both exit 0, no leaks), so no `.gitleaks.toml` allowlist
+  was added. Count ledger `A7` row updated above. Tracked
+  count after the manifest commit: 88 (= 86 + 2).
+- Mirror check against the real mirror, exit 0:
+  `check-mirror: OK — 39 files in 7 core skills match
+  scripts/mirror-manifest.json`. Seeded-drift demo on a
+  scratch copy of the core dirs with one line appended to
+  `adr-writing/SKILL.md`: exit 1, naming
+  `drifted: adr-writing/SKILL.md`; scratch removed after.
+  Missing and extra files likewise named in a second scratch
+  demo (exit 1); unknown flag exits 2.
+- Gates, local CI replication, before each push: budget
+  `--expect-descriptions 7` exit 0 (H1 1757/1800, H2
+  3260/3206/3342/3295, catalog 5581/6000, status
+  822/4000 after this record, descriptions counted 7,
+  sub-cap 331/350);
+  correction-rules `--mode=schema` exit 0;
+  markdownlint-cli2 0.20.0 0 errors (49 tracked markdown,
+  41 linted under the still-active `docs/skills/**` ignore;
+  changed markdown in this record commit linted clean);
+  gitleaks exit 0, 166 commits scanned after the manifest
+  commit, no leaks. Live CI on both RB-7 SHAs is parent
+  verification.
+- RB-6b log prose corrected in this record (QA observation):
+  the lint count now reads 49 tracked markdown files, 41
+  linted under the `docs/skills/**` ignore.
+- Status Now row and checkpoint Now/milestone refreshed:
+  RB-7 done, next milestone chunk 4 RB-8 lint-all +
+  `docs/ci.md` by 2026-12-12 18:00 +07.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
