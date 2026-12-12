@@ -75,7 +75,7 @@ of improvement.
 | Pain | Success criterion (first 10 measured tasks, then rolling) |
 | --- | --- |
 | 1 Reliability | Artefact completeness 100% for merged tasks; escaped defects and reverts counted with a 14-day window (target 0; any occurrence triggers demotion review, §4.8); first-pass CI green rate and fix rounds recorded for every task, median fix rounds ≤1 by task 10. |
-| 2 Token cost | Per-task instruction load (harness + selected skill + brief, chars/4 estimate) recorded for every task and within §4.2 caps; mirrored skill descriptions cut 37 → 7; no task exceeds the 8000-token skill soft cap without a recorded exception. Actual platform tokens recorded when reported, `unavailable` when not — never estimated. |
+| 2 Token cost | Per-task instruction load (harness + selected skill + brief, chars/4 estimate) recorded for every task and within §4.2 caps; mirrored skill descriptions cut 37 → 10 (7 core + 2 VM-only personal + suspended `jev_decisions`; removing those 3 is Ben's decision, §10); no task exceeds the 8000-token skill soft cap without a recorded exception. Actual platform tokens recorded when reported, `unavailable` when not — never estimated. |
 | 3 Technical debt | Every deferred related-work item is a debt-ledger entry with origin task, severity, and repayment trigger; zero silent deferrals found at review; definition-of-done checklist (§4.8) present in every handoff. |
 | 4 Context | Status board contains only current rows (no row older than its task's last state change); every task closure writes handoff + measurement row + board update; mirror hash check passes; stale-reference grep = 0 at each merge. |
 | 5 Anti-duplication | Every Coder brief carries a reuse-lookup record (§4.8); Reviewer checks it; duplicate-function findings counted, with the second occurrence of a class producing a correction rule. Target: 0 repeat duplicate classes. |
@@ -314,9 +314,14 @@ their contents are not invented here.
 ### 3.3 dair-ai/prompt-engineering-guide
 
 - **Absent from the repo.** No file in `docs/references/`, the
-  vetting log, or the plans mentions dair-ai, the Context
-  Engineering Deep Dive, ReAct, or self-consistency (searched
-  2026-12-12). Ben's brief records the prior assessment:
+  vetting log, or the plans mentions dair-ai, the
+  prompt-engineering-guide, its Context Engineering Deep Dive,
+  or ReAct (searched 2026-12-12). The phrases "context
+  engineering" and "self-consistency" do occur, but in
+  unrelated references: Horthy's coinage of "context
+  engineering" (`docs/references/horthy-slop.md:5`) and a
+  LangChain course topic list (`docs/references/jev.md:21`).
+  Neither is the dair-ai guide or an assessment of it. Ben's brief records the prior assessment:
   reference only, not loaded as a skill; usable parts are
   Context Engineering, ReAct, self-consistency, and
   Risks—Factuality.
@@ -419,8 +424,9 @@ their contents are not invented here.
 
 ### 3.8 Other references in the repo
 
-Fourteen reference files exist; §3.1–3.7 cover the load-bearing
-ones. The rest — schmid-seven-needs (four questions, adopted in
+Fourteen reference files exist; §3.1–3.7 cover the sources
+Ben named and the load-bearing ones among the references.
+The remaining reference files — schmid-seven-needs (four questions, adopted in
 §4.3), pocock-fundamentals, yan-cognition, code-mode, jev
 (suspended), other-videos, project-initiation-2026 (feeds
 workflow Step 0), horthy-slop, lloyd-factory, grok-bot,
@@ -473,7 +479,28 @@ Budget, with reasoning:
 | H1 | Workflow + principles + 1 template | 1800 tokens | Today workflow (~1030) + principles (~1650) + 3 templates (~670) is ~3350 tokens before any role card. Slimming principles to ~500, workflow to ~800 (Step 0 detail to catalog pointers), and loading one template (~250) lands near 1550; cap 1800 funds the new selection/measurement rules inside the saving, not on top of current text. |
 | H2 | H1 + role card + core skill | 3200 tokens | Role card ~600 (today 736–786, slimmed) + core skill ~700 (today 62–74 lines, ~650 tokens). 1800+600+700 = 3100, cap 3200 gives ~3% headroom — deliberately thin, so growth forces a trade, not an increment. |
 | Catalog | Whole catalog file | 6000 tokens, ≤150 tokens/entry average | The leader must scan it at selection time; if it cannot be scanned, it will not be used and selection degenerates to memory. 40 entries × 150 = 6000. An entry that needs more is a design doc, not a catalog entry. |
-| Per-task skill load | Sum of pulled skill bodies in one brief | 8000 tokens soft cap | Taste alone is ~7.7k tokens on demand. The cap forces one-skill-per-job selection (the Taste/Hallmark rule generalised) and makes exceptions explicit in the brief instead of silent. |
+| Per-task skill load | Sum of pulled skill bodies in one brief | 8000 tokens soft cap | Taste alone is ~7.3k tokens on demand (29,062 chars). The cap forces one-skill-per-job selection (the Taste/Hallmark rule generalised) and makes exceptions explicit in the brief instead of silent. |
+
+Which cap the three large core files count against — stated
+explicitly, because H2's ~700-token core-skill assumption holds
+only for the 4 base skills (62–74 lines):
+
+- `vn-law-check` SKILL.md is 13,838 bytes (~3.5k tokens) and
+  `statechart` SKILL.md is 10,014 bytes (~2.5k tokens). Neither
+  is a role's standing core skill, so neither is in H2. When
+  either is pulled for a task, its full body counts against
+  the 8000-token per-task skill soft cap, recorded in the
+  selection record like any catalog pull. Their frontmatter
+  descriptions, like all 7 core descriptions, count in H2
+  (enforcement #3 below).
+- `muse_mac_work` is 4,959 bytes (~1.2k tokens). It is the
+  leader's dispatch playbook, loaded by the orchestrator, not
+  by dispatched role agents, so it counts against neither H2
+  nor the per-task skill cap; it is counted in the leader's
+  instruction load estimate (§4.6) for every dispatch. If a
+  future role card makes it must-read for a worker, it moves
+  into that role's H2 at its real size and the cap is
+  re-argued with data, not silently exceeded.
 
 Enforcement changes, all three verified by negative demo at
 execution:
@@ -483,10 +510,15 @@ execution:
    bugs are excluded by a self-test: the script rejects unknown
    flags with exit 2.
 2. Catalog size is checked by the same CI job.
-3. Frontmatter descriptions of mirrored core skills are counted
-   in H2, because descriptions occupy context on every turn
-   (index rule 7). Six core skills, short descriptions, bounded
-   total.
+3. Frontmatter descriptions of all 7 mirrored core skills are
+   counted in H2, because descriptions occupy context on every
+   turn (index rule 7) whether or not the skill is selected.
+   Seven core skills, short descriptions, bounded total. The
+   3 non-core mirrored descriptions (2 VM-only personal,
+   suspended `jev_decisions`) are outside H2 because they are
+   outside ai-coworkers' scope; they are counted in the
+   37 → 10 mirror total (§4.5) and their removal is Ben's
+   decision (§10).
 
 Rejected alternative: keep scopes C/D and just fix `--cap-d`.
 Rejected because C/D exclude status and skills — the two largest
@@ -601,8 +633,10 @@ Trade-off: losing the instant availability of 33 mirrored
 skills means a pulled skill costs a fetch-and-adapt step.
 Accepted: availability without selection is what produced
 trigger-based loading of skills nobody chose, and frontmatter
-descriptions of 37 mirrored skills tax every turn. Seven core
-descriptions is the bounded version of that tax.
+descriptions of 37 mirrored skills tax every turn. Ten mirrored descriptions (7 core + 2 VM-only personal +
+suspended `jev_decisions`) is the bounded version of that
+tax; removing the 3 non-core is Ben's decision (§10), not
+assumed here.
 
 ### 4.6 Measurement, built in from the first task
 
@@ -621,6 +655,22 @@ no row optional:
 | Wall time, dispatch count | Cost proxy that actually exists |
 | Tokens | Recorded only if the platform reports them; otherwise `unavailable`, never estimated (ccusage lesson, §3.6) |
 | Session-drop / lost-result? | AXME trigger sample (tooling.md) |
+
+The 14-day escaped-defect field cannot be known at closure,
+so its update mechanism is specified, not assumed: the row is
+closed with the field set to `pending-14d` and a revisit date
+(merge date + 14 days). The leader owns the revisit: at the
+first session on or after the revisit date, and in any case at
+the next 10-task review, the leader checks the project record
+(reverts, hotfixes, defect reports, Ben's reports) and amends
+the field to `none` or the defect description, recording the
+amendment date. Trust-ladder promotion for a scope is blocked
+while any of its rows is `pending-14d` past its revisit date —
+an un-updated row therefore stalls promotion instead of
+silently counting as clean, which is the incentive that makes
+the update happen. If an escaped defect is found at revisit,
+demotion (§4.8) applies from the discovery date and the
+catalog/status snapshot is corrected at the same update.
 
 Rules: the leader reviews the log every 10 tasks and records
 three numbers on the status board — artefact completeness %,
@@ -696,7 +746,7 @@ operate it under the closure rule, not to invent a new one.
   system's failure was recording `n/a` and learning nothing;
   (a) and (b) are always recordable.
 - Controlled how: always-loaded set capped and honestly
-  counted (§4.2, H1/H2); mirrored descriptions 37 → 7, ending
+  counted (§4.2, H1/H2); mirrored descriptions 37 → 10 (7 core + 2 VM-only personal + suspended `jev_decisions`), ending
   the per-turn description tax of unused skills; one primary
   skill per job with an 8000-token soft cap and recorded
   exceptions; catalog scanned by the leader only, never loaded
@@ -881,7 +931,7 @@ anything still needed is extracted before deletion (§8).
 | `.github/workflows/ci.yml` + `docs/ci.md` | KEEP, fix | Fix the `--cap-d` silent-ignore (§1.3), add catalog-size and status-size checks, drop the `docs/skills/**` lint ignore once vendored skills leave (§8), resolve MD034 as lint-all (§7). |
 | `scripts/check-instruction-budget.mjs` | KEEP, rewrite | Measures H1/H2/catalog (§4.2), rejects unknown flags, self-test by negative demo. |
 | `.markdownlint-cli2.jsonc` | KEEP | MD013/MD060 off stands; ignores list emptied at the end of transition. |
-| `docs/skills/index.md` | KEEP, transformed | Becomes `docs/catalog.md` (§4.3). The vetting log is the catalog's raw material — pinned commits, conditions, rejection reasons are exactly what entries need. This is the one large file whose content mostly survives, in compressed form. |
+| `docs/skills/index.md` | KEEP, transformed | Becomes `docs/catalog.md` (§4.3). The vetting log is the catalog's raw material — pinned commits, conditions, rejection reasons are exactly what entries need. Every vetting-log row is dispositioned in §7 (entry, candidate note, parked entry, one-line index, or recorded drop); no row is deleted by omission. This is the one large file whose content mostly survives, in compressed form. |
 | `docs/status.md` | KEEP, rebuilt lean | §4.7. Current content (30.6 KB, two clocks, empty decisions table) is replaced, not edited. |
 | `docs/cost-log.md` | REMOVE, replaced | Tokens all `n/a`, stale, monthly table empty. Replaced by the §4.6 measurement log; pilot baseline numbers (9 tasks, 0 reverts, 0 escaped defects) are extracted into the measurement log header before deletion. |
 | `pilots/README.md` | REMOVE | 9 pilot tasks done 2026-11-24/25, pilot paused by Ben's reframe. Per-task record is history; baseline metrics extracted as above. Keeping it invites grinding pilot tasks for samples, which Ben explicitly stopped. |
@@ -1002,6 +1052,10 @@ the record remains in git.
 | Phase 5 (trust ladder operational) | **Absorbed**: counters + sampling rules per §4.6 and ADR-0005/0010/D8; no separate phase. | Measurement is built in, not a later phase — that sequencing is what failed. |
 | Phase 6 (starter kit) | **Reduced to what is proven**: CI shape + guardrail template + feature-map template + catalog pull procedure. No kit-assembly task, no dry-run on a scratch repo. | A kit for hypothetical projects is banking at project scale. The next real project pulls the pieces and the pull is logged. |
 | vn-law-check role-card citation | **Dissolved**: role cards no longer cite non-core skills; vn-law-check is core file (§6.1) pulled by selection record when a task touches regulated behaviour. | The budget fight that deferred it (§1.3) is removed by the H1/H2 accounting. |
+| Vetting row: `cloudflare (platform)` (cloudflare/skills, 13 skills) | **Catalog candidate, unvetted, per-skill only.** The undecided/not-vetted row becomes a candidate note; no pack entry (§4.3), individual Cloudflare skills enter only when a Cloudflare task pulls one and vetting runs then. The 11-finding Waxell scan note is carried into the entry as the starting vetting input. | Undecided since 2026-11-26 with no Cloudflare task in the record; carrying it as a standing undecided row is queue guilt, carrying it as a candidate with its warning is knowledge. |
+| Vetting row: `socratic-tutor` | **Explicit drop.** Recorded reason stands: tutoring skill, no ai-coworkers role fits; not copied. If Ben wants tutoring support, it is a personal VM skill decision, not a catalog entry. | Parked rows with no role and no task class do not survive a rebuild whose rule is pull-by-real-task. |
+| Vetting row: `agentic-tools` (Meta Quest VR) | **Parked catalog entry with trigger.** Entry states: revisit only if a Quest/Horizon OS project starts; no vetting until then. | Unlike socratic-tutor, the trigger is a concrete project event; the entry costs ≤150 tokens and prevents re-discovery. |
+| Vetting rows: rejected/retired (pstack tdd/architect/no-comments/swarm/arena/princip-\*, Superpowers 9 rejected, sharpen folded, opencode_mac_dispatch retired, Exact, RTK/Caveman/Headroom) | **Catalog source index, one line each**: name, source+pin, verdict, rejection reason. No candidate entries; re-proposal of any of them must answer the recorded rejection reason first. Poteto-mode and Codex Security already dispositioned in §3.6 follow the same rule. | Rejection reasons are the vetting log's most reusable knowledge; deleting them by omission would invite re-banking the same packs. One line each preserves the reason without preserving the queue. |
 | Smart-irrigation `ci/github-actions` tip commit | **Out of scope; recorded on the board** as a one-commit merge decision for Ben. | Another repo's bookkeeping; noted in status PYR-2.2-smart-irrigation. Not decided here. |
 
 ## 8. Transition — order, risks, verification per step
@@ -1015,11 +1069,11 @@ repo, CI green at every step).
 | Step | Action | Verification criterion (checkable) |
 | --- | --- | --- |
 | T1 | Freeze this spec; write ADR-0013 (rebuild decision, supersedes banking premise; ADR-0001/0003/0005/0008/0009/0010/0011 stand). | ADR merged; spec status line = frozen with date. |
-| T2 | Build `docs/catalog.md` from `docs/skills/index.md`: 21 catalog entries + candidates (rust-anything, agent-desktop, app-store-compliance, last30days, RPI) + source index from references. No file deleted yet. | Every §6 CATALOG skill has an entry with pin + trigger + cost; catalog ≤6000 tokens by script; QA spot-checks 5 entries against the vetting log. |
-| T3 | Rewrite harness: principles (slim), workflow (+selection step), 4 role cards (slim, security-audit must-read removed), templates (+selection/verdict/measurement fields), tooling (corrected), status (lean), measurement log (with pilot baseline extracted), shared-context re-derived, README. Move guardrail + feature-map templates to `templates/`. Bring `muse_mac_work` into repo. | Budget script (rewritten, T4) reports H1/H2 within cap; markdownlint 0; every cross-reference resolves (grep for removed paths = 0 outside ADRs/history). |
+| T2 | Build `docs/catalog.md` from `docs/skills/index.md`: 21 catalog entries + candidate notes (rust-anything with design facts; agent-desktop, app-store-compliance, last30days, RPI, cloudflare-platform as candidate notes that become full entries only when source + when-to-use are filled, per §4.3 admission) + parked entry (agentic-tools) + rejected/retired one-line source index (§7) + reference source index. Socratic-tutor dropped with reason recorded in the index. No file deleted yet. | Every §6 CATALOG skill has an entry with pin + trigger + cost; every vetting-log row is accounted for as entry, candidate note, parked entry, index line, or recorded drop — QA checks row-by-row against the old log; catalog ≤6000 tokens by script. |
+| T3 | Rewrite harness (verification uses T4's rewritten budget script; T3 and T4 land as one branch sequence, T4 script first if T3 text needs the H1/H2 numbers to slim against): principles (slim), workflow (+selection step), 4 role cards (slim, security-audit must-read removed), templates (+selection/verdict/measurement fields), tooling (corrected), status (lean), measurement log (with pilot baseline extracted), shared-context re-derived, README. Move guardrail + feature-map templates to `templates/`. Bring `muse_mac_work` into repo. | Budget script (rewritten, T4) reports H1/H2 within cap; markdownlint 0; every cross-reference resolves (grep for removed paths = 0 outside ADRs/history). |
 | T4 | Fix scripts + CI: budget script H1/H2/catalog, unknown-flag rejection; CI jobs updated; MD034 lint-all. | Negative demos: padded role card fails H2; `--cap-d 100`-style unknown flag exits 2; seeded bare URL fails lint; each demo fails only its job, then is removed. |
 | T5 | Delete CATALOG/REMOVE skill dirs from repo (27 dirs); delete archive components (§5 REMOVE list) after extractions (memory lessons, pilot baseline). | `git ls-files` count and bytes match §5/§6 expectations; CI green on the branch; no harness file references a deleted path. |
-| T6 | Mirror update: remove 27 dirs from `~/workspace/custom-skills/`, add `muse_mac_work`, write hash manifest, run mirror check. | Manifest check exit 0; mirror contains exactly 7 core skills + VM-only personal skills; a fresh subagent brief citing a removed skill is impossible because role cards no longer name them (grep). |
+| T6 | Mirror update: remove 27 dirs from `~/workspace/custom-skills/`, add `muse_mac_work`, write hash manifest, run mirror check. | Manifest check exit 0; mirror contains exactly 10 dirs: 7 core skills + 2 VM-only personal skills + suspended `jev_decisions`; a fresh subagent brief citing a removed skill is impossible because role cards no longer name them (grep). |
 | T7 | Remove `docs/skills/**` lint ignore; final lint-all; update `docs/ci.md`. | markdownlint over all repo markdown = 0 errors, locally and in CI. |
 | T8 | Merge to main via branch-green-then-push (ruleset `main-ci-gate`); delete rebuild branch. | All 4 required checks green on the merged SHA; main tree matches the §5 inventory. |
 | T9 | Verify with a real task: the next genuine task runs the full loop — selection record in brief, implement-into-project if a skill is pulled, artefact, verdict, measurement row, board update. | Measurement log has row #1 complete; catalog Usage line updated if pulled; Ben reviews the row, not a claim. |
@@ -1037,7 +1091,8 @@ repo, CI green at every step).
   frontmatter triggers disappearing with the mirror (T6).
 - **Trigger-based loading changes behaviour.** Today 37 mirrored
   descriptions compete for triggering on every turn; after T6,
-  7 do. Tasks that silently benefited from a triggered skill
+  10 do (7 core + 2 VM-only personal + suspended
+  `jev_decisions`). Tasks that silently benefited from a triggered skill
   will now run harness-only unless the leader selects. That is
   the intended correction, but the first tasks may feel
   "dumber" where a skill was genuinely helping unrecorded.
@@ -1066,7 +1121,12 @@ repo, CI green at every step).
   paths after T6 are the 7 core skills.
 - **In-flight work on other branches.** `skills/rust-anything`
   design branch becomes catalog input (T2), then deletable
-  with Ben's approval. Untracked FIX-MQTT handoffs are
+  with Ben's approval. Stale local branches
+  (`ci-negative-demo`, `docs/pyr-2-2-closeout`,
+  `docs/pyr-2-3-status`) are not part of the rebuild; they are
+  listed here so execution does not mistake them for in-flight
+  work, and deleting them is Ben's housekeeping decision, not
+  a transition step. Untracked FIX-MQTT handoffs are
   untouched throughout. No other repo is modified by the
   transition; aeroponics/render/smart-irrigation decisions
   (§7) are board items, not transition steps.
@@ -1169,7 +1229,15 @@ trigger. Recommendations are the BA's; the decisions are Ben's.
     relying on git history as archive (no history rewrite)?
     Recommendation: yes, in T5/T6 order with hash-manifest
     verification.
-11. **First real task for T9 verification**: which genuine task
+11. **Non-core mirrored skills**: remove `jev_decisions`
+    (suspended) and the VM-only personal skills
+    (`beamer_overleaf_deck`, `pipedream_workflow_maintenance`)
+    from the mirror to reach 7 descriptions, or keep the
+    37 → 10 end state (§4.5)? Recommendation: keep 10;
+    personal workflow skills are Ben's, outside this rebuild,
+    and jev removal follows the ADR-0009 suspension decision,
+    not this spec.
+12. **First real task for T9 verification**: which genuine task
     verifies the rebuilt system? Recommendation: the next task
     Ben actually needs, whatever it is — a staged demo task
     would repeat the pilot error.
