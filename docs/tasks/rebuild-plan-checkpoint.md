@@ -14,10 +14,10 @@ timestamp. Silence past the threshold is a defect, not a state.
 | Task id | rebuild RB-6 |
 | Owner | Coordinator + Coder/QA subagents |
 | State | running |
-| Current step | chunk 3: pre-RB-6 cleanup commit, then RB-6 deletions |
-| Done | chunks 1–2 complete (RB-0…RB-5, live CI verified runs #99–#112) |
-| Last activity | 2026-12-12 16:07 +07 |
-| Next milestone | RB-6a deletions-only commit by 2026-12-12 16:42 +07 |
+| Current step | chunk 3: RB-6a archive deletions done, RB-6b skill deletions next |
+| Done | chunks 1–2 complete (RB-0…RB-5, live CI verified runs #99–#112); RB-6a deletions `d11e893` pushed, record commit in progress |
+| Last activity | 2026-12-12 16:12 +07 |
+| Next milestone | RB-6b deletions + record by 2026-12-12 16:55 +07 |
 | Checkpoint pointer | `docs/tasks/rebuild-plan-checkpoint.md` |
 | Blocker | none |
 
@@ -49,3 +49,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-5 demo branch pushed + deleted | 2026-12-12 15:59 +07 | Seed 789e3f4 on rb5-cr001-negative-demo pushed 15:57, waited ~100 s, conclusions unobservable in coder session (no browser, gh unauthenticated), branch deleted remote+local; parent verifies run jobs |
 | RB-5 watchdog created + demo (f) PASS | 2026-12-12 16:01 +07 | Muse scheduled job ai-coworkers-watchdog, 5-min poll (plan 9.4); demo (f) scratch tree seeded last-activity 14:18 +07, poll 16:00:47 +07 CR-001 runtime exit 1 naming rebuild RB-5 silence 102.8 min, leader marked row stale 16:00:53 +07, scratch removed; QA RB-5 next, parent live-CI verification of demo seed 789e3f4 + a798eb2 pending |
 | Chunk 3 started; pre-RB-6 cleanup | 2026-12-12 16:07 +07 | Dead pyr-2-5/pyr-3-3 links dropped from registry + ci.md, CR-001 demo run #110 evidence recorded, Now rows synced to RB-6; RB-6a deletions next |
+| RB-6a archive deletions DONE | 2026-12-12 16:12 +07 | 39 files deleted in `d11e893` (deletions only, pushed); count 2044 to 2005; D6a deleted bytes 394510 vs baseline `0221dbf`; gates pass locally; record commit next, then RB-6b |

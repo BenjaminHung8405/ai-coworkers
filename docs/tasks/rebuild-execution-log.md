@@ -332,7 +332,7 @@ the estimate.
 | `A3` | 0 (RB-3 rewrites existing files) | pending |
 | `A4` | +1 measurement log, +1 pain register, +`N_mac` `muse_mac_work` core file(s) (RB-4c) | +3 recorded at RB-4c: measurement + pain register + `N_mac` = 1 |
 | `A5` | +1 CR-001 script (RB-5) | +1 recorded at RB-5: `scripts/correction-rules/CR-001-stale-checkpoint.mjs` |
-| `D6a` | exact RB-6a deleted-file count (expected ~39) + exact deleted bytes vs this baseline tree | pending |
+| `D6a` | exact RB-6a deleted-file count (expected ~39) + exact deleted bytes vs this baseline tree | 39 files, 394510 deleted bytes vs baseline `0221dbf`, recorded at RB-6a |
 | `D6b` | 1918 skill files in 27 dirs + 1 `docs/skills/index.md` = 1919 + exact deleted bytes vs this baseline tree | pending |
 | `A7` | +2 at RB-7 (mirror manifest + `check-mirror.mjs`; +1 more if a gitleaks allowlist file is needed) | pending |
 | `A8` | 0 at RB-8 (config/`docs/ci.md` edits) | pending |
@@ -945,3 +945,99 @@ merge and are not part of the RB-9 count.
   token-shaped diff grep clean. Live CI on the RB-5 SHA
   is parent verification.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-6a — Archive deletions (2026-12-12)
+
+- Started on `discovery/rebuild` at `d882162` (pre-RB-6
+  cleanup, local = origin after fetch; `main` unmoved at
+  `e492e72`). Tracked count before: 2044
+  (= 2037 baseline + 7 additions `A0`–`A5`).
+- Deletions landed as `d11e893`
+  (`docs: RB-6a delete archive files (39 files, spec S5)`),
+  pushed. Deletions only: `git diff --cached
+  --name-status` before commit showed 39 `D` lines, zero
+  `M`/`A`; 39 files changed, 4779 deletions. This record
+  is the second RB-6a commit; its SHA is recorded in the
+  RB-6b entry.
+- `D6a` = 39 exact (spec §5 REMOVE/CATALOG archive; plan
+  §3 RB-6). Deleted paths, grouped:
+  - Archive roots (2): `docs/cost-log.md`,
+    `pilots/README.md`.
+  - `docs/tasks/` (8): `docs/tasks/factory-b-d.md`,
+    `docs/tasks/fuel-account-expired-fixes.md`,
+    `docs/tasks/fuel-pump-stale-offline.md`,
+    `docs/tasks/fuel-tank-permission-phase1.md`,
+    `docs/tasks/pyr-2-5.md`,
+    `docs/tasks/pyr-3-3-lint-rules.md`,
+    `docs/tasks/pyr-3-4.md`, `docs/tasks/vn-law-check.md`.
+  - `docs/handoffs/` tracked only (2):
+    `docs/handoffs/fuel-account-expired-proceed.md`,
+    `docs/handoffs/pilot-step4-measurement.md`.
+  - `docs/memory/` (4): `docs/memory/architect.md`,
+    `docs/memory/ba.md`, `docs/memory/qa.md`,
+    `docs/memory/reviewer.md`.
+  - `docs/reviews/` (2):
+    `docs/reviews/fuel-pump-stale-offline.md`,
+    `docs/reviews/fuel-tank-permission-phase1.md`.
+  - `docs/qa/` (6):
+    `docs/qa/fuel-pump-stale-offline-device-check.md`,
+    `docs/qa/fuel-pump-stale-offline-test.log`,
+    `docs/qa/fuel-pump-stale-offline.md`,
+    `docs/qa/fuel-tank-permission-phase1-device-check.md`,
+    `docs/qa/fuel-tank-permission-phase1-test.log`,
+    `docs/qa/fuel-tank-permission-phase1.md`.
+  - `docs/plans/` (1): `docs/plans/inverted-pyramid.md`.
+  - `docs/references/` (14):
+    `docs/references/code-mode.md`,
+    `docs/references/factory-workstreams.md`,
+    `docs/references/fast-anything.md`,
+    `docs/references/grok-bot.md`,
+    `docs/references/horthy-slop.md`,
+    `docs/references/jev.md`,
+    `docs/references/lloyd-factory.md`,
+    `docs/references/other-videos.md`,
+    `docs/references/pocock-fundamentals.md`,
+    `docs/references/project-initiation-2026.md`,
+    `docs/references/pstack.md`,
+    `docs/references/schmid-seven-needs.md`,
+    `docs/references/vibe-coding-rust-slop.md`,
+    `docs/references/yan-cognition.md`.
+- `D6a` deleted bytes = 394510: sum of the 39 paths' blob
+  sizes in the RB-0 baseline tree, computed with
+  `git ls-tree -r -l 0221dbf -- <39 paths>` (39 lines,
+  sizes summed). Count ledger `D6a` row updated above.
+- Count after RB-6a: `git ls-files | wc -l` = 2005
+  (= 2037 + 7 − 39), verified after the deletion commit.
+  Protected files present:
+  `docs/tasks/discovery-rebuild.md`,
+  `docs/tasks/rebuild-plan-checkpoint.md`, this log, and
+  `docs/plans/rebuild-plan.md`.
+- Reference grep on the post-deletion tree: harness files
+  (registry, status, workflow, principles, tooling, roles,
+  gates, templates, README, measurement, pain register,
+  trust ladder, scripts, CI workflow) 0 hits for the
+  deleted paths; markdown-link grep over the whole tree
+  outside frozen spec/plan, this log, ADRs, and catalog
+  (plan §4 exemptions) 0 hits. Remaining mentions are
+  historical notes in `docs/ci.md` (including the
+  deleted-at-RB-6a notes) and exempt ADR/catalog records.
+- Carry-forward for RB-8: `docs/ci.md:25` still references
+  the registry's removed "awaiting next repeat" slot row
+  (pre-existing; the RB-8 `docs/ci.md` rewrite owns it).
+- Gates, local CI replication: budget
+  `--expect-descriptions 7` exit 0 (H1 1757/1800, H2
+  3260/3206/3342/3295, catalog 5581/6000, status
+  824/4000 after the Now-row refresh, descriptions
+  counted 7, sub-cap 331/350); correction-rules
+  `--mode=schema` exit 0; markdownlint-cli2 0.20.0
+  0 errors on the 3 changed markdown files in this record
+  commit (the deletion commit changed no surviving
+  markdown); gitleaks exit 0, 163 commits scanned, no
+  leaks. Live CI on both RB-6a SHAs is parent
+  verification.
+- Status Now row and checkpoint Now/milestone refreshed:
+  RB-6a done, next milestone RB-6b deletions + record by
+  2026-12-12 16:55 +07.
+- 10 untracked FIX-MQTT handoffs untouched, never staged
+  (only the 2 tracked `docs/handoffs/` files were
+  deleted).
