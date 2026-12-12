@@ -11,10 +11,10 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Current step | QA re-check in progress: verifying 3 must-fix + 3 minors against amended plan and real runner/CI; verdict ETA ~15:00 +07 |
-| Done | `docs/plans/rebuild-plan.md` amended (1,249 lines): RB-6b/RB-9 count arithmetic itemised (B+A0..A5/A7/A8-D6a-D6b); CR-001 explicit `--mode=schema` / `--mode=runtime` contract (runner forwards, CI schema at RB-5, watchdog runtime direct, demo-branch job proof); RB-2a interim chars/4 + RB-3 by-script re-check, RB-4a/b concrete cap milestones; minors: promote-after-3 in catalog header, watchdog mechanism in §9.4, 7-description sub-cap re-check at RB-4c/RB-4d. Gates: instruction-budget exit 0 (architect 2488/2500), markdownlint 0 errors on plan + checkpoint. Spec untouched, main untouched |
-| Timestamp | 2026-12-12 14:25 +07 (QA re-check started; branch verified at 2a835c8 before this update) |
-| Next milestone | QA re-checks amended lines, then Ben Approval #2. No execution before Approval #2; each security step additionally needs Ben's separate approval |
+| Current step | QA re-check DONE: verdict FAIL, 1 remaining must-fix (RB-6b byte-total formula ignores byte deltas from edits to existing files, plan lines 540-544 and 662); Architect amends, then QA re-checks that fix only |
+| Done | `docs/plans/rebuild-plan.md` amended (1,249 lines): RB-6b/RB-9 count arithmetic itemised (B+A0..A5/A7/A8-D6a-D6b); CR-001 explicit `--mode=schema` / `--mode=runtime` contract (runner forwards, CI schema at RB-5, watchdog runtime direct, demo-branch job proof); RB-2a interim chars/4 + RB-3 by-script re-check, RB-4a/b concrete cap milestones; minors: promote-after-3 in catalog header, watchdog mechanism in §9.4, 7-description sub-cap re-check at RB-4c/RB-4d. Gates: instruction-budget exit 0 (architect 2488/2500), markdownlint 0 errors on plan + checkpoint. Spec untouched, main untouched. QA re-check: count formula, CR-001 mode contract, checkable criteria and 3 minors verified fixed; byte-total formula still wrong (edit deltas omitted) |
+| Timestamp | 2026-12-12 14:26 +07 (QA re-check verdict recorded; gates re-run by QA: budget exit 0, markdownlint 0 errors on spec+plan+checkpoint) |
+| Next milestone | Architect fixes byte-total criterion (add recorded edit-delta term or drop exact byte total to deleted-bytes check), QA re-checks, then Ben Approval #2. No execution before Approval #2 |
 
 ## Milestone log
 
@@ -26,3 +26,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | Architect M2/M3 — plan complete, gates pass, pushed | 2026-12-12 14:17 +07 | `docs/plans/rebuild-plan.md` 1,092 lines; budget exit 0; markdownlint 0 errors (2 files) |
 | QA verdict — FAIL, 3 must-fix | 2026-12-12 14:35 +07 | Spec §10/§11 faithful; plan coverage, CI sequence, rollback, gating verified. Must-fix: RB-6b count formula ignores RB-6a deletions + RB-1..5 additions; CR-001 schema-vs-runtime mode switch unspecified vs no-arg CI runner; RB-2a catalog-by-script before RB-3 and RB-4a/b cap-trajectory criterion uncheckable |
 | Architect fix round — amendments done, gates pass, pushed | 2026-12-12 14:23 +07 | 3 must-fix + 3 minors addressed in plan only; spec/main untouched; QA re-check next |
+| QA re-check verdict — FAIL, 1 must-fix | 2026-12-12 14:26 +07 | 3 must-fix + 3 minors verified against plan text and real runner/CI; count/CR-001/criteria/minors pass. Remaining: RB-6b exact byte total = baseline + added - deleted omits size changes from RB-1..RB-5 edits to existing files, so criterion cannot pass as written. Minor: watchdog fetch ref after RB-9 branch deletion unstated; conditional gitleaks allowlist file not in A7 count terms |
