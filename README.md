@@ -59,7 +59,7 @@ docs/
   skills/            7 core skills only, mirrored to the VM
   correction-rules/  Registry (CR-001 lands with the watchdog)
   plans/             Execution plans
-  tasks/             Specs, checkpoint, execution log (transient)
+  tasks/             Frozen spec, task checkpoints (transient)
 templates/           task, handoff, decision-memo,
                      guardrail-template, feature-map
 scripts/             Budget + correction-rule checkers,

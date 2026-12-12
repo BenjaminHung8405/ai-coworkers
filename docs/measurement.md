@@ -13,6 +13,78 @@ Pilot baseline (extracted before the old cost log's removal):
 reported in the pilot; that gap is why instruction-load
 estimate + dispatch count are recorded instead.
 
+Rebuild execution summary (retired execution log, plan
+section 9.6): RB-0 to RB-10 executed 2026-12-12 +07 after
+Approval #2 closed 15:03. Recorded step times (start in the
+execution log; completion in the retired checkpoint
+milestone log): RB-0 15:05-15:08, RB-1 15:10-15:12, RB-2a
+15:13-15:15, RB-2a fix round 1 15:18-15:20, RB-2b
+15:24-15:26, RB-3 15:29-15:31, RB-4a 15:40-15:44, RB-4b
+done 15:48, RB-4c done 15:52, RB-4d done 15:54, RB-5 demos
+pass 15:56 and watchdog demo (f) PASS 16:01, RB-6a done
+16:12, RB-6b done 16:17, RB-7 done 16:25, RB-8 done 16:38,
+RB-9 same-SHA merge to main done 16:38, RB-10 gate
+definition done 16:44. No per-step duration was recorded
+beyond these timestamps; none is estimated here.
+
+Fix rounds: one numbered fix round (RB-2a fix round 1 after
+QA FAIL, catalog corrections in five entries), plus one QA
+carry-forward fix before RB-5 (trust-ladder references
+repointed to this log). Minor corrections recorded in-step:
+RB-8 found 2 MD034 bare URLs the RB-0 core-skill lint count
+missed; RB-10 fixed RB-9 QA minors (gitleaks commit-count
+wording, checkpoint main SHA). No other fix round is
+recorded in the execution log.
+
+Demo evidence (seeded, scratch-only unless named; seeds
+removed and removal verified by diff in each entry): RB-3
+negative demos (a)-(e) — padded H2, catalog, and
+description sub-cap each failed alone, unknown/wrong-mode
+flags exit 2, catalog measured 5581/6000 by script matching
+the interim count. RB-5 CR-001 local demos 35/35; demo (f)
+watchdog PASS on a seeded 102-min silence (row marked
+stale); job-level demo seed `789e3f4` on a throwaway branch
+failed only `correction-rules` (CI run #110, recorded in
+[ci.md](ci.md)). RB-7 mirror pre-check 37/37 aggregate
+hashes matched, quarantine 27/27 matched, mirror check
+exit 0 on 39 core files, seeded drift/missing/extra each
+exit 1 naming the file. RB-8 seeded bare URL failed the
+exact CI lint command naming MD034 (49 files, 1 error),
+then 49 files 0 errors after seed removal. RB-10 CR-001
+runtime proof with `--now` seven days out exit 0, 0 running
+rows. Live CI on each step SHA was parent-verified; local
+replication of the affected jobs is recorded per step in
+the retired log, summarized here.
+
+Count ledger result: baseline `B` 2037 tracked files;
+additions +9 (`A0` +1 execution log, `A1` +1 ADR-0013,
+`A2` +1 catalog, `A3` 0, `A4` +3 measurement/pain/
+`muse_mac_work`, `A5` +1 CR-001 script, `A7` +2 mirror
+manifest + check script, `A8` 0); deletions `D6a` 39
+archive files (394510 bytes vs baseline) and `D6b` 1919
+skill files (47622253 bytes vs baseline), 1958 deleted in
+total; 2037 + 9 - 1958 = 88 tracked files at the RB-9 merge
+(`a412d80`, same SHA, no squash, no merge commit, ruleset
+accepted first attempt). Mirror pruned 37 to 10 dirs; the
+27 removed dirs were quarantined, not deleted. End-state
+budget at RB-10: H1 1757/1800, H2 at most 3342/3400,
+descriptions 331/350 counted 7, catalog 5574/6000, status
+1063/4000.
+
+Rebuild declared done by evidence (plan RB-10), 2026-12-12:
+main at `d863b5b`, live CI run #128 Success 4/4 on main
+(CAT-001 tip; run #126 on the task branch), measurement
+row #1 below (CAT-001 muse4ai catalog candidate, 0 fix
+rounds, QA PASS, max silence ~3 min, watchdog no breach).
+Ben reviewed the row #1 summary on 2026-12-12 at about
+17:13 +07; verbatim reply: "continue". That review closes
+RB-10 (T9 gate item 7). The rebuild checkpoint and
+execution log are retired in the closure commit (this
+summary replaces the log); mirror-quarantine deletion is
+proposed to Ben on the status board, not executed. Row #1
+escaped-defect `pending-14d` revisit on 2026-12-26 remains
+open; closure does not cancel it.
+
 ## T9 gate — row #1 (RB-10; plan section 11)
 
 The task is Ben's next real task, whatever class (spec
@@ -110,4 +182,4 @@ First review at row 10, then every 10 measured tasks:
 
 | Date | Task | Project | Role | Brief | Skill + verdict | Artefact | 1st CI / fix rounds | Review | Escaped 14d | Wall / dispatches | Load est. | Tokens | Drop | Silence/esc/latency | Ben appr. | Tier | Sec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-12 | CAT-001 muse4ai catalog candidate (T9 row #1; gate evidence: checkpoint `docs/tasks/cat-001-muse4ai.checkpoint.md`, QA PASS, leader-verified diff) | ai-coworkers | Leader + Coder + QA | direction-first | none pulled (no failure mode named; rejected writing-skills + core) — verdict n/a, nothing to judge | yes: commits deed981, d92a0bc, diff 3 files +49/-1, catalog 5574 to 5907/6000 | local replication 4/4 green first pass (budget, lint 50 files 0 errors, gitleaks 172 commits, CR-001 schema); live CI parent-verified post-merge / 0 fix rounds | QA PASS, 1 round; leader diff + gates re-run | pending-14d, revisit 2026-12-26 | ~10 min (17:00-17:10 +07) / 2 dispatches | ~2400 (H1 1757 + brief ~650, chars/4) | unavailable | none | max gap ~3 min; watchdog last run 2026-12-12 17:02:56 +07, polling 5 min, no breach; escalations none; latency n/a (no breach) | 1 decision (Ben: record catalog entry, reference-only); 0 interruptions | D0 | out-of-scope 0; secrets 0 |
+| 2026-12-12 | CAT-001 muse4ai catalog candidate (T9 row #1; gate evidence: checkpoint `docs/tasks/cat-001-muse4ai.checkpoint.md`, QA PASS, leader-verified diff) | ai-coworkers | Leader + Coder + QA | direction-first | none pulled (no failure mode named; rejected writing-skills + core) — verdict n/a, nothing to judge | yes: commits deed981, d92a0bc, diff 3 files +49/-1, catalog 5574 to 5907/6000 | local replication 4/4 green first pass (budget, lint 50 files 0 errors, gitleaks 172 commits, CR-001 schema); live CI parent-verified post-merge / 0 fix rounds | QA PASS, 1 round; leader diff + gates re-run | pending-14d, revisit 2026-12-26 | ~10 min (17:00-17:10 +07) / 2 dispatches | ~2400 (H1 1757 + brief ~650, chars/4) | unavailable | none | max gap ~3 min; watchdog last run 2026-12-12 17:02:56 +07, polling 5 min, no breach; escalations none; latency n/a (no breach) | 1 decision (Ben: record catalog entry, reference-only); 0 interruptions; reviewed row #1 summary 2026-12-12, verbatim: continue — RB-10 closed | D0 | out-of-scope 0; secrets 0 |
