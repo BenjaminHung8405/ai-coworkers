@@ -13,13 +13,13 @@ timestamp. Silence past the threshold is a defect, not a state.
 | --- | --- |
 | Task id | rebuild RB-10 |
 | Owner | Coordinator + Coder/QA subagents |
-| State | running |
-| Current step | RB-9 merged to main at `a412d80`, RB-10 T9 gate definition next |
-| Done | RB-0 to RB-9 complete; main = `a412d80` same SHA (no squash), tracked count 88, inventory verified vs spec section 5 keep set; `discovery/rebuild` kept until watchdog fetch-ref switch to `main` |
-| Last activity | 2026-12-12 16:38 +07 |
-| Next milestone | RB-10 T9 gate definition by 2026-12-12 18:00 +07; T9 verification is Ben's next real task under the rebuilt harness |
+| State | blocked |
+| Current step | RB-10 T9 gate definition recorded in `docs/measurement.md`; waiting for the next real task from Ben (T9, Q13) |
+| Done | RB-0 to RB-9 complete; main = `b403dd7` (RB-9 merge `a412d80` + record, same SHA flow, no squash), tracked count 88, inventory verified vs spec section 5 keep set; RB-10 gate definition recorded; `discovery/rebuild` kept until watchdog fetch-ref switch to `main` |
+| Last activity | 2026-12-12 16:44 +07 |
+| Next milestone | T9 verification on the next real task from Ben; RB-10 closes after measurement row #1 complete + Ben review; checkpoint/execution-log retirement only then |
 | Checkpoint pointer | `docs/tasks/rebuild-plan-checkpoint.md` |
-| Blocker | none |
+| Blocker | Waiting for the next real task from Ben; no task running, do not stage one |
 
 ## Milestone log
 
@@ -54,3 +54,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-7 mirror pruning DONE | 2026-12-12 16:25 +07 | Pre-manifest 37/37 match, 2 syncs repo to mirror, 27 dirs quarantined (1918 files), mirror exactly 10 dirs; manifest + check-mirror `3f6dd93` pushed, A7=+2, count 88; check exit 0, seeded drift exit 1; gates pass locally; chunk 4 RB-8 next |
 | RB-8 lint-all + ci.md DONE | 2026-12-12 16:38 +07 | Config ignores empty; lint-all 49 tracked markdown 0 errors (2 MD034 in statechart render.md fixed repo+mirror+manifest, mirror check exit 0); seeded bare URL failed MD034 in scratch, seed removed; ci.md rewritten to actual 4 jobs, catalog tense fixed, 4 dead ADR links de-linked; A8=0, count 88; gates pass locally; RB-9 next |
 | RB-9 merge to main DONE | 2026-12-12 16:38 +07 | Same-SHA push `a412d80` to main accepted by ruleset `main-ci-gate` first attempt; origin/main verified = `a412d80`, count 88 = 2037 + (1+1+1+0+3+1+2+0) - 39 - 1919; branch kept pending watchdog fetch-ref switch; RB-10 next |
+| RB-10 T9 gate definition DONE | 2026-12-12 16:44 +07 | Gate checklist + failure handling in `docs/measurement.md`, 10-task triggers recorded, Now row blocked (not running) so watchdog cannot false-alert; T9 itself waits for the next real task from Ben |

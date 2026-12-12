@@ -1347,3 +1347,74 @@ merge and are not part of the RB-9 count.
   RB-9 done, next milestone RB-10 T9 gate definition by
   2026-12-12 18:00 +07.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-10 — T9 gate definition recorded (2026-12-12)
+
+- Documentation only; T9 itself not started or staged. The
+  gate checklist (plan section 11 items 1-7) and failure
+  handling (harness gap = pain-register finding, fix as a
+  normal task, T9 re-run on the next real task, never stage
+  an easier task) now live in `docs/measurement.md` under
+  "T9 gate — row #1", where the leader writes row #1; the
+  status board Now row and measurement snapshot point at it.
+  `docs/workflow.md` was not touched: it is an H1 component
+  with 43 tokens of headroom, and the closure rule there
+  already requires the measurement row.
+- Row #1 readiness: the schema already covered section 11
+  item 5 (first-pass CI, fix rounds, review verdict, wall
+  time, dispatches, tokens/`unavailable`, session-drop,
+  silence fields, escaped-defect `pending-14d` with revisit
+  date). Two gaps fixed in the schema notes: watchdog
+  last-run time added to the silence field (item 2), and the
+  day-14 mechanism now names its trigger — the leader
+  checks overdue `pending-14d` rows at every task start and
+  closure and amends by the revisit date; promotion stays
+  blocked while overdue.
+- 10-task review triggers recorded in `docs/measurement.md`
+  ("10-task review triggers"): artefact/first-pass/escaped
+  numbers, caps review (caps change only there, per
+  `docs/tooling.md`), catalog promote-after-3 and
+  delete-after-20 by name (home: `docs/catalog.md` header),
+  `vn-law-check` 20-task re-argument (home: catalog source
+  index), pain triage with no-close-on-untriaged (home:
+  `docs/pain-points.md` header), stuck-number recalibration
+  against false alarms and detection latencies (was recorded
+  nowhere durable), Factory C counting from the first
+  post-merge docs/design task with adopt/drop at
+  direction-first n=10 (was only a brief-style label).
+- Status board closure state: Now row is `blocked`, not
+  `running` — no task is running until the next real task
+  from Ben, so the watchdog cannot false-alert on silence.
+  Blocker names the T9 wait. Decisions table refreshed:
+  T9/RB-10 closure waiting, mirror-quarantine deletion
+  proposal pending Ben after RB-10 closure, watchdog
+  fetch-ref switch to `main` pending parent (branch deletion
+  after), stale-branch housekeeping unchanged. Checkpoint
+  and execution log are NOT retired now; retirement happens
+  at RB-10 closure after row #1 and Ben review (plan
+  section 9.6). No branch or quarantine deletion.
+- QA minors from RB-9 fixed: gitleaks wording — the RB-9
+  entry's "168 commits scanned" was the `a412d80` tree; on
+  `b403dd7` gitleaks scans 169 commits (verified this step,
+  exit 0, no leaks). Checkpoint "main = `a412d80`" corrected
+  to `b403dd7`; checkpoint state `blocked`, last activity
+  refreshed.
+- Gates, local CI replication (all 4 jobs, exact workflow
+  commands): budget `--expect-descriptions 7` exit 0 (H1
+  1757/1800, H2 3260/3206/3342/3295 per role cap 3400,
+  catalog 5574/6000, status 1063/4000, descriptions counted
+  7, sub-cap 331/350); markdown-lint 49 tracked files
+  0 errors (scratch CI-checkout equivalent excluding the
+  untracked handoffs; one MD004 from a wrapped line starting
+  with a plus sign was fixed by rewrapping); secret-scan
+  gitleaks exit 0, 169 commits scanned, no leaks;
+  correction-rules `--mode=schema` exit 0 (CR-001 PASS,
+  0 running rows). Runtime proof: CR-001 `--mode=runtime`
+  with `--now` seven days out (2026-12-19) exit 0,
+  0 running rows — the blocked row cannot breach. Live CI
+  on this SHA is parent verification.
+- Docs edits only, no new file; tracked count stays 88.
+  This commit lands on `discovery/rebuild` first, then the
+  same SHA is pushed to `main` (branch-first flow); its SHA
+  and landing attempts are reported in the RB-10 handoff.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
