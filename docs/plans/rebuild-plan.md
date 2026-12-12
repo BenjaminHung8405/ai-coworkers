@@ -222,10 +222,15 @@ Actions:
   (`git ls-files`), measured **before** the execution log
   itself is created (the log is addition `A0`, §3 RB-6), so
   the baseline never contains its own record; every later
-  step records its added/deleted file counts and bytes in
-  the log under the `A*`/`D*` terms defined at RB-6, at the
-  step where they happen. Also: per-directory counts for
-  `docs/skills/`, mirror directory
+  step records its added/deleted file counts in the log
+  under the `A*`/`D*` terms defined at RB-6, at the step
+  where they happen, and deletion steps also record the
+  exact deleted bytes (summed from the RB-0 baseline tree).
+  No exact byte total is tracked across steps: RB-1…RB-5
+  edits to existing files change their sizes, so a byte
+  total cannot be derived from additions/deletions alone
+  (§3 RB-6 states the discipline that replaces it). Also:
+  per-directory counts for `docs/skills/`, mirror directory
   list (37) with SHA-256 manifest of all 37 dirs taken on the
   VM, branch inventory (local + remote), lint error count for
   the 7 core skill dirs specifically (they survive the
@@ -533,15 +538,36 @@ estimate); `D6b` = 1,918 skill files in the 27 dirs + 1
 `docs/skills/index.md` = 1,919. Expected count after RB-6b:
 `B + A0+A1+A2+A3+A4+A5 - D6a - D6b`. The same form, extended
 with later terms, is used at RB-9 (§3/§4): `A7` = +2 at RB-7
-(mirror manifest + `check-mirror.mjs`), `A8` = 0 at RB-8
-(config/`docs/ci.md` edits; core-skill lint fixes edit
+(mirror manifest + `check-mirror.mjs`; +1 more if the
+conditional gitleaks allowlist of §5 RB-7 is needed — no
+`.gitleaks.toml` exists today, so the allowlist would be a
+new file — recorded in the execution log at RB-7, and the
+recorded `A7` value governs the RB-9 count), `A8` = 0 at
+RB-8 (config/`docs/ci.md` edits; core-skill lint fixes edit
 existing files), and the RB-10 retirements (checkpoint +
 execution log, -2) happen after merge and are not part of
-the RB-9 count. Bytes follow the same discipline: the
-expected byte total is the RB-0 recorded total plus the
-recorded bytes of added files minus the recorded bytes of
-deleted files; "~47.6 MB drop" is a sanity expectation for
-the RB-6b term only, never the pass/fail number.
+the RB-9 count. Bytes deliberately do **not** follow the
+same exact-total discipline. An exact expected byte total
+would need a third term for the net size change of every
+existing file edited at RB-1…RB-5 (principles/workflow
+slimming, role cards, templates, status rebuild, README,
+tooling, budget script, CI, registry, `docs/ci.md`) —
+guaranteed nonzero — and the execution log itself grows at
+every step, so the total would be a moving target measured
+against its own record. Recording that edit-delta term was
+considered and rejected: derived from the same two trees,
+it makes the byte equation an identity that verifies
+nothing the exact count formula does not already catch
+(any unrecorded addition/deletion breaks the count first).
+Instead the exact byte check applies to deletions only:
+the recorded deleted bytes for `D6a` and for `D6b` must
+each equal the sum of those paths' sizes in the RB-0
+baseline tree, recomputed from git at verification time —
+an independent check that each deletion removed exactly
+the expected content volume. "~47.6 MB" remains the sanity
+expectation for the `D6b` deleted-bytes figure, never the
+pass/fail number; no exact post-RB-6b byte total is
+asserted anywhere.
 
 Split basis: archive deletion is small, human-auditable file
 by file; skill deletion is 1,918 files auditable only by
@@ -620,9 +646,10 @@ main tree against spec §5 inventory (count =
 defined at RB-6 and recorded in the execution log —
 arithmetic shown in the handoff, not asserted), delete the
 `discovery/rebuild` branch (remote + local) only after main
-is verified, record merged SHA in status board + execution
-log. Branch deletion is the one irreversible-by-revert act
-in RB-9; its guard is that main contains the identical SHA,
+is verified and the watchdog job's fetch ref has been
+switched from the branch to `main` (§9.4), record merged
+SHA in status board + execution log. Branch deletion is
+the one irreversible-by-revert act in RB-9; its guard is that main contains the identical SHA,
 so the branch is a redundant pointer, verified before
 deletion, not assumed.
 
@@ -659,7 +686,7 @@ with a promise to fix forward.
 | RB-4d | CI invocation flipped; CI green on flipped SHA; old-scope code removed from script (grep for scope C/D = 0 outside spec/ADRs/history); description counting re-checked with all 7 core descriptions present (RB-3's demo ran with 6) | `instruction-budget` job green enforcing H1 1800 / H2 3400 / catalog 6000 / status 4000 / description sub-cap 350, with the script's counted-descriptions assertion = exactly 7 and the 7-description sub-cap total ≤350 shown in the job output | Red budget job after flip = RB-4a–c text does not fit; fix text, never raise cap (caps change only at 10-task review, §10 Q3) |
 | RB-5 | CR-001 demos (spec §4.8), each in its named mode (§3 RB-5 contract): (a) seeded running row, last activity 102 min before injected `--now`: `--mode=runtime` fails naming task + silence, the same seeded tree under `--mode=schema` **passes** (aged but well-formed — this is the normal-CI-stays-green proof), and on a throwaway demo branch whose only changes are the seed plus the `correction-rules` CI line flipped to `--mode=runtime --now <seed time + 102 min>`, CI fails **only** the `correction-rules` job (other three green, run link recorded, demo branch then deleted); seed is lint-clean and within the status cap so no other job can fail on it. (b) fresh row passes runtime; (c) missing/unparseable last-activity fails in **both** modes; (d) missing next-milestone / checkpoint-pointer fails in both modes; (e) declared-long-run extension honoured in runtime, undeclared silence not excused; (f) watchdog dry run on seeded stale checkpoint alerts within one 5-min poll and the row is marked `stale` by the leader as single board writer (§9.4 mechanism); (g) missing/unknown `--mode`, `--now` in schema mode, and runtime without `--now` each exit 2, via both CR-001 directly and the runner | All seven as specified; demo seeds removed, removal verified by diff; demo branch deleted; evidence in registry row | Demo (a) runtime passing, schema failing on the aged row, a second job failing on the demo branch, or watchdog alerting late/never — CR-001 does not land; a stuck-detector that cannot detect the incident it was built from is worse than none |
 | RB-6a | Deleted file list vs spec §5 REMOVE list, file by file; protected files (`discovery-rebuild.md`, checkpoint, execution log, FIX-MQTT untracked) present and unstaged-as-deleted; CI green | Exact match, deletions only in diff | Any extra or missing file — commit is amended/reverted before RB-6b; "close enough" on a deletion list is how the wrong file dies |
-| RB-6b | `git ls-files` count = `B + A0+A1+A2+A3+A4+A5 - D6a - D6b` (terms defined at RB-6, §3: baseline, RB-0…RB-5 additions incl. ADR-0013/catalog/measurement log/pain register/CR-001/`muse_mac_work`, RB-6a deletions, 1,918 skill files + index); byte total = RB-0 bytes + recorded added bytes − recorded deleted bytes (~47.6 MB RB-6b drop is sanity only); grep harness for deleted paths/names = 0 outside spec/plan/ADRs/catalog; 6 core dirs + `muse_mac_work` present; CI green | Every term itemised from the execution log, arithmetic shown and matching exactly | Count mismatch or a surviving reference — revert RB-6b (§8), find the reference, redo; do not patch forward on a half-deleted tree |
+| RB-6b | `git ls-files` count = `B + A0+A1+A2+A3+A4+A5 - D6a - D6b` (terms defined at RB-6, §3: baseline, RB-0…RB-5 additions incl. ADR-0013/catalog/measurement log/pain register/CR-001/`muse_mac_work`, RB-6a deletions, 1,918 skill files + index); recorded deleted bytes for `D6a` and `D6b` each = sum of those paths' sizes in the RB-0 baseline tree, recomputed from git (~47.6 MB `D6b` figure is sanity only; no exact byte total asserted — RB-1…RB-5 edit deltas make one underivable, §3 RB-6); grep harness for deleted paths/names = 0 outside spec/plan/ADRs/catalog; 6 core dirs + `muse_mac_work` present; CI green | Every term itemised from the execution log, arithmetic shown and matching exactly | Count or deleted-bytes mismatch, or a surviving reference — revert RB-6b (§8), find the reference, redo; do not patch forward on a half-deleted tree |
 | RB-7 | Pre-manifest re-verified before pruning; after: exactly 10 mirror dirs, named; `check-mirror.mjs` exit 0; seeded drift (touch one core file in a scratch copy of the mirror) makes the check fail naming the file; quarantine contains the 27 dirs with manifest | All as specified; outputs in execution log | Drift at pre-check, wrong dir count, or check passing on seeded drift — stop, restore from quarantine, report; mirror state is never "fixed" by re-copying from repo without recording why it drifted |
 | RB-8 | markdownlint over all repo markdown, local and CI, 0 errors; seeded bare URL fails `markdown-lint` only (MD034 lint-all proof), seed removed; `docs/ci.md` contains no `spec-freeze.md`, no scope-D claim, no `docs/skills/**` ignore claim; config ignores empty | All as specified | Lint errors in core skills beyond RB-0 count (new errors introduced during execution) — fix source, not config; re-adding an ignore needs Ben's decision |
 | RB-9 | Four required checks green on merged SHA (observed, run links recorded); main tree inventory vs spec §5, count = `B + A0+A1+A2+A3+A4+A5+A7+A8 - D6a - D6b` (§3 RB-6 terms); branch deleted only after verification | Green run on main SHA; inventory arithmetic shown term by term and matching | Red check on main — main is not left red while people think; revert merge commit or fix-forward within the same session with Ben notified, per §8 |
@@ -699,7 +726,7 @@ Per-step CI expectations and break risks:
 | RB-4d | instruction-budget (the flip — highest-risk single commit for a red branch) | New-mode numbers proven locally on the exact tree before push (§4 RB-4a/b); flip commit changes invocation + deletes dead scope code only, no prose, so a red job has exactly one possible cause |
 | RB-5 | correction-rules (first real rule; CI invocation changes in this commit to `--mode=schema`, §3 RB-5 contract; schema mode must pass on the real board/templates including an aged Now row), markdown-lint (registry row) | Demos (a)–(g) local before push; seeded rows never pushed to the execution branch. The "fails only `correction-rules` **job**" proof requires CI itself, so it is done on a throwaway demo branch (seed + CI line flipped to `--mode=runtime --now <fixed>`, nothing else), run link recorded, demo branch deleted (precedent: `ci-negative-demo` run #2, `docs/ci.md`). A local runner invocation alone does **not** prove the job-level claim and is not accepted as a substitute. Pushing a seeded stale row to the execution branch would make the branch red by design and train everyone to ignore red |
 | RB-6a/b | markdown-lint (deleting files cannot add lint errors, but shared-context/status links to deleted files become dangling references — lint does not check links, so the grep in §4 is the real check), secret-scan (full-history scan unaffected by deletion), instruction-budget (templates unchanged), correction-rules (board unchanged) | Reference sweep zeroed at RB-4, re-run at RB-6; deletions-only diffs |
-| RB-7 | none directly (mirror is outside the repo; manifest + check script are new repo files — markdown-lint if manifest is markdown, secret-scan on hashes: SHA-256 hex strings can false-positive secret scanners) | Manifest format chosen at RB-7 with this in mind (§9.5): if gitleaks flags hashes, the fix is a recorded gitleaks allowlist entry for the manifest path with reason, never disabling the scan (spec §4.9 actor 5 rule) |
+| RB-7 | none directly (mirror is outside the repo; manifest + check script are new repo files — markdown-lint if manifest is markdown, secret-scan on hashes: SHA-256 hex strings can false-positive secret scanners) | Manifest format chosen at RB-7 with this in mind (§9.5): if gitleaks flags hashes, the fix is a recorded gitleaks allowlist entry for the manifest path with reason, never disabling the scan (spec §4.9 actor 5 rule); if the allowlist is a new `.gitleaks.toml` (none exists today) it is the conditional +1 in `A7` (§3 RB-6), recorded at RB-7 so the RB-9 count still matches |
 | RB-8 | markdown-lint (ignore removal — the step designed to surface errors), instruction-budget (`docs/ci.md` is not in H1/H2, but status/catalog unchanged) | Core-skill error count known since RB-0; fixes prepared before the ignore-removal commit; ignore removal + fixes in one commit so no pushed tree is red-by-design |
 | RB-9 | all four, on main | Same-SHA flow: green proven on branch before main push; ruleset rejects the push if checks are not green on that SHA, so a red main from this step is structurally prevented, not merely unlikely |
 | RB-10 | project CI of the real task, plus harness gates | §11 |
@@ -985,7 +1012,11 @@ created at RB-5 as an always-scheduled 5-minute poll; it is
 not enabled/disabled per task, because an enable step owned
 by the coordinator reintroduces exactly the silence it
 guards against. Each poll: (1) fetch the execution branch
-and read the status board Now rows plus the checkpoint
+(`main` once RB-9 has deleted that branch — switching the
+job's fetch ref to `main` is part of the RB-9 step,
+recorded in the execution log, so the watchdog T9 requires
+running post-merge never polls a deleted ref) and read the
+status board Now rows plus the checkpoint
 record each running row points at, from the fetched tree —
 never from a worker's uncommitted local state, so what the
 watchdog sees is what Ben could see; (2) if no Now row is
