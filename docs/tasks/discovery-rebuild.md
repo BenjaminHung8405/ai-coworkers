@@ -2,7 +2,7 @@
 
 - Date: 2026-12-12
 - Author: BA (Discovery, Step 1)
-- Status: draft for spec freeze — Ben Approval #1
+- Status: FROZEN — Ben Approval #1 closed 2026-12-12 (see §11)
 - Base: `origin/main` at `e492e72` (verified by `git fetch` on
   2026-12-12; branch `discovery/rebuild`)
 - Decision that opened this task: Ben, 2026-12-12 — ai-coworkers is
@@ -2317,19 +2317,29 @@ pass (gates/ci.md rule stands).
    Rejected in §4.2: the ceiling is the deletion-forcing
    mechanism; raising it funds prose whose value is unmeasured.
 
-## 10. Open questions for Ben at Approval #1
+## 10. Open questions for Ben at Approval #1 — decided
 
-Each needs an explicit answer or an explicit deferral with a
+Each needed an explicit answer or an explicit deferral with a
 trigger. Recommendations are the BA's; the decisions are Ben's.
+Ben decided all fourteen questions on 2026-12-12, per the BA's
+recommendations. Each decision is recorded next to its question
+below, before the freeze (§11).
 
 1. **Approve the target architecture (§4) and classification
    (§5/§6) as the frozen spec?** Amendments recorded in-file
    before freeze. Recommendation: approve.
+   **Decision (Ben, 2026-12-12): approved.** The target
+   architecture (§4) and the classification (§5/§6) are
+   approved as the frozen spec.
 2. **Core skill set**: 6 kept files + `muse_mac_work` brought
    into the repo — agree, or move any of the 21 catalogued /
    6 removed across the line? Recommendation: as §6; in
    particular `vn-law-check` kept on the self-written rule
    despite zero use, with the 20-task re-argument condition.
+   **Decision (Ben, 2026-12-12): as recommended.** Core is
+   the 6 KEEP files plus `muse_mac_work` brought into the
+   repo; `vn-law-check` is kept with the 20-task
+   re-argument condition.
 3. **Budget caps**: H1 1800 / H2 3400 (raised from 3200
    because the 3200 arithmetic omitted the ~283-token
    incremental description term enforcement #3 mandates;
@@ -2337,25 +2347,46 @@ trigger. Recommendations are the BA's; the decisions are Ben's.
    per-task skill soft cap 8000 tokens (§4.2) — agree?
    Recommendation: agree; caps are reviewed at the first
    10-task measurement review with data, not before.
+   **Decision (Ben, 2026-12-12): caps agreed** — H1 1800 /
+   H2 3400 / catalog 6000 / per-task skill soft cap 8000
+   tokens; reviewed at the 10-task review milestone.
 4. **Vetting on first pull** (§4.3): accept slower first pull
    of candidates (agent-desktop, app-store-compliance,
    last30days, RPI) in exchange for never vetting ahead of
    need again? Recommendation: accept.
+   **Decision (Ben, 2026-12-12): vet on first pull.** The
+   first pull being slower is accepted.
 5. **Factory C experiment**: run direction-first briefs on one
    task class for ≥10 tasks with first-pass acceptance
    compared (§7)? Which task class? Recommendation: yes;
    docs/design tasks first (lowest blast radius).
+   **Decision (Ben, 2026-12-12): run the Factory C
+   experiment**, docs/design class first, for at least 10
+   tasks, comparing first-pass rate.
 6. **F1 thumbnail fallback** (render): keep fallback + soften
    wording, or remove fallback + fail loudly? Recommendation:
    Ben's product call; BA leans remove-fallback if a wrong
    thumbnail damages trust more than a missed edition.
+   **Decision (Ben, 2026-12-12): remove the fallback and
+   fail loudly** (the BA's leaning). Caveat: this
+   understanding was stated to Ben for correction if wrong;
+   if Ben corrects it, that correction is a superseding
+   decision (§11), not a silent edit.
 7. **MD034**: lint-all as decided in §7 — confirm.
    Recommendation: confirm.
+   **Decision (Ben, 2026-12-12): MD034 lint-all,
+   confirmed.**
 8. **npm vs pnpm** (aeroponics): pick one package manager,
    regenerate lockfile, frozen install in CI — or defer with
    the recorded risk? Recommendation: pick the one already
    used by the UI side to minimise divergence; execution is an
    aeroponics task, not part of the rebuild.
+   **Decision (Ben, 2026-12-12): choose what the
+   aeroponics UI side uses.** Execution is a separate
+   aeroponics task, OUTSIDE the rebuild — recorded here as
+   an out-of-scope follow-up only; it is not executed
+   under this spec and aeroponics is not touched by the
+   rebuild.
 9. **Orchestrator implementation**: Factory's "orchestrator
    never does work itself" — adopt as rule, keep current
    practice (orchestrator sometimes implements directly), or
@@ -2363,11 +2394,19 @@ trigger. Recommendations are the BA's; the decisions are Ben's.
    orchestrator-implemented tasks in the measurement log with
    role marked, so the practice becomes measured instead of
    debated.
+   **Decision (Ben, 2026-12-12): keep current practice** —
+   the orchestrator may implement itself; the measurement
+   log marks the role.
 10. **Deletion authority**: at execution, delete the 27 skill
     dirs from repo + mirror and the §5 REMOVE archive files,
     relying on git history as archive (no history rewrite)?
     Recommendation: yes, in T5/T6 order with hash-manifest
     verification.
+    **Decision (Ben, 2026-12-12): deletion authority
+    granted for execution** — delete the 27 skill dirs and
+    the REMOVE archive files; git history is the archive;
+    order T5/T6 with hash-manifest. Execution still waits
+    for Approval #2 (the plan).
 11. **Non-core mirrored skills**: remove `jev_decisions`
     (suspended) and the VM-only personal skills
     (`beamer_overleaf_deck`, `pipedream_workflow_maintenance`)
@@ -2376,16 +2415,27 @@ trigger. Recommendations are the BA's; the decisions are Ben's.
     personal workflow skills are Ben's, outside this rebuild,
     and jev removal follows the ADR-0009 suspension decision,
     not this spec.
+    **Decision (Ben, 2026-12-12): mirror end state
+    37 → 10.** Do not remove `jev_decisions` or the
+    personal skills under this spec.
 12. **Security execution order** (§4.9): approve the tier
     classification of current projects and the first boundary
     to mechanize (recommendation: separate agent user/sandbox
     on the Mac, then per-repo agent tokens, then provider
     tier policy)? No permission changes during Discovery;
     each execution step needs Ben's approval.
+    **Decision (Ben, 2026-12-12): tiers approved; first
+    boundary = separate user/sandbox for the agent on the
+    Mac, then per-repo tokens, then provider-tier policy.**
+    Per-step gating, explicitly: each security execution
+    step still needs Ben's separate approval. This decision
+    is never a blanket approval for security execution.
 13. **First real task for T9 verification**: which genuine task
     verifies the rebuilt system? Recommendation: the next task
     Ben actually needs, whatever it is — a staged demo task
     would repeat the pilot error.
+    **Decision (Ben, 2026-12-12): the T9 verification task
+    is the next real task Ben needs**, not a staged task.
 14. **Stuck-detection numbers** (§4.8 pain 11): 15-minute
     heartbeat, 5-minute watchdog poll, 20-minute silence
     threshold, nudge deadline +10 minutes, takeover/re-spawn
@@ -2394,3 +2444,23 @@ trigger. Recommendations are the BA's; the decisions are Ben's.
     agree? Recommendation: agree; reviewed at the first
     10-task measurement review against false alarms and
     detection latencies.
+    **Decision (Ben, 2026-12-12): stuck-detection numbers
+    agreed** — heartbeat 15 min, watchdog 5 min, silence
+    threshold 20 min, nudge deadline +10, takeover 30 min,
+    late-milestone trigger +10, CR-001 lands at T4.
+
+## 11. Freeze record — Approval #1 closed (2026-12-12)
+
+- Approval #1 is CLOSED. On 2026-12-12 Ben decided all fourteen
+  open questions in §10 per the BA's recommendations; the decisions
+  are recorded in place in §10 above.
+- This spec is FROZEN as of 2026-12-12. The Architect plan
+  (Approval #2) is written against this frozen spec.
+- Any later change to this spec is a superseding decision,
+  recorded as such with its date and rationale — not a silent edit
+  of the frozen text.
+- Nothing in this freeze executes the rebuild: no deletion, no
+  mirror change, and no security execution step happens under
+  Approval #1. Execution waits for Approval #2 (the plan), and
+  each security execution step additionally needs Ben's separate
+  approval (§10 Q12).
