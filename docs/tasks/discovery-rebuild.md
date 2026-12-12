@@ -59,6 +59,35 @@ Ben works with many agents, but:
    surface work, related work is not completed well, and
    technical debt is generated.
 
+7. Agent reports "done" but is not actually done — Ben has to
+   verify the agent's words himself.
+8. Context loss between sessions — context runs out or a new
+   chat means groping from the start, redoing work already
+   done, and re-asking things already decided.
+9. Decisions drift — already decided, the next session does
+   the opposite; Ben has to repeat the same rule many times.
+10. Agent self-expands scope — touches places it was not
+    permitted to, decides things it should have asked about.
+11. No progress visibility — after delegating, Ben does not
+    know where the agent is, where it is stuck, or when it
+    will finish.
+12. Many fix rounds — total tokens cost more than doing it
+    right once.
+13. Inconsistent quality — the same kind of work is good one
+    day, bad the next; unpredictable to delegate.
+14. Ben must be the gatekeeper — approving too many small
+    things, unable to get out of the loop.
+
+Points 7–14 are the 8 more pain points Ben confirms are
+basically correct (2026-12-12), beyond the first 6.
+
+The list is **open**: Ben has not recalled all of them yet and
+will add more later. The spec therefore includes a recording
+mechanism (§4.8, open list) so a pain point raised in real use
+is captured, triaged, and turned into a design answer or an
+explicit decision not to address it — never left as a repeated
+complaint in chat.
+
 Ben's conclusion: **there is no agent system reliable enough
 for Ben to delegate work to.**
 
@@ -81,6 +110,15 @@ of improvement.
 | 5 Anti-duplication | Every Coder brief carries a reuse-lookup record (§4.8); Reviewer checks it; duplicate-function findings counted, with the second occurrence of a class producing a correction rule. Target: 0 repeat duplicate classes. |
 | 6 Plan detail | No Coder dispatch without the definition-of-ready checklist (§4.8) complete; bounce-backs for insufficient detail counted; surface-work escapes (related work missed) counted as escaped defects under pain 1. |
 | Delegation | Trust-ladder counters running from task 1; Ben can see, on one board, what is delegated, at what level, with what recent record. Delegation expands only on that record (§4.8). |
+| 7 False "done" | Every completion claim carries evidence (diff, test output, artefact link) and is independently verified by the leader before it reaches Ben; false-done claims (rejected at verification) counted per 10 tasks, target 0 reaching Ben. |
+| 8 Session context loss | Resume protocol (§4.8) followed at every session/task start: status, task, handoff, decisions read before any question to Ben; redo/re-ask incidents counted, target 0 for facts already in the record. |
+| 9 Decision drift | Briefs cite the decision ids that bind the task; drift incidents (work contradicting a recorded decision) counted, target 0; a decision changes only by superseding record with Ben as decider. |
+| 10 Scope expansion | Every brief carries allowed scope + DO NOT TOUCH; out-of-scope diff findings counted per 10 tasks, target 0 merged; out-of-scope work is split or rejected, never silently absorbed. |
+| 11 Progress visibility | Status "Now" rows current at every state change (step, blocker, next action, updated time); no stale row at Ben's check; Ben having to ask "where is it" counted as a visibility failure. |
+| 12 Fix rounds | Fix rounds per accepted task recorded with its cost (§4.6); median ≤1 by task 10; two failed attempts at the same approach trigger stop-and-redesign, not a third attempt. |
+| 13 Inconsistent quality | Same workflow, templates, and gates for every task of a class; first-pass acceptance recorded per task class so variance is visible; a class whose first-pass rate drops gets a checklist/rule change, not exhortation. |
+| 14 Ben as gatekeeper | Ben approvals counted per task, split irreversible vs small; small approvals trend to 0 as scopes earn trust; Ben approves only spec/plan/release for big work, denylist items, and decisions-table entries. |
+| Open list | Every new pain point Ben raises is recorded in the pain register (§4.8) in the same session; each entry is triaged at the next 10-task review into a design answer or an explicit not-addressed decision with reason. Zero pain points living only in chat. |
 
 ## 1. Evidence base and reconciled counts
 
@@ -897,6 +935,197 @@ operate it under the closure rule, not to invent a new one.
   argument. Trust is therefore not requested; it is rented
   per scope, against a public record, revocable on evidence.
 
+#### Pain 7 — False "done": evidence or it is not done
+
+- Mechanism: a completion claim is a structured report, not an
+  adjective — files changed (diff stat), commands run with
+  outcomes (test counts, gate results), artefact link, and
+  what was skipped or remains unverified. The leader verifies
+  independently before reporting to Ben: reads the diff, runs
+  the checks itself, re-runs the negative demo where one
+  exists. A bare claim is returned as incomplete work.
+- Operator: worker produces evidence; leader verifies; Ben
+  receives only verified results or an honest blocker.
+- Metric: false-done rate — claims rejected at leader
+  verification per 10 tasks; claims reaching Ben unverified
+  must be 0 by construction.
+- Gate: closure rule (§4.6) — no evidence fields, no
+  measurement row, task not closed. Repeated false-done from
+  the same cause enters the correction→rule loop.
+
+#### Pain 8 — Context loss between sessions
+
+- Mechanism: durable state lives outside chat (§4.8 pain 4):
+  status board, task file, handoff, decision records,
+  measurement log, checkpoint commits on the branch. A resume
+  protocol runs at every session and task start: leader reads
+  status "Now" + decisions table, the task file, and the last
+  handoff before asking Ben anything; long work checkpoints
+  with small commits + draft handoff so a lost session loses
+  minutes, not the task. Handover summary (goal, done and
+  verified, blockers, single next step) is written when a
+  session ends mid-task.
+- Operator: leader owns resume and handover; workers
+  checkpoint as they go (muse_mac_work discipline).
+- Metric: redo incidents (work repeated that the record shows
+  done) and re-ask incidents (Ben asked a question the record
+  answers), counted in the measurement log notes.
+- Gate: a question to Ben that the record already answers is
+  a recorded process failure at the 10-task review; a task
+  resumed without reading its handoff is bounced by the
+  leader's own checklist.
+
+#### Pain 9 — Decision drift
+
+- Mechanism: one decision record per decision (ADR for
+  architecture, decision memo for product/process), indexed
+  from the status board pointers; briefs cite the binding
+  decision ids for the task; role cards and catalog entries
+  point at decisions instead of restating them in paraphrase
+  (paraphrase is where drift breeds). A decision changes only
+  by a superseding record naming Ben as decider; an agent
+  that believes a decision is wrong escalates with evidence,
+  it does not quietly do the opposite.
+- Operator: leader cites decisions at dispatch; Reviewer
+  checks the diff against cited decisions (decision trace in
+  handoff template already requires this).
+- Metric: drift incidents per 10 tasks; repeated-rule
+  complaints from Ben recorded as pain-register entries.
+- Gate: work contradicting a cited decision without a
+  superseding record is a review finding that blocks merge.
+
+#### Pain 10 — Agent self-expands scope
+
+- Mechanism: every brief records allowed scope (files/areas),
+  DO NOT TOUCH list, budget, and the escalation rule:
+  ambiguity, missing decision, or needed out-of-scope change
+  means stop and ask the leader, who asks Ben only if the
+  decision is his. Standing boundaries (fuel off-limits,
+  vm06 scope rule, no merge/deploy beyond trust level) are
+  cited in the brief, not assumed remembered.
+- Operator: leader writes boundaries; worker escalates;
+  Reviewer compares diff file list against brief scope.
+- Metric: out-of-scope findings per 10 tasks; escalations
+  that correctly stopped work counted positively, so asking
+  is never punished relative to guessing.
+- Gate: out-of-scope changes are split into their own task
+  with its own approval or rejected; they never merge as
+  passengers. Denylist scopes (trust ladder) stay L2
+  regardless of record.
+
+#### Pain 11 — No progress visibility
+
+- Mechanism: the status board "Now" section is the queue Ben
+  can see (§4.7): task, project, current step, owner role,
+  blocker if any, next action, updated timestamp. The leader
+  updates it at every state change (dispatch, blocker, QA,
+  review, merge, closure) and at checkpoints during long
+  tasks. No completion-time guesses: the board shows state
+  and blocker, and elapsed time against the brief budget;
+  an over-budget task shows as over budget, not as "almost
+  done".
+- Operator: leader only (workers report to leader, leader
+  writes the board — one writer, no conflicting updates).
+- Metric: stale rows found at Ben's check or 10-task review;
+  Ben having to ask for status counted as a visibility
+  failure in the pain register.
+- Gate: a task with no current "Now" row is not considered
+  delegated work; closure removes the row and writes the
+  measurement row in the same update.
+
+#### Pain 12 — Many fix rounds cost more than doing it right once
+
+- Mechanism: move error detection to the cheapest stage:
+  definition-of-ready before coding (pain 6), selection
+  record before dispatch (§4.4), Red-Before-Green so the test
+  exists before the fix, first-pass CI as a recorded metric,
+  and the two-strike rule — two failed attempts at the same
+  approach stop the line for root-cause redesign instead of a
+  third attempt. Fix rounds are costed in the measurement row
+  (dispatches + wall time + instruction load), so "cheap"
+  first attempts that need four rounds show their real price.
+- Operator: Architect/BA own ready-check; leader enforces
+  two-strike; QA/Reviewer findings are tagged by cause
+  (missing context / wrong approach / failed verification) so
+  the dominant fix-round cause gets fixed systemically.
+- Metric: fix rounds per accepted task (median and max),
+  first-pass acceptance %, cost per accepted task including
+  rounds.
+- Gate: a task exceeding its brief fix-round budget stops
+  and reports with root cause; continuing requires a revised
+  brief, not silent persistence.
+
+#### Pain 13 — Inconsistent quality
+
+- Mechanism: variance is attacked by standardisation, not by
+  hoping for a good day: same workflow steps, same templates
+  (task, handoff, decision memo), same gates, same core
+  skills per role, same ready/done checklists for every task
+  of a class. Where judgment is required, the checklist names
+  the judgment and the evidence it needs (finding test,
+  artefact rule, reuse lookup), so two agents on the same
+  task produce comparable artefacts.
+- Operator: leader dispatches by the standard path; QA and
+  Reviewer apply the same rubric regardless of author.
+- Metric: first-pass acceptance and fix rounds recorded per
+  task class in the measurement log; variance across a class
+  is reviewed every 10 tasks. A class with unstable quality
+  gets a checklist, catalog, or correction-rule change —
+  recorded as the response, with the next window as the test.
+- Gate: no task class bypasses gates for speed; sampling
+  verification only where trust was earned (D8), so quality
+  control does not silently thin out.
+
+#### Pain 14 — Ben must be the gatekeeper
+
+- Mechanism: an authority matrix, written in the workflow:
+  Ben approves irreversible or high-blast-radius points only
+  — spec freeze (#1), plan (#2) for big work, release (#3),
+  denylist scopes, decisions-table entries, and anything
+  spending money or touching production. Everything else runs
+  under standing authority: leader dispatches, verifies, and
+  merges done-and-verified work within trust level; small
+  decisions are batched into the decisions table with a
+  recommendation and a default if Ben does not answer by the
+  stated need date, where the default is safe. The trust
+  ladder (§4.8) is the mechanism that earns wider standing
+  authority per scope, on evidence.
+- Operator: leader batches and recommends; Ben decides the
+  batched table, not a stream of interruptions.
+- Metric: Ben approvals per task, split irreversible vs
+  small; interruptions outside the decisions table counted.
+  Small approvals trending to 0 is the success signal.
+- Gate: an approval request that is neither irreversible,
+  denylist, nor decisions-table material is returned by the
+  leader to the standing-authority path and logged, so the
+  loop Ben is trapped in is measured until it empties.
+
+#### Open list — recording new pain points as they arise
+
+- Where: a pain register in this repo, `docs/pain-points.md`,
+  one entry per pain point: date raised, source (Ben, leader
+  observation, measurement review), concrete example, current
+  design answer or `unaddressed`, metric, and status
+  (open / answered / not-addressed by decision). The 14
+  points above are its seed entries.
+- Who records: the leader, in the same session Ben raises a
+  pain point or a measurement review surfaces one. Ben may
+  also add an entry directly; format is forgiving, capture is
+  not optional. A pain point mentioned in chat and not
+  recorded is a process failure of the same kind as pain 8.
+- How it becomes a design answer: triage at every 10-task
+  measurement review. Each open entry gets one of: (a) a
+  design answer — harness, catalog, gate, template, or
+  workflow change, implemented as a measured task with its
+  own success metric added to the table above; (b) an
+  explicit not-addressed decision by Ben, with reason and a
+  revisit trigger; or (c) merge into an existing entry if it
+  is the same pain in new words. Entries are never deleted;
+  answered entries keep their metric so regression is visible.
+- Gate: the 10-task review cannot close with an untriaged
+  pain entry older than that window; the status board
+  measurement snapshot shows open pain count.
+
 ## 5. Component classification — KEEP / CATALOG / REMOVE
 
 Definitions. **KEEP**: the file stays in the rebuilt repo (it may
@@ -932,6 +1161,7 @@ anything still needed is extracted before deletion (§8).
 | `scripts/check-instruction-budget.mjs` | KEEP, rewrite | Measures H1/H2/catalog (§4.2), rejects unknown flags, self-test by negative demo. |
 | `.markdownlint-cli2.jsonc` | KEEP | MD013/MD060 off stands; ignores list emptied at the end of transition. |
 | `docs/skills/index.md` | KEEP, transformed | Becomes `docs/catalog.md` (§4.3). The vetting log is the catalog's raw material — pinned commits, conditions, rejection reasons are exactly what entries need. Every vetting-log row is dispositioned in §7 (entry, candidate note, parked entry, one-line index, or recorded drop); no row is deleted by omission. This is the one large file whose content mostly survives, in compressed form. |
+| `docs/pain-points.md` (new) | KEEP, create at execution | Pain register (§4.8 open list): 14 seed entries from this spec, leader-recorded thereafter, triaged every 10 tasks. |
 | `docs/status.md` | KEEP, rebuilt lean | §4.7. Current content (30.6 KB, two clocks, empty decisions table) is replaced, not edited. |
 | `docs/cost-log.md` | REMOVE, replaced | Tokens all `n/a`, stale, monthly table empty. Replaced by the §4.6 measurement log; pilot baseline numbers (9 tasks, 0 reverts, 0 escaped defects) are extracted into the measurement log header before deletion. |
 | `pilots/README.md` | REMOVE | 9 pilot tasks done 2026-11-24/25, pilot paused by Ben's reframe. Per-task record is history; baseline metrics extracted as above. Keeping it invites grinding pilot tasks for samples, which Ben explicitly stopped. |
@@ -1070,7 +1300,7 @@ repo, CI green at every step).
 | --- | --- | --- |
 | T1 | Freeze this spec; write ADR-0013 (rebuild decision, supersedes banking premise; ADR-0001/0003/0005/0008/0009/0010/0011 stand). | ADR merged; spec status line = frozen with date. |
 | T2 | Build `docs/catalog.md` from `docs/skills/index.md`: 21 catalog entries + candidate notes (rust-anything with design facts; agent-desktop, app-store-compliance, last30days, RPI, cloudflare-platform as candidate notes that become full entries only when source + when-to-use are filled, per §4.3 admission) + parked entry (agentic-tools) + rejected/retired one-line source index (§7) + reference source index. Socratic-tutor dropped with reason recorded in the index. No file deleted yet. | Every §6 CATALOG skill has an entry with pin + trigger + cost; every vetting-log row is accounted for as entry, candidate note, parked entry, index line, or recorded drop — QA checks row-by-row against the old log; catalog ≤6000 tokens by script. |
-| T3 | Rewrite harness (verification uses T4's rewritten budget script; T3 and T4 land as one branch sequence, T4 script first if T3 text needs the H1/H2 numbers to slim against): principles (slim), workflow (+selection step), 4 role cards (slim, security-audit must-read removed), templates (+selection/verdict/measurement fields), tooling (corrected), status (lean), measurement log (with pilot baseline extracted), shared-context re-derived, README. Move guardrail + feature-map templates to `templates/`. Bring `muse_mac_work` into repo. | Budget script (rewritten, T4) reports H1/H2 within cap; markdownlint 0; every cross-reference resolves (grep for removed paths = 0 outside ADRs/history). |
+| T3 | Rewrite harness (verification uses T4's rewritten budget script; T3 and T4 land as one branch sequence, T4 script first if T3 text needs the H1/H2 numbers to slim against): principles (slim), workflow (+selection step), 4 role cards (slim, security-audit must-read removed), templates (+selection/verdict/measurement fields), tooling (corrected), status (lean), measurement log (with pilot baseline extracted), pain register seeded with the 14 points, shared-context re-derived, README. Move guardrail + feature-map templates to `templates/`. Bring `muse_mac_work` into repo. | Budget script (rewritten, T4) reports H1/H2 within cap; markdownlint 0; every cross-reference resolves (grep for removed paths = 0 outside ADRs/history). |
 | T4 | Fix scripts + CI: budget script H1/H2/catalog, unknown-flag rejection; CI jobs updated; MD034 lint-all. | Negative demos: padded role card fails H2; `--cap-d 100`-style unknown flag exits 2; seeded bare URL fails lint; each demo fails only its job, then is removed. |
 | T5 | Delete CATALOG/REMOVE skill dirs from repo (27 dirs); delete archive components (§5 REMOVE list) after extractions (memory lessons, pilot baseline). | `git ls-files` count and bytes match §5/§6 expectations; CI green on the branch; no harness file references a deleted path. |
 | T6 | Mirror update: remove 27 dirs from `~/workspace/custom-skills/`, add `muse_mac_work`, write hash manifest, run mirror check. | Manifest check exit 0; mirror contains exactly 10 dirs: 7 core skills + 2 VM-only personal skills + suspended `jev_decisions`; a fresh subagent brief citing a removed skill is impossible because role cards no longer name them (grep). |
