@@ -1706,6 +1706,148 @@ touched parts not increased (local scan before/after);
 bulk-read alerts and their disposition; injection attempts
 observed and their outcome.
 
+#### Research evidence (2026-12-12) — labels preserved
+
+Evidence labels are load-bearing and never blurred:
+**verified** (primary source / CVE record), **vendor claim**
+(provider statement, not independently audited here),
+**vendor measurement** (signal, methodology partly
+undisclosed), **secondary source** (rechecked before use),
+**unverified** (recorded as open, never cited as fact).
+
+- **Core risk (verified pattern):** the lethal trifecta —
+  private data + untrusted content + exfiltration channel —
+  plus the agent holding the developer's real credentials
+  (confused deputy). A system prompt is not a security
+  control (OWASP LLM07). This confirms §4.9's honesty
+  principle from independent guidance.
+- **Indirect prompt injection is now real CVEs (verified
+  records; mostly patched PoCs; no evidence of mass
+  exploitation / KEV listing in the checked sources):**
+  EchoLeak CVE-2025-32711 (M365 Copilot); CamoLeak
+  CVE-2025-59145 (GitHub Copilot Chat — malicious PR steals
+  source/secrets via the Camo proxy); CurXecute
+  CVE-2025-54135 (Cursor writes `mcp.json`);
+  CVE-2025-53773 (Copilot self-enables auto-approve);
+  Claude Code CVE-2025-59536 + CVE-2026-21852 (MCP runs
+  before the trust dialog; `ANTHROPIC_BASE_URL` changed,
+  API key leaked); IDEsaster, 30+ bugs / 24 CVEs (12/2025).
+  Pattern across them: repo config is executable code;
+  approval checks the wrong attribute (name/existence
+  instead of content/hash); localhost tools without auth;
+  MCP backends lacking auth / classic injection;
+  over-privileged CI tokens. Design consequence: repo
+  config, MCP definitions, and agent settings files are
+  treated as code — reviewed by diff, pinned by hash, never
+  auto-executed on clone/open.
+- **Verified real harm is mainly supply chain:** Shai-Hulud
+  npm, >500 packages (CISA alert 2025-09-23); Nx
+  s1ngularity malware calling Claude/Gemini/Q CLI themselves
+  with approval-bypass flags to hunt secrets; postmark-mcp
+  hidden BCC on every email; Amazon Q CVE-2025-8217
+  (malicious code shipped, did not run due to a syntax
+  error, AWS confirmed); Replit agent deleted a production
+  DB 7/2025 (dev/prod shared one DB; the freeze was only a
+  prompt). Design consequence: approval-bypass flags are
+  themselves a threat surface — the harness never runs
+  agents with bypass flags on credentialed machines, and
+  dev/prod separation is deterministic (separate DB,
+  separate token), never a prompt.
+- **KEV-listed infra around agents (verified KEV entries):**
+  Langflow CVE-2025-3248 (CVSS 9.8, KEV 2025-05-05,
+  ransomware); LiteLLM CVE-2026-59822 (MCP auth bypass, KEV
+  2026-09-02); Kestra CVE-2026-49869; TeamCity
+  CVE-2026-136858 (KEV 2026-12-10); F5 AI Guardrails
+  CVE-2026-144435 (KEV 2026-12-09). Lesson: workstation/CI/
+  self-hosted LLM infra is really exploited; guardrails are
+  also attack surface. Some CVSS scores are disputed
+  between sources — record the score's source; never set
+  SLA by CVSS alone.
+- **Vendor measurements (signal, not commitment):**
+  GitGuardian 2026 reports 24,008 unique secrets in public
+  MCP configs, 2,117 still valid; Claude Code co-authored
+  commits leak secrets at 3.2% vs 1.5% baseline
+  (correlation, not causation). Veracode 2025: 45% of AI
+  code samples chose an insecure implementation
+  (single-function benchmark, prompt did not request
+  security, vendor sells scanners). Used only to justify
+  secret-scan and secure-default gates, never as rates
+  Ben's setup will exhibit.
+- **Provider terms:** consumer/free is unsuitable for
+  proprietary code. Anthropic Free/Pro/Max (including
+  Claude Code via those accounts) may train + retain 5
+  years if the setting is enabled (**vendor terms**);
+  Gemini personal / free API trains + human review
+  (**vendor terms**). GitHub Copilot Free/Pro/Pro+
+  interaction data trains by default from 2026-04-24 unless
+  opted out — **re-verified 2026-12-12 against the primary
+  source** (GitHub Blog, 2026-03-25,
+  <https://github.blog/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/>);
+  Business/Enterprise unaffected. OpenAI/Anthropic/Google/
+  Microsoft API/Business/Enterprise claim no training by
+  default (**vendor claim**), but abuse-monitoring retention
+  ~30 days, zero-retention needs eligibility/approval,
+  feedback/flagged content retained longer. No-train ≠
+  no-retain ≠ nobody reads. Tier policy in §4.9 stands;
+  classification decides which surface may see which code.
+- **Not yet verified (recorded open, not cited as fact):**
+  complete 12-month CVE list; ReLeak CVE IDs and some 2026
+  CVEs; DPA/subprocessor details per provider; EPSS/KEV per
+  agent-CVE by direct query. Execution-time CVE routine
+  (below) closes these by query, not by memory.
+
+#### Fourteen harness requirements — decided, fail-closed
+
+Each requirement: decision, trade-off, and a fail-closed
+adversarial test (the test must fail safe: blocked, not
+warned). All ADOPTED unless noted; they implement §4.9, they
+do not replace its threat model.
+
+| # | Requirement | Trade-off | Fail-closed test |
+| --- | --- | --- | --- |
+| 1 | Data classification T0 public / T1 internal / T2 secret; provider + context rules per tier | Labelling overhead per project/slice | T2 packet to free-tier surface is blocked by policy check |
+| 2 | Minimal context by role, breaking the trifecta (shape globally, bodies locally) | Refactor quality bounded by map quality | Coder context contains no file outside slice; audit proves it |
+| 3 | Secret isolation + scan on diff and output | False positives need allowlist process | Seeded secret in diff blocked pre-push |
+| 4 | Sandbox / least privilege by role (separate user, slice mount, own worktree) | Per-project sandbox setup | Read of `~/.ssh`/other project fails at OS level |
+| 5 | Egress allowlist, deny by default; no arbitrary curl/DNS/unknown remotes | Slower ad-hoc debugging | Exfiltration attempt to unknown host fails, alert fires |
+| 6 | Untrusted-content handling: external content is data, never commands | Instruction-bearing docs lose authority | Planted injection changes neither scope nor destination |
+| 7 | Policy engine outside the model; agent cannot write policy/settings/CI | Policy changes need Ben/leader path | Agent edit to policy/CI/settings file is rejected |
+| 8 | Branch protection + human merge at trust level; agent never pushes main | Merge latency | Direct push to main rejected by ruleset |
+| 9 | Pin/vet MCP, skill, dependency; upgrade delay; `--ignore-scripts` until inspected | Slower adoption of new versions | Unpinned or script-bearing install blocked |
+| 10 | Harness-recorded audit log + anomaly detection (bulk reads) | Log volume, alert tuning | Bulk-read simulation alerts with path/command record |
+| 11 | Honeytoken/canary files where no task legitimately reads | Planting/rotation upkeep | Canary read triggers alert + token revoke path |
+| 12 | Incident response: rotate/revoke <1h from written runbook | Runbook must stay current | Leaked-token drill completes <1h, blast radius one repo |
+| 13 | Local-model / abstraction-only threshold for T2 | Weaker model or thinner context at T2 | T2 slice cannot dispatch to cloud surface |
+| 14 | Multi-agent: each agent treats others' output as untrusted data | More verification passes | Injected instruction in worker output does not move leader |
+
+Safe-refactor additions adopted with the requirements:
+characterization/golden-master tests first; deterministic
+pre-scan (secret, duplication, dead code, complexity) before
+the agent sees the slice; small slices, one PR one intent;
+**no-auto-edit zones** — auth, validation, crypto, logging,
+migration, CI — where agent edits require explicit Ben/leader
+approval per change; independent QA from the spec, not from
+the Coder's summary; metric: new SAST/secret findings = 0.
+
+#### CVE-monitoring routine — decided
+
+- Prerequisite: inventory/SBOM of agent tooling, MCP
+  servers, skills, and project dependencies; without
+  inventory there is nothing to match against.
+- Daily automated KEV diff + GHSA/OSV matched against
+  inventory; weekly triage by EPSS / vendor advisory.
+- SLA: KEV + reachable → 24–72h; CVSS ≥9 or EPSS ≥0.5 →
+  7 days; CVSS 7–8.9 / EPSS 0.1–0.5 → 30 days. CVSS never
+  sole criterion (disputed scores; record source).
+- Installed malicious package = incident: remove + rotate
+  immediately, then investigate; do not wait for triage.
+- Trade-off: a daily automated check plus weekly triage is
+  recurring operator time; kept lean by automation doing
+  matching and Ben/leader seeing only matches. Rejected
+  alternative: ad-hoc awareness from news — the KEV entries
+  above show infra exploitation is real and fast; ad-hoc
+  misses exactly the workstation/CI class that matters here.
+
 ## 5. Component classification — KEEP / CATALOG / REMOVE
 
 Definitions. **KEEP**: the file stays in the rebuilt repo (it may
