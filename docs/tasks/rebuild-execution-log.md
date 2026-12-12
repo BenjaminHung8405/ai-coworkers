@@ -329,11 +329,11 @@ the estimate.
 | `A0` | +1 execution log (RB-0) | +1, this file, RB-0 |
 | `A1` | +1 ADR-0013 (RB-1) | +1, `docs/decisions/ADR-0013-rebuild-lean-harness.md`, RB-1 |
 | `A2` | +1 `docs/catalog.md` (RB-2a; RB-2b edits, +0) | +1, `docs/catalog.md`, RB-2a |
-| `A3` | 0 (RB-3 rewrites existing files) | pending |
+| `A3` | 0 (RB-3 rewrites existing files) | 0, recorded at RB-3 (existing files rewritten, no file added); ledger row corrected at RB-6b |
 | `A4` | +1 measurement log, +1 pain register, +`N_mac` `muse_mac_work` core file(s) (RB-4c) | +3 recorded at RB-4c: measurement + pain register + `N_mac` = 1 |
 | `A5` | +1 CR-001 script (RB-5) | +1 recorded at RB-5: `scripts/correction-rules/CR-001-stale-checkpoint.mjs` |
 | `D6a` | exact RB-6a deleted-file count (expected ~39) + exact deleted bytes vs this baseline tree | 39 files, 394510 deleted bytes vs baseline `0221dbf`, recorded at RB-6a |
-| `D6b` | 1918 skill files in 27 dirs + 1 `docs/skills/index.md` = 1919 + exact deleted bytes vs this baseline tree | pending |
+| `D6b` | 1918 skill files in 27 dirs + 1 `docs/skills/index.md` = 1919 + exact deleted bytes vs this baseline tree | 1919 files, 47622253 deleted bytes vs baseline `0221dbf`, recorded at RB-6b |
 | `A7` | +2 at RB-7 (mirror manifest + `check-mirror.mjs`; +1 more if a gitleaks allowlist file is needed) | pending |
 | `A8` | 0 at RB-8 (config/`docs/ci.md` edits) | pending |
 
@@ -1041,3 +1041,79 @@ merge and are not part of the RB-9 count.
 - 10 untracked FIX-MQTT handoffs untouched, never staged
   (only the 2 tracked `docs/handoffs/` files were
   deleted).
+
+## RB-6b — Skill deletions (2026-12-12)
+
+- Started on `discovery/rebuild` at `c660117` (RB-6a record,
+  local = origin after fetch; `main` unmoved at `e492e72`).
+  Tracked count before: 2005.
+- Pre-deletion enumeration exact, no improvisation:
+  `git ls-files docs/skills/` grouped by dir = 1958 files
+  (1957 baseline + `muse_mac_work` from RB-4c); deletion set
+  1919; keep set 39 files in the 7 core dirs.
+- Deletions landed as `f868dca`
+  (`docs: RB-6b delete 27 skill dirs + index (1919 files,
+  spec S6)`), pushed. Deletions only: `git diff --cached
+  --name-status` before commit showed 1919 `D` lines, zero
+  `M`/`A`; 1919 files changed, 222055 deletions. This record
+  is the second RB-6b commit; its SHA is recorded in the
+  RB-7 entry.
+- `D6b` = 1919 exact: 1918 skill files in 27 dirs plus
+  `docs/skills/index.md` (spec §6; plan §3 RB-6).
+  - CATALOG (21 dirs, 1912 files): `security-audit`,
+    `systematic-debugging`, `brainstorming`, `writing-plans`,
+    `receiving-code-review`, `using-git-worktrees`,
+    `writing-skills`, `interrogate`, `blast-radius`,
+    `benchmark-checklist`, `create-verification-skill`,
+    `maintain-verification-skill`,
+    `create-formal-verification-skill`,
+    `maintain-formal-verification-skill`, `correct`,
+    `show-me-your-work`, `modern-web-guidance`,
+    `design-taste-frontend` (1631 files), `hallmark`
+    (180 files), `astryx`, `ui-ux-pro-max` (48 files).
+  - REMOVE (6 dirs, 6 files): `how`, `why`, `reflect`,
+    `reframe`, `technical-writing`, `unslop`.
+  - Plus `docs/skills/index.md` (1 file).
+- Kept, verified present after the deletion commit: the 7
+  core dirs with 39 files — `adr-writing` 1,
+  `code-review-checklist` 1, `muse_mac_work` 1,
+  `srs-writing` 1, `statechart` 33, `tdd-test-writing` 1,
+  `vn-law-check` 1.
+- `D6b` deleted bytes = 47622253: sum of the 1919 paths'
+  blob sizes in the RB-0 baseline tree, computed with
+  `git ls-tree -r -l 0221dbf -- <27 dirs + index.md>`
+  (1919 lines, sizes summed). Cross-check: baseline
+  `docs/skills/` total 47797185 bytes minus the 6 baseline
+  keep dirs' 174932 bytes = 47622253. Count ledger `D6b`
+  row updated above; the ledger `A3` row's stale "pending"
+  corrected to recorded 0 (RB-3).
+- Count after RB-6b, itemised: 2037 (`B`) + 1 (`A0`) + 1
+  (`A1`) + 1 (`A2`) + 0 (`A3`) + 3 (`A4`) + 1 (`A5`) - 39
+  (`D6a`) - 1919 (`D6b`) = 86. Actual `git ls-files | wc -l` after the
+  deletion commit = 86. Exact match.
+- Reference grep on the post-deletion tree: 28 harness files
+  (workflow, principles, tooling, roles, gates, templates,
+  README, status, measurement, pain register, trust ladder,
+  correction-rules registry, `docs/ci.md`, scripts,
+  `.github`) 0 hits for the 27 deleted skill paths
+  (`docs/skills/<name>`), 0 backticked-name hits, and 0
+  plain-token hits for the distinctive names. Remaining
+  mentions live only in the exempt catalog, frozen
+  spec/plan, ADRs, and this log.
+- Gates, local CI replication, before each push: budget
+  `--expect-descriptions 7` exit 0 (H1 1757/1800, H2
+  3260/3206/3342/3295, catalog 5581/6000, status
+  815/4000, descriptions counted 7, sub-cap
+  331/350); correction-rules `--mode=schema` exit 0;
+  markdownlint-cli2 0.20.0 0 errors (deletion commit
+  removed vendored markdown under the still-active
+  `docs/skills/**` lint ignore, kept until RB-8; all 51
+  surviving markdown files linted clean, and the 3 changed
+  markdown files in this record commit linted clean);
+  gitleaks exit 0, 164 commits scanned, no
+  leaks. Live CI on both RB-6b SHAs is parent verification.
+- Status Now row and checkpoint Now/milestone refreshed:
+  RB-6b done, next milestone RB-7 mirror pruning by
+  2026-12-12 17:40 +07. The VM mirror was not touched in
+  this step; RB-7 owns it.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.

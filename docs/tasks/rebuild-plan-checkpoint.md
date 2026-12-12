@@ -11,13 +11,13 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Task id | rebuild RB-6 |
+| Task id | rebuild RB-7 |
 | Owner | Coordinator + Coder/QA subagents |
 | State | running |
-| Current step | chunk 3: RB-6a archive deletions done, RB-6b skill deletions next |
-| Done | chunks 1–2 complete (RB-0…RB-5, live CI verified runs #99–#112); RB-6a deletions `d11e893` pushed, record commit in progress |
-| Last activity | 2026-12-12 16:12 +07 |
-| Next milestone | RB-6b deletions + record by 2026-12-12 16:55 +07 |
+| Current step | RB-6b skill deletions done, RB-7 mirror pruning next |
+| Done | RB-0 to RB-6 complete; RB-6b deletions `f868dca` (1919 files) + record pushed, tracked count 86 |
+| Last activity | 2026-12-12 16:17 +07 |
+| Next milestone | RB-7 mirror pruning by 2026-12-12 17:40 +07 |
 | Checkpoint pointer | `docs/tasks/rebuild-plan-checkpoint.md` |
 | Blocker | none |
 
@@ -50,3 +50,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-5 watchdog created + demo (f) PASS | 2026-12-12 16:01 +07 | Muse scheduled job ai-coworkers-watchdog, 5-min poll (plan 9.4); demo (f) scratch tree seeded last-activity 14:18 +07, poll 16:00:47 +07 CR-001 runtime exit 1 naming rebuild RB-5 silence 102.8 min, leader marked row stale 16:00:53 +07, scratch removed; QA RB-5 next, parent live-CI verification of demo seed 789e3f4 + a798eb2 pending |
 | Chunk 3 started; pre-RB-6 cleanup | 2026-12-12 16:07 +07 | Dead pyr-2-5/pyr-3-3 links dropped from registry + ci.md, CR-001 demo run #110 evidence recorded, Now rows synced to RB-6; RB-6a deletions next |
 | RB-6a archive deletions DONE | 2026-12-12 16:12 +07 | 39 files deleted in `d11e893` (deletions only, pushed); count 2044 to 2005; D6a deleted bytes 394510 vs baseline `0221dbf`; gates pass locally; record commit next, then RB-6b |
+| RB-6b skill deletions DONE | 16:17 | 1919 files deleted in `f868dca` (deletions only, pushed); count 2005 to 86; D6b deleted bytes 47622253 vs baseline `0221dbf`; keep set 7 dirs / 39 files verified; gates pass locally; RB-7 mirror pruning next |
