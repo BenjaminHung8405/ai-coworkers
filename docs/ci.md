@@ -1,54 +1,78 @@
 # Hosted CI (GitHub Actions)
 
-- **Status:** workflow built 2026-12-03 on branch `ci/pyr-2-2-ai-coworkers` (PYR-2.2 of the inverted-pyramid plan, Phase 2). Merge to `main` after a green run on the branch; branch protection to be set (see below).
 - **Workflow file:** `.github/workflows/ci.yml`
 - **Runners:** GitHub-hosted `ubuntu-latest` (decision D1, 2026-11-26: no Mac-hosted runner, no self-hosted runner).
-- **Cost:** private repo on a personal account; runs are short (docs-only checks, no build). GitHub Free includes 2,000 Actions minutes per month for private repos; a docs-only run takes about 10 seconds, so even hundreds of runs a month use a negligible share. Watch the monthly Actions minutes if the repo grows a build/test job. The account plan tier (Free vs Pro) was not verified from the account; either tier allowance dwarfs current usage.
+- **Triggers:** `push` on any branch plus `pull_request` to `main`. Push is deliberately not restricted to `main`: every branch push runs CI so a branch is proven green before it is merged. Pull requests to `main` re-run the same checks, and branch protection requires those PR checks (see Branch protection below).
+- **Permissions:** top-level `contents: read` plus `pull-requests: read`. The second is required because gitleaks in ScanPullRequest mode lists the PR commits via the API (`GET /repos/.../pulls/:number/commits`); without it the secret-scan job fails 403 on `pull_request` events (found on PR #1, run #3, 2026-12-03).
+- **Concurrency:** one run per workflow + ref, `cancel-in-progress: true`. A cancelled run is not a green run; the leader waits for the run on the exact head SHA before declaring a step green.
+- **Cost:** private repo on a personal account; runs are short (docs and check scripts, no build). GitHub Free includes 2,000 Actions minutes per month for private repos; a run takes seconds, so even hundreds of runs a month use a negligible share. Watch the monthly Actions minutes if the repo grows a build/test job. The account plan tier (Free vs Pro) was not verified from the account; either tier allowance dwarfs current usage.
+
+All four jobs must pass. CI fails means no merge, no review pass, no release ([docs/gates/ci.md](gates/ci.md)).
 
 ## Jobs
 
-| Job | What it runs | What fails it |
+| Job | Exact invocation | What fails it |
 | --- | --- | --- |
-| `instruction-budget` | `node scripts/check-instruction-budget.mjs --expect-descriptions 7` | H1 over 1800, any role H2 over 3400, catalog over 6000, status over 4000, description sub-cap over 350, or counted core descriptions not exactly 7 (spec §4.2, flipped at RB-4d 2026-12-12; unknown flags exit 2) |
-| `markdown-lint` | `DavidAnson/markdownlint-cli2-action` over `**/*.md` except `docs/skills/**` | Any markdownlint error under `.markdownlint-cli2.jsonc` |
-| `secret-scan` | `gitleaks/gitleaks-action` over the full checkout | Any secret found in any commit |
-| `correction-rules` | `node scripts/check-correction-rules.mjs` (runs every script in `scripts/correction-rules/`) | Any rule fails, or a rule script and the registry disagree |
+| `instruction-budget` | `node scripts/check-instruction-budget.mjs --expect-descriptions 7` (Node 26) | H1 over 1800, any role H2 over 3400, catalog over 6000, status over 4000, description sub-cap over 350, or counted core descriptions not exactly 7; unknown flags exit 2 |
+| `markdown-lint` | `DavidAnson/markdownlint-cli2-action@v22` with no `globs` input, so the action default `**/*.md` applies, under `.markdownlint-cli2.jsonc` | Any markdownlint error in any repo markdown file; config `ignores` is empty (lint-all, since RB-8) |
+| `secret-scan` | `gitleaks/gitleaks-action@v2` after `actions/checkout@v6` with `fetch-depth: 0` (full history) | Any secret found in any commit |
+| `correction-rules` | `node scripts/check-correction-rules.mjs --mode=schema` (Node 26) | Any registered rule fails in schema mode, or a rule script and the registry disagree; missing/unknown mode or flag exits 2 |
 
-All four jobs must pass. CI fails means no merge, no review pass, no release (`docs/gates/ci.md`).
+## Instruction-budget job
 
-The workflow runs with top-level permissions `contents: read` plus `pull-requests: read`. The second is required because gitleaks in ScanPullRequest mode lists the PR commits via the API (`GET /repos/.../pulls/:number/commits`); without it the secret-scan job fails 403 on `pull_request` events (found on PR #1, run #3, 2026-12-03).
+Caps (rebuild spec section 4.2, flipped at RB-4d 2026-12-12; tokens are `ceil(chars/4)` per component, totals sum components):
+
+- **H1 at most 1800:** `docs/workflow.md` + `docs/principles.md` + the largest template in `templates/`.
+- **H2 at most 3400 per role** (ba, architect, reviewer, qa): H1 + that role card + its core skill body + the incremental core descriptions.
+- **Description sub-cap at most 350** across all core skill frontmatter descriptions, with the counted-descriptions assertion pinned at exactly 7 (`--expect-descriptions 7`), so a core skill added or dropped without updating CI fails loudly.
+- **Catalog at most 6000:** the whole of `docs/catalog.md`.
+- **Status at most 4000:** the whole of `docs/status.md`.
+
+A breach exits non-zero. Fix the text, never raise a cap to make CI pass; caps change only at a recorded review decision.
+
+## Markdown-lint job: lint-all
+
+The linter runs over every markdown file in the checkout, including the 7 core skill dirs under `docs/skills/`. The config `ignores` list is empty since RB-8 (2026-12-12); re-adding an ignore needs Ben's decision, recorded, not a silent config edit.
+
+Consequence, Ben-confirmed (rebuild spec section 10 Q7): **MD034 is enforced everywhere — a bare URL anywhere in repo markdown fails CI**, including the frozen discovery spec and the rebuild plan. Wrap URLs in `<>` or link text. The RB-8 seeded demo proved this: a bare URL seeded in a scratch copy failed the exact CI lint command naming MD034, and the seed was removed before any push (evidence in `docs/tasks/rebuild-execution-log.md`, RB-8 entry).
+
+History of the scope: until RB-6b the tree held vendored upstream skill files whose formatting carried 412 errors under the defaults (measured 2026-12-03), so the core skill tree was excluded from lint while those files existed. RB-6b deleted the vendored files, RB-7 settled the mirror byte-identical contract, and RB-8 removed the exclusion and fixed what lint then reported in the surviving core skills (2 MD034 bare URLs in `docs/skills/statechart/references/render.md`, fixed in repo, VM mirror, and `scripts/mirror-manifest.json` together). Nothing repo-authored is hidden from the linter now.
+
+### Lint config (`.markdownlint-cli2.jsonc`)
+
+Two rules are off; everything else runs at the markdownlint v0.40.0 defaults (bundled in markdownlint-cli2 v0.20.0, the version the pinned action carries):
+
+- **MD013 (line length) off.** Long lines are the existing style: prose paragraphs, tables, and URLs run past 80 characters everywhere. A cap would force rewrapping the whole repo for no content value.
+- **MD060 (table column style) off.** Tables use spaced header/data rows with compact `|---|---|` separators — standard GitHub style, used in every doc in the repo. Reformatting every table to a uniform column style would churn all docs for zero content value.
+
+Do not weaken another rule, or add an ignore, just to make CI pass — that needs a recorded decision ([docs/gates/ci.md](gates/ci.md)).
+
+The config file must be named `.markdownlint-cli2.jsonc`: the plain `.json` name is not a supported config name in markdownlint-cli2 v0.20.0 (the tool ignores it silently when auto-discovering, and errors when passed explicitly with `--config`). This was found by the first local run in smart-irrigation still flagging MD013/MD060 with the `.json` file in place.
+
+## Secret-scan job
+
+`gitleaks/gitleaks-action@v2` over a full-history checkout (`fetch-depth: 0`), so a secret committed earlier and later deleted is still caught. Any finding fails the job. There is no `.gitleaks.toml` allowlist; if a false positive ever needs one, it lands as a recorded entry for the exact path with a reason, never by disabling the scan.
 
 ## Correction-rules job
 
-The `correction-rules` job (PYR-2.5) runs the checks produced by the correction→rule loop ([docs/gates/ci.md](gates/ci.md)): one repo-owned Node script per rule, no dependencies, run by the runner `scripts/check-correction-rules.mjs` from the registry `docs/correction-rules/registry.md`. The job runs on every push like the other jobs; a failure names the rule id (`CR-NNN: FAIL …`).
+The `correction-rules` job runs the checks produced by the correction-to-rule loop ([docs/gates/ci.md](gates/ci.md)): one repo-owned Node script per rule in `scripts/correction-rules/`, no dependencies, run by `scripts/check-correction-rules.mjs` from the registry `docs/correction-rules/registry.md`. The runner enforces registry-to-script correspondence in both directions. A failure names the rule id (`CR-NNN: FAIL ...`).
 
-With an empty registry the job is green with 0 rules: the runner exits 0 printing `0 correction rules — registry awaiting next repeat`. The first rule lands with the next repeated mistake (see the registry's "awaiting next repeat" slot row and pyr-2-5 design §3.6, deleted at RB-6a; git history is the archive).
+**Mode contract (RB-5):** the runner takes an explicit required `--mode=schema|runtime` (no default; `--now <ISO 8601>` required in runtime, rejected in schema; missing/unknown mode or flag exits 2) and forwards exactly those arguments to each rule script. Every rule script must accept `--mode`/`--now` (it may ignore them) and reject unknown flags with exit 2; there is no per-rule opt-out.
+
+- **CI runs schema mode only** (`--mode=schema`): structure, never a clock, so an aged but well-formed Now row stays green between pushes.
+- **Runtime mode is the watchdog/leader path, not CI:** the watchdog invokes CR-001 directly against a fetched tree every 5 min, `node scripts/correction-rules/CR-001-stale-checkpoint.mjs --mode=runtime --now <poll time>`, and a running row silent over 20 min fails naming the task and the silence duration.
+
+CR-001 (stale checkpoint, landed RB-5 from the 102-min silent-coordinator incident of 2026-12-12) is currently the only registered rule; its registry row carries the origin evidence and the seeded negative demos, including the demo-branch proof that runtime mode fails only this job. A lint rule is a correction rule with Kind `lint` in the registry — same script location, same runner, same job; no new linter is adopted for that (Oxlint is JavaScript/TypeScript-only; this repo is Markdown plus check scripts).
 
 How to add a rule (all in the same task as the fix — see [docs/gates/ci.md](gates/ci.md)):
 
-1. Add the check script `scripts/correction-rules/CR-NNN-<slug>.mjs` (exit 0 = pass, non-zero = fail, printing `CR-NNN: FAIL — <what is wrong> <file:line>`).
+1. Add the check script `scripts/correction-rules/CR-NNN-<slug>.mjs` (exit 0 = pass, non-zero = fail, printing `CR-NNN: FAIL — <what is wrong> <file:line>`; accept `--mode`/`--now`, reject unknown flags with exit 2).
 2. Add its row to `docs/correction-rules/registry.md` (originating mistake + evidence, check path, negative demo, status, task).
-3. Prove the negative demo: a seeded violation fails the `correction-rules` job locally and on a demo branch, and fails ONLY that job; then delete the demo branch.
+3. Prove the negative demo: a seeded violation fails locally, and where the claim is job-level, on a demo branch fails only the `correction-rules` job; then delete the demo branch and verify seed removal by diff.
 
-Local run commands:
+## Mirror check: leader-run, not CI
 
-```sh
-# All rules (same command CI runs)
-node scripts/check-correction-rules.mjs
-
-# One rule, directly
-node scripts/correction-rules/CR-NNN-<slug>.mjs
-```
-
-### Lint rules
-
-Lint rules run in this same job with zero workflow change (PYR-3.3; design record pyr-3-3, deleted at RB-6a, git history is the archive): a lint rule is a correction rule with `Kind: lint` in the registry — same script location, same runner, same job. To add one: write the script, add its registry row (with the Scope + pattern column), and prove the negative demo (§4 of the pyr-3-3 design), all in the same task as the fix. The local run commands are the same as for check-kind rules above. No new linter is adopted: Oxlint does not fit this repo (JavaScript/TypeScript-only; the repo is Markdown — pyr-3-3 design §5).
-
-Ruleset note: updated 2026-12-04 — the `main-ci-gate` ruleset now requires all four checks (`instruction-budget`, `markdown-lint`, `secret-scan`, `correction-rules`), verified live by browser (Active, target `main`); the `correction-rules` job is a required check, no longer advisory-only. Two earlier sudo codes were rejected because each 'Verify via email' click sends a newer code that invalidates the previous one; the accepted code was entered without resending.
-
-## Triggers
-
-`push` on any branch plus `pull_request` to `main`. Push is deliberately not restricted to `main`: every branch push runs CI so a branch is proven green before it is merged (PYR-2.2 says "on every push + PR"). Pull requests to `main` re-run the same checks, and branch protection requires those PR checks (see the Branch protection section below).
+`node scripts/check-mirror.mjs` verifies that the VM skill mirror (`~/workspace/custom-skills/`, 7 core skills) matches `scripts/mirror-manifest.json` (SHA-256 per file), naming every drifted, missing, or extra file inside the core dirs. **This is deliberately not a CI job:** CI cannot see the VM mirror, so claiming CI coverage for it would be fiction. The leader runs it on the VM after any core-skill change — sync repo to mirror first, regenerate the manifest in the same commit — and records the output in the task record. Exit 0 = mirror matches; exit 1 = drift, each file named; exit 2 = usage error.
 
 ## Pins (never `@latest`)
 
@@ -57,64 +81,50 @@ Ruleset note: updated 2026-12-04 — the `main-ci-gate` ruleset now requires all
 | `actions/checkout` | `v6` | Current major; also used in the team repos |
 | `actions/setup-node` | `v6` | Current major; also used in the team repos |
 | `DavidAnson/markdownlint-cli2-action` | `v22` | Current major, verified 2026-11-29 from public renovate/dependabot records; bundles markdownlint-cli2 v0.20.0 and markdownlint v0.40.0 |
-| `gitleaks/gitleaks-action` | `v2` | Current major line; the exact latest patch release could not be resolved through the available read-only paths on 2026-11-29 (the GitHub MCP `get_latest_release` tool needs write-capable approval, and the web search for it failed upstream), so the major pin is used and the exact SHA can be resolved in a later bump task |
+| `gitleaks/gitleaks-action` | `v2` | Current major line; the exact latest patch release could not be resolved through the available read-only paths on 2026-11-29, so the major pin is used and the exact SHA can be resolved in a later bump task |
 
-Node in CI is major `26` (the Mac uses Node v26.10.0). Bump a pin only with a recorded reason; a bump is itself a CI change and must go green first. Do not disable a check, lower a threshold, or add an exception just to make CI pass — that needs a recorded decision (`docs/gates/ci.md`).
-
-## Markdown lint config (`.markdownlint-cli2.jsonc`)
-
-The config adapts the linter to the existing style of the repo instead of mass-editing docs. Two rules are off:
-
-- **MD013 (line length) off.** Long lines are the existing style: prose paragraphs, tables, and URLs run past 80 characters everywhere. A cap would force rewrapping frozen docs for no content value.
-- **MD060 (table column style) off.** Tables use spaced header/data rows with compact `|---|---|` separators — standard GitHub style, used in every doc including the frozen `docs/spec-freeze.md`. Reformatting them would touch the frozen spec for zero content value.
-
-The config file must be named `.markdownlint-cli2.jsonc`: the plain `.json` name is no longer a supported config name in markdownlint-cli2 v0.20.0 (the tool ignores it silently when auto-discovering, and errors when passed explicitly with `--config`). This was found by the first local run in smart-irrigation still flagging MD013/MD060 with the `.json` file in place.
-
-Everything else runs at the markdownlint v0.40.0 defaults.
-
-### Lint scope: `docs/skills/**` is ignored
-
-The linter runs over `**/*.md` except `docs/skills/**` (set in the config `ignores`). Reason, recorded here so the exception is not silent:
-
-- `docs/skills/` holds vendored adopted content: upstream skill files copied in by the vetting/adoption process, mirrored byte-identical to `~/workspace/custom-skills/`. Their formatting is upstream style (412 errors under the defaults on 2026-12-03, mostly blank-line and heading rules in the Superpowers/pstack/Taste/Hallmark files). Reformatting them would churn vendored content, break the byte-identical mirror contract, and make future upstream re-adoption diffs noisy — for zero content value, since agents load these files on demand and blank lines do not change what they say.
-- Nothing repo-authored is hidden by the ignore: the repo-authored skills in that tree (`srs-writing`, `adr-writing`, `code-review-checklist`, `tdd-test-writing`) already lint clean (0 errors measured 2026-12-03). If a future repo-authored skill lands with errors, this ignore hides it — that is the known cost of the exception, and it is accepted because new skills are vetted by reading them in full before adoption.
-- The first lint run on the repo-owned files (2026-12-03, markdownlint-cli2 v0.20.0 locally) found 67 errors in 68 files: 47 MD034 bare URLs (wrapped in `<>`, no content change), blanks and list markers (auto-fixed), 5 MD056 table-column errors in `docs/cost-log.md` (five fuel rows had been appended under the 6-column Monthly summary table instead of the 9-column cost table — moved to the cost table, no data changed), 4 MD040 bare fences (language added: `text` for prose listings, `diff` for diff output), 1 MD033 inline HTML (`<name>` placeholder backticked), 2 MD037 emphasis blanks in `templates/decision-memo.md` (blanks backticked, template intent preserved). Final local run: 0 errors.
+Node in CI is major `26` (the Mac uses Node v26.10.0). Bump a pin only with a recorded reason; a bump is itself a CI change and must go green first.
 
 ## Branch protection
 
-**Set 2026-12-03, updated 2026-12-04** (added `correction-rules` as 4th required check, PYR-2.5 closeout) — ruleset `main-ci-gate`, Active (<https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>), same shape as smart-irrigation (set 2026-11-29, ruleset `main-ci-gate`, Active). Target: branch `main` only. "Require status checks to pass" is on with exactly the four checks: `instruction-budget`, `markdown-lint`, `secret-scan`, `correction-rules`. "Require a pull request before merging" is OFF (this repo merges directly; the checks gate pull-request merges). "Restrict deletions" and "Block force pushes" are ON — they were defaults on the form, not a separate decision. The bypass list is empty.
+Ruleset `main-ci-gate`, Active (<https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>), set 2026-12-03 and updated 2026-12-04 to require all four checks (`instruction-budget`, `markdown-lint`, `secret-scan`, `correction-rules`), verified live by browser. Target: branch `main` only. "Require status checks to pass" is on with exactly the four checks. "Require a pull request before merging" is OFF (this repo merges directly; the checks gate pull-request merges). "Restrict deletions" and "Block force pushes" are ON. The bypass list is empty, so the rule applies to everyone, including the owner/admin.
 
-Consequence (verified in smart-irrigation 2026-11-29): the ruleset gates direct pushes too, not only pull-request merges. A push to `main` is declined unless the pushed SHA already has all four checks green. So the workflow for every change is: push to a branch, wait for CI green on that SHA, then push the same SHA to `main`. The bypass list is empty, so the rule applies to everyone, including the owner/admin. "CI fails means no merge" is then enforced by GitHub itself, and the orchestrator still checks it by hand before merging (`docs/gates/ci.md`). If the repo adopts a PR-only flow later, turn on "Require a pull request" in this ruleset.
+Consequence (verified in smart-irrigation 2026-11-29): the ruleset gates direct pushes too, not only pull-request merges. A push to `main` is declined unless the pushed SHA already has all four checks green. So the workflow for every change is: push to a branch, wait for CI green on that exact SHA, then push the same SHA to `main`. "CI fails means no merge" is then enforced by GitHub itself, and the orchestrator still checks it by hand before merging ([docs/gates/ci.md](gates/ci.md)). If the repo adopts a PR-only flow later, turn on "Require a pull request" in this ruleset.
 
-Set 2026-12-03 via the repo Settings → Rules → Rulesets (browser, GitHub sudo email code). The ruleset URL is recorded in the paragraph above and in the verification-runs section.
+## What CI does not cover
 
-## What CI does not cover yet
+- The VM mirror (leader-run check above) and CR-001 runtime staleness (watchdog, above) — both are real checks, neither is a CI job, and neither may be reported as CI-covered.
+- No build, language lint, type-check, test run, or coverage threshold: the only code is the Node check scripts, exercised by the jobs that run them. Add a job for each when product code lands, and record the coverage threshold in the ADR that owns it ([docs/gates/ci.md](gates/ci.md) lists the minimum for a code repo).
+- Link validity: markdownlint does not check that relative links resolve; reference sweeps are a review step, not a CI job.
 
-No code exists in this repo, so there is no build, no language lint, no type-check, no test run, and no coverage threshold yet (`docs/gates/ci.md` lists those as the minimum for a code repo). Add a job for each when the code lands. Record the coverage threshold in `docs/architecture.md` (or the ADR that owns it) when the Architect sets it.
+## Verification runs (historical)
 
-## Verification runs
+- Run #1 — first green run on branch `ci/pyr-2-2-ai-coworkers`, commit `a2abf18`, push event: Success, all 3 then-existing jobs pass. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032333655>
+- Run #2 — negative demo, branch `ci-negative-demo`, commit `387d209` (reviewer card padded past the then-current cap), push event: Failure; instruction-budget fails, the other jobs pass. Branch deleted after verification. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032361243>
+- Run #5 — PR #1, commit `6fcf8d3` (permission fix: `pull-requests: read` so gitleaks can scan PRs), pull_request event: Success, all checks green. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076699966>
+- Run #6 — first green run on `main` after the merge, commit `b395106`, push event: Success, all 3 then-existing jobs pass. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076938655>
+- Ruleset `main-ci-gate`: Active since 2026-12-03; updated 2026-12-04 to require all four checks, verified live by browser. <https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>
+- CR-001 demo run #110 (RB-5, 2026-12-12): seeded stale row plus CI flipped to runtime mode on a throwaway branch; overall failure, only `correction-rules` failed, the other three jobs succeeded; branch deleted. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/48955024539>
 
-- Local pre-checks (2026-12-03, Mac): instruction-budget PASS (scope C max 2477 architect, scope D max 4126); markdownlint 68 files 0 errors; gitleaks `detect` over 80 commits: no leaks found.
-- Run #1 — first green run on branch `ci/pyr-2-2-ai-coworkers`, commit `a2abf18`, push event: Success, all 3 jobs pass (instruction-budget 7s, markdown-lint 6s, secret-scan 8s). <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032333655>
-- Run #2 — negative demo, branch `ci-negative-demo`, commit `387d209` (reviewer card padded, scope C 2684), push event: Failure; instruction-budget fails (exit 1), markdown-lint + secret-scan pass. Branch deleted after verification. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032361243>
-- Run #5 — PR #1, commit `6fcf8d3` (permission fix: `pull-requests: read` so gitleaks can scan PRs), pull_request event: Success, 14s, all checks green (secret-scan "No leaks detected"). <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076699966>
-- Run #6 — first green run on `main` after the merge, commit `b395106`, push event: Success, 14s, all 3 jobs pass (instruction-budget 7s, markdown-lint 6s, secret-scan 12s, "No leaks detected"). <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076938655>
-- Merge: PR #1 merged into `main` 2026-12-03 at commit `b395106` (parents `3a71f16` + `6fcf8d3`, 24 files +229/−57). Both branches (`ci/pyr-2-2-ai-coworkers`, `ci-negative-demo`) deleted from origin.
-- Ruleset `main-ci-gate`: Active since 2026-12-03; updated 2026-12-04 to require all four checks (`instruction-budget`, `markdown-lint`, `secret-scan`, `correction-rules`), verified live by browser. <https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>
-
-Note (non-blocking): runs show Node.js 20 deprecation warnings in the markdown-lint and secret-scan jobs (2 warnings); the pinned actions still run on Node 20. A future pin bump will address it. Run #6 also produced a `gitleaks-results.sarif` artifact (6.62 KB).
+Note (non-blocking): runs show Node.js 20 deprecation warnings in the markdown-lint and secret-scan jobs; the pinned actions still run on Node 20. A future pin bump will address it.
 
 ## Run it locally
 
 ```sh
-# Instruction budget (same command CI runs)
+# Instruction budget (exact CI command)
 node scripts/check-instruction-budget.mjs --expect-descriptions 7
 
-# Markdown lint, same version the action bundles (v0.20.0)
+# Markdown lint, same version the action bundles (v0.20.0), lint-all
 npx --yes markdownlint-cli2@0.20.0 "**/*.md"
 
-# Secret scan, same tool the action runs (gitleaks)
+# Secret scan, same tool the action runs (gitleaks, full history)
 gitleaks detect
+
+# Correction rules (exact CI command, schema mode)
+node scripts/check-correction-rules.mjs --mode=schema
+
+# Mirror check (leader-run on the VM, not CI)
+node scripts/check-mirror.mjs
 ```
 
-Local runs use the same `.markdownlint-cli2.jsonc` config as CI.
+Local runs use the same `.markdownlint-cli2.jsonc` config as CI. One difference: a local `**/*.md` glob also lints untracked markdown in the working tree, which a CI checkout never contains — a local-only lint failure in an untracked file is not a CI failure, and a clean local run must still name how many tracked files it covered.

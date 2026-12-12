@@ -3,7 +3,5 @@
     "MD013": false,
     "MD060": false
   },
-  "ignores": [
-    "docs/skills/**"
-  ]
+  "ignores": []
 }

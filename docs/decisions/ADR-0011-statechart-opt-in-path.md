@@ -3,7 +3,7 @@
 - **Status:** Accepted 2026-11-26
 - **Date:** 2026-11-26
 - **Deciders:** user (solo founder), Muse (orchestrator)
-- **Amends:** [ADR-0007](ADR-0007-formal-verification-experimental.md) — option C of decision D4 in [docs/plans/inverted-pyramid.md](../plans/inverted-pyramid.md) §8, decided 2026-11-26. Written by PYR-1.3.
+- **Amends:** [ADR-0007](ADR-0007-formal-verification-experimental.md) — option C of decision D4 in `docs/plans/inverted-pyramid.md` §8, decided 2026-11-26. Written by PYR-1.3.
 
 ## Context
 

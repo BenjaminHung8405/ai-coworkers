@@ -13,7 +13,7 @@ Two tools were already in use on the Mac before this team was set up: ponytail (
 - **Two-tier split.** Tier 1 (global, Mac): `~/.config/opencode/AGENTS.md` + `opencode.json` + CLI tools — the rules already live there; this repo does NOT duplicate them. Tier 2 (repo): ai-coworkers shared rules ([docs/tooling.md](../tooling.md)) + per-project spec files and per-project `.graphifyignore`. Per-project spec stays in that project's repo `docs/`, not in ai-coworkers.
 - **Pre-dispatch checklist is mandatory.** Before dispatching any task on a project, the orchestrator checks: fresh `graphify-out/GRAPH_REPORT.md`, committed `.graphifyignore`, `graphify-out/` ignored, ponytail YAGNI rules in force. See [docs/tooling.md](../tooling.md) and [docs/workflow.md](../workflow.md) step 5.
 - **Commit/ignore policy.** `.graphifyignore` is COMMITTED per project; `graphify-out/` (including `GRAPH_REPORT.md`) is IGNORED, never committed.
-- **Adopt mechanics, not whole systems.** ponytail: YAGNI rules only, no plugin install. graphify: CLI-only via the existing `gmap` alias, no skill install into Muse. Both were vetted 2026-11-24; see [docs/tooling.md](../tooling.md) and the vetting log in [docs/skills/index.md](../skills/index.md).
+- **Adopt mechanics, not whole systems.** ponytail: YAGNI rules only, no plugin install. graphify: CLI-only via the existing `gmap` alias, no skill install into Muse. Both were vetted 2026-11-24; see [docs/tooling.md](../tooling.md) and the vetting log in `docs/skills/index.md`.
 
 ## Consequences
 

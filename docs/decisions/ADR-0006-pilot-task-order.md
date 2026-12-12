@@ -6,7 +6,7 @@
 
 ## Context
 
-The pilot project is techdailyvn-render (see [pilots/README.md](../../pilots/README.md)): a small Node.js renderer on the Mac (Playwright + sharp, `render.mjs` ~19 KB, `upload.mjs`, `package.json` scripts only `check` = `node --check` on both files; no test files, no CI, local git repo with no remote; daily cron renders 1080×1920 JPEG carousels from a Google Sheet).
+The pilot project is techdailyvn-render (see `pilots/README.md`): a small Node.js renderer on the Mac (Playwright + sharp, `render.mjs` ~19 KB, `upload.mjs`, `package.json` scripts only `check` = `node --check` on both files; no test files, no CI, local git repo with no remote; daily cron renders 1080×1920 JPEG carousels from a Google Sheet).
 
 Three candidate first tasks were discussed with Gemini web and Claude.ai web on 2026-11-24 (chats: Gemini `AI Agent Design Decisions Review`, Claude `Solo founder design decisions review`):
 

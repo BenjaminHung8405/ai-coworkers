@@ -3,9 +3,9 @@
 One entry per skill (spec §4.3 schema). The leader consults this
 file at per-task selection; a pulled skill is implemented into
 the project first, then used, and the verdict is appended to its
-Usage line. This catalog supersedes `docs/skills/index.md` at
-RB-6; from RB-2 onward the index is frozen (no edits — a vetting
-fact discovered during execution goes in the catalog entry).
+Usage line. This catalog superseded `docs/skills/index.md`,
+deleted at RB-6b; a vetting fact discovered later goes in the
+catalog entry, not a revived index.
 
 Lifecycle rules (spec §4.3):
 
@@ -326,7 +326,7 @@ get no entry.
 ## Source index — references
 
 What each of the 14 `docs/references/` files changed (spec §3),
-not summaries; files leave at RB-6, conclusions stay here.
+not summaries; files left at RB-6a, conclusions stay here.
 
 - grok-bot — inverted pyramid ordering: invest in deterministic layers, prose thinnest; correction becomes a check, not a rules line.
 - pstack — per-skill adoption criteria (§3.4): checkable procedure, no harness duplication, ports without vendor machinery.

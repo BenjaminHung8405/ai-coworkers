@@ -335,7 +335,7 @@ the estimate.
 | `D6a` | exact RB-6a deleted-file count (expected ~39) + exact deleted bytes vs this baseline tree | 39 files, 394510 deleted bytes vs baseline `0221dbf`, recorded at RB-6a |
 | `D6b` | 1918 skill files in 27 dirs + 1 `docs/skills/index.md` = 1919 + exact deleted bytes vs this baseline tree | 1919 files, 47622253 deleted bytes vs baseline `0221dbf`, recorded at RB-6b |
 | `A7` | +2 at RB-7 (mirror manifest + `check-mirror.mjs`; +1 more if a gitleaks allowlist file is needed) | +2 recorded at RB-7: manifest + check script, no gitleaks allowlist needed |
-| `A8` | 0 at RB-8 (config/`docs/ci.md` edits) | pending |
+| `A8` | 0 at RB-8 (config/`docs/ci.md` edits) | 0 recorded at RB-8: existing files edited only, no file added |
 
 RB-10 retirements (checkpoint + this log, -2) happen after
 merge and are not part of the RB-9 count.
@@ -1197,4 +1197,83 @@ merge and are not part of the RB-9 count.
 - Status Now row and checkpoint Now/milestone refreshed:
   RB-7 done, next milestone chunk 4 RB-8 lint-all +
   `docs/ci.md` by 2026-12-12 18:00 +07.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-8 — Lint-all completion + `docs/ci.md` rewrite (2026-12-12)
+
+- Started on `discovery/rebuild` at `45490b4` (RB-7 record;
+  tracked count before: 88). One commit for the step; its SHA
+  is recorded in the RB-9 entry.
+- Lint-ignore removal: `.markdownlint-cli2.jsonc` `ignores`
+  is now empty (`"ignores": []`); MD013/MD060 remain the only
+  rules off, no rule weakened, no ignore re-added. First
+  lint-all run (markdownlint-cli2 0.20.0, `**/*.md` on a
+  scratch copy of the tracked tree, the CI-checkout
+  equivalent): 49 files, 2 errors — both MD034 bare URLs in
+  `docs/skills/statechart/references/render.md` (lines 3, 7,
+  pele.run links). RB-0 had recorded 0 core-skill errors;
+  that count missed this reference file's bare URLs, so the
+  RB-8 before-fix count is 2, not 0. Fixed by wrapping both
+  URLs in `<>` (no content change) in repo + VM mirror
+  (`~/workspace/custom-skills/statechart/references/render.md`)
+  and `scripts/mirror-manifest.json` (hash `8cca446e...` to
+  `546fb7dc...`) together. After the fix: 49 files, 0 errors.
+  The 10 untracked FIX-MQTT handoffs are not in a CI checkout
+  and were excluded from the scratch copy; untouched, never
+  staged.
+- Mirror check against the real VM mirror, exit 0:
+  `check-mirror: OK — 39 files in 7 core skills match
+  scripts/mirror-manifest.json` (script + manifest copied to
+  the VM, run there; leader-run, not CI).
+- `docs/ci.md` rewritten to the actual CI: 4 jobs with exact
+  invocations (budget `--expect-descriptions 7`, markdownlint
+  action v22 default glob lint-all with empty ignores,
+  gitleaks v2 full history, correction-rules `--mode=schema`),
+  H1/H2/catalog/status/description caps, MD034 lint-all
+  consequence, CR-001 schema-in-CI vs runtime watchdog/leader,
+  mirror check explicitly leader-run not CI, pins, branch
+  protection, local-run commands. The stale spec-freeze
+  reference and its MD060 rationale are gone (MD060 rationale
+  rewritten on repo-wide table style); no scope-D claim and no
+  lint-ignore claim remain. Carry-forward fixed: the
+  `docs/ci.md:25` "awaiting next repeat" slot-row reference is
+  gone with the rewrite (CR-001 is the registered rule now).
+- Catalog tense fixed: header now records the index as
+  superseded and deleted at RB-6b, source-index references
+  section records the reference files as left at RB-6a.
+  Catalog 5574/6000 tokens after the edit (was 5581).
+- ADR de-linking (optional, small and clean): 4 markdown links
+  to deleted files de-linked to backticked paths —
+  ADR-0006 pilots README, ADR-0008 skills index, ADR-0011
+  inverted-pyramid plan, ADR-0012 project-initiation
+  reference. Dead-link scan of `docs/decisions/` after: 0.
+  Historical mentions in ADR prose otherwise unchanged.
+- Seeded demo (plan section 4 RB-8): bare URL
+  `https://example.com/rb8-seed` appended to `docs/ci.md` in
+  the scratch copy; exact CI lint command
+  `npx --yes markdownlint-cli2@0.20.0 "**/*.md"` exited 1,
+  49 files, 1 error naming
+  `docs/ci.md:132:18 error MD034/no-bare-urls`. Seed removed
+  by restoring the file, re-run 49 files 0 errors exit 0,
+  diff against the repo file clean, scratch deleted. The
+  seed was never in the repo working tree and not pushed.
+- Gates, local CI replication (all 4 jobs, exact workflow
+  commands): budget `--expect-descriptions 7` exit 0 (H1
+  1757/1800, H2 3260/3206/3342/3295 per role cap 3400,
+  catalog 5574/6000, status 839/4000 after this record,
+  descriptions counted 7, sub-cap 331/350 — unchanged by the
+  render.md fix, which is outside the counted components);
+  markdown-lint 49 files 0 errors (scratch CI-checkout
+  equivalent, above); secret-scan gitleaks `detect` exit 0,
+  167 commits scanned, no leaks; correction-rules
+  `--mode=schema` exit 0 (CR-001 PASS, 1 running row).
+  Live CI on the RB-8 SHA is parent verification (no
+  browser/gh auth in the coder session).
+- `A8` = 0: existing files edited only, no file added.
+  Tracked count stays 88. Count ledger `A8` row updated
+  above. RB-9 count form: 2037 + 1+1+1+0+3+1+2+0 - 39 - 1919
+  = 88.
+- Status Now row and checkpoint Now/milestone refreshed:
+  RB-8 done, next milestone RB-9 merge to main by
+  2026-12-12 18:00 +07 after live CI green on the RB-8 SHA.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.

@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| rebuild RB-8 | ai-coworkers | RB-7 mirror pruning done (`3f6dd93`, mirror 37 to 10, quarantine held; tracked count 88), chunk 4 RB-8 lint-all next (RB-0 to RB-7 done) | Coordinator + Coder/QA subagents | running | 2026-12-12 16:25 +07 | RB-8 lint-all + `docs/ci.md` by 2026-12-12 18:00 +07 | `docs/tasks/rebuild-plan-checkpoint.md` | none |
+| rebuild RB-9 | ai-coworkers | RB-8 lint-all + `docs/ci.md` done (config ignores empty, 49 tracked markdown linted 0 errors, mirror check exit 0; tracked count 88), RB-9 merge to main next (RB-0 to RB-8 done) | Coordinator + Coder/QA subagents | running | 2026-12-12 16:38 +07 | RB-9 merge to main by 2026-12-12 18:00 +07, after live CI green on the RB-8 SHA | `docs/tasks/rebuild-plan-checkpoint.md` | none |
 
 ## Decisions waiting on Ben
 
@@ -27,7 +27,7 @@ starts at the first task after merge. Pilot baseline:
 9 tasks, 0 reverts, 0 escaped defects. Artefact completeness
 %, first-pass acceptance %, escaped defects: pending first
 10-task review. Catalog: 21 full entries + candidates/parked,
-5581/6000 tokens. Core skills: 7. Pain register: 15 entries,
+5574/6000 tokens. Core skills: 7. Pain register: 15 entries,
 0 untriaged. Watchdog: CR-001 landed at RB-5; Muse scheduled job
 ai-coworkers-watchdog polling every 5 min since 2026-12-12
 16:02 +07, demo (f) PASS (seeded 102-min silence alerted,
