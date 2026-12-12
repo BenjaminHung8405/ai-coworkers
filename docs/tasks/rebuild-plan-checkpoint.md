@@ -11,10 +11,10 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Current step | QA done (step 3 of 3): verdict FAIL, 3 must-fix plan amendments before Approval #2 |
+| Current step | Architect fix round in progress: amending plan for QA 3 must-fix + 3 minors, ETA ~15:00 +07 (40-min time-box from 14:21) |
 | Done | Rebuild plan written at `docs/plans/rebuild-plan.md` (1,092 lines) for Ben Approval #2: RB-0 to RB-10 execution order, per-step verification with negative demos, CI-green sequence, rollback, individually-gated security steps S1-S4, F1/npm out of scope. Gates: instruction-budget exit 0 (architect 2488/2500), markdownlint 0 errors on plan + checkpoint |
-| Timestamp | 2026-12-12 14:35 +07 (QA verdict recorded; gates re-run by QA: budget exit 0, markdownlint 0 errors on spec+plan+checkpoint) |
-| Next milestone | Architect amends plan for the 3 must-fix items (RB-6b count arithmetic; CR-001 CI/runtime mode contract; RB-2a/RB-4a-b checkable criteria), QA re-checks those lines, then Ben Approval #2. No execution before Approval #2; each security step additionally needs Ben's separate approval |
+| Timestamp | 2026-12-12 14:22 +07 (fix round started; repo verified branch `discovery/rebuild` @ `1f07c83`, main @ `e492e72`) |
+| Next milestone | Amendments + gates + push by ~15:00 +07, then QA re-check of amended lines, then Ben Approval #2. No execution before Approval #2; each security step additionally needs Ben's separate approval |
 
 ## Milestone log
 
