@@ -792,3 +792,40 @@ merge and are not part of the RB-9 count.
   errors; correction-rules exit 0; gitleaks 157 commits, no
   leaks; token-shaped grep clean.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-4d — CI flip, dead scope removal (2026-12-12)
+
+- RB-4c landed as `f1ddf4e`, pushed. RB-4d on that tip;
+  invocation + dead-code removal only, no prose.
+- CI `instruction-budget` flipped to
+  `node scripts/check-instruction-budget.mjs
+  --expect-descriptions 7` (H1 1800 / H2 3400 / catalog
+  6000 / status 4000 / description sub-cap 350);
+  `docs/ci.md` budget-job description and local-run command
+  updated in the same commit.
+- Script: dual mode removed — old-scope code, `--mode`, and
+  `--cap` deleted, not kept "just in case" (457 → 322
+  lines). New-mode arithmetic unchanged from RB-3.
+- Verification on the exact tree before push: CI command
+  exit 0, counted-descriptions assertion expected 7 counted
+  7 PASS, sub-cap 331/350 shown; H1 1757, H2 ba 3260 /
+  architect 3206 / reviewer 3342 / qa 3295, catalog 5581,
+  status 760. Unknown-flag demos: `--cap 2500` exit 2,
+  `--mode new` exit 2, `--cap-d 100` exit 2;
+  `--expect-descriptions 6` exit 1.
+- Grep for the old scope names over harness files (README,
+  workflow, principles, tooling, status, measurement, pain,
+  catalog, roles, gates, templates, scripts, CI): 0 hits.
+  `docs/ci.md` verification-runs history (2026-12-03
+  records) still names them — history, exempt per plan §4;
+  full ci.md rewrite is RB-8.
+- Gates: markdownlint 0 errors on `docs/ci.md`;
+  correction-rules exit 0; gitleaks no leaks (158 commits);
+  token-shaped grep over the diff clean. Live CI on the
+  flipped SHA is the parent's verification (no browser in
+  this session).
+- RB-4 complete: 4 commits `7d3cffc` (4a), `2156ba6` (4b),
+  `f1ddf4e` (4c), this commit (4d). Next: RB-5 CR-001 +
+  watchdog. Mirror sync owed at RB-7: muse_mac_work
+  frontmatter + vn-law header, repo → mirror.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.

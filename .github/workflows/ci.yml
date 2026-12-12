@@ -43,13 +43,14 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 26
-      # Scope C cap 2500 (old mode) until the RB-4d flip to the
-      # H1/H2/catalog/status caps. Scope D was never enforced: the
-      # script ignored --cap-d until RB-3 made unknown flags exit 2,
-      # so the flag is dropped here. The script exits non-zero on
-      # breach — CI fails, no merge.
-      - name: Instruction budget (scope C <= 2500)
-        run: node scripts/check-instruction-budget.mjs --cap 2500
+      # H1 1800 / H2 3400 / catalog 6000 / status 4000 /
+      # description sub-cap 350 (spec section 4.2), flipped at
+      # RB-4d after the harness slimming fit the caps. The
+      # counted-descriptions assertion pins all 7 core skills.
+      # Unknown flags exit 2; breach exits non-zero — CI fails,
+      # no merge.
+      - name: Instruction budget (H1/H2/catalog/status caps)
+        run: node scripts/check-instruction-budget.mjs --expect-descriptions 7
 
   markdown-lint:
     name: markdown-lint
