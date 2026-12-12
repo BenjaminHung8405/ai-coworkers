@@ -22,7 +22,7 @@ The workflow runs with top-level permissions `contents: read` plus `pull-request
 
 The `correction-rules` job (PYR-2.5) runs the checks produced by the correction→rule loop ([docs/gates/ci.md](gates/ci.md)): one repo-owned Node script per rule, no dependencies, run by the runner `scripts/check-correction-rules.mjs` from the registry `docs/correction-rules/registry.md`. The job runs on every push like the other jobs; a failure names the rule id (`CR-NNN: FAIL …`).
 
-With an empty registry the job is green with 0 rules: the runner exits 0 printing `0 correction rules — registry awaiting next repeat`. The first rule lands with the next repeated mistake (see the registry's "awaiting next repeat" slot row and [docs/tasks/pyr-2-5.md](tasks/pyr-2-5.md) §3.6).
+With an empty registry the job is green with 0 rules: the runner exits 0 printing `0 correction rules — registry awaiting next repeat`. The first rule lands with the next repeated mistake (see the registry's "awaiting next repeat" slot row and pyr-2-5 design §3.6, deleted at RB-6a; git history is the archive).
 
 How to add a rule (all in the same task as the fix — see [docs/gates/ci.md](gates/ci.md)):
 
@@ -42,7 +42,7 @@ node scripts/correction-rules/CR-NNN-<slug>.mjs
 
 ### Lint rules
 
-Lint rules run in this same job with zero workflow change (PYR-3.3, [docs/tasks/pyr-3-3-lint-rules.md](tasks/pyr-3-3-lint-rules.md)): a lint rule is a correction rule with `Kind: lint` in the registry — same script location, same runner, same job. To add one: write the script, add its registry row (with the Scope + pattern column), and prove the negative demo (§4 of the task file), all in the same task as the fix. The local run commands are the same as for check-kind rules above. No new linter is adopted: Oxlint does not fit this repo (JavaScript/TypeScript-only; the repo is Markdown — task file §5).
+Lint rules run in this same job with zero workflow change (PYR-3.3; design record pyr-3-3, deleted at RB-6a, git history is the archive): a lint rule is a correction rule with `Kind: lint` in the registry — same script location, same runner, same job. To add one: write the script, add its registry row (with the Scope + pattern column), and prove the negative demo (§4 of the pyr-3-3 design), all in the same task as the fix. The local run commands are the same as for check-kind rules above. No new linter is adopted: Oxlint does not fit this repo (JavaScript/TypeScript-only; the repo is Markdown — pyr-3-3 design §5).
 
 Ruleset note: updated 2026-12-04 — the `main-ci-gate` ruleset now requires all four checks (`instruction-budget`, `markdown-lint`, `secret-scan`, `correction-rules`), verified live by browser (Active, target `main`); the `correction-rules` job is a required check, no longer advisory-only. Two earlier sudo codes were rejected because each 'Verify via email' click sends a newer code that invalidates the previous one; the accepted code was entered without resending.
 

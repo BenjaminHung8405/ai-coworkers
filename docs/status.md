@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| rebuild RB-5 | ai-coworkers | RB-5 CR-001 + watchdog contract | Coordinator + QA subagent | running | 2026-12-12 16:01 +07 | QA RB-5 verdict, then chunk 3 RB-6 deletions | `docs/tasks/rebuild-plan-checkpoint.md` | none |
+| rebuild RB-6 | ai-coworkers | chunk 3: pre-RB-6 cleanup, then RB-6 deletions (chunks 1–2 RB-0…RB-5 done, live CI runs #99–#112 verified) | Coordinator + Coder/QA subagents | running | 2026-12-12 16:07 +07 | RB-6a deletions-only commit by 2026-12-12 16:42 +07 | `docs/tasks/rebuild-plan-checkpoint.md` | none |
 
 ## Decisions waiting on Ben
 

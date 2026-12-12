@@ -11,13 +11,13 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Task id | rebuild RB-5 |
-| Owner | Coordinator + QA subagent |
+| Task id | rebuild RB-6 |
+| Owner | Coordinator + Coder/QA subagents |
 | State | running |
-| Current step | QA carry-forward trust-ladder reference fix, then RB-5 CR-001 + watchdog contract |
-| Done | RB-4 complete at 842c182 (QA PASS); trust-ladder fix 192b7d6 pushed; CR-001 + runner + CI flip written, local demos 35/35 |
-| Last activity | 2026-12-12 16:01 +07 |
-| Next milestone | Parent live-CI verification (demo seed 789e3f4 + RB-5 SHA), coordinator watchdog creation + demo (f), QA RB-5; RB-5 commit pushed by 2026-12-12 16:40 +07 |
+| Current step | chunk 3: pre-RB-6 cleanup commit, then RB-6 deletions |
+| Done | chunks 1–2 complete (RB-0…RB-5, live CI verified runs #99–#112) |
+| Last activity | 2026-12-12 16:07 +07 |
+| Next milestone | RB-6a deletions-only commit by 2026-12-12 16:42 +07 |
 | Checkpoint pointer | `docs/tasks/rebuild-plan-checkpoint.md` |
 | Blocker | none |
 
@@ -48,3 +48,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-5 local demos pass | 2026-12-12 15:56 +07 | Demos (a)-(e),(g) 35/35 in scratch trees; demo-branch CI proof + commit/push next, ETA 16:40 +07 |
 | RB-5 demo branch pushed + deleted | 2026-12-12 15:59 +07 | Seed 789e3f4 on rb5-cr001-negative-demo pushed 15:57, waited ~100 s, conclusions unobservable in coder session (no browser, gh unauthenticated), branch deleted remote+local; parent verifies run jobs |
 | RB-5 watchdog created + demo (f) PASS | 2026-12-12 16:01 +07 | Muse scheduled job ai-coworkers-watchdog, 5-min poll (plan 9.4); demo (f) scratch tree seeded last-activity 14:18 +07, poll 16:00:47 +07 CR-001 runtime exit 1 naming rebuild RB-5 silence 102.8 min, leader marked row stale 16:00:53 +07, scratch removed; QA RB-5 next, parent live-CI verification of demo seed 789e3f4 + a798eb2 pending |
+| Chunk 3 started; pre-RB-6 cleanup | 2026-12-12 16:07 +07 | Dead pyr-2-5/pyr-3-3 links dropped from registry + ci.md, CR-001 demo run #110 evidence recorded, Now rows synced to RB-6; RB-6a deletions next |
