@@ -533,3 +533,108 @@ merge and are not part of the RB-9 count.
   catalog, no leaks; token-shaped-string grep over the
   catalog diff clean (commit SHAs only, no credentials).
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-3 — Budget script dual mode (2026-12-12)
+
+- Started 2026-12-12 15:29 +07 on `discovery/rebuild` at
+  `8ab5dd9` (fetch verified local = origin; `main` unmoved at
+  `e492e72`). Checkpoint Now row updated at start and
+  completion. One commit; RB-4 not started.
+- Rewrote `scripts/check-instruction-budget.mjs` dual-mode
+  (spec section 4.2, plan sections 3 RB-3, 6.3, 9.3).
+  Count ledger: `A3` = 0 — the rewrite edits existing files
+  only (script, `.github/workflows/ci.yml`, `docs/ci.md`,
+  this log, checkpoint), adds no file.
+  - Old mode (default): scope C `--cap 2500` enforced exactly
+    as before (same arithmetic, same per-role numbers:
+    ba 2437, architect 2488, reviewer 2475, qa 2465). CI keeps
+    invoking it until the RB-4d flip. Scope D printed as
+    reported-only, never enforced.
+  - New mode (`--mode new`): H1 cap 1800, H2 cap 3400 per
+    role, catalog cap 6000, status cap 4000, description
+    sub-cap 350, all fixed in the script (no cap override
+    flag, no report-only mode). Estimator unchanged:
+    tokens = ceil(chars / 4). Per-component numbers printed
+    for every H1/H2 term, catalog, status, description total,
+    plus how many descriptions were counted.
+  - Exact file sets and accounting are pinned in the script
+    header: H1 = workflow + principles + largest of the 3
+    templates; H2 = H1 + role card + core skill file
+    (ba/srs-writing, architect/adr-writing,
+    qa/tdd-test-writing, reviewer/code-review-checklist)
+    plus incremental descriptions (total description chars
+    minus own, ceil/4); descriptions are the frontmatter
+    values of the 7 core skills in fixed order, a missing
+    file printed MISSING and not counted, an unparsable
+    description a FAIL (never a silent skip);
+    `--expect-descriptions N` asserts the counted number.
+  - Catalog entry-average definition pinned in the header
+    (RB-2a QA caveat): full entry = level-3 heading block
+    under `## Entries` up to the next level-3/level-2 heading,
+    heading and blank lines included, entry tokens =
+    ceil(block chars / 4), average = mean over full entries.
+    Reported only; enforcement is on whole-file tokens.
+  - Unknown flags exit 2 in both modes; wrong-mode flags
+    (`--cap` in new mode, `--expect-descriptions` in old
+    mode), duplicates, and bad values also exit 2.
+- CI: dropped `--cap-d 5000` from the `instruction-budget`
+  job invocation in `.github/workflows/ci.yml` (kept
+  `--cap 2500`, job names unchanged, nothing else changed)
+  and corrected the false scope-D enforcement claim in
+  `docs/ci.md` in the same commit.
+- New mode on the real tree (expected to fail before RB-4
+  slimming; recorded as the RB-4 baseline):
+  `node scripts/check-instruction-budget.mjs --mode new
+  --expect-descriptions 6` exit 1. H1 2954/1800 FAIL
+  (workflow 1033 + principles 1649 + largest template
+  handoff 272; task 255, decision-memo 143). Descriptions
+  counted 6 (muse_mac_work MISSING, lands RB-4c), assertion
+  PASS, total 1164 chars = 291/350 PASS (srs-writing 46,
+  adr-writing 55, tdd-test-writing 51,
+  code-review-checklist 53, vn-law-check 43, statechart 45).
+  H2 FAIL all roles: ba 4622 (2954 + card 736 + core 686 +
+  incremental 246), architect 4596 (2954 + 786 + 620 + 236),
+  reviewer 4693 (2954 + 774 + 727 + 238), qa 4649
+  (2954 + 763 + 691 + 241), cap 3400. Catalog 5581/6000
+  PASS. Status 7615/4000 FAIL.
+- Negative demos, run locally (synthetic slim tree in
+  `/tmp/rb3-demos/slim` where every new-mode cap passes —
+  H1 1550, H2 3075 per role, descriptions 6 counted,
+  270/350, catalog 29, status PASS, exit 0 — so each pad
+  isolates one cap; seeds local only, never committed):
+  - (a) ba card padded +2000 chars:
+    `--mode new --expect-descriptions 6 --root <slim>`
+    exit 1, H2 ba 3575/3400 FAIL, other roles 3075 PASS,
+    H1/descriptions/catalog unchanged PASS.
+  - (b) `--cap-d 100` exit 2 (old mode), `--mode new
+    --cap-d 100` exit 2, `--bogus` exit 2; each prints
+    `error: unknown flag: ...`.
+  - (c) Real RB-2 catalog measured by script: 22324 chars,
+    5581 tokens, 5581/6000 PASS — exactly the RB-2 interim
+    `ceil(chars/4)` count 5581, headroom 419; no
+    disagreement, interim superseded by the by-script
+    number. Entry average by the pinned definition: 21
+    full entries, block sum 3162, average 150.6
+    tokens/entry vs the 150 reference (reported only).
+    Real catalog padded +2000 chars in the slim tree:
+    6081/6000 FAIL, exit 1, all other caps PASS.
+  - (d) statechart description padded +400 chars
+    (180 to 580): exit 1, description sub-cap 370/350 FAIL,
+    counted-descriptions assertion = 6 PASS, H2 3175 per
+    role PASS, H1/catalog PASS.
+  - (e) Old mode `--cap 2500` on the real tree exit 0
+    (largest scope C architect 2488). Real ba card padded
+    +1000 chars in place: exit 1, scope C ba 2687 FAIL;
+    card restored byte-identical after the run.
+  - Seed removal verified: `git status`/`git diff` show
+    only the RB-3 files modified; `docs/roles/ba.md` and
+    `docs/catalog.md` diffs empty.
+- Gates, local CI replication for affected jobs (live CI
+  unverified from coordinator, private repo, as before):
+  budget old-mode `--cap 2500` exit 0; markdownlint-cli2
+  0.20.0 on the changed markdown files (`docs/ci.md`,
+  checkpoint, this log) 0 errors; correction-rules exit 0;
+  targeted secret scan `gitleaks dir --redact` on the
+  changed files, no leaks; token-shaped-string grep over
+  the diff clean.
+- 10 untracked FIX-MQTT handoffs untouched, never staged.

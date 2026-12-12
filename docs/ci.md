@@ -9,7 +9,7 @@
 
 | Job | What it runs | What fails it |
 | --- | --- | --- |
-| `instruction-budget` | `node scripts/check-instruction-budget.mjs --cap 2500 --cap-d 5000` | Any role over scope C 2500 or scope D 5000 tokens |
+| `instruction-budget` | `node scripts/check-instruction-budget.mjs --cap 2500` | Any role over scope C 2500 tokens. Scope D is reported by the script, never enforced: CI previously passed `--cap-d 5000`, which the script silently ignored until RB-3 (2026-12-12) made unknown flags exit 2 and dropped the flag; the H1/H2/catalog/status caps flip into this job at RB-4d |
 | `markdown-lint` | `DavidAnson/markdownlint-cli2-action` over `**/*.md` except `docs/skills/**` | Any markdownlint error under `.markdownlint-cli2.jsonc` |
 | `secret-scan` | `gitleaks/gitleaks-action` over the full checkout | Any secret found in any commit |
 | `correction-rules` | `node scripts/check-correction-rules.mjs` (runs every script in `scripts/correction-rules/`) | Any rule fails, or a rule script and the registry disagree |
@@ -108,7 +108,7 @@ Note (non-blocking): runs show Node.js 20 deprecation warnings in the markdown-l
 
 ```sh
 # Instruction budget (same command CI runs)
-node scripts/check-instruction-budget.mjs --cap 2500 --cap-d 5000
+node scripts/check-instruction-budget.mjs --cap 2500
 
 # Markdown lint, same version the action bundles (v0.20.0)
 npx --yes markdownlint-cli2@0.20.0 "**/*.md"

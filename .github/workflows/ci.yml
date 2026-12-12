@@ -43,10 +43,13 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 26
-      # Scope C cap 2500, scope D cap 5000 (D6, decided 2026-11-26).
-      # The script exits non-zero on breach — CI fails, no merge.
-      - name: Instruction budget (scope C <= 2500, scope D <= 5000)
-        run: node scripts/check-instruction-budget.mjs --cap 2500 --cap-d 5000
+      # Scope C cap 2500 (old mode) until the RB-4d flip to the
+      # H1/H2/catalog/status caps. Scope D was never enforced: the
+      # script ignored --cap-d until RB-3 made unknown flags exit 2,
+      # so the flag is dropped here. The script exits non-zero on
+      # breach — CI fails, no merge.
+      - name: Instruction budget (scope C <= 2500)
+        run: node scripts/check-instruction-budget.mjs --cap 2500
 
   markdown-lint:
     name: markdown-lint

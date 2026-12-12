@@ -11,10 +11,10 @@ timestamp. Silence past the threshold is a defect, not a state.
 
 | Field | Value |
 | --- | --- |
-| Current step | RB-2b catalog candidate notes + parked + source indexes DONE 2026-12-12 15:26 +07; committed and pushed on `discovery/rebuild` |
-| Done | RB-2b: candidate notes (6), parked agentic-tools, rejected/retired + core/harness/removed + reference (14) source indexes appended to `docs/catalog.md`; vetting-row accounting 58/58 (19 rows to 21 entries, 1 candidate, 1 parked, 36 index lines, 1 recorded drop), 0 unaccounted; interim size 5581 tokens by ceil(chars/4), headroom 419; markdownlint 0 errors on changed files, instruction-budget exit 0, correction-rules exit 0, targeted gitleaks clean, token grep clean; live CI unverified from coordinator (private repo), recorded in log; 10 untracked FIX-MQTT handoffs untouched, unstaged |
-| Timestamp | 2026-12-12 15:26 +07 (RB-2b complete) |
-| Next milestone | Leader/QA verification of RB-2b, then RB-3 budget script dual mode |
+| Current step | RB-3 budget script dual mode DONE 2026-12-12 15:31 +07; committed and pushed on `discovery/rebuild` |
+| Done | RB-3: dual-mode budget script (old scope C `--cap 2500` unchanged; new H1 1800/H2 3400/catalog 6000/status 4000/description sub-cap 350, unknown flags exit 2, per-component output, counted descriptions = 6); `--cap-d` dropped from CI, `docs/ci.md` scope-D claim corrected; demos (a)-(e) all as specified, catalog by script 5581 = interim 5581, entry average 150.6 reported; gates pass locally, live CI unverified from coordinator; `A3` = 0; 10 untracked FIX-MQTT handoffs untouched, unstaged |
+| Timestamp | 2026-12-12 15:31 +07 (RB-3 complete) |
+| Next milestone | Leader/QA verification of RB-3, then RB-4 harness slimming; RB-4 not started |
 
 ## Milestone log
 
@@ -34,3 +34,4 @@ timestamp. Silence past the threshold is a defect, not a state.
 | RB-2a catalog (21 entries) DONE | 2026-12-12 15:15 +07 | `docs/catalog.md` landed (A2=+1); interim 3368 tokens, headroom 2632; gates pass locally; RB-2b next |
 | RB-2a fix round 1 DONE | 2026-12-12 15:20 +07 | Catalog QA gaps fixed (5 entries); interim 3393 tokens, headroom 2607, entry average 149.9; gates pass locally; QA verification, then RB-2b |
 | RB-2b candidate/parked/indexes DONE | 2026-12-12 15:26 +07 | Catalog complete (candidates + parked + source indexes); accounting 58/58; interim 5581 tokens, headroom 419; gates pass locally; QA verification, then RB-3 |
+| RB-3 budget script dual mode DONE | 2026-12-12 15:31 +07 | Dual-mode script + CI flag drop + ci.md correction; demos (a)-(e) pass, catalog 5581 by script, descriptions counted 6; gates pass locally; QA verification, then RB-4 |
