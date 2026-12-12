@@ -12,7 +12,7 @@ timestamp. Silence past the threshold is a defect, not a state.
 | Field | Value |
 | --- | --- |
 | Current step | Architect fix round DONE: plan amended for QA 3 must-fix + 3 minors, QA re-check next |
-| Done | `docs/plans/rebuild-plan.md` amended (1,249 lines): RB-6b/RB-9 count arithmetic itemised (B+A0..A5/A7/A8-D6a-D6b); CR-001 explicit `--mode=schema|runtime` contract (runner forwards, CI schema at RB-5, watchdog runtime direct, demo-branch job proof); RB-2a interim chars/4 + RB-3 by-script re-check, RB-4a/b concrete cap milestones; minors: promote-after-3 in catalog header, watchdog mechanism in §9.4, 7-description sub-cap re-check at RB-4c/RB-4d. Gates: instruction-budget exit 0 (architect 2488/2500), markdownlint 0 errors on plan + checkpoint. Spec untouched, main untouched |
+| Done | `docs/plans/rebuild-plan.md` amended (1,249 lines): RB-6b/RB-9 count arithmetic itemised (B+A0..A5/A7/A8-D6a-D6b); CR-001 explicit `--mode=schema` / `--mode=runtime` contract (runner forwards, CI schema at RB-5, watchdog runtime direct, demo-branch job proof); RB-2a interim chars/4 + RB-3 by-script re-check, RB-4a/b concrete cap milestones; minors: promote-after-3 in catalog header, watchdog mechanism in §9.4, 7-description sub-cap re-check at RB-4c/RB-4d. Gates: instruction-budget exit 0 (architect 2488/2500), markdownlint 0 errors on plan + checkpoint. Spec untouched, main untouched |
 | Timestamp | 2026-12-12 14:23 +07 (amendments committed and pushed; gates re-run after amendment) |
 | Next milestone | QA re-checks amended lines, then Ben Approval #2. No execution before Approval #2; each security step additionally needs Ben's separate approval |
 
