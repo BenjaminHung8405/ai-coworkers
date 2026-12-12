@@ -230,3 +230,115 @@ Lifecycle rules (spec §4.3):
 - Cost: body ~4.5k tokens; 3.4 MB/48 files.
 - Pull procedure: lean copy at pin from upstream only, never whole repo; apply exclusions/replacement; re-check slug first.
 - Usage: never pulled
+
+## Candidate notes
+
+Not entries: a candidate becomes a full entry only when a source
+and a when-to-use exist (spec §4.3 admission); vetting runs on
+first pull, never ahead of a real task.
+
+### rust-anything (candidate)
+
+- Source: design on branch `skills/rust-anything` @ `8cb5e51`; pinned upstream `43c0a4c4`, v5.3.0, MIT, 14 markdown files, CLI built from source on VM, npm 5.2.0 skew.
+- Status: execution held by Ben ("chưa khoan"); upstream 24 days old at pin; no current migration, so nothing is vendored.
+- First pull: only for a measured-hot port candidate (port the measured-hot 5%, verified), gated by `benchmark-checklist`; vet + adapt then.
+
+### agent-desktop (candidate)
+
+- Source: not recorded — absent from the repo record; no vetting row, no pin, no license. Cannot fill Source or Use when; not an entry until both exist.
+- First pull: a real desktop-automation task names it; supply source + trigger, then vet on that task. No pilot task.
+
+### app-store-compliance (candidate)
+
+- Source: not recorded — absent from the repo record; no vetting row, no pin, no license. Cannot fill Source; not an entry until source + when-to-use exist.
+- First pull: plausible, since store submission is a recurring real task class; plausibility is not vetting. Vet on that submission task.
+
+### last30days (candidate)
+
+- Source: not recorded — absent from the repo record; no vetting row, no pin, no license. Cannot fill Source or Use when; not an entry until both exist.
+- First pull: a real task names it; supply source + trigger, then vet on that task. No pilot task.
+
+### RPI (candidate)
+
+- Source: HumanLayer RPI skill (research → design → implement in fresh sessions); no pin or license recorded, so Source is incomplete and it is not yet an entry.
+- Use when: a real task pulls it despite overlap with the harness workflow; vet on first pull only — standalone vetting repeats the banking error.
+
+### cloudflare-platform (candidate)
+
+- Source: cloudflare/skills (13 skills), unvetted, no pin recorded; per-skill only — no pack entry (spec §4.3).
+- Starting vetting input: external Waxell scan scored 11 findings, highest severity high, mostly installs of unpinned packages; vet scripts before running any.
+- First pull: a Cloudflare task pulls one named skill; pin + vet that skill then.
+
+## Parked
+
+### agentic-tools (parked)
+
+- Source: meta-quest/agentic-tools, 13 skills, Apache-2.0, Meta Quest / Horizon OS via metavr CLI + MCP; not vetted, no pin recorded, not copied.
+- Trigger: revisit only if a Quest / Horizon OS project starts; no vetting until then. Requires a Quest device with Developer Mode.
+
+## Source index — rejected / retired
+
+One line each: name, source + pin, verdict, reason. Re-proposal
+must answer the recorded reason first.
+
+- pstack poteto-mode — cursor/plugins @ `b7b93c36`: rejected as a whole (Cursor machinery, duplicates roles/workflow/ponytail); mine playbooks selectively.
+- pstack tdd — cursor/plugins @ `b7b93c36`: rejected, duplicates `tdd-test-writing`, narrower.
+- pstack architect — cursor/plugins @ `b7b93c36`: rejected, duplicates `adr-writing`, far less complete.
+- pstack no-comments — cursor/plugins @ `b7b93c36`: rejected, needs Cursor-only agent type; idea covered by ponytail + `correct`.
+- pstack swarm — cursor/plugins @ `b7b93c36`: rejected, duplicates Muse-native dispatch; Cursor cloud/model machinery does not map.
+- pstack arena — cursor/plugins @ `b7b93c36`: rejected, multi-model core contradicts Muse-only (ADR-0009).
+- pstack principle-* (23) — cursor/plugins @ `b7b93c36`: rejected as files (aphorisms); mine one-liners into role cards if a gap is found.
+- pstack sharpen — cursor/plugins @ `b7b93c36`: folded into `reframe` 2026-11-26; standalone dir removed.
+- superpowers test-driven-development — obra/superpowers @ `22f0b46`: rejected, duplicates `tdd-test-writing`, narrower.
+- superpowers verification-before-completion — obra/superpowers @ `22f0b46`: rejected as standalone, duplicates harness verification discipline.
+- superpowers diagnosing-superpowers — obra/superpowers @ `22f0b46`: rejected, Superpowers-specific, does not port.
+- superpowers executing-plans — obra/superpowers @ `22f0b46`: rejected, inline execution contradicts Muse-only (ADR-0009).
+- superpowers subagent-driven-development — obra/superpowers @ `22f0b46`: rejected as standalone, duplicates `muse_mac_work` + workflow.
+- superpowers dispatching-parallel-agents — obra/superpowers @ `22f0b46`: rejected as standalone, duplicates `muse_mac_work` parallel dispatch.
+- superpowers requesting-code-review — obra/superpowers @ `22f0b46`: rejected as standalone, duplicates `code-review-checklist` + workflow.
+- superpowers finishing-a-development-branch — obra/superpowers @ `22f0b46`: rejected, menu-and-wait contradicts standing merge/push authority.
+- superpowers using-superpowers — obra/superpowers @ `22f0b46`: rejected, SessionStart bootstrap does not exist in Muse.
+- codex-security — openai/codex-security @ `256cddf5`: declined by Ben 2026-11-26, paid API key + code sent to external API; sets §4.3 admission decline.
+- opencode_mac_dispatch — self-written, retired 2026-11-24: replaced by `muse_mac_work` (ADR-0009).
+- Exact — Expo team, no pin: not adopted as framework (would mean rewriting apps); pattern only for PYR-4.2.
+- RTK / Caveman / Headroom — no pin: evaluated, no action; 3.7% measured saving vs 60–90% promised; measure first (D3).
+- socratic-tutor — janestreet/agent_skills, no pin: dropped, tutoring skill with no ai-coworkers role; personal VM decision if wanted, not catalog.
+
+## Source index — core, harness, removed
+
+Accounted here so no vetting row is deleted by omission; core
+files stay files, harness rules stay always-on, removed skills
+get no entry.
+
+- statechart — pstack @ `b7b93c36`: KEEP core file; proven PYR-4.4 (7 of 12 rules failed); ADR-0011 gates use.
+- srs-writing / adr-writing / code-review-checklist / tdd-test-writing — self-written: KEEP core files, define Steps 1/3/7/6.
+- vn-law-check — self-written 2026-12-10: KEEP core on self-written rule; re-argue if unused after 20 measured tasks.
+- muse_mac_work — self-written (ADR-0009): KEEP, seventh core file; dispatch harness, not a banked capability.
+- ponytail — DietrichGebert/ponytail @ `ebd8654c`: harness rule via brief, no plugin; not a catalog entry.
+- graphify — safishamsi/graphify: harness CLI-only via full path; not a catalog entry.
+- pstack how — @ `b7b93c36`: REMOVE, orchestrator exploration is default dispatch shape.
+- pstack why — @ `b7b93c36`: REMOVE, answer-from-record is a harness rule, not a skill.
+- pstack reflect — @ `b7b93c36`: REMOVE, duplicates memory system + handover.
+- pstack reframe (absorbed sharpen) — @ `b7b93c36`: REMOVE, covered by core + `brainstorming`.
+- pstack technical-writing — @ `b7b93c36`: REMOVE, English-docs guidance; deliverables Vietnamese, docs lint-gated.
+- pstack unslop — @ `b7b93c36`: REMOVE, English-prose rules; no recorded prose failure traces to its absence.
+
+## Source index — references
+
+What each of the 14 `docs/references/` files changed (spec §3),
+not summaries; files leave at RB-6, conclusions stay here.
+
+- grok-bot — inverted pyramid ordering: invest in deterministic layers, prose thinnest; correction becomes a check, not a rules line.
+- pstack — per-skill adoption criteria (§3.4): checkable procedure, no harness duplication, ports without vendor machinery.
+- factory-workstreams — proposals A/B/D done and kept as gates; C bounded experiment; E (RPI) demoted to candidate.
+- horthy-slop — review is the bottleneck; measure review rounds, keep human review; context engineering named.
+- lloyd-factory — factory as measured infrastructure; roles/skills/gates/decisions kept in repo, not in heads.
+- schmid-seven-needs — four questions adopted in §4.3: when to select, what to run, how to read result, where to record.
+- pocock-fundamentals — fundamentals matter more as generation gets cheap; design degradation is the bottleneck.
+- yan-cognition — throughput claims self-reported, not cited as measured; codebase/team structure unlocks agents.
+- code-mode — token-saving execution pattern noted; vendor claim, not adopted as a skill or measured result.
+- jev — suspended: free route off, paid TypeSafe needs explicit approval; typed decisions only, not a chat/coding model.
+- other-videos — context only, not engineering evidence; marketing claims never cited as measured results.
+- project-initiation-2026 — feeds workflow Step 0 + ADR-0012; bottleneck moved upstream to spec, downstream to review.
+- fast-anything — port only measured-hot 5%, verified on recorded calls, reversible; rust-anything first-pull test.
+- vibe-coding-rust-slop — trend-driven adoption is the failure mode gates prevent; never trend-driven, only measured.

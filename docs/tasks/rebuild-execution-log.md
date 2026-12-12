@@ -455,3 +455,81 @@ merge and are not part of the RB-9 count.
   leaks; token-shaped-string grep over the catalog diff
   clean.
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-2b — Catalog candidate notes, parked, source indexes (2026-12-12)
+
+- Started 2026-12-12 15:24 +07 on `discovery/rebuild` at
+  `e6d244a` (fetch verified local = origin; `main` unmoved at
+  `e492e72`). Checkpoint Now row updated at start and
+  completion. `docs/skills/index.md` not edited.
+- Appended to `docs/catalog.md` only (no new file; count
+  ledger: catalog already counted at RB-2a as `A2` = +1, so
+  RB-2b adds no file and `A2` is unchanged): candidate notes
+  (rust-anything with spec §7 design facts — branch
+  `skills/rust-anything` @ `8cb5e51`, pinned upstream
+  `43c0a4c4`, v5.3.0, MIT, held execution, first-pull
+  conditions; agent-desktop, app-store-compliance,
+  last30days, RPI, cloudflare-platform with the 11-finding
+  Waxell scan as starting vetting input — each stating
+  explicitly which §4.3 admission fields cannot be filled,
+  nothing invented); parked agentic-tools with Quest
+  trigger; rejected/retired source index (spec §7 list,
+  socratic-tutor dropped with reason); core/harness/removed
+  index lines; reference source index (14 files, what each
+  changed per spec §3).
+- New interim catalog size: chars 22324, tokens
+  `ceil(chars/4)` = 5581, headroom 6000 - 5581 = 419 (was
+  3393/2607 at RB-2a fix round 1). Measuring script lands at
+  RB-3; by-script re-check is RB-3 demo (c).
+- Vetting-row accounting (QA checklist): 58 rows in
+  `docs/skills/index.md` vetting log (lines 175–233), 58
+  accounted, 0 unaccounted. Breakdown: 19 rows → 21 full
+  entries (two pair rows), 1 candidate note, 1 parked,
+  36 index lines, 1 recorded drop.
+  - Entry (19 rows): security-audit; ui-ux-pro-max;
+    pstack interrogate; pstack blast-radius; pstack
+    benchmark-checklist; pstack create- and
+    maintain-verification-skill (2 entries); pstack create- and
+    maintain-formal-verification-skill (2 entries);
+    pstack correct; pstack show-me-your-work; superpowers
+    brainstorming; superpowers systematic-debugging;
+    superpowers writing-plans; superpowers
+    receiving-code-review; superpowers using-git-worktrees;
+    superpowers writing-skills; modern-web-guidance;
+    astryx; design-taste-frontend; hallmark.
+  - Candidate note (1 row): cloudflare (platform) →
+    cloudflare-platform. (rust-anything, agent-desktop,
+    app-store-compliance, last30days, RPI have no vetting
+    row; they are spec §7 queue candidates, not log rows.)
+  - Parked (1 row): agentic-tools (Meta Quest VR).
+  - Recorded drop (1 row): socratic-tutor.
+  - Index line, rejected/retired (21 rows): pstack
+    poteto-mode (whole); pstack tdd; pstack architect;
+    pstack no-comments; pstack swarm; pstack arena; pstack
+    sharpen; pstack principle-* (23 skills); superpowers
+    test-driven-development; superpowers
+    verification-before-completion; superpowers
+    diagnosing-superpowers; superpowers executing-plans;
+    superpowers subagent-driven-development; superpowers
+    dispatching-parallel-agents; superpowers
+    requesting-code-review; superpowers
+    finishing-a-development-branch; superpowers
+    using-superpowers; opencode_mac_dispatch;
+    codex-security; Exact; RTK / Caveman / Headroom.
+  - Index line, core/harness/removed (15 rows): pstack
+    statechart (core); pstack technical-writing (removed);
+    pstack why (removed); pstack how (removed); pstack
+    unslop (removed); pstack reflect (removed); pstack
+    reframe (removed); ponytail (harness); graphify
+    (harness); muse_mac_work (core); srs-writing (core);
+    adr-writing (core); code-review-checklist (core);
+    tdd-test-writing (core); vn-law-check (core).
+- Gates, local CI replication for affected jobs (live CI
+  unverified from coordinator, private repo, as before):
+  markdownlint-cli2 on the changed files (catalog +
+  checkpoint + this log), 0 errors; instruction-budget
+  `--cap 2500 --cap-d 5000` exit 0; correction-rules exit
+  0; targeted secret scan `gitleaks dir --redact` on the
+  catalog, no leaks; token-shaped-string grep over the
+  catalog diff clean (commit SHAs only, no credentials).
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
