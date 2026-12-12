@@ -328,7 +328,7 @@ the estimate.
 | --- | --- | --- |
 | `A0` | +1 execution log (RB-0) | +1, this file, RB-0 |
 | `A1` | +1 ADR-0013 (RB-1) | +1, `docs/decisions/ADR-0013-rebuild-lean-harness.md`, RB-1 |
-| `A2` | +1 `docs/catalog.md` (RB-2a; RB-2b edits, +0) | pending |
+| `A2` | +1 `docs/catalog.md` (RB-2a; RB-2b edits, +0) | +1, `docs/catalog.md`, RB-2a |
 | `A3` | 0 (RB-3 rewrites existing files) | pending |
 | `A4` | +1 measurement log, +1 pain register, +`N_mac` `muse_mac_work` core file(s) (RB-4c) | pending |
 | `A5` | +1 CR-001 script (RB-5) | pending |
@@ -367,4 +367,48 @@ merge and are not part of the RB-9 count.
   secret scan `gitleaks dir --redact` on the new ADR, no
   leaks (full history was clean at RB-0); token-shaped-string
   grep over the new content clean (only the word "tokens").
+- 10 untracked FIX-MQTT handoffs untouched, never staged.
+
+## RB-2a — Catalog, 21 full entries (2026-12-12)
+
+- Started 2026-12-12 15:13 +07 on `discovery/rebuild` at
+  `77478c6` (fetch verified local = origin; `main` unmoved at
+  `e492e72`). Checkpoint Now row updated at start and
+  completion.
+- Created `docs/catalog.md` (addition `A2` = +1, this path):
+  header + 21 full CATALOG entries only (candidate notes,
+  parked entry, source indexes are RB-2b). Header states the
+  catalog supersedes `docs/skills/index.md` at RB-6, the index
+  is frozen from RB-2 onward, and both lifecycle rules
+  (promote-after-3 with Usage-line evidence and candidacy-not-
+  automatic + H2 sub-cap accounting; delete-after-20).
+- Entry list verified against spec section 6.2: exact match,
+  21/21, no difference. Every pin found in the vetting log
+  (`docs/skills/index.md`, not edited): security-audit
+  `c1c8a8c`; Superpowers six @ `22f0b46`; pstack nine @
+  `b7b93c36`; modern-web-guidance `2b4aa13a` + CLI 1.0.2;
+  design-taste-frontend `d1a2bb4`; hallmark `04977e1`; astryx
+  `286b4a1` + CLI 0.7.17; ui-ux-pro-max `a0d04109`. Conditions
+  carried forward per entry. Usage = "never pulled" for all
+  21; astryx trial (`trial/astryx-setup` `1735c22`) recorded
+  as trial evidence, not a pull. License is not recorded in
+  the vetting log for security-audit and ui-ux-pro-max; both
+  entries say so and require verification at pull rather than
+  inventing one.
+- Interim catalog size (measuring script lands at RB-3;
+  by-script re-check is RB-3 demo (c)): command
+  `python3 -c "import math,pathlib; t=pathlib.Path('docs/catalog.md').read_text(); print(len(t), math.ceil(len(t)/4), 6000-math.ceil(len(t)/4))"`
+  gave chars 13472, tokens `ceil(chars/4)` = 3368, headroom
+  6000 - 3368 = 2632. Entry average 148.7 tokens (spec
+  section 4.2 cap 150 average).
+- Count ledger: `A2` recorded +1 (table above updated).
+- Gates, local CI replication for affected jobs (live CI
+  unverified from coordinator, private repo, as at RB-0/RB-1):
+  markdownlint-cli2 0.20.0 on the changed files (catalog +
+  checkpoint + this log), 0 errors; instruction-budget
+  `--cap 2500 --cap-d 5000` exit 0 (architect scope C
+  2488/2500, unchanged); correction-rules exit 0; targeted
+  secret scan `gitleaks dir --redact` on the new catalog, no
+  leaks; token-shaped-string grep over the new catalog clean
+  (entries carry commit SHAs, no credentials).
 - 10 untracked FIX-MQTT handoffs untouched, never staged.
