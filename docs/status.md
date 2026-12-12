@@ -18,8 +18,6 @@ enforced in CI.
 | F1 thumbnail fallback (render): decided 2026-12-12, remove fallback + fail loudly. Caveat: this understanding was stated to Ben for correction if wrong; if Ben corrects it, that correction is a superseding decision, not a silent edit. Execution is a separate render task after the rebuild, brief carries this caveat. | Dispatch as next real task / later | Good first real-task candidate; Ben's call when | 2026-12-12 | Nothing in rebuild |
 | npm/pnpm (aeroponics): decided 2026-12-12, choose what the aeroponics UI side uses; regenerate lockfile, frozen install in CI. Execution is a separate aeroponics task, outside the rebuild. | Dispatch after rebuild / defer with recorded risk (`npm install` in CI, lockfile out of sync) | Dispatch after rebuild | 2026-12-12 | Nothing in rebuild |
 | Smart-irrigation `ci/github-actions` tip commit `52b121b` not on main | Merge the one docs commit / drop it | Merge; it records the CI run | 2026-12-12 | Nothing |
-| Mirror quarantine deletion (27 dirs, RB-7): RB-10 closed 2026-12-12; deletion now proposed to Ben, awaiting his decision, not deleted | Delete / keep quarantined | Deletion proposed; Ben decides | 2026-12-12 | Nothing |
-| Stale-branch housekeeping (ai-coworkers): `ci-negative-demo` `387d209` (upstream gone), `docs/pyr-2-2-closeout` `67cdf5b`, `docs/pyr-2-3-status` `a0a96cb`, `skills/rust-anything` `8cb5e51` (design distilled into catalog) | Delete all / keep named ones | Delete; git history + catalog hold the content | 2026-12-12 | Nothing; deletion is Ben's call, no rebuild step deletes branches |
 
 ## Measurement snapshot
 

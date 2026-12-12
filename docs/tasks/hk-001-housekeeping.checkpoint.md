@@ -57,10 +57,10 @@ irreversible deletions.
 | Task id | HK-001 |
 | Owner | Coder (subagent) |
 | State | running |
-| Current step | Brief + checkpoint + Now row written; dispatching Coder for deletions |
-| Done | Leader pre-deletion verification (quarantine, mirror, branches) |
+| Current step | Coder deletions done; local CI replication, then commit + push branch |
+| Done | Quarantine deleted (27 dirs + README, 50M); mirror still 10 dirs, check-mirror exit 0; 3 stale local branches deleted, no remote copies; skills/rust-anything kept at 8cb5e51; 2 status decision rows removed |
 | Last activity | 2026-12-12 17:56 +07 |
-| Next milestone | Coder deletions + status update committed on branch, expected 2026-12-12 18:25 +07 |
+| Next milestone | Leader QA verification, expected 2026-12-12 18:26 +07 |
 | Checkpoint pointer | `docs/tasks/hk-001-housekeeping.checkpoint.md` |
 | Blocker | None |
-| Artefact | Branch `task/hk-001-housekeeping` |
+| Artefact | Branch `task/hk-001-housekeeping`; status + checkpoint commit (this commit) |
