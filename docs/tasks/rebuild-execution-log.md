@@ -1,0 +1,341 @@
+# Rebuild execution log — ai-coworkers
+
+Running record for rebuild execution RB-0 to RB-10
+(`docs/plans/rebuild-plan.md`, frozen spec
+`docs/tasks/discovery-rebuild.md`). Created at RB-0; deleted at
+RB-10 closure after its summary moves to the measurement log
+(plan §9.6). Every later step records its added/deleted file
+counts here under the `A*`/`D*` terms defined in plan §3 RB-6,
+at the step where they happen.
+
+## RB-0 — Preflight and baseline (2026-12-12)
+
+- Approval #2 closed by Ben 2026-12-12 15:03 +07; RB-0 started
+  2026-12-12 15:05 +07. No repo content change in this step
+  beyond this log (addition `A0`) and the checkpoint Now row.
+- `git fetch` done. Branch `discovery/rebuild` at
+  `0221dbf33267476cd8c5b0075b63b1756808eb96` (local = origin).
+  `main` and `origin/main` both at
+  `e492e7219061363933cfed45db182d27d45fe212` — main has not
+  moved since the freeze; no rebase/merge decision needed.
+- Baseline measured on the `0221dbf` tree, before this log was
+  created, so the baseline never contains its own record.
+
+### Baseline inventory
+
+- Tracked file count `B` = 2037 (`git ls-files | wc -l`).
+- Total tracked bytes = 48649295 (sum of blob sizes,
+  `git ls-tree -r -l HEAD`). No exact byte total is tracked
+  across steps (plan §3 RB-6); the exact byte check applies
+  to recorded `D6a`/`D6b` deleted bytes against this tree.
+- `docs/skills/` = 1957 files, 47797185 bytes (33 skill dirs
+  plus `index.md`):
+
+| Directory | Files | Bytes |
+| --- | --- | --- |
+| (file) index.md | 1 | 69633 |
+| adr-writing | 1 | 2499 |
+| astryx | 1 | 5477 |
+| benchmark-checklist | 1 | 5377 |
+| blast-radius | 1 | 3948 |
+| brainstorming | 2 | 15739 |
+| code-review-checklist | 1 | 2923 |
+| correct | 1 | 2602 |
+| create-formal-verification-skill | 1 | 5744 |
+| create-verification-skill | 4 | 15820 |
+| design-taste-frontend | 1631 | 36595750 |
+| hallmark | 180 | 7047575 |
+| how | 1 | 1229 |
+| interrogate | 1 | 2403 |
+| maintain-formal-verification-skill | 1 | 6967 |
+| maintain-verification-skill | 1 | 5169 |
+| modern-web-guidance | 1 | 10895 |
+| receiving-code-review | 1 | 6633 |
+| reflect | 1 | 1763 |
+| reframe | 1 | 2589 |
+| security-audit | 18 | 259639 |
+| show-me-your-work | 3 | 8031 |
+| srs-writing | 1 | 2760 |
+| statechart | 33 | 150141 |
+| systematic-debugging | 5 | 27691 |
+| tdd-test-writing | 1 | 2771 |
+| technical-writing | 1 | 4627 |
+| ui-ux-pro-max | 48 | 3387966 |
+| unslop | 1 | 2814 |
+| using-git-worktrees | 1 | 6437 |
+| vn-law-check | 1 | 13838 |
+| why | 1 | 713 |
+| writing-plans | 1 | 9792 |
+| writing-skills | 9 | 109230 |
+| Total | 1957 | 47797185 |
+
+### Mirror manifest (VM, 37 dirs)
+
+Mirror `~/workspace/custom-skills/` on the VM, taken
+2026-12-12 at RB-0: 37 dirs, 1964 files, 47752767 bytes.
+Composition: the 33 repo skills plus 4 VM-only dirs
+(`muse_mac_work`, the 7th core skill to be brought into the
+repo at RB-4c; `jev_decisions`, `beamer_overleaf_deck`,
+`pipedream_workflow_maintenance`, which stay in the mirror
+under the spec). Per-dir SHA-256 is an aggregate: SHA-256
+over the sorted lines `<relative-path> <file-sha256>` for
+every file in the dir, each line newline-terminated. RB-7
+re-verifies this manifest before pruning; any drift means
+something else wrote to the mirror during execution.
+
+| Directory | Files | Bytes | SHA-256 (aggregate) |
+| --- | --- | --- | --- |
+| adr-writing | 1 | 2499 | 148d1c3df47eb5dcaf6153e5cccefd0ed9c0612e82b7d85c571fda30b2c0f99b |
+| astryx | 1 | 5477 | 710aa587735c0cee8f058c4ac578f04680d0cdbda18b51e5600e5c7e551a47f9 |
+| beamer_overleaf_deck | 3 | 6587 | cfd73afb92f8b75d6489f40034534b976e9197d968e4b3316f163f70d513c214 |
+| benchmark-checklist | 1 | 5377 | 90489033004087980de00a413bef4b9f9ac5594ddce533a8a7fd23b5526b2c46 |
+| blast-radius | 1 | 3948 | 7d4fa3248cd0f49ceb321cd76fc07feb8f8919f762a45021d699534e1db5a031 |
+| brainstorming | 2 | 15739 | a16c43636043bffb2290d6a1d85f948ba370f88cd63a565798614d9d62bb31b8 |
+| code-review-checklist | 1 | 2923 | 35ca4f56d1a75ca58e512e2c5fb8dfc37a2e7e30562c6ebca6d635ecba6dfbf4 |
+| correct | 1 | 2602 | 51528bcdeebedc7c61672dd77c6f0c25d6d8761780ca3157fbf41a9ead9e785d |
+| create-formal-verification-skill | 1 | 5744 | 5da68871c52959a05c69c676aa3b9d2e6ed983afbf14fcd49e458b185fdfee7f |
+| create-verification-skill | 4 | 15820 | 159434bf868b0d414a4c9684be160e12c50fa83b029a497ba5529d2aadf761af |
+| design-taste-frontend | 1631 | 36595750 | e8d11f068f1537d9130f2d8b1defcac27c49aaaff6ef2881cfd1e9016636e2c1 |
+| hallmark | 180 | 7047575 | 505937c18a2c9a8987cbebc0b6e1d84dc3c3debd6e36d31c6e3aeff278c22ba4 |
+| how | 1 | 1229 | 9596b2dd1a43e05cc74704d274c5b3b1d6bfc0bd6c6706ec6db9778136cfe8e0 |
+| interrogate | 1 | 2403 | cfd89fae332190f15ba530ab4ed802c3acc6ce2f768f20e079fbf23d9657b285 |
+| jev_decisions | 1 | 4744 | 1a26dd96b07791ca33f8cfd8e7d7012e6a2d8eaaac14557a33e3ef60c6e4dcba |
+| maintain-formal-verification-skill | 1 | 6967 | 0f9eb60bda7353f9b8d7e5a95523271fe309c68ff83e74d156cdb8e6a3d62a06 |
+| maintain-verification-skill | 1 | 5169 | 9dde6e94976dd61fd06b3c0cc0241511f85a4c8b4fe34966961ecaaaec9166db |
+| modern-web-guidance | 1 | 10895 | 4b0a9e59dec1a2a48916204592ad8403ea99421c64fe963c9d28ce21f5d3660c |
+| muse_mac_work | 1 | 4959 | e9d71bb32e95d2c04c5d598d9265c6904e4e1271c30bdd3d84e462888730f95f |
+| pipedream_workflow_maintenance | 3 | 8925 | 822da3b1cd773a9c64f4fb577796289b3bd981c85e83138bab925169328e5b81 |
+| receiving-code-review | 1 | 6633 | fbfd6826f55d12fd6ac5ced7c25bc7728f0cba1f618e538e38834c1a98b3068f |
+| reflect | 1 | 1763 | 993ca3242a7728a1ef954b130ccd72819c72132323924a530020f8173cf35971 |
+| reframe | 1 | 2589 | 7a5ce42d3bb6667f7278778591dd31d888344ef5e8a563098ac61ea78b5d4246 |
+| security-audit | 18 | 259639 | 5903a6c1863b2887abeba13a424011d60f215da33b28498d0295e1eb406d8617 |
+| show-me-your-work | 3 | 8031 | d53095d18cb4b74b2d6dfab34f2806e3f5b65b761ef0c95c2df15630778e968e |
+| srs-writing | 1 | 2760 | aeda9f0e1a5d9f26583ec2079baacf7faccc239f589fb0081b5da3f38243ab78 |
+| statechart | 33 | 150141 | 9be629522e2ff560a9f6db85e26fb2453306858b03cd7f4027700f8526d4ecfd |
+| systematic-debugging | 5 | 27691 | ceeb16d637f6e7b2d470af5625ecddb920ada7c17a14f85e67b048a650b26386 |
+| tdd-test-writing | 1 | 2771 | c51a6bd4d98329488095143499ce85f6149b911b0855d687e1c4b23840d4e2df |
+| technical-writing | 1 | 4627 | cf2d4065bba9e88a54bb141930afc83d2348538a3e1b7cf13e62b7dfee396a5d |
+| ui-ux-pro-max | 48 | 3387966 | 3426ffb1fbda81bf9f9a48c6f162c681cd7d264010e3aa60fcc7fb7b89e2a8e4 |
+| unslop | 1 | 2814 | b0bbf0e6b8265b694e0ee107a415dfe9dc415d394de3309ad6b5ad91eac71d87 |
+| using-git-worktrees | 1 | 6437 | 39fa6ebc16a554a528507d7b32a3d9317eac7ba9ae0cfa659de7443b0a1977a7 |
+| vn-law-check | 1 | 13838 | fba172cd27e28e2729cb6afadda49d7f1005e5fe7b25e36da3d3ee69cd1fcf98 |
+| why | 1 | 713 | 1c83246f0c79c2ab9dde5f00f3d82a7aa939c21437717f22ef83b6ce9e1ac1ba |
+| writing-plans | 1 | 9792 | 2ad40eb01e8dc87470d77a522b87f9f7644b1ae60476307e24e806f75be2ccac |
+| writing-skills | 9 | 109230 | bc66be820f0d384ce61460020bf81b378bf92466608986309f31223f512fbaef |
+| Total (37 dirs) | 1964 | 47752767 | — |
+
+Cross-check: mirror bytes = repo skill bytes 47797185 minus
+`docs/skills/index.md` 69633 (not mirrored) plus the 4
+VM-only dirs 4959 + 4744 + 6587 + 8925 = 47752767. Per-skill
+file counts and bytes match the repo table above for all 33
+repo skills.
+
+### Branch inventory
+
+Local branches at RB-0 (stale-branch deletion is Ben's call,
+plan §6.7; inventoried here, not deleted by any RB step):
+
+| Branch | Tip | Upstream |
+| --- | --- | --- |
+| `ci-negative-demo` | `387d209` | `origin/ci-negative-demo` gone |
+| `discovery/rebuild` (current) | `0221dbf` | `origin/discovery/rebuild` |
+| `docs/pyr-2-2-closeout` | `67cdf5b` | none |
+| `docs/pyr-2-3-status` | `a0a96cb` | none |
+| `main` | `e492e72` | `origin/main` |
+| `skills/rust-anything` | `8cb5e51` | `origin/skills/rust-anything` |
+
+Remote branches: `origin/HEAD` → `origin/main`,
+`origin/discovery/rebuild` `0221dbf`, `origin/main`
+`e492e72`, `origin/skills/rust-anything` `8cb5e51`.
+
+### Core-skill lint count
+
+The 7 core skill dirs survive the `docs/skills/**` ignore
+removal at RB-8, so their error count is recorded now.
+markdownlint-cli2 0.20.0 / markdownlint 0.40.0 (the versions
+bundled in the CI action, plan §5), repo rule config
+(MD013/MD060 off) with the `docs/skills/**` ignore removed,
+run from outside the repo so the ignore cannot mask files:
+
+- 6 repo core dirs (`srs-writing`, `adr-writing`,
+  `code-review-checklist`, `tdd-test-writing`, `statechart`,
+  `vn-law-check`): 7 markdown files, 0 errors.
+- `muse_mac_work` mirror copy (VM): 1 markdown file,
+  0 errors.
+- Total for the 7 core dirs: 8 files, 0 errors. RB-8 starts
+  from zero known core-skill lint debt.
+
+### Instruction budget (current)
+
+`node scripts/check-instruction-budget.mjs --cap 2500
+--cap-d 5000` (the CI invocation), exit 0. Tokens are
+ceil(chars/4). Scope C cap 2500, scope D cap 5000:
+
+| Role | A card | B +workflow | C +templates | D +principles |
+| --- | --- | --- | --- | --- |
+| ba | 736 | 1768 | 2437 | 4086 |
+| architect | 786 | 1819 | 2488 | 4137 |
+| reviewer | 774 | 1806 | 2475 | 4124 |
+| qa | 763 | 1796 | 2465 | 4114 |
+
+Largest scope C load: architect 2488/2500. The script's
+pass line certifies scope C only; scope D numbers are
+reported above (the `--cap-d` silent-ignore is the known
+defect the spec §1.3 / RB-3 rewrite addresses).
+
+### CI status and local replication
+
+Live CI unverified from coordinator (private repo, `gh` not
+logged in); local replication of the 4 CI jobs from
+`.github/workflows/ci.yml` on the `0221dbf` tree instead:
+
+| Job | Local replication | Result |
+| --- | --- | --- |
+| instruction-budget | `node scripts/check-instruction-budget.mjs --cap 2500 --cap-d 5000` (Node v26.10.0) | exit 0, architect scope C 2488/2500 |
+| markdown-lint | `markdownlint-cli2@0.20.0 "**/*.md"` with repo config | 83 files, 0 errors (73 tracked + 10 untracked FIX-MQTT handoffs present locally; CI sees the 73) |
+| secret-scan | `gitleaks git --redact .` (gitleaks 8.30.1, full history) | 149 commits scanned, no leaks found |
+| correction-rules | `node scripts/check-correction-rules.mjs` | exit 0, 0 correction rules — registry awaiting next repeat |
+
+### Reference sweep (dangling-reference checklist)
+
+Harness files swept (17): `README.md`, `docs/workflow.md`,
+`docs/principles.md`, `docs/tooling.md`, `docs/status.md`,
+`docs/roles/` (ba, architect, qa, reviewer), `docs/gates/`
+(ci, verification, pr-walkthrough, shared-context,
+guardrail-template), `templates/` (task, handoff,
+decision-memo). Terms generated from spec §5/§6 lists, not
+from memory: 21 CATALOG skill names (§6.2), 6 REMOVE skill
+names (§6.3), and the §5 REMOVE/CATALOG paths
+(`docs/cost-log.md`, `pilots/`, the 8 named `docs/tasks/`
+records, the 2 tracked `docs/handoffs/` files,
+`docs/memory/`, `docs/reviews/`, `docs/qa/`,
+`docs/plans/inverted-pyramid.md`, `docs/references/`, plus
+`docs/skills/index.md`, deleted at RB-6b as the catalog
+supersedes it). Matching: case-insensitive whole-name for
+distinctive names and paths; the generic English words
+`how`, `why`, `correct`, `reflect` count only as skill
+references (backticked, `skills/<name>`, or `<name> skill`)
+— plain-word occurrences (how 12, why 5, correct 3,
+reflect 0 lines) were checked and are not skill references.
+`reframe` has exactly one occurrence, a skill mention in
+status history, counted below. One row per hit line; RB-4
+must zero this list, RB-6 verifies against it. Note: some
+`docs/qa/`, `docs/reviews/`, `docs/handoffs/` rows name
+artefact locations in target projects, not this repo's
+files (e.g. `docs/gates/shared-context.md:67-68` says so
+explicitly) — RB-4 decides each row; the checklist records
+them all so none is decided by omission.
+
+Total: 60 hit lines — CATALOG skill 2, REMOVE skill 1,
+REMOVE path 57.
+
+CATALOG skill references:
+
+| Location | Term |
+| --- | --- |
+| `docs/roles/reviewer.md:37` | security-audit |
+| `docs/status.md:66` | astryx, hallmark, modern-web-guidance |
+
+REMOVE skill references:
+
+| Location | Term |
+| --- | --- |
+| `docs/status.md:66` | reframe |
+
+REMOVE path references:
+
+| Location | Term |
+| --- | --- |
+| `README.md:72` | cost-log |
+| `README.md:94` | pilots/ |
+| `README.md:104` | docs/cost-log.md |
+| `README.md:108` | docs/references/ |
+| `README.md:109` | docs/references/ |
+| `README.md:110` | docs/references/ |
+| `README.md:111` | docs/references/ |
+| `README.md:112` | docs/references/ |
+| `README.md:113` | docs/references/ |
+| `README.md:114` | docs/references/ |
+| `README.md:115` | docs/references/ |
+| `README.md:116` | docs/references/ |
+| `README.md:117` | docs/references/ |
+| `README.md:118` | docs/references/ |
+| `README.md:119` | docs/references/ |
+| `docs/gates/ci.md:42` | cost-log |
+| `docs/gates/ci.md:54` | docs/memory/ |
+| `docs/gates/ci.md:55` | cost-log |
+| `docs/gates/ci.md:64` | docs/tasks/pyr-3-3-lint-rules |
+| `docs/gates/guardrail-template.md:9` | inverted-pyramid |
+| `docs/gates/guardrail-template.md:10` | docs/plans/inverted-pyramid.md |
+| `docs/gates/guardrail-template.md:381` | docs/tasks/pyr-3-3-lint-rules |
+| `docs/gates/guardrail-template.md:401` | docs/tasks/pyr-3-4 |
+| `docs/gates/pr-walkthrough.md:103` | cost-log |
+| `docs/gates/pr-walkthrough.md:108` | docs/qa/ |
+| `docs/gates/shared-context.md:33` | docs/cost-log.md |
+| `docs/gates/shared-context.md:35` | docs/handoffs/ |
+| `docs/gates/shared-context.md:36` | docs/qa/ |
+| `docs/gates/shared-context.md:37` | docs/reviews/ |
+| `docs/gates/shared-context.md:38` | docs/memory/ |
+| `docs/gates/shared-context.md:41` | inverted-pyramid |
+| `docs/gates/shared-context.md:42` | docs/references/ |
+| `docs/gates/shared-context.md:43` | docs/skills/index.md |
+| `docs/gates/shared-context.md:56` | pilots/README.md |
+| `docs/gates/shared-context.md:67` | docs/qa/ |
+| `docs/gates/shared-context.md:68` | docs/reviews/ |
+| `docs/gates/verification.md:35` | docs/skills/index.md |
+| `docs/gates/verification.md:55` | docs/cost-log.md |
+| `docs/gates/verification.md:59` | docs/qa/ |
+| `docs/principles.md:33` | docs/cost-log.md |
+| `docs/principles.md:53` | docs/references/ |
+| `docs/roles/architect.md:36` | docs/skills/index.md |
+| `docs/roles/ba.md:36` | docs/skills/index.md |
+| `docs/roles/qa.md:20` | docs/qa/ |
+| `docs/roles/qa.md:38` | docs/skills/index.md |
+| `docs/roles/reviewer.md:19` | docs/reviews/ |
+| `docs/roles/reviewer.md:37` | docs/skills/index.md |
+| `docs/roles/reviewer.md:38` | docs/skills/index.md |
+| `docs/status.md:56` | docs/plans/inverted-pyramid.md |
+| `docs/status.md:80` | docs/tasks/pyr-2-5 |
+| `docs/status.md:89` | docs/tasks/pyr-3-4 |
+| `docs/status.md:100` | docs/qa/ |
+| `docs/status.md:108` | cost-log, pilots/README.md |
+| `docs/workflow.md:47` | docs/qa/ |
+| `docs/workflow.md:75` | docs/cost-log.md |
+| `docs/workflow.md:79` | docs/cost-log.md |
+| `templates/task.md:54` | docs/cost-log.md |
+
+### Untracked FIX-MQTT handoffs
+
+All 10 present and untouched, never staged:
+`docs/handoffs/FIX-MQTT-1.1.md` through `FIX-MQTT-1.8.md`,
+`FIX-MQTT-3.1.md`, `FIX-MQTT-3.2.md`. `git status` at RB-0
+start (after fetch, before any edit): branch
+`discovery/rebuild` up to date with
+`origin/discovery/rebuild`, no staged or modified tracked
+files, the 10 FIX-MQTT files the only untracked entries.
+Later steps prove from this record that they were never
+staged.
+
+### Count ledger (terms per plan §3 RB-6)
+
+Expected count after RB-6b:
+`B + A0+A1+A2+A3+A4+A5 - D6a - D6b`, with `B` = 2037.
+At RB-9 the same form extends with `A7`/`A8`. Each term is
+recorded here at its step; the recorded value governs, not
+the estimate.
+
+| Term | Definition (plan §3 RB-6) | Recorded |
+| --- | --- | --- |
+| `A0` | +1 execution log (RB-0) | +1, this file, RB-0 |
+| `A1` | +1 ADR-0013 (RB-1) | pending |
+| `A2` | +1 `docs/catalog.md` (RB-2a; RB-2b edits, +0) | pending |
+| `A3` | 0 (RB-3 rewrites existing files) | pending |
+| `A4` | +1 measurement log, +1 pain register, +`N_mac` `muse_mac_work` core file(s) (RB-4c) | pending |
+| `A5` | +1 CR-001 script (RB-5) | pending |
+| `D6a` | exact RB-6a deleted-file count (expected ~39) + exact deleted bytes vs this baseline tree | pending |
+| `D6b` | 1918 skill files in 27 dirs + 1 `docs/skills/index.md` = 1919 + exact deleted bytes vs this baseline tree | pending |
+| `A7` | +2 at RB-7 (mirror manifest + `check-mirror.mjs`; +1 more if a gitleaks allowlist file is needed) | pending |
+| `A8` | 0 at RB-8 (config/`docs/ci.md` edits) | pending |
+
+RB-10 retirements (checkpoint + this log, -2) happen after
+merge and are not part of the RB-9 count.
