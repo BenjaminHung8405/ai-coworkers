@@ -462,6 +462,171 @@ listed for show.
   PRs, 70% verification-token share, and deep-review removal
   ahead of the trust ladder earning it per scope.
 
+#### Pyramid v2 — "Software factories, the future of engineering, and mindset"
+
+Matt Palmer interviews Lauren Tan live on X, posted
+2026-12-11, 1:32:41: <https://youtu.be/7_kbBlaCQ9k>.
+Original transcript read in full for this spec via yt-dlp
+auto-captions (`en-orig`, fetched 2026-12-12; auto-caption
+errors remain, e.g. Grokbot rendered "Rock Bot"). This is the
+third Lauren Tan source Ben has sent; it deepens §3.1 and the
+"All Code Is Slop" subsection above. The chapter at ~39:25
+("poteto pyramid v2: why skills and prose burn tokens") is
+treated first because it bears directly on the 33-skill
+decision and the mirror policy; the other chapters follow,
+each with its influence or an explicit no-influence verdict.
+
+- **Pyramid v2: skills and prose burn tokens on every
+  conversation.** The harness concatenates AGENTS.md and
+  every skill's description into the system prompt of every
+  conversation: "every conversation is now paying this token
+  cost of reading all the descriptions"; "why am I already
+  at like 10% context window use? That's why, because you
+  have so many useless rules and skills"; "not just for you,
+  but everyone working in your codebase is just wasting
+  tokens". Moving mechanically-checkable things into code /
+  static analysis / CI makes the token cost zero: "that's
+  something that's done by your codebase... CI time is just
+  automatically checked for you"; the agent cannot forget to
+  read a check, and a coworker's PR is caught by CI whether
+  or not they used the right skill.
+  **Measured here, not asserted:** the 37 mirrored custom
+  skills' names + descriptions (title line where no
+  description field exists) total 6666 chars ≈ **1667 tokens
+  loaded into every conversation** before any work starts,
+  by the repo's chars/4 estimator. The 27 skills this spec
+  catalogues or removes account for 5128 of those chars
+  (≈1282 tokens, 77%). The target end state — 10 mirrored
+  (7 core + 2 personal + suspended jev) — costs 1538 chars
+  ≈ **385 tokens per conversation**, a saving of ~1282
+  tokens on every conversation, every subagent dispatch,
+  forever, before counting body loads. That measurement is a
+  load-bearing input to §6: a skill kept as a mirrored file
+  must justify a per-conversation tax paid by tasks that
+  never use it; 30 of 33 could not, on the usage record.
+  It likewise decides the mirror policy (§4.5): mirror only
+  core, because mirroring is what creates the tax; catalog
+  entries cost zero per conversation and are read only by
+  the leader at selection time.
+- **Script / template / generator beats a skill for repeated
+  artifacts.** A template/generator script saves tokens
+  because the agent "does not have to run a bunch of tool
+  calls and write a bunch of code to actually produce that
+  artifact — it will just run the script"; the same applies
+  to slide decks and other formatted artifacts, and it stays
+  consistent when models change. Influence: a new selection
+  criterion added to §4.3/§4.4 — before pulling or writing a
+  skill for a repeated artifact, ask whether a script,
+  template, or generator in the project produces it
+  deterministically; if yes, build that instead and record
+  it in the catalog entry. This is why the guardrail
+  template + skeleton script and the feature-map template
+  are KEEP (§5) while prose generators around them
+  (create-verification-skill) are CATALOG.
+- **Proving a skill helps requires evals, and evals are
+  expensive.** To know whether a rule/skill helps, harms, or
+  does nothing, run evals (LLM-as-judge scoring transcripts
+  against a rubric), constantly and again on every model
+  change; "if it does nothing, then you're just wasting
+  tokens because the skill is always injected". Hence the
+  prose layer done properly is "hella expensive", as is
+  human review. Influence: this spec does not propose an
+  eval programme Ben cannot afford. Instead the measurement
+  log's per-pull verdict (helped / neutral / hurt, §4.4) is
+  the cheap eval substitute: real tasks, recorded outcomes,
+  promotion after 3 positive pulls, deletion if never
+  pulled. A formal LLM-judge eval is reserved for one case —
+  a disputed promotion to core — where the per-conversation
+  tax (§1667-token measurement above) justifies the spend.
+  Skills whose value cannot be shown either way do not get
+  mirrored; that is the eval-cost argument applied to §6.
+- **"Software factory" is a misleading silver-bullet term.**
+  A factory is "just an automatic trigger" plus a loop;
+  automating the low-trust loop (agent writes bad code →
+  human verifies → re-prompt → bad code) creates "a thousand
+  pull requests that are all crap" and burns tokens, with
+  the human as bottleneck. High-trust loop first: push
+  checks into deterministic layers; refactoring a foot-gun
+  API solves it at the root. Influence: no automation/
+  trigger work is in the rebuild scope; triggers (cron,
+  webhooks, observability alerts) are considered only for
+  loops whose measured first-pass acceptance and escaped-
+  defect rate already earn trust (§4.8). The word "factory"
+  is not used as a goal anywhere in the target architecture.
+- **Verification at scale, measurable goals.** Fuzzing (bot
+  boots the production build on a VM, clicks everywhere,
+  crash-checks; pass, then rollout), property-based and UI
+  property testing (Antithesis Bombadil clicking/typing/
+  shortcutting exhaustively), model-based / snapshot /
+  mutation testing. Measurable goal example: latency
+  100ms → 10ms validated by the number, no need to read the
+  code. Influence: verification menu in gates/verification
+  stands with ROI order; fuzz-before-release is a catalog-
+  pull candidate for release tasks, not standing machinery;
+  acceptance criteria should carry a measurable number
+  wherever the task has one (pain 6 ready-check), because a
+  number is an artefact Ben can verify without reading code
+  (pain 7).
+- **Observability as trigger.** Monitor/alert (crash rate
+  over threshold, bots hitting sensitive paths) triggers an
+  agent to investigate logs, reproduce, fix; on-call reviews
+  the PR. Computerized numbers give the bot "superpowers".
+  Influence: recorded as a future trigger pattern gated by
+  loop trust (above); the prerequisite adopted now is
+  computerized measurement (§4.6) — numbers the leader and
+  Ben can both read — not alert-driven agents. No
+  observability-triggered automation is proposed until a
+  scope earns L3.
+- **Taste is still human.** Software for users needs human
+  taste and vision; "build whatever" will not be good or
+  realistic; vocabulary limits what you can prompt, and
+  agents can teach the vocabulary (zero-latency learning).
+  Influence: Ben's approvals #1/#2 and the decisions table
+  are taste/vision points and are not automated away
+  (pain 14 authority matrix keeps them); catalog entries
+  record the expert vocabulary for their task class so
+  selection and briefs use precise terms.
+- **Other chapters, grasped and dispositioned.**
+  Engineering shifting down the stack (framework/library/
+  language leverage; Dune encodes taste so non-engineers
+  ship production features): confirms guardrail/template
+  investment over prose. Everything is developer experience
+  (flow, feedback loops, cognitive load; give agents the
+  same tools/logs; pstack principle "never block the
+  human"): confirms brief completeness (ready-check) and
+  escalation design — agents get tools and context up front
+  so they do not block Ben. Ira Glass "The Gap" (taste
+  outruns ability; do a lot of work): mindset, no
+  architectural artefact; it supports measured iteration
+  over perfection before shipping. Buy-hard trap (gear/
+  factory obsession before shipping; factory is a byproduct,
+  not the product): directly supports tearing down the
+  banked-skill warehouse — it was gear. Ship at 85%, mute
+  "software factory" until there are users, do things that
+  do not scale first: sequencing rule for automation,
+  adopted above. Running 100% cloud agents (overnight work,
+  no laptop/battery limits; she moved from local to zero
+  local agents): **not adopted wholesale** — Ben's execution
+  is Mac-over-SSH by decision (ADR-0009) with hardware-
+  adjacent projects; cloud execution would be a new decision
+  with cost/security trade-offs, recorded here as considered
+  and deferred, not smuggled in. Programming languages as
+  agent harnesses (Rust forces memory safety; language
+  shapes what the agent can do): confirms deterministic-
+  layer preference; no custom language is proposed.
+- **Limits, stated where cited.** Figures and operating
+  claims are self-reported in an interview; she states
+  plainly that SpaceXSI has unlimited tokens ("token
+  princess" criticism acknowledged) and that the pyramid-v2
+  argument is partly about helping people without that
+  privilege save money. Ben's context has a real token
+  budget, one reviewer, and heterogeneous projects. The
+  transferable parts are the cost accounting (measured
+  above on Ben's own mirror), the deterministic-first
+  ordering, and the script-over-skill and eval-cost
+  criteria. Their operating model — cloud swarms, trigger
+  automation, eval programmes — is not copied.
+
 ### 3.2 Dex Horthy / Factory — proposals A to E
 
 - In repo: `docs/references/factory-workstreams.md` (proposals
@@ -750,6 +915,10 @@ Admission rules, each traceable to a §3 source:
   failure. Mitigation: the brief budgets the vetting step
   explicitly, and a failed vetting is a recorded outcome, not a
   task failure.
+- Script/template/generator test (pyramid v2, §3.1): if a
+  repeated artifact can be produced by a script, template, or
+  generator in the project, that is built instead of pulling
+  or writing a skill for it; the entry records the script.
 - An entry pulled 3 times with positive verdicts is promoted to
   core-file candidacy at the next catalog review; an entry never
   pulled after 20 measured tasks is deleted from the catalog.
@@ -814,6 +983,11 @@ the measurement log.
   not catalogued here. `jev_decisions` stays suspended under
   ADR-0009; reviving it needs Ben's explicit approval for paid
   TypeSafe direct, unchanged.
+
+Measured per-conversation cost (pyramid v2, §3.1): today's
+37 mirrored names + descriptions ≈1667 tokens loaded into
+every conversation; the 10-dir end state ≈385 tokens;
+saving ~1282 tokens per conversation before any body loads.
 
 Trade-off: losing the instant availability of 33 mirrored
 skills means a pulled skill costs a fetch-and-adapt step.
