@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| rebuild RB-10 / T9 gate | ai-coworkers | RB-10 gate definition recorded in [measurement.md](measurement.md) (T9 gate, row #1); no task running — T9 is Ben's next real task, whatever class (Q13) | Leader (coordinator) | blocked | 2026-12-12 16:44 +07 | T9 verification on the next real task from Ben; RB-10 closes only after measurement row #1 is complete and Ben has reviewed it | `docs/tasks/rebuild-plan-checkpoint.md` | Waiting for the next real task from Ben; do not stage one |
+| CAT-001 muse4ai candidate note | ai-coworkers | Coder: candidate note in [catalog.md](catalog.md) + checkpoint; local CI replication, then leader QA | Coder (subagent) | running | 2026-12-12 17:01 +07 | Leader QA verification of branch diff, expected 2026-12-12 17:30 +07 | `docs/tasks/cat-001-muse4ai.checkpoint.md` | None |
 
 ## Decisions waiting on Ben
 

@@ -269,6 +269,15 @@ first pull, never ahead of a real task.
 - Starting vetting input: external Waxell scan scored 11 findings, highest severity high, mostly installs of unpinned packages; vet scripts before running any.
 - First pull: a Cloudflare task pulls one named skill; pin + vet that skill then.
 
+### muse4ai (candidate)
+
+- Source: andrew-babo/muse4ai, MIT, Electron desktop app; 2,585 stars, 52 commits, created 2026-11-03, v2.1.0-beta.2 public beta (observed 2026-12-12, no pin). Reference only (Ben, 2026-12-12): not a skill, unvetted; do not install, adopt, or clone.
+- What: each Muse account becomes an "AI employee" (identity/soul/memory/skills as files); external agents (Claude/ChatGPT/Cursor) assign work via MCP (33 tools), REST, or CLI (19 commands); local-first, no telemetry, drives a logged-in Muse session; one employee per account, team scales with accounts owned.
+- Not adopted: Windows + Linux experimental only, no macOS (Ben's main machine is a Mac mini); conflicts ADR-0009 Muse-only orchestrator; duplicates identity/memory/skills Muse already provides.
+- Risks: 5-week-old repo, beta, unsigned installer; session-driving breaks if Muse changes the site; README puts Muse ToS compliance on the user, no commercial use; login sessions + API keys on disk (pain 15).
+- Reference ideas: task codes + per-task file history; per-agent API keys, read→generate→staff scopes; profile transfer backup–verify–attach–record, failure leaves state unchanged.
+- First pull: Ben owns multiple Muse accounts and wants external agents to assign work, or a macOS build exists and a real task needs it; vet on first pull then.
+
 ## Parked
 
 ### agentic-tools (parked)
