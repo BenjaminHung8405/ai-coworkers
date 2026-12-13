@@ -1,20 +1,20 @@
 # Checkpoint — SEC-S1-EXEC
 
-- Step: phase 1 (plan steps 0-1 only); branch
-  `task/sec-s1-exec` from origin/main 529f186;
-  brief/checkpoint/Now row drafted, heartbeat push next
-- Done: Ben decisions recorded verbatim in brief
-  (09:28 "Phê duyệt S1, thi hành"; 11:10 "continue" =
-  all D1, D2, D4-D12 recommendations accepted);
-  skill selection none, cost 0/8000, rejected
-  alternatives recorded
-- Next milestone: step 0 record + tmp/Shared cleanup,
-  then step 1 chmod 700 + service verification;
-  pause at Ben-present step 2
+- Step: phase 1 steps 0-1 DONE, paused before
+  Ben-present step 2; heartbeat `a26f9a0` pushed first
+- Done: step 0 record (hashes/backups in
+  `~/.local/state/sec-s1/` 700, pf unreadable without
+  sudo recorded, VM gitleaks absent recorded);
+  tmp cleanup 215 chmod, sockets excepted, 0 failures;
+  Shared SC Info 700; home + Code 700; fresh SSH,
+  doan/n8n 200, OrbStack mounts, MySQL, adb server,
+  render parse all verified (phone absent recorded)
+- Next milestone: leader verification + QA; then
+  Ben-present step 2 (user creation)
 - Blocker: Ben present for step 2 after steps 0-1
   (hard stop; no sudo/user/sshd/pf in phase 1)
 - Artefact: `docs/tasks/sec-s1-exec.md` execution log
-- Last activity: 2026-12-13 11:14 +07
+- Last activity: 2026-12-13 11:17 +07
 
 ## Now
 
@@ -23,10 +23,10 @@
 | Task id | SEC-S1-EXEC |
 | Owner | Coder (subagent) |
 | State | running |
-| Current step | Phase 1 steps 0-1; heartbeat docs |
-| Done | Branch created; brief/checkpoint/Now drafted |
-| Last activity | 2026-12-13 11:14 +07 |
-| Next milestone | Step 0 record + cleanup; step 1 chmod 700 + verify; pause at Ben-present step 2 |
+| Current step | Phase 1 steps 0-1 done; paused at step 2 |
+| Done | Step 0 record/cleanup; step 1 chmod 700 + service verify |
+| Last activity | 2026-12-13 11:17 +07 |
+| Next milestone | Leader verification + QA; Ben-present step 2 |
 | Checkpoint pointer | `docs/tasks/sec-s1-exec.checkpoint.md` |
 | Blocker | Ben present for step 2 after steps 0-1 |
 | Artefact | `docs/tasks/sec-s1-exec.md` |

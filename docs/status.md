@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S1-EXEC | ai-coworkers | Phase 1 steps 0-1 (record/clean, home+Code 700) | Coder (subagent) | running | 2026-12-13 11:14 +07 | Pause at Ben-present step 2 after steps 0-1 verified | `docs/tasks/sec-s1-exec.checkpoint.md` | Ben present for step 2 after steps 0-1 |
+| SEC-S1-EXEC | ai-coworkers | Phase 1 steps 0-1 (record/clean, home+Code 700) | Coder (subagent) | running | 2026-12-13 11:17 +07 | Pause at Ben-present step 2 after steps 0-1 verified | `docs/tasks/sec-s1-exec.checkpoint.md` | Ben present for step 2 after steps 0-1 |
 
 ## Decisions waiting on Ben
 
