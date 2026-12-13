@@ -45,3 +45,7 @@
 ## 2026-12-13 16:50 +07 custody recheck
 
 Ben "rồi á" after checking Keychain. Item museagent-pusher-app-key/6193760 now present in login keychain (created 09:49:59Z), no .pem remnants. Value read via SSH: rc 36 interaction-not-allowed, 0 bytes — ACL requires GUI approval; unattended mint criterion FAILS as-is. No key/token value printed or touched. Blocked on Ben S2-D2 decision: Always-Allow security tool (custody procedural KNOWN-OPEN), signed helper in ACL, 600-file fallback, or stop at S1-D9.
+
+## 2026-12-13 21:41 +07 S2-D2 amendment: option C
+
+Ben chose C verbatim relay: file 600 fallback for S2 key custody. Amendment to S2-D2: root key moves from login Keychain item museagent-pusher-app-key to a 600 file under a 700 directory in Ben home (leader pins path ~/.local/state/sec-s2/app-key.pem), knowing extraction is strictly worse (any Ben-uid process reads silently, no ACL/prompt, KNOWN-OPEN) and better only on unattended mint. Keychain item deleted by Ben after leader verification passes, so exactly one copy exists. Transfer is Ben-present: Ben clicks Allow once (not Always Allow) while leader script writes Keychain to file in-process, value never printed/logged/argv. Then leader verifies perms, unattended mint probe scoped sec-s2-scratch-a with immediate token revocation, sandbox/other-uid extraction probe, remnant sweep, fingerprint to inventory. Blocked on Ben-present transfer.
