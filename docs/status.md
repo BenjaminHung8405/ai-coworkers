@@ -9,6 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEC-S1-DESIGN | ai-coworkers | S1 sandbox design + plan (no execution) | Leader + Architect + QA | running | 2026-12-13 09:35 +07 | Architect design pushed, 2026-12-13 10:20 +07 | docs/tasks/sec-s1-design.checkpoint.md | Execution waits Ben decision list |
 
 ## Decisions waiting on Ben
 
