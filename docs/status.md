@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S1-EXEC | ai-coworkers | Phase 1 steps 0-1 done, QA PASS; paused at step 2 | Leader | blocked | 2026-12-13 11:20 +07 | Ben-present session steps 2-5 (+7a pf) | `docs/tasks/sec-s1-exec.checkpoint.md` | Ben present: sudo + random password entry (step 2), sshd (4), pf (7a) |
+| SEC-S1-STEP8 | ai-coworkers | Steps 2-7a done with Ben; recording + step 8 adversarial tests | Leader | running | 2026-12-13 12:31 +07 | Test table + QA, then pause blocked on pilot step 9 | `docs/tasks/sec-s1-exec.checkpoint.md` | none yet; pilot decision after step 8 |
 
 ## Decisions waiting on Ben
 

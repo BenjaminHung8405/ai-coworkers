@@ -51,3 +51,15 @@ gitleaks absent blocks provisioning/import, install
 as separate leader-side prep before step 8).
 Paused at Ben-present step 2. No sudo, user
 creation, sshd, or pf change executed.
+
+## Phase 2 start (leader, 2026-12-13 12:28 +07)
+
+Ben-present steps 2-7a DONE live with Ben at the Mac
+11:37-12:27 +07, parent-verified probes. Mac rebooted
+~12:29 (leader-observed); post-reboot sandbox login ok,
+loopback still pf-blocked, internet ok. This phase
+records steps 2-7a, installs leader-VM gitleaks, runs
+step 8 adversarial tests. State: running. Next
+milestone: record commit, then test table. Blocker
+after step 8: pilot step 9 decision.
+Last activity: 2026-12-13 12:31 +07.
