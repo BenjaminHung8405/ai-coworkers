@@ -261,3 +261,22 @@ D7b/S4/metadata/bind-listen items Ben has seen.
 Fail-closed rule not triggered; pilot step 9 may run.
 Canaries + plants cleaned; scratch tree retained as
 the at-most-last tree (D10) until pilot closure.
+
+### QA verdict (independent, read-only, at d2ef1d4)
+
+PASS (pilot gate), minor documentation findings, no
+unexpected FAIL, no boundary overclaim of substance.
+QA live spot-checks confirmed identity, Ben-file
+denial, loopback pf deny, DNS exception, egress
+KNOWN-OPEN; gates budget + CR-001 green; canaries
+absent. Minors recorded, amend at pilot close-out:
+sudo evidence does not literally meet plan M2 pinned
+criterion (`sudo -l -U` needs Ben sudo; equivalent
+evidence: not in admin group, no sudoers.d entry);
+reverse-connection, docker-env, at/launchctl/rc audit
+plants, metadata list, pbpaste/log token planting not
+explicit table lines; "staff only" wording vs default
+groups; pfctl anchor dumps not recorded, probes stand
+in. Pilot Coder dispatches stopped twice on an
+execution-risk flag over sandbox repo processing;
+pilot waits Ben explicit approval naming that step.
