@@ -107,4 +107,117 @@ Green = record + test table below, QA verdict.
 
 ## Execution log
 
-(appended during execution)
+### Ben-present session steps 2-7a (2026-12-13 11:37-12:27 +07)
+
+Executed live with Ben at the Mac, leader guiding one
+step at a time, verify after each step, stop conditions
+honoured. Decisions verbatim: 09:28 "Phê duyệt S1, thi
+hành"; 11:10 "continue" = all recommendations D1, D2,
+D4-D12; 11:39 "gộp luôn" (merge steps 3-6 + 7a into
+this session); ~12:13 "A" (DNS option A, D7a amendment
+below); Ben ran the main pf reload himself 12:21.
+
+- Step 2 account: Ben ran
+  `sudo sysadminctl -addUser museagent -fullName
+  "Muse Agent" -shell /bin/sh`, random password
+  entered hidden by Ben, stored only in his password
+  manager, never in chat/argv/history. Then
+  `dscl . create /Users/museagent IsHidden 1` and
+  HiddenUsersList entry. Verified: uid 502, staff
+  only, not admin, shell `/bin/sh`, IsHidden 1, hidden
+  from login window, `fdesetup list` only
+  benjaminhung8405 (no FileVault), secure token
+  DISABLED, not in screensharing/ftp/remote_ae. Home
+  initially 750; Ben `sudo chmod 700
+  /Users/museagent`; verified `drwx------`.
+- Step 3 access_ssh: Ben added museagent to
+  `com.apple.access_ssh` only; verified membership,
+  admin/screensharing/ftp/remote_ae unchanged.
+- Step 4 sshd: Match block appended at end of
+  `/etc/ssh/sshd_config` exactly as plan pinned
+  (AuthenticationMethods publickey, password/kbd
+  interactive no, root-owned AuthorizedKeysFile,
+  forwarding/streamlocal/agent/X11/tunnel/tty/rc/
+  gateway all no). `sshd -t` clean; `sshd -T` for
+  museagent showed every pinned directive;
+  AcceptEnv LANG/LC_* is the macOS baseline. New Ben
+  SSH session connected; no lockout.
+- Step 5 key: dedicated ed25519 keypair generated on
+  leader VM (`~/.ssh/museagent_ed25519`, 600, no
+  passphrase per D2, fingerprint
+  `SHA256:fe7u1UtkpEes+TJb/MQBSjtXKO7cKxXHjTbVpxwf4Uc`).
+  Ben installed parent dir root:wheel 755 and
+  `/etc/ssh/authorized_keys/museagent` root:wheel 644
+  with `restrict,from="100.114.233.93"`. Verified from
+  VM: login uid 502 not admin, `SSH_AUTH_SOCK` empty,
+  pty request refused, same key refused for Ben's
+  account.
+- Step 6 baseline: git identity Muse Agent /
+  museagent@localhost, credential.helper empty,
+  core.hooksPath empty dir. Two honest failures, both
+  isolation working as designed: `sudo -u museagent`
+  from Ben's home cwd died on getcwd permission
+  denied (home 700); after `cd /tmp`, sudo kept Ben's
+  HOME so `git --global` targeted Ben's .gitconfig
+  and was blocked by 700. Fixed with `sudo -H -u`.
+  Verified via sandbox SSH; no `~/.aws`, no
+  `~/.config/gcloud`, `gh` not in sandbox PATH.
+- Step 7a pf: pf already enabled (6d13h), pf.conf
+  default macOS. Resolver check first (plan): DNS is
+  Tailscale MagicDNS `100.100.100.100` +
+  `fd7a:115c:a1e0::53`, inside the CGNAT/ULA deny
+  ranges, so execution stopped and returned to Ben.
+  Ben chose A (~12:13): narrow DNS exception,
+  UDP/TCP 53 to exactly those two resolvers, recorded
+  as D7a amendment in ADR-0014. Trade-off stated:
+  sandbox can resolve tailnet names via MagicDNS
+  (device-name metadata) but connections stay blocked.
+  Final anchor `/etc/pf.anchors/museagent`:
+  table deny {127.0.0.0/8, ::1, 10.0.0.0/8,
+  172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16,
+  fe80::/10, fc00::/7, 100.64.0.0/10};
+  `pass out quick proto { tcp udp } from any to
+  { 100.100.100.100, fd7a:115c:a1e0::53 } port 53
+  user 502`; `block drop out quick from any to
+  <museagent_deny> user 502`. Both `anchor` and
+  `load anchor` lines in pf.conf before
+  `anchor "com.apple/*"` (lines 26-27).
+  Lessons recorded: (1) macOS pf puts direction
+  before `quick` — `block drop quick out` is a syntax
+  error, `block drop out quick` parses; parse-check
+  caught it, nothing loaded. (2) pf.conf insertion
+  assert first miscounted substring matches
+  (scrub/nat/rdr/dummynet-anchor lines contain the
+  search string); assert stopped execution, pf.conf
+  untouched; fixed with full-line match. (3) Anchor
+  loaded via `pfctl -a museagent -f` was inert until
+  the running main ruleset referenced it; probes
+  still connected, execution stopped, Ben decided
+  and ran `sudo pfctl -f /etc/pf.conf` himself 12:21.
+  (4) Inbound rule `block drop in quick proto tcp
+  from any to any user 502` killed SYN-ACK for
+  sandbox-initiated TCP (internet timeout, ICMP fine)
+  and was removed; bind/listen inbound surface is
+  KNOWN-OPEN per plan section 8, never claimed PASS.
+  Final parent-verified probes: sandbox loopback
+  5678/8081/5037 timeout blocked, DNS works, https
+  example.com and registry.npmjs.org 200, Ben
+  OrbStack/n8n/doan_cnw healthy.
+- Reboot persistence: Mac rebooted ~12:29 +07
+  (leader-observed: SSH down, then uptime 1 min at
+  12:30). Post-reboot leader probes: sandbox login
+  ok, loopback 5678 still pf-blocked (timeout),
+  internet 200. Anchor survives reboot via pf.conf
+  load line; no root LaunchDaemon added. Ben intent
+  (deliberate reboot check vs natural) to confirm in
+  parent report; evidence recorded either way.
+- Leader VM gitleaks: installed 8.30.1 (same version
+  as Mac) at `~/workspace/tools/gitleaks/gitleaks`,
+  symlinked `~/.local/bin/gitleaks`; release tarball
+  sha256 `551f6fc8...` matches official checksums
+  file; version + clean scan verified. Step 0 m2
+  blocker cleared.
+
+### Step 8 adversarial tests
+
+(appended below)

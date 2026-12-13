@@ -1,9 +1,8 @@
 # ADR-0014 — Separate sandbox account for agents on Ben's Mac (S1)
 
-- **Status:** Proposed (pending Ben decisions D1, D2,
-  D4-D6, D7a, D7b, D8-D12 in
-  `docs/plans/sec-s1-sandbox.md` section 11; old D3
-  merged into D2 after QA review)
+- **Status:** Proposed (decisions answered 2026-12-13,
+  steps 2-7a executed; acceptance at plan step 10
+  close-out after pilot)
 - **Date:** 2026-12-13
 - **Deciders:** Ben (owner), Muse (orchestrator)
 
@@ -302,3 +301,44 @@ Defaults are the safe side if Ben says "continue".
   persistence fix: if the pf anchor does not survive
   reboot, execution returns to Ben instead of adding
   root code silently.
+
+
+## Decision answers (2026-12-13)
+
+Ben approved S1 09:28 +07 verbatim "Phê duyệt S1, thi
+hành" and at 11:10 verbatim "continue", accepting all
+plan section 11 recommendations: D1 `museagent`; D2
+direct SSH, dedicated key, `restrict,from=` VM
+Tailscale address, sshd Match block, shell `/bin/sh`;
+D4 slice-only default, whole-repo recorded exception
+only, never D2/D3; D5 home + Code 700; D6 dogfood
+ai-coworkers in sandbox, leader outside; D7a pf deny
+yes; D7b sandbox-exec deferred (tmp/Shared
+KNOWN-OPEN); D8 random password Ben-entered hidden,
+account hidden, hide-failure = stop; D9 leader
+pushes, sandbox cannot until S2; D10 standing
+account, per-task caches, delete tree on closure;
+D11 disk floor 10 GiB procedural gate; D12 no secret
+injection in S1. Ben merged steps 3-6 + 7a into one
+Ben-present session verbatim "gộp luôn" 11:39.
+
+**D7a amendment (Ben, ~12:13, verbatim "A"):** the
+Mac resolver is Tailscale MagicDNS
+(`100.100.100.100`, `fd7a:115c:a1e0::53`), inside the
+CGNAT/ULA deny ranges. The anchor carries a narrow
+exception: `pass out quick proto { tcp udp }` to
+exactly those two resolvers, port 53, uid 502 only.
+Consequence accepted: sandbox resolves tailnet names
+(device-name metadata leak) while connections to
+tailnet/LAN/loopback stay blocked. No other LAN allow
+rule exists.
+
+**KNOWN-OPEN added at execution:** pf inbound
+user-matching (`block drop in quick proto tcp ...
+user 502`) also killed SYN-ACK for sandbox-initiated
+TCP on this macOS version, so the inbound rule was
+removed. Bind/listen + reverse-connection inbound
+surface is KNOWN-OPEN (plan section 8), to be proven
+or labelled in step 8, never claimed PASS. Egress
+(S4), tmp/Shared (D7b deferred), metadata leaks
+remain KNOWN-OPEN as designed.
