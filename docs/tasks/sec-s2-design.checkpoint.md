@@ -1,41 +1,53 @@
 # Checkpoint — SEC-S2-DESIGN
 
-- Step: M3 QA verdict FAIL at `8aafdb7`; fix round
-  required before Ben decides D1-D13
+- Step: Architect fix round 1 done after M3 QA
+  FAIL at `8aafdb7`; QA re-review next
 - Done: M1 BA spec sections 1-4; M2 Architect
   sections 5-12 in `docs/plans/sec-s2-tokens.md`
-  (options, recommended GitHub App Phase A,
-  D1-D13 for Ben, execution plan, adversarial
-  suite T-01..T-18, measurement, KNOWN-OPEN) and
-  `docs/decisions/ADR-0015-per-repo-agent-tokens.md`
+  and `docs/decisions/ADR-0015-per-repo-agent-tokens.md`
   (Proposed); M3 independent QA adversarial review
   in `docs/tasks/sec-s2-design.qa.md` (30 cases,
-  defects F1-F10; direction sound, boundary claims
-  overstate Phase A: root key excluded from
-  R-001/R-002/R-004/R-018, no token-safe adversarial
-  harness, Keychain custody and hash-pin enforcement
-  unspecified, leader-as-Ben blast radius unchanged)
-- Next milestone: Architect fix round (brief budget:
-  max 2), then QA re-review; M4 merge + CI green
-  exact SHA after PASS
+  defects F1-F10); fix round 1 addressing F1-F10
+  in the design docs only (QA report untouched):
+  root key inside requirement scope with split
+  token/key traceability, token-safe attack harness
+  (section 6.3.1), Keychain custody criteria +
+  T-12b + S2-D2 fallback decision, leader-seizure
+  claim qualified everywhere, T-04/T-05/T-07
+  extended (release/tag/PR-branch/composite-action/
+  CI-script) with R-015 baseline method, execution
+  steps fixed (private scratch repos, Ben-present
+  revocation lines, probe branch instead of real
+  `main`, complete teardown, revocation auth paths),
+  numeric lifecycle bounds (5/15 min, 24 h, 60 min
+  overlap), out-of-script mint reconciliation,
+  baseline step + denominators + numeric rollback
+  triggers, S2-D8/S2-D10/S2-D11 alternatives,
+  S2-D1..S2-D13 naming, I-4 citation/proof line
+  T-19, personal-account citation scope.
+  Recommendations unchanged except as noted in the
+  plan header (naming, KNOWN-OPEN release/branch
+  surfaces, numeric triggers)
+- Next milestone: QA re-review of fix round 1;
+  M4 merge + CI green exact SHA after PASS
 - Blocker: execution blocked on Ben decisions
-  D1-D13 after fix round; no credential created
+  S2-D1..S2-D13 after QA PASS; no credential created
 - Artefact: `docs/plans/sec-s2-tokens.md`,
   `docs/decisions/ADR-0015-per-repo-agent-tokens.md`,
   `docs/tasks/sec-s2-design.qa.md`
-- Last activity: 2026-12-13 13:27 +07
+- Last activity: 2026-12-13 13:29 +07
 
 ## Now
 
 | Field | Value |
 | --- | --- |
 | Task id | SEC-S2-DESIGN |
-| Owner | QA (subagent) |
+| Owner | Architect (subagent) |
 | State | running |
-| Current step | M3 QA verdict FAIL; fix round next |
-| Done | M1 BA spec, M2 Architect plan + ADR-0015, M3 QA report |
-| Last activity | 2026-12-13 13:27 +07 |
-| Next milestone | Architect fix round, QA re-review, M4 merge |
+| Current step | Fix round 1 done; QA re-review next |
+| Done | M1 BA spec, M2 Architect plan + ADR-0015, M3 QA FAIL F1-F10, fix round 1 |
+| Last activity | 2026-12-13 13:29 +07 |
+| Next milestone | QA re-review, M4 merge + CI green exact SHA |
 | Checkpoint pointer | `docs/tasks/sec-s2-design.checkpoint.md` |
-| Blocker | Ben decisions D1-D13 after fix round; no credential created |
-| Artefact | `docs/tasks/sec-s2-design.qa.md` |
+| Blocker | Ben decisions S2-D1..S2-D13 after QA PASS; no credential created |
+| Artefact | `docs/plans/sec-s2-tokens.md` |
