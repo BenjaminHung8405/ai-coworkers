@@ -25,8 +25,10 @@ this ADR and the plan are the design he approves
 decision-by-decision before anything changes. QA
 adversarial review (`docs/tasks/sec-s1-design.qa.md`)
 returned FAIL with must-fix findings F1-F7 and minors
-M1-M6; this revision closes each in the plan and in
-the decisions below.
+M1-M6, and its re-review of fix round 1 (947681b)
+returned FAIL narrow with R1-R3 and minors m1-m6;
+this revision closes each in the plan and in the
+decisions below.
 
 Current state (verified read-only 2026-12-13): agents
 SSH to the Mac as Ben's own admin account
@@ -55,10 +57,16 @@ Defaults are the safe side if Ben says "continue".
    as a new non-admin macOS user (recommended name
    `museagent`), no sudo, no TCC grants, empty login
    Keychain, home 700, `umask 077` via the pinned
-   dispatch wrapper. Password random, entered
-   interactively by Ben only (never argv), no
+   dispatch wrapper, **account shell `/bin/sh`** (R1:
+   sshd runs dispatched commands through the account
+   shell before `env -i`, and zsh reads `.zshenv` on
+   every invocation — a planted `.zshenv` could spoof
+   leader identity check/cleanup/audit; `/bin/sh`
+   non-interactive reads no rc file). Password random,
+   entered interactively by Ben only (never argv), no
    FileVault/secure-token (verified), hidden from the
-   login window (D8).
+   login window (D8; if it cannot be hidden, execution
+   stops and returns to Ben, m6).
 2. **Close the staff hole first.** Ben's home and
    `~/Code` tighten to 700 before the account is
    created, after step-0 inventory/cleanup of
@@ -78,12 +86,23 @@ Defaults are the safe side if Ben says "continue".
    `AuthorizedKeysFile`, single key line
    `restrict,from="<VM Tailscale address>"`. A key the
    sandbox plants in its own `~/.ssh` does not
-   authenticate (tamper-tested). Baseline config and
-   rc files in the sandbox home are convenience, not a
-   boundary; dispatch uses a pinned `env -i` wrapper
-   with fixed PATH/TMPDIR/umask and no pty (M3). The
-   Coder never holds Ben's key or a Ben shell. Leader
-   verifies uid/groups at every dispatch.
+   authenticate (tamper-tested). The
+   `/etc/ssh/authorized_keys` parent dir is created
+   root-owned first (m5) and the Match block's exact
+   directives are pinned in plan step 4
+   (`AuthenticationMethods publickey`, forwarding/
+   tunnel/tty/rc off, no `AcceptEnv` that could inject
+   `ENV`). Baseline config and rc files in the sandbox
+   home are convenience, not a boundary; dispatch uses
+   a pinned `env -i` wrapper with inner `/bin/sh -c`
+   (rc-free, R1), fixed PATH of system dirs the
+   sandbox cannot write, TMPDIR/umask, no pty (M3), and
+   absolute paths for leader identity/cleanup/audit
+   commands. The Coder never holds Ben's key or a Ben
+   shell. Leader verifies uid/groups at every dispatch.
+   Per-task provisioning transfer is pinned: `scp` as
+   the sandbox user over this dispatch SSH with SHA-256
+   verify-before-use, never a Ben-sudo route (m2).
 4. **Slice by default; hostile-tree return; nothing
    agent-written executes as Ben (F1, F2).** Spec
    section 4.9 says "No whole-repo access by default",
@@ -93,13 +112,27 @@ Defaults are the safe side if Ben says "continue".
    delivered as a pinned single-ref bundle
    (`git bundle list-heads` = exactly one ref at the
    pinned sha) with full-history secret scan — never
-   `--all`, never tip-only scan. Return path: single-
-   ref bundle verified by `list-heads`, fetched into a
-   quarantine repo, `git fsck`, diff + secret scan,
-   explicit review-or-reject of symlinks, gitlinks,
+   `--all`, never tip-only scan, and **gitleaks absent
+   = abort, never skip the scan** (m2). Return path is
+   pinned per shape (R3): the default slice repo is
+   fresh-init with a synthetic parent absent from Ben's
+   clone, so slice return is a **`format-patch
+   --binary` series against the recorded synthetic
+   base**, integrated onto the pinned sha — synthetic
+   commits are never fetched into Ben's clone;
+   bundle-into-clone is valid **only** for the
+   whole-repo exception (shared history), verified by
+   `list-heads`. Inspection happens in a **non-bare
+   quarantine worktree** checked out at the pinned sha
+   (a bare repo cannot run `git apply --check`, R3)
+   with empty/fresh git config and every diff command
+   `--no-ext-diff --no-textconv` (m1), plus `git fsck`
+   on the bundle route, secret scan, explicit
+   review-or-reject of symlinks, gitlinks,
    `.gitmodules`, `.gitattributes` filter drivers, and
-   executable-bit changes, `git apply --check` before
-   any patch apply, checkout in Ben's clone only with
+   executable-bit changes, `git apply --check` in that
+   worktree before `git am` there with hooks
+   neutralized, and checkout in Ben's clone only with
    hooks neutralized and no matching filter driver.
    **Leader-local verification is non-executing only**
    (diff, secret scan, `git fsck`); executing gates
@@ -117,11 +150,17 @@ Defaults are the safe side if Ben says "continue".
    are two separate decisions (F3).** Internet egress
    is a named residual risk (S4). **D7a pf**
    (recommended on): uid-keyed anchor denying loopback
-   IPv4+IPv6, LAN, link-local, and Tailscale CGNAT
-   including the leader VM, with anchor load,
-   reboot-persistence verification, OrbStack pf
+   IPv4+IPv6, LAN, link-local, **IPv6 unique-local
+   `fc00::/7`** (Tailscale IPv6 `fd7a::/48` and LAN ULA
+   live there, R2), and Tailscale CGNAT including the
+   leader VM over IPv4 and IPv6, with both `anchor`
+   and `load anchor ... from ...` lines in `pf.conf`
+   (m3), reboot-persistence verification, OrbStack pf
    interaction (never flush all), and a bind/listen
-   adversarial test. **D7b sandbox-exec**
+   adversarial test. Named consequence (m4): the
+   loopback deny also breaks sandbox-local dev
+   servers/test listeners on `127.0.0.1`; no silent
+   loopback hole is punched. **D7b sandbox-exec**
    (recommended defer): deprecated-tool filesystem
    layer for `/private/tmp`/`/Users/Shared`.
    Approving one does not cover the other; declined
@@ -129,10 +168,13 @@ Defaults are the safe side if Ben says "continue".
 7. **Proof before trust.** The adversarial test plan
    (plan section 10) runs on a scratch slice with
    canaries in a scratch tree (never a real project),
-   including tamper, `::1`/LAN/tailnet, bind/listen,
-   `mdfind`/`pbpaste`/`log show` canaries, and
-   positive controls through the exact dispatch
-   wrapper. Every non-KNOWN-OPEN line must fail closed
+   including tamper, planted rc/PATH-shim spoofing of
+   identity check and audit (R1), `::1`/LAN/tailnet
+   IPv4 **and tailnet-IPv6/ULA** probes (R2),
+   bind/listen, `mdfind`/`pbpaste`/`log show`
+   canaries, and positive controls through the exact
+   dispatch wrapper including one executing-gate run
+   under D7a (m4). Every non-KNOWN-OPEN line must fail closed
    before a real pilot task uses the boundary.
 
 ## Consequences
@@ -188,6 +230,17 @@ Defaults are the safe side if Ben says "continue".
   key and a Ben shell before dropping, so the boundary
   rests on agent obedience. Kept only for leader-run
   provisioning.
+- **`/bin/zsh` account shell / zsh wrapper** —
+  rejected (R1): zsh reads `.zshenv` on every
+  invocation, including the sshd outer shell before
+  `env -i`, so a planted `.zshenv` executes on the
+  leader's identity-check, cleanup, and audit path and
+  can shadow those commands with functions. Account
+  shell and inner wrapper shell are `/bin/sh`
+  (rc-free non-interactive); the earlier "design
+  routes none" claim was false under zsh and is
+  corrected in the plan, proven by the planted-shim
+  test.
 - **Sandbox-owned `~/.ssh/authorized_keys`** —
   rejected (F4): the sandbox could add its own key and
   bypass `from=` and the sealed password. Root-owned

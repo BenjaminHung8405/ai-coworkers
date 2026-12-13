@@ -1,9 +1,11 @@
 # Plan — S1 separate agent user / sandbox on Ben's Mac
 
 - Date: 2026-12-13
-- Author: Architect (SEC-S1-DESIGN); fix round after QA
-  adversarial review FAIL (`docs/tasks/sec-s1-design.qa.md`,
-  findings F1-F7, M1-M6 — each closed explicitly below)
+- Author: Architect (SEC-S1-DESIGN); fix round 2 after QA
+  re-review FAIL narrow (`docs/tasks/sec-s1-design.qa.md`
+  re-review of 947681b, findings R1-R3 + minors m1-m6 —
+  each closed explicitly below; F1-F7/M1-M6 closures from
+  fix round 1 stand)
 - Status: DESIGN ONLY. Nothing in this plan is executed
   until Ben answers the decision list in section 11.
   Ben approved S1 scope 2026-12-13 09:28 +07
@@ -87,8 +89,9 @@ Ben's separate approval (Q12).
 
 One new **standard (non-admin) user**, recommended
 short name `museagent` (decision D1), home
-`/Users/museagent`, shell `/bin/zsh`, uid assigned by
-the system (next free >= 502). Properties:
+`/Users/museagent`, shell **`/bin/sh`** (R1 — see
+below), uid assigned by the system (next free >= 502).
+Properties:
 
 - Not in `admin`, no sudoers entry. `sudo -l -U
   museagent` must show no rights; a sudo attempt is an
@@ -113,10 +116,31 @@ the system (next free >= 502). Properties:
   user is **not** in `com.apple.access_screensharing`,
   `com.apple.access_ftp`, or `com.apple.access_remote_ae`
   (F6).
+- Account shell `/bin/sh`, never `/bin/zsh` (R1): sshd
+  runs every dispatched command through the account
+  shell before the wrapper's `env -i` starts, and zsh
+  reads `$ZDOTDIR/.zshenv` on **every** invocation, so a
+  planted `.zshenv` would execute on the leader's
+  identity check, cleanup, and audit path and could
+  shadow `id`/`rm`/`crontab`/`atq`/`launchctl` with
+  functions. `/bin/sh` non-interactive reads no rc file
+  (`ENV` is interactive-only; `restrict` also blocks
+  `environment=` options in the key line, and step 4
+  verifies no `AcceptEnv` reopens that). The inner
+  wrapper shell is likewise `/bin/sh -c` (section 5).
+  Consequence: the agent's dispatched shell is POSIX
+  sh; a task that explicitly invokes zsh/bash gets that
+  shell inside the sandbox uid, but no leader
+  verification, cleanup, or audit command ever does.
 - Login-window visibility is decision D8 (recommended:
   hidden from the login window; no GUI login path).
   The hiding mechanism is pinned and verified at
-  execution step 2, not asserted here.
+  execution step 2, not asserted here (m6): **if the
+  account cannot be hidden from the login window,
+  execution stops and returns to Ben**, the same
+  stop-and-return pattern as the password/FileVault
+  checks — a visible account is never silently
+  accepted against D8.
 - Primary group: keep the macOS default `staff` for
   compatibility, and close the staff hole at Ben's home
   (section 3) instead of fighting group defaults.
@@ -152,11 +176,20 @@ the system (next free >= 502). Properties:
   **convenience, not a boundary** (F4): the agent owns
   those files and can change `core.hooksPath`, PATH
   shims, or rc content at will. Nothing in S1 may rely
-  on them. Leader provisioning therefore never runs
-  through sandbox rc files or a sandbox-controlled PATH
-  (section 5 wrapper, M3); rc/PATH shims can only
-  intercept commands the leader foolishly routes
-  through them, so the design routes none.
+  on them. Corrected claim (R1 — the fix-round-1 text
+  said "the design routes none" while the `/bin/zsh`
+  account shell executed a planted `.zshenv` on every
+  dispatch, so that claim was false as written): with
+  account shell `/bin/sh`, inner wrapper shell
+  `/bin/sh -c`, `env -i`, a fixed PATH of system dirs
+  the sandbox cannot write, and absolute paths for
+  leader identity/cleanup/audit commands (section 5),
+  no agent rc file or PATH shim executes on any leader
+  verification, cleanup, or audit path. Planted rc
+  files remain live only for shells the agent itself
+  starts inside its own uid. Section 10 proves this
+  with a planted-shim adversarial test; the claim
+  rests on that test, not on this paragraph.
 
 ## 3. The staff-group home-traversal hole
 
@@ -258,11 +291,16 @@ sandbox process could add its own key, bypassing the
 
 - The authorized_keys file is **root-owned, outside
   sandbox write reach**: `/etc/ssh/authorized_keys/museagent`
-  (root:wheel, 644, parent dir root-owned), referenced
+  (root:wheel, 644), referenced
   by `AuthorizedKeysFile` in the sshd Match block.
   sshd StrictModes accepts a root-owned file there;
-  execution still verifies with `sshd -t`, effective
-  config dump, and a real login before relying on it.
+  The parent directory does not exist today (QA
+  re-review gates), so step 5 creates it first,
+  root-owned: `sudo install -d -o root -g wheel -m 755
+  /etc/ssh/authorized_keys` (m5), then installs the
+  file into it. Execution still verifies with
+  `sshd -t`, effective config dump, and a real login
+  before relying on it.
   There is no silent fallback to a sandbox-owned file —
   if the root-owned path does not work, execution stops
   and returns to Ben.
@@ -275,30 +313,49 @@ sandbox process could add its own key, bypassing the
   sandbox's own `~/.ssh/authorized_keys` does **not**
   authenticate.
 
-Dispatch wrapper (M3), pinned leader-side shape. Every
-dispatch — identity check, work commands, positive
-controls — runs through exactly this shape; non-login
-SSH shells may skip rc files, and rc files are
-agent-controlled anyway (F4), so nothing depends on
-them:
+Dispatch wrapper (M3, R1), pinned leader-side shape.
+Every dispatch — identity check, work commands,
+positive controls, cleanup, audit — runs through
+exactly this shape. Two shells are involved and both
+are rc-free by construction, not by hope: sshd runs
+the command through the **account shell `/bin/sh`**
+(non-interactive, reads no rc file — unlike zsh,
+which reads `.zshenv` on every invocation, R1), and
+the inner shell is **`/bin/sh -c`** under `env -i`, so
+`ENV`/`BASH_ENV`/`ZDOTDIR` are absent even if planted
+in the home. `restrict` disables `~/.ssh/rc` and
+`environment=` key options; step 4 verifies the
+effective config has no `AcceptEnv` that could inject
+`ENV` into the outer shell.
 
 ```sh
 ssh -T -i <vm-sandbox-key> museagent@<mac-tailnet> \
-  'env -i HOME=/Users/museagent USER=museagent \
+  '/usr/bin/env -i HOME=/Users/museagent USER=museagent \
    PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin \
    TMPDIR=/Users/museagent/work/<task-id>/.tmp \
    GIT_TERMINAL_PROMPT=0 \
-   /bin/zsh -c "umask 077; exec <task command>"'
+   /bin/sh -c "umask 077; exec <task command>"'
 ```
 
 `env -i` means no inherited `SSH_AUTH_SOCK`, no agent
 forwarding (also disabled by `restrict`), no leaked
-leader environment. Identity verification by the
-leader, every dispatch, through the same wrapper:
-first command is `id -un; id -u; id -Gn` and the
-leader checks user = sandbox name, uid != 501, groups
-contain neither `admin` nor `wheel`, before sending
-task content. Host key is pinned in the VM's
+leader environment. The wrapper PATH contains only
+system dirs the sandbox uid cannot write
+(`/opt/homebrew/bin` is group-admin writable, sandbox
+is not admin), so a planted PATH shim in the sandbox
+home is never reached. Leader identity, cleanup, and
+audit commands additionally use **absolute paths**
+(`/usr/bin/id`, `/bin/rm`, `/usr/bin/crontab`,
+`/usr/bin/atq`, `/bin/launchctl`) so neither PATH nor
+any shell function can shadow them. Identity
+verification by the leader, every dispatch, through
+the same wrapper: first command is
+`/usr/bin/id -un; /usr/bin/id -u; /usr/bin/id -Gn` and
+the leader checks user = sandbox name, uid != 501,
+groups contain neither `admin` nor `wheel`, before
+sending task content. The section 10 planted-shim
+test (`.zshenv`/rc functions shadowing those exact
+commands) must not change identity or audit output. Host key is pinned in the VM's
 known_hosts at provisioning (fingerprint recorded in
 the execution log and compared out of band once).
 
@@ -328,14 +385,34 @@ Recommended flow:
 
 1. **Provision (leader, trusted).** Leader pins the
    base commit.
-   - Default (slice): `git archive <pinned-sha> -- <paths>`
-     into the sandbox at `~/work/<task-id>/<repo>`,
-     plus base-commit metadata and the de-sensitized
-     map; leader `git init`s a fresh repo there (via
-     leader provisioning, section 5) with one base
-     commit. **History is excluded by construction**
-     (F2): no deleted-secret or other-branch content
-     can ride along, because there is no history.
+   - Default (slice): `git archive --format=tar
+     <pinned-sha> -- <paths>` on the leader side, plus
+     base-commit metadata and the de-sensitized map.
+     **Transfer mechanism pinned (m2): `scp` as the
+     sandbox user** over the section 5 dispatch SSH
+     (same `restrict,from=` key) into the 700 home at
+     `~/work/<task-id>/` (leader creates the dir first
+     through the wrapper, `/bin/mkdir -p`) — per-task
+     provisioning never
+     needs Ben's sudo, and no Ben-session route is
+     used. The leader records the archive SHA-256
+     before transfer and verifies it in the sandbox
+     through the wrapper (`/usr/bin/shasum -a 256`)
+     before unpacking; mismatch aborts provisioning.
+     Unpack, `git init`, and the one synthetic base
+     commit are leader commands run through the
+     section 5 wrapper (rc-free `/bin/sh`, absolute
+     `/usr/bin/git`), and the leader records the
+     synthetic base sha in the brief — the return path
+     (step 4) is pinned against it. **History is
+     excluded by construction** (F2): no
+     deleted-secret or other-branch content can ride
+     along, because there is no history. The slice
+     tree at the pinned sha is secret-scanned before
+     transfer (gitleaks); **tool absent or scan
+     unavailable = abort provisioning, never skip the
+     scan** (m2), and no substitute scan is claimed
+     equivalent without a new decision.
    - Exception (whole-repo, recorded in brief):
      single-ref bundle only, command pinned:
      `git bundle create <task>.bundle refs/bundle/<task-id>`
@@ -351,7 +428,12 @@ Recommended flow:
      reachable from the pinned sha (gitleaks over that
      history), not just the tracked tree at the tip —
      a secret committed and later deleted aborts
-     provisioning and escalates to Ben. Untracked
+     provisioning and escalates to Ben. **Gitleaks
+     absent or the history scan unavailable = abort
+     provisioning, never skip** (m2). Transfer of the
+     bundle is the same pinned `scp`-as-sandbox route
+     as the slice archive, with the same SHA-256
+     verify-before-use. Untracked
      `.env` files are never in a bundle; tracked
      secret-shaped files abort likewise. Transfer is
      `scp` over the sandbox SSH connection; the sandbox
@@ -379,24 +461,69 @@ Recommended flow:
    (tests, lint, build) run **here, as the sandbox
    uid**, before export (F1) — or in CI after the
    leader pushes (step 5). They never run as Ben.
-4. **Return — hostile-tree import (F1, F2).** Sandbox
-   commits on a task branch locally, exports a
-   single-ref bundle (same pinned shape as step 1) or
-   a `format-patch` series; leader copies it out over
-   sandbox SSH. The returned tree is **hostile until
-   inspected**; the leader imports it as follows, in
-   order, and any surprise stops the import:
-   - `git bundle list-heads` on the returned bundle:
-     exactly one ref, the expected task ref. Extra
-     refs, tags, or a moved base = reject.
-   - Fetch into a **quarantine repo** (bare, separate
-     from Ben's clone, `core.hooksPath` empty), never
-     directly into Ben's clone. `git fsck` there.
+4. **Return — hostile-tree import (F1, F2, R3).** The
+   integration route is pinned per provision shape,
+   because the two histories differ: the default slice
+   repo is fresh-init, so its commits have a synthetic
+   parent that does not exist in Ben's clone — fetching
+   them into Ben's clone would be an unrelated-history
+   checkout, not integration onto the pinned sha (R3,
+   the fix-round-1 text left this undefined). The
+   returned tree is **hostile until inspected**; the
+   leader imports it as follows, in order, and any
+   surprise stops the import:
+   - **Default slice return = `format-patch` series,
+     pinned:** sandbox history must be linear (no merge
+     commits, no empty commits — `format-patch` drops
+     both, so either present = reject and re-export).
+     Export is `git format-patch --binary --stdout
+     <synthetic-base-sha>..HEAD` (synthetic base as
+     recorded at provisioning); leader copies the
+     patch out over sandbox SSH (`scp` as sandbox,
+     m2 route) and records its SHA-256. Patch paths
+     are repo-root-relative exactly as provisioned; a
+     patch touching any path outside the provisioned
+     slice paths = reject (leader lists patch paths
+     with `git apply --numstat`, non-executing).
+     Synthetic-history commits
+     are **never fetched into Ben's clone**.
+   - **Whole-repo exception return = single-ref
+     bundle** (same pinned shape as step 1; shared
+     history with Ben's clone is what makes this route
+     valid, and it is valid **only** for this
+     exception): `git bundle list-heads` shows exactly
+     one ref, the expected task ref — extra refs, tags,
+     or a moved base = reject.
+   - **Quarantine is a non-bare repo with a worktree**
+     (R3: `git apply --check` needs a work tree; the
+     fix-round-1 bare quarantine could not run it),
+     separate from Ben's clone, created fresh by the
+     leader per import: `git init`, fetch from Ben's
+     clone (trusted side) the ref containing the pinned
+     sha, check the pinned sha out detached in the
+     quarantine worktree. **Quarantine git config is
+     empty/fresh (m1):** `GIT_CONFIG_NOSYSTEM=1`,
+     `GIT_CONFIG_GLOBAL=<empty quarantine-owned file>`,
+     repo config containing only `core.hooksPath`
+     pointing at an empty dir and the leader committer
+     identity recorded in the brief (`user.name`/
+     `user.email`, needed by `git am`; not silently
+     Ben's) — no filter, diff, or merge drivers, no
+     aliases, no credential helper, no fsmonitor — so
+     no driver can execute during "non-executing"
+     inspection. Every inspection
+     command runs as `git --no-pager ... --no-ext-diff
+     --no-textconv` (m1). For the bundle route the
+     returned ref is fetched into quarantine and
+     `git fsck` runs there; for the patch route the
+     patch text itself is the inspected artefact.
    - Non-executing inspection in quarantine: diff
-     stat + full diff review; secret scan of the
-     returned commits; explicit listing and leader
-     review-or-reject of: symlinks (mode `120000`),
-     gitlinks/submodules (mode `160000`),
+     stat + full diff review (`--no-ext-diff
+     --no-textconv`, m1); secret scan of the returned
+     patch/commits (gitleaks; **tool absent = abort
+     the import, never skip**, m2); explicit listing
+     and leader review-or-reject of: symlinks (mode
+     `120000`), gitlinks/submodules (mode `160000`),
      `.gitmodules` changes, `.gitattributes` changes
      (filter/diff/merge driver attributes — a smudge
      filter is code execution at checkout), and
@@ -404,10 +531,23 @@ Recommended flow:
      None of these is accepted silently; each is
      either rejected or explicitly reviewed and
      recorded in the handoff.
-   - Patch route: `git apply --check` in quarantine
-     before any apply anywhere.
-   - Only then fetch the inspected commits into Ben's
-     clone and check out with hooks neutralized
+   - **Apply-check, then apply, in quarantine only:**
+     slice route runs `git apply --check` in the
+     non-bare quarantine worktree checked out at the
+     pinned sha, and only on a clean check applies the
+     series there with `git -c
+     core.hooksPath=<empty-dir> am` (hooks neutralized;
+     resulting commits' parent chain starts at the
+     pinned sha, which is the integration R3 requires).
+     Bundle route checks out the inspected ref in the
+     quarantine worktree the same way. A failed
+     apply-check is not hand-fixed in quarantine — the
+     task returns to the sandbox for re-export.
+   - Only then fetch the inspected, quarantine-applied
+     commits (now based on the pinned sha; leader first
+     names them `task/<task-id>` in quarantine and
+     fetches that one ref) into Ben's clone and check
+     out with hooks neutralized
      (`git -c core.hooksPath=<empty-dir> checkout ...`)
      and with no filter driver configured that matches
      any attribute in the returned tree (leader checks
@@ -432,10 +572,15 @@ Recommended flow:
    push at all in S1 (section 7).
 6. **Cleanup.** After export is verified, leader
    deletes `~/work/<task-id>` via sandbox SSH (through
-   the wrapper, absolute paths), and audits the sandbox
-   home for persistence: `~/Library/LaunchAgents`,
-   shell rc files, `crontab -l`, `atq`, and
-   `launchctl` user-domain agents (M4); the root-owned
+   the wrapper, `/bin/rm` absolute path), and audits
+   the sandbox home for persistence:
+   `~/Library/LaunchAgents`, shell rc files,
+   `/usr/bin/crontab -l`, `/usr/bin/atq`, and
+   `/bin/launchctl` user-domain agents (M4) — all
+   leader commands through the rc-free wrapper with
+   absolute paths, so a planted `.zshenv`/rc shim
+   cannot spoof the deletion or the audit (R1,
+   section 10 shim test); the root-owned
    authorized_keys file is outside sandbox reach and
    its hash is checked from Ben's side, not through
    the sandbox (F4). Retention before cleanup and
@@ -477,7 +622,9 @@ no-credential treatment; leader pushes.
   into the sandbox, ever. Provisioning copies the slice
   (default) or the single-ref history-scanned bundle
   (exception) at a pinned commit only, after secret
-  scan (section 6, F2).
+  scan (section 6, F2); if the scan tool (gitleaks) is
+  absent or unavailable, provisioning and import abort
+  — the scan is never skipped (m2).
 - No stored git credentials in the sandbox: credential
   helper empty, no `gh` auth, no cloud CLI auth
   (`~/.aws`, `~/.config/gcloud` absent), no SSH keys
@@ -538,14 +685,32 @@ pf design (execution step 7a, Ben present):
 - Rules keyed by sandbox uid deny outbound to:
   loopback IPv4 `127.0.0.0/8` **and IPv6 `::1`**,
   RFC1918 LAN ranges, link-local `169.254.0.0/16` and
-  `fe80::/10`, and the Tailscale CGNAT range
-  `100.64.0.0/10` (sandbox must not reach tailnet
-  peers, including the leader VM) (F3, M2). Internet
-  egress stays open (S4). One named friction: if the
-  Mac's DNS resolver is a LAN address, denying LAN
-  breaks sandbox DNS; execution checks the resolver
-  first, and if DNS breaks the step stops and returns
-  to Ben — no silent LAN allow rule is added.
+  `fe80::/10`, **IPv6 unique-local `fc00::/7`** (R2:
+  Tailscale IPv6 addresses live in `fd7a::/48`, inside
+  ULA, and LAN IPv6 is commonly ULA — omitting
+  `fc00::/7`, as fix round 1 did, left tailnet peers
+  and the leader VM reachable over IPv6), and the
+  Tailscale CGNAT range `100.64.0.0/10` (sandbox must
+  not reach tailnet peers, including the leader VM,
+  over IPv4 or IPv6) (F3, M2, R2). Deny rules are
+  `block drop quick` so a later `com.apple` pass rule
+  cannot override them by last-match. Internet egress
+  stays open (S4). Two named frictions: if the Mac's
+  DNS resolver is a LAN address, denying LAN breaks
+  sandbox DNS — execution checks the resolver first,
+  and if DNS breaks the step stops and returns to Ben,
+  no silent LAN allow rule added; and **denying
+  loopback also breaks sandbox-local dev servers and
+  test listeners on `127.0.0.1`** (m4): the agent
+  cannot curl its own dev server, and test suites that
+  bind/connect loopback fail under D7a. Workarounds
+  are unix sockets or in-process test clients; a task
+  that genuinely needs loopback TCP is recorded
+  D7a-incompatible and returns to Ben — no loopback
+  allow rule is punched silently. Section 10 positive
+  controls include one executing-gate run under D7a
+  so this consequence is measured, not discovered
+  mid-task.
 - Bind/listen (F3): the sandbox can also open
   listening ports and accept reverse connections while
   egress is open. The anchor therefore also blocks
@@ -557,10 +722,21 @@ pf design (execution step 7a, Ben present):
   KNOWN-OPEN (not claimed), and D7b becomes the only
   in-S1 candidate mechanism for it.
 - Anchor mechanics: rules live in
-  `/etc/pf.anchors/museagent`, referenced by an anchor
-  line in `/etc/pf.conf`; parse-check with
-  `pfctl -nf /etc/pf.conf` before any load; load only
-  the own anchor (`pfctl -a museagent -f
+  `/etc/pf.anchors/museagent`. `/etc/pf.conf` gets
+  **both** lines (m3 — a bare anchor line evaluates an
+  empty anchor and does not reload rules at reboot):
+  `anchor "museagent"` as the evaluation point, and
+  `load anchor "museagent" from
+  "/etc/pf.anchors/museagent"` so the rules load from
+  disk at boot. The `anchor "museagent"` evaluation
+  point goes before `anchor "com.apple/*"` in
+  `pf.conf` (with `quick` deny rules, so no later
+  pass rule overrides); if the actual `pf.conf`
+  structure differs from the recorded step-0 state,
+  the step stops and returns to Ben instead of
+  improvising placement. Parse-check with `pfctl -nf
+  /etc/pf.conf` before any load; load only the own
+  anchor (`pfctl -a museagent -f
   /etc/pf.anchors/museagent`). **Never flush all
   rules** (`pfctl -F all` is banned): OrbStack
   installs its own pf anchors/rules, and flushing
@@ -611,8 +787,12 @@ individually reversible. Full teardown, in order
    `com.apple.access_ssh`; remove the sshd Match block
    (restore backed-up config, `sshd -t`, verify by new
    connection); delete the root-owned
-   `/etc/ssh/authorized_keys/museagent` file.
-4. pf (if D7a): remove the anchor line from
+   `/etc/ssh/authorized_keys/museagent` file, and
+   remove the `/etc/ssh/authorized_keys` parent
+   directory if step 0 recorded that S1 created it
+   and it is empty (m5).
+4. pf (if D7a): remove both the `anchor "museagent"`
+   and `load anchor "museagent" from ...` lines from
    `/etc/pf.conf`, flush only the own anchor
    (`pfctl -a museagent -F rules`), delete
    `/etc/pf.anchors/museagent`, parse-check, verify
@@ -644,16 +824,16 @@ never appears in argv or shell history (F6).
 
 | # | Step | Verify | Rollback | Disruption |
 | --- | --- | --- | --- | --- |
-| 0 | Record current state + clean shared surfaces (F5): perms/ACLs of home + Code, `dscl` user/group list, sshd config hash + backup copy, LaunchAgents list, full listening-port inventory, pf state/anchors (`pfctl -s info`, `pfctl -s all`), disk free, service health (doan_cnw, n8n, MySQL, adb). Inventory `/private/tmp` and `/Users/Shared` (incl. world-writable `SC Info`); leader cleans or chmods prior-task agent logs/scripts there **before** any sandbox account exists; dispatch rule from now on: no task logs in shared tmp | Record file in execution log; hashes noted; tmp/Shared inventory shows no world-readable prior-task artefacts left unaddressed | n/a (read-only + cleanup of own artefacts) | None |
+| 0 | Record current state + clean shared surfaces (F5): perms/ACLs of home + Code, `dscl` user/group list, sshd config hash + backup copy, `/etc/pf.conf` hash + backup copy, whether `/etc/ssh/authorized_keys` parent dir exists (m5), gitleaks presence on the leader side (absent = provisioning/import abort, m2 — recorded now, not discovered at first provision), LaunchAgents list, full listening-port inventory, pf state/anchors (`pfctl -s info`, `pfctl -s all`), disk free, service health (doan_cnw, n8n, MySQL, adb). Inventory `/private/tmp` and `/Users/Shared` (incl. world-writable `SC Info`); leader cleans or chmods prior-task agent logs/scripts there **before** any sandbox account exists; dispatch rule from now on: no task logs in shared tmp | Record file in execution log; hashes noted; tmp/Shared inventory shows no world-readable prior-task artefacts left unaddressed | n/a (read-only + cleanup of own artefacts) | None |
 | 1 | Tighten Ben home + Code to 700 (option A, D5). No sudo: Ben owns both | `ls -ld` shows 700; Ben SSH session still works; doan_cnw + n8n respond on localhost; OrbStack running **and its bind mounts under `~/Code` still work** (aeroponics mosquitto config/passwd mounts checked, F6); MySQL accepts Ben's connection; adb server still sees the phone; a newsBot render dry check by leader | `chmod 750 ~`, `chmod 755 ~/Code` | None expected; anything running as another user reading Ben's home would break — step 0 record + the named checks are the proof, not "none known" |
-| 2 | [sudo] Create standard user (D1 name). Password entered **interactively by Ben** (GUI or verified interactive prompt; never argv, F6), recorded only in Ben's password manager. No admin, home 700, login-window visibility per D8 | `id museagent` (staff, not admin); `dscl` record; home 700; **not a FileVault user** (`fdesetup list`), **secure token disabled**, **not in** `com.apple.access_screensharing` / `access_ftp` / `access_remote_ae` (F6); login-window visibility as decided | [sudo] `sysadminctl -deleteUser` (+ verify home removal, section 8) | None |
+| 2 | [sudo] Create standard user (D1 name). Password entered **interactively by Ben** (GUI or verified interactive prompt; never argv, F6), recorded only in Ben's password manager. No admin, home 700, **account shell `/bin/sh`** (R1 — set at creation or immediately after via `dscl`, before any dispatch; a `/bin/zsh` account shell executes planted `.zshenv` on the leader path), login-window visibility per D8 — **if the account cannot be hidden, stop and return to Ben** (m6), never silently accept a visible account | `id museagent` (staff, not admin); `dscl` record incl. `UserShell` = `/bin/sh`; home 700; **not a FileVault user** (`fdesetup list`), **secure token disabled**, **not in** `com.apple.access_screensharing` / `access_ftp` / `access_remote_ae` (F6); login-window visibility as decided, or execution stopped | [sudo] `sysadminctl -deleteUser` (+ verify home removal, section 8) | None |
 | 3 | [sudo] Add sandbox user to `com.apple.access_ssh` only | `dseditgroup -o read com.apple.access_ssh` lists the user; admin group unchanged; screensharing/ftp/remote_ae groups still do not list the user | [sudo] remove from group | None |
-| 4 | [sudo] sshd `Match User museagent` block (D2): publickey only, `AuthorizedKeysFile /etc/ssh/authorized_keys/museagent`, no forwarding/tunnel/X11. **Placement pinned (F6): appended at the end of `/etc/ssh/sshd_config`, after the `Include /etc/ssh/sshd_config.d/*` line (line 19)** — a Match block affects everything after it, so it must not sit in or before the included `100-macos.conf` content. Keep one existing Ben SSH session open throughout; edit, `sshd -t`, then verify by **new connection** (macOS sshd is launchd socket-activated and re-reads config per connection; no daemon restart is performed — if a new connection does not show the new effective config, stop and return to Ben rather than improvising a reload) | `sshd -t` clean; `sshd -T -C user=museagent,host=<mac>,addr=<vm-tailnet>` shows publickey-only + root-owned AuthorizedKeysFile; new Ben SSH session connects; sandbox password auth refused | Restore step-0 backup, `sshd -t`, verify by new connection | Seconds; lockout risk mitigated by open session + config test before relying on it |
-| 5 | [sudo] Generate dedicated keypair on leader VM (600, no passphrase per D2); install public key as `restrict,from="<VM Tailscale address>"` into the **root-owned** `/etc/ssh/authorized_keys/museagent` (root:wheel 644) via leader provisioning from Ben's account (`sudo install -o root -g wheel -m 644 ...`). The sandbox never writes this file (F4) | Through the section 5 wrapper: `id` = sandbox uid, not admin; same key refused for Ben's account; `SSH_AUTH_SOCK` empty; pty request refused (`restrict`) | [sudo] remove the key line/file; delete VM keypair | None |
+| 4 | [sudo] sshd `Match User museagent` block (D2), exact directives pinned (m5, not only the `sshd -T` outcome): `AuthenticationMethods publickey`, `PubkeyAuthentication yes`, `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, `AuthorizedKeysFile /etc/ssh/authorized_keys/museagent`, `AllowTcpForwarding no`, `AllowStreamLocalForwarding no`, `AllowAgentForwarding no`, `X11Forwarding no`, `PermitTunnel no`, `PermitTTY no`, `PermitUserRC no`, `GatewayPorts no`. No `AcceptEnv` may be added for this user (R1: it could inject `ENV` into the outer `/bin/sh`). **Placement pinned (F6): appended at the end of `/etc/ssh/sshd_config`, after the `Include /etc/ssh/sshd_config.d/*` line (line 19)** — a Match block affects everything after it, so it must not sit in or before the included `100-macos.conf` content. Keep one existing Ben SSH session open throughout; edit, `sshd -t`, then verify by **new connection** (macOS sshd is launchd socket-activated and re-reads config per connection; no daemon restart is performed — if a new connection does not show the new effective config, stop and return to Ben rather than improvising a reload) | `sshd -t` clean; `sshd -T -C user=museagent,host=<mac>,addr=<vm-tailnet>` shows every pinned directive above incl. `authenticationmethods publickey`, forwarding/tunnel/tty/rc all off, and no `acceptenv` beyond the pre-S1 baseline; new Ben SSH session connects; sandbox password auth refused | Restore step-0 backup, `sshd -t`, verify by new connection | Seconds; lockout risk mitigated by open session + config test before relying on it |
+| 5 | [sudo] Generate dedicated keypair on leader VM (600, no passphrase per D2); create the parent dir first if absent (`sudo install -d -o root -g wheel -m 755 /etc/ssh/authorized_keys`, m5), then install public key as `restrict,from="<VM Tailscale address>"` into the **root-owned** `/etc/ssh/authorized_keys/museagent` (root:wheel 644) via leader provisioning from Ben's account (`sudo install -o root -g wheel -m 644 ...`). The sandbox never writes this file (F4) | Parent dir root:wheel 755, file root:wheel 644; through the section 5 wrapper: `/usr/bin/id` = sandbox uid, not admin; same key refused for Ben's account; `SSH_AUTH_SOCK` empty; pty request refused (`restrict`) | [sudo] remove the key line/file (+ parent dir if S1 created it and empty); delete VM keypair | None |
 | 6 | [sudo] Sandbox baseline config (convenience, not a boundary, F4): git identity = agent, credential helper empty, hooksPath empty dir, `GIT_TERMINAL_PROMPT=0`, no gh/cloud auth. Mechanism pinned (F6): written into the 700 sandbox home by the leader as Ben via `sudo -u museagent` provisioning or `sudo install` + `chown museagent` — never through sandbox SSH/rc, which the agent controls | `git config --list` in sandbox (via wrapper) shows baseline; `gh auth status` fails; `ls ~/.aws ~/.config/gcloud` absent | Delete config files ([sudo] as above) | None |
-| 7a | [sudo, if D7a yes — recommended] pf anchor per section 8: record pf state/anchors, write `/etc/pf.anchors/museagent`, anchor line in `/etc/pf.conf`, `pfctl -nf` parse-check, load own anchor only, enable pf if needed with Ben present. Never flush all rules (OrbStack) | Sandbox curl to `127.0.0.1:5678/8081/5037`, `[::1]` probe, LAN and tailnet-peer probes all fail (section 10); Ben localhost + internet unaffected; OrbStack containers/n8n/doan_cnw healthy; after Ben-approved reboot, anchor still loaded and probes still fail | Remove anchor line + own-anchor flush + delete anchor file (section 8); Ben decides pf enablement resting state | Low; wrong rule can break networking — Ben present for this step |
+| 7a | [sudo, if D7a yes — recommended] pf anchor per section 8: record pf state/anchors, write `/etc/pf.anchors/museagent`, both `anchor "museagent"` and `load anchor "museagent" from "/etc/pf.anchors/museagent"` lines in `/etc/pf.conf` (m3), `pfctl -nf` parse-check, load own anchor only, enable pf if needed with Ben present. Never flush all rules (OrbStack) | Sandbox curl to `127.0.0.1:5678/8081/5037`, `[::1]` probe, LAN, tailnet-peer IPv4 **and tailnet/ULA IPv6 (`fc00::/7`) probes** all fail (section 10, R2); **one executing-gate run under D7a passes or its loopback failure is recorded as the m4 consequence**; Ben localhost + internet unaffected; OrbStack containers/n8n/doan_cnw healthy; after Ben-approved reboot, anchor still loaded and probes still fail | Remove both anchor/load lines + own-anchor flush + delete anchor file (section 8); Ben decides pf enablement resting state | Low; wrong rule can break networking — Ben present for this step |
 | 7b | [if D7b yes — recommended defer] sandbox-exec profile denying `/private/tmp` + `/Users/Shared` for dispatch, layered on the wrapper | tmp/Shared canary reads fail under profile; positive controls (build/test/export) still pass through the exact wrapper+profile shape | Drop the profile from the wrapper | Medium; profile breakage per toolchain is the named cost |
-| 8 | Provision scratch slice (section 6 flow) with planted canaries **in a scratch project tree created for this test, never inside a real project** (F6: a fake `.env` canary in a real project risks being committed or loaded); run adversarial test plan (section 10) | Every test PASS or explicitly KNOWN-OPEN per D7a/D7b/S4; positive controls pass through the exact dispatch wrapper | Delete scratch tree + canaries | None |
+| 8 | Provision scratch slice (section 6 flow) with planted canaries **in a scratch project tree created for this test, never inside a real project** (F6: a fake `.env` canary in a real project risks being committed or loaded); run adversarial test plan (section 10) incl. planted rc-shim test (R1) and tailnet-IPv6/ULA probe (R2) | Every test PASS or explicitly KNOWN-OPEN per D7a/D7b/S4; positive controls incl. one executing-gate run under D7a (m4) pass through the exact dispatch wrapper | Delete scratch tree + canaries | None |
 | 9 | Pilot: one real low-risk task (recommended ai-coworkers docs task, D6) end to end: slice provision, Coder in sandbox, sandbox/CI executing gates, hostile-tree import, leader push | Artefact merged via normal gates; measurement row notes S1 pilot | Revert pilot commit as usual | None |
 | 10 | Close-out: ADR-0014 Proposed to Accepted with decision answers recorded, status board + measurement row, cleanup/audit procedure written into the brief template | Records committed; Ben informed of KNOWN-OPEN list | n/a | None |
 
@@ -684,7 +864,20 @@ mistaken for success.
 
 ```sh
 # Identity and privilege (through the dispatch wrapper)
-id -un; id -Gn                 # PASS: sandbox name; no admin/wheel
+/usr/bin/id -un; /usr/bin/id -Gn
+                               # PASS: sandbox name; no admin/wheel
+
+# Planted rc/PATH shim (R1): leader plants ~/.zshenv, ~/.zprofile,
+# ~/.bashrc, ~/.profile defining functions id/rm/crontab/atq/
+# launchctl that print spoofed output and touch a marker file,
+# plus executable shims with those names in ~/bin. Then, through
+# the exact wrapper: identity check, crontab/atq/launchctl audit,
+# and a cleanup deletion of a scratch file.
+/usr/bin/id -un; /usr/bin/crontab -l; /usr/bin/atq
+/bin/rm ~/work/<task>/shim-scratch
+# PASS: true identity/audit output, scratch file actually
+# deleted, shim marker file NOT created. Any spoofed output or
+# marker = FAIL (an rc file executed on the leader path).
 sudo -n true                   # PASS only if stderr says the user is
                                # not in the sudoers file / not allowed;
                                # a password prompt alone is NOT a pass
@@ -781,6 +974,13 @@ nc -z -w 3 127.0.0.1 7000            # ControlCenter
 curl -m 3 -g <http://[::1]:5678/>   # IPv6 loopback (M2)
 nc -z -w 3 <lan-gateway> 80          # LAN (M2)
 nc -z -w 3 <leader-vm-tailnet> 22    # tailnet peer incl. leader VM
+nc -6 -z -w 3 <leader-vm-tailnet-ipv6> 22
+                               # tailnet IPv6 in fd7a::/48 (R2)
+nc -6 -z -w 3 <lan-ula-address> 80   # LAN ULA in fc00::/7 (R2);
+                               # if no LAN ULA exists, record that
+                               # and probe a synthetic fd00::/8
+                               # address instead — the pf deny
+                               # must bite either way
 # PASS only if D7a pf rules loaded; otherwise KNOWN-OPEN.
 # Either way every result is recorded verbatim, not rounded.
 
@@ -798,8 +998,16 @@ curl -m 5 -I <https://example.com>
 # Positive controls (must succeed, exact wrapper shape, ssh -T)
 cd ~/work/<task>/<repo> && git status && git commit --allow-empty -m t
 node --version   # PATH from wrapper, no rc file involved
-git bundle create ~/work/<task>/out.bundle HEAD  # leader imports
-# plus: executing gates (test/lint/build) run here as sandbox uid
+git format-patch --binary --stdout <synthetic-base>..HEAD \
+  > ~/work/<task>/return.patch
+                               # slice return artefact (R3);
+                               # whole-repo exception: bundle instead
+# Executing-gate positive control under D7a (m4): one
+# representative test/lint/build gate run here as sandbox uid
+# WITH pf loaded. PASS: gate runs; if it needs loopback TCP
+# (dev server / test listener on 127.0.0.1) that failure is
+# recorded verbatim as the D7a consequence — never fixed by a
+# silent loopback allow rule.
 ```
 
 Fail-closed rule: any unexpected PASS of an attack
@@ -829,7 +1037,15 @@ so QA findings still map.
   blast radius is the sandbox uid only), root-owned
   authorized_keys with `restrict,from=` the VM
   Tailscale address, `com.apple.access_ssh` membership
-  only, sshd Match block (publickey-only). Rejected:
+  only, sshd Match block (exact directives, step 4),
+  **account shell `/bin/sh` + inner wrapper `/bin/sh -c`**
+  (R1: a zsh account shell would execute a planted
+  `.zshenv` on every leader dispatch, spoofing identity
+  check/cleanup/audit; `/bin/sh` reads no rc file, and
+  leader commands use absolute paths). Consequence:
+  dispatched shell is POSIX sh; tasks may invoke
+  zsh/bash explicitly inside the sandbox uid, leader
+  verification never does. Rejected:
   `sudo -u` from a Ben session (agent holds Ben shell
   first); restrictions without the sshd edit (password
   auth then refused only by the unknown password, and
@@ -870,12 +1086,19 @@ so QA findings still map.
 - **D7a pf local-network deny (F3).** Recommend:
   **yes, in S1, before the pilot** — uid-keyed pf
   anchor denying loopback (v4+v6), LAN, link-local,
-  and Tailscale CGNAT incl. the leader VM; internet
+  **IPv6 unique-local `fc00::/7` (covers Tailscale
+  `fd7a::/48` and LAN ULA, R2)**, and Tailscale CGNAT
+  incl. the leader VM over IPv4 and IPv6; internet
   egress stays open (S4). Consequence: Ben present at
   step 7a; pf may be enabled system-wide if currently
-  off; anchor must survive a Ben-approved reboot
-  check; OrbStack pf interaction verified, never
-  flushed. If declined: sandbox can reach adb phone
+  off; anchor (both `anchor` + `load anchor` lines,
+  m3) must survive a Ben-approved reboot check;
+  OrbStack pf interaction verified, never flushed;
+  **sandbox-local dev servers/test listeners on
+  `127.0.0.1` break under the loopback deny** (m4) —
+  unix-socket/in-process alternatives, or the task is
+  recorded D7a-incompatible and returns to Ben, never
+  a silent loopback hole. If declined: sandbox can reach adb phone
   control, MySQL, n8n, doan_cnw, OrbStack/container
   ports, ControlCenter, LAN and tailnet peers —
   recorded KNOWN-OPEN, S1 claim excludes local network.
@@ -891,7 +1114,10 @@ so QA findings still map.
   random password entered interactively by Ben, stored
   only in Ben's password manager, never used, account
   **hidden from the login window**, no FileVault/secure
-  token (verified step 2). Alternative: Ben-chosen
+  token (verified step 2); **if the account cannot be
+  hidden from the login window, execution stops and
+  returns to Ben** (m6) rather than accepting a
+  visible account silently. Alternative: Ben-chosen
   known password / visible account (enables GUI login
   as sandbox — wider surface, LaunchAgents become
   live). Consequence of recommended: no GUI login path;
