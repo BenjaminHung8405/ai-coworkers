@@ -123,6 +123,10 @@ for the execution phase (each must fail-closed there).
 
 ## Measurement (fill at closure)
 
-Skill verdict: | Artefact link: | First-pass CI: | Fix rounds:
-Review verdict/rounds: | Wall time/dispatches: | Tokens:
-Session-drop: | Max silence/escalations: | Row written: [ ]
+Skill verdict: adr-writing helped (ADR-0014 alternatives);
+QA none, checklist sufficed | Artefact: plan + ADR-0014 +
+QA report | First-pass CI: local 4/4, live parent post-merge
+| Fix rounds: 2 | Review: QA PASS minors / 3 rounds |
+Wall ~25 min / 6 dispatches | Tokens: unavailable |
+Session-drop: none | Max silence ~10 min, escalations none
+| Row written: [x] measurement row #3

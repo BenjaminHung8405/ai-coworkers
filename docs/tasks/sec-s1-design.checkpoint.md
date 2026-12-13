@@ -37,7 +37,7 @@
   decision list (by design)
 - Artefact: `docs/plans/sec-s1-sandbox.md`,
   `docs/decisions/ADR-0014-agent-sandbox-account.md`
-- Last activity: 2026-12-13 09:50 +07
+- Last activity: 2026-12-13 09:53 +07
 
 ## Now
 
@@ -48,7 +48,7 @@
 | State | running |
 | Current step | QA re-review 2 of 7728422: PASS with minors n1-n2, gates re-run, verdict appended |
 | Done | R1-R3 + m1-m6 verified closed in text; D2/D7a/D8 consequences match mechanisms |
-| Last activity | 2026-12-13 09:50 +07 |
+| Last activity | 2026-12-13 09:53 +07 |
 | Next milestone | Leader verification; merge; decision list to Ben |
 | Checkpoint pointer | `docs/tasks/sec-s1-design.checkpoint.md` |
 | Blocker | Execution blocked on Ben decisions (by design) |

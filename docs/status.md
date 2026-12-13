@@ -9,7 +9,6 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S1-DESIGN | ai-coworkers | S1 sandbox design + plan (no execution) | Leader + Architect + QA | running | 2026-12-13 09:35 +07 | Architect design pushed, 2026-12-13 10:20 +07 | docs/tasks/sec-s1-design.checkpoint.md | Execution waits Ben decision list |
 
 ## Decisions waiting on Ben
 
@@ -17,20 +16,25 @@ enforced in CI.
 | --- | --- | --- | --- | --- |
 | F1 thumbnail fallback (render): decided 2026-12-12, remove fallback + fail loudly. Caveat: this understanding was stated to Ben for correction if wrong; if Ben corrects it, that correction is a superseding decision, not a silent edit. Execution is a separate render task after the rebuild, brief carries this caveat. | Dispatch as next real task / later | Good first real-task candidate; Ben's call when | 2026-12-12 | Nothing in rebuild |
 | npm/pnpm (aeroponics): decided 2026-12-12, choose what the aeroponics UI side uses; regenerate lockfile, frozen install in CI. Execution is a separate aeroponics task, outside the rebuild. | Dispatch after rebuild / defer with recorded risk (`npm install` in CI, lockfile out of sync) | Dispatch after rebuild | 2026-12-12 | Nothing in rebuild |
+| S1 sandbox execution decisions D1-D12 (plan docs/plans/sec-s1-sandbox.md section 11; ADR-0014 Proposed) | Accept recommendations (continue) / answer per item | Recommendations; defaults safe-side (D4 slice, D7a pf on, D7b defer, D12 no secrets) | 2026-12-13 | S1 execution |
 | Smart-irrigation `ci/github-actions` tip commit `52b121b` not on main | Merge the one docs commit / drop it | Merge; it records the CI run | 2026-12-12 | Nothing |
 
 ## Measurement snapshot
 
-2 measured tasks under the rebuilt harness: CAT-001
+3 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
 (2026-12-12): mirror quarantine deleted, 3 stale
 branches deleted, `skills/rust-anything` kept, per Ben
-verbatim "làm cả 2" 17:53 +07. Declaration and gate
+verbatim "làm cả 2" 17:53 +07. SEC-S1-DESIGN row #3
+(2026-12-13): S1 design + plan + ADR-0014 Proposed,
+QA FAIL then PASS with minors after 2 fix rounds;
+execution waits Ben D1-D12 decisions. Declaration and gate
 checklist in [measurement.md](measurement.md), plan
 section 11. Escaped-defect `pending-14d` revisits
-2026-12-26 (rows #1, #2) still open.
+2026-12-26 (rows #1, #2) and 2026-12-27 (row #3)
+still open.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Artefact completeness %, first-pass acceptance %, escaped
 defects: pending first 10-task review. Catalog: 21 full
