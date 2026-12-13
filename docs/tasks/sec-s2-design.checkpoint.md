@@ -1,11 +1,16 @@
 # SEC-S2-DESIGN checkpoint
 
-- Step: BA spec done; Architect dispatch next
-- Done: M1 BA spec sections 1-4 in
-  docs/plans/sec-s2-tokens.md (R-001..R-022,
-  S2-Q1..S2-Q13 for Ben); brief written
-- Next milestone: M2 Architect plan + ADR-0015
+- Step: Architect design done; QA dispatch next
+- Done: M1 BA spec sections 1-4; M2 Architect
+  sections 5-12 in docs/plans/sec-s2-tokens.md
+  (options, recommended GitHub App Phase A,
+  D1-D13 for Ben, execution plan, adversarial
+  suite T-01..T-18, measurement, KNOWN-OPEN) and
+  docs/decisions/ADR-0015-per-repo-agent-tokens.md
   (Proposed)
-- Blocker: none; execution blocked on Ben decisions
-- Artefact: docs/plans/sec-s2-tokens.md
-- Last activity: 2026-12-13 13:18 +07
+- Next milestone: M3 QA verdict
+- Blocker: execution blocked on Ben decisions
+  D1-D13; no credential created
+- Artefact: docs/plans/sec-s2-tokens.md,
+  docs/decisions/ADR-0015-per-repo-agent-tokens.md
+- Last activity: 2026-12-13 13:19 +07
