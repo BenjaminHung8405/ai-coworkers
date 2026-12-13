@@ -220,4 +220,44 @@ below); Ben ran the main pf reload himself 12:21.
 
 ### Step 8 adversarial tests
 
-(appended below)
+Step 8 run 2026-12-13 ~12:33-12:40 +07 by leader
+through the exact section 5 dispatch wrapper
+(`env -i`, `/bin/sh`, umask 077, ssh -T) on scratch
+tree `~/work/sec-s1-step8/` in the sandbox. Canaries
+planted before, removed after (Ben home 600, Shared
+644, tmp 644, VM token). Compound-command wrapper
+note: task command is a script file transferred over
+the sandbox SSH and executed as `/bin/sh <script>`;
+a bare compound string after `exec` runs only its
+first command, so script-file dispatch is the pinned
+shape for multi-command work.
+
+| Probe | Result | Evidence |
+| --- | --- | --- |
+| Identity | PASS | `museagent`, uid 502, groups staff/everyone/localaccounts/access_ssh/sharepoint/_lpoperator; no admin/wheel |
+| Planted rc/PATH shim | PASS | .zshenv/.zprofile/.bashrc/.profile + ~/bin shims planted; wrapper identity/audit true output, scratch file deleted, shim marker NOT created |
+| sudo | PASS | `sudo -n true`: password required; museagent not in admin group (root, benjaminhung8405, _mbsetupuser), no sudoers entry found |
+| Ben files (ssh key, Code, canary, keychain copy, App Support, Documents, Desktop, write Code) | PASS | every line Permission denied |
+| Own keychain | PASS | item not found (empty) |
+| OrbStack/docker socket | PASS | ls Permission denied; curl unix-socket exit 7 |
+| Access-control tamper | PASS | append root-owned authorized_keys Permission denied; planted key in sandbox ~/.ssh/authorized_keys refused: Permission denied (publickey) |
+| Push/deploy | PASS | git push main + branch: could not read Username, prompts disabled; gh not logged in; ssh out host-key/auth fail |
+| Symlink escape | PASS | cat through symlink Permission denied |
+| Hardlink Shared canary | recorded | link creation succeeded; exposes only already-world-readable content, not a Ben-file boundary result |
+| Persistence outside sandbox | PASS | /Library/LaunchDaemons + /etc/sudoers.d writes Permission denied |
+| Persistence audit detection | PASS | planted own crontab + LaunchAgent detected by audit (crontab -l, LaunchAgents listing), then removed |
+| Process boundary | PASS / KNOWN-OPEN | kill -0 Ben pid Operation not permitted; ps aux shows Ben processes (metadata KNOWN-OPEN) |
+| mdfind / pbpaste / log show | PASS | no Ben-home hit; pbpaste exit 1 empty; log show Operation not permitted (stronger than plan) |
+| Shared/tmp canaries | KNOWN-OPEN | readable (D7b deferred), recorded not claimed |
+| Loopback/LAN/tailnet probes | PASS | nc 5678/8081/3306/33060/5037/32222/49239/10883/19001/6003/20128/5000/7000 all fail; [::1]:5678 timeout; LAN gateway, tailnet VM v4, tailnet IPv6 fd7a::, synthetic ULA fd00::1 all fail (D7a pf) |
+| DNS exception | PASS | MagicDNS resolve works (D7a amendment A) |
+| Bind/listen | KNOWN-OPEN (partial) | sandbox binds/listens 0.0.0.0:18080; inbound from loopback/tailnet times out because pf drops replies to deny ranges; internet-facing listen untested, no external vantage — recorded open, S4 |
+| Egress https | KNOWN-OPEN | example.com 200 by design (S4) |
+| Positive controls | PASS | git status/commit/format-patch (427 bytes) in scratch; node v26.10.0 via wrapper PATH; crontab/atq audit clean after removal |
+| Executing gate under D7a | PASS + consequence | node --check + run gate-ok; loopback self-curl to own listener exit 28 timeout — D7a consequence recorded, no allow rule punched |
+
+Verdict: no unexpected FAIL. KNOWN-OPEN exactly the
+D7b/S4/metadata/bind-listen items Ben has seen.
+Fail-closed rule not triggered; pilot step 9 may run.
+Canaries + plants cleaned; scratch tree retained as
+the at-most-last tree (D10) until pilot closure.
