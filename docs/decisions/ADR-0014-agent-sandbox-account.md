@@ -1,7 +1,9 @@
 # ADR-0014 — Separate sandbox account for agents on Ben's Mac (S1)
 
-- **Status:** Proposed (pending Ben decisions D1-D10 in
-  `docs/plans/sec-s1-sandbox.md` section 11)
+- **Status:** Proposed (pending Ben decisions D1, D2,
+  D4-D6, D7a, D7b, D8-D12 in
+  `docs/plans/sec-s1-sandbox.md` section 11; old D3
+  merged into D2 after QA review)
 - **Date:** 2026-12-13
 - **Deciders:** Ben (owner), Muse (orchestrator)
 
@@ -20,7 +22,11 @@ agent on the Mac first, then per-repo tokens, then
 provider-tier policy, each step needing Ben's separate
 approval. Ben approved S1 scope 2026-12-13 09:28 +07;
 this ADR and the plan are the design he approves
-decision-by-decision before anything changes.
+decision-by-decision before anything changes. QA
+adversarial review (`docs/tasks/sec-s1-design.qa.md`)
+returned FAIL with must-fix findings F1-F7 and minors
+M1-M6; this revision closes each in the plan and in
+the decisions below.
 
 Current state (verified read-only 2026-12-13): agents
 SSH to the Mac as Ben's own admin account
@@ -31,51 +37,103 @@ project. Ben's home is `drwxr-x---` group `staff` and
 `~/Code` is `drwxr-xr-x`, so even a new standard user
 could read all projects unless permissions change
 first. `~/.ssh` and `~/Library` are already 700.
-Localhost services (n8n, doan_cnw, MySQL, OrbStack)
-accept connections from any local uid. Full evidence:
-`docs/tasks/sec-s1-design.md` and
-`docs/plans/sec-s1-sandbox.md`.
+Localhost/LAN/tailnet services accept connections from
+any local uid; the verified inventory (QA F3) includes
+adb `127.0.0.1:5037` (phone control), MySQL/MySQL X,
+n8n, doan_cnw, OrbStack and container ports, a node
+process, and ControlCenter. `/private/tmp` currently
+holds world-readable prior-task agent logs/scripts
+(QA F5). Full evidence: `docs/tasks/sec-s1-design.md`
+and `docs/plans/sec-s1-sandbox.md`.
 
 ## Decision
 
-Proposed, pending Ben's D1-D10 answers:
+Proposed, pending Ben's answers to the decision list.
+Defaults are the safe side if Ben says "continue".
 
 1. **Separate standard account.** Coder processes run
    as a new non-admin macOS user (recommended name
    `museagent`), no sudo, no TCC grants, empty login
-   Keychain, home 700, `umask 077` in dispatch.
+   Keychain, home 700, `umask 077` via the pinned
+   dispatch wrapper. Password random, entered
+   interactively by Ben only (never argv), no
+   FileVault/secure-token (verified), hidden from the
+   login window (D8).
 2. **Close the staff hole first.** Ben's home and
    `~/Code` tighten to 700 before the account is
-   created. ACL-deny for the sandbox user is optional
-   defence in depth, never the primary control.
-3. **Dispatch by direct SSH as the sandbox user**,
-   dedicated keypair held on the leader VM,
-   authorized_keys restricted to the VM's Tailscale
-   address with forwarding disabled, membership in
-   `com.apple.access_ssh` only. The Coder never holds
-   Ben's key or a Ben shell. Leader verifies uid/groups
-   at every dispatch.
-4. **Slice = independent clone in the sandbox home**
-   at a pinned commit (tracked files only, secret
-   scan before provisioning, remotes/hooks/credential
-   helper neutralized), delivered by git bundle over
-   the sandbox SSH connection. Results return as a
-   bundle/patch the leader imports, verifies, and
-   pushes as Ben. Nothing agent-writable is ever
-   executed as Ben.
-5. **No credentials in the sandbox.** No `.env`, no
-   stored git/gh/cloud credentials, no push (branch or
-   main), no deploy. Branch push waits for S2 tokens.
-6. **Egress explicitly out of S1.** Internet and
-   localhost reachability from the sandbox uid are
-   named residual risks (S4), with an optional pf
-   loopback/LAN deny by uid offered as decision D7.
-   Adversarial tests record those surfaces as
-   KNOWN-OPEN unless D7 is approved — never as PASS.
+   created, after step-0 inventory/cleanup of
+   `/private/tmp` and `/Users/Shared` (F5) and with
+   OrbStack bind mounts, MySQL, and adb verified
+   unaffected (F6). ACL-deny for the sandbox user is
+   optional defence in depth, never the primary
+   control.
+3. **Dispatch by direct SSH as the sandbox user**
+   (merged D2), dedicated no-passphrase keypair held
+   on the leader VM (blast radius = sandbox uid only,
+   stated in D2), membership in `com.apple.access_ssh`
+   only, sshd Match block forcing publickey-only.
+   **Access control is not sandbox-writable (F4):**
+   the authorized_keys file is root-owned at
+   `/etc/ssh/authorized_keys/museagent`, referenced by
+   `AuthorizedKeysFile`, single key line
+   `restrict,from="<VM Tailscale address>"`. A key the
+   sandbox plants in its own `~/.ssh` does not
+   authenticate (tamper-tested). Baseline config and
+   rc files in the sandbox home are convenience, not a
+   boundary; dispatch uses a pinned `env -i` wrapper
+   with fixed PATH/TMPDIR/umask and no pty (M3). The
+   Coder never holds Ben's key or a Ben shell. Leader
+   verifies uid/groups at every dispatch.
+4. **Slice by default; hostile-tree return; nothing
+   agent-written executes as Ben (F1, F2).** Spec
+   section 4.9 says "No whole-repo access by default",
+   so the default provision is a slice archive plus
+   fresh init (no history by construction). Whole-repo
+   is a per-task exception recorded in the brief,
+   delivered as a pinned single-ref bundle
+   (`git bundle list-heads` = exactly one ref at the
+   pinned sha) with full-history secret scan — never
+   `--all`, never tip-only scan. Return path: single-
+   ref bundle verified by `list-heads`, fetched into a
+   quarantine repo, `git fsck`, diff + secret scan,
+   explicit review-or-reject of symlinks, gitlinks,
+   `.gitmodules`, `.gitattributes` filter drivers, and
+   executable-bit changes, `git apply --check` before
+   any patch apply, checkout in Ben's clone only with
+   hooks neutralized and no matching filter driver.
+   **Leader-local verification is non-executing only**
+   (diff, secret scan, `git fsck`); executing gates
+   (tests/lint/build) run in the sandbox or in CI,
+   never as Ben. (The previous draft contradicted
+   itself here; QA F1. Fixed.)
+5. **No credentials and no secrets in the sandbox.**
+   No `.env`, no stored git/gh/cloud credentials, no
+   push (branch or main), no deploy. **No leader
+   secret injection either (F7, decision D12, default
+   none)** — spec section 4.9: secrets are injected at
+   deploy by a separate process; the agent never sees
+   them. Branch push waits for S2 tokens.
+6. **Egress out of S1; local network and shared dirs
+   are two separate decisions (F3).** Internet egress
+   is a named residual risk (S4). **D7a pf**
+   (recommended on): uid-keyed anchor denying loopback
+   IPv4+IPv6, LAN, link-local, and Tailscale CGNAT
+   including the leader VM, with anchor load,
+   reboot-persistence verification, OrbStack pf
+   interaction (never flush all), and a bind/listen
+   adversarial test. **D7b sandbox-exec**
+   (recommended defer): deprecated-tool filesystem
+   layer for `/private/tmp`/`/Users/Shared`.
+   Approving one does not cover the other; declined
+   surfaces record KNOWN-OPEN in tests, never PASS.
 7. **Proof before trust.** The adversarial test plan
-   (plan section 10) runs on a scratch slice and must
-   fail closed on every non-KNOWN-OPEN line before a
-   real pilot task uses the boundary.
+   (plan section 10) runs on a scratch slice with
+   canaries in a scratch tree (never a real project),
+   including tamper, `::1`/LAN/tailnet, bind/listen,
+   `mdfind`/`pbpaste`/`log show` canaries, and
+   positive controls through the exact dispatch
+   wrapper. Every non-KNOWN-OPEN line must fail closed
+   before a real pilot task uses the boundary.
 
 ## Consequences
 
@@ -83,25 +141,41 @@ Proposed, pending Ben's D1-D10 answers:
   home, `~/.ssh`, Keychain, browser profiles, other
   projects, OrbStack sockets, and any push/deploy
   path. Blast radius becomes the current slice plus
-  network egress.
+  network egress (plus local-network reachability if
+  D7a is declined, plus world-readable tmp/Shared if
+  D7b is deferred — both labelled, neither hidden).
 - The slice itself is not protected: the model still
   sees it in plaintext (S3) and injected code can
   exfiltrate it while egress is open (S4). S1 must not
   be described as making agent work "secure" without
   those qualifiers.
+- Metadata leaks remain KNOWN-OPEN (M1): world-readable
+  system TCC database, `System.keychain`, `install.log`,
+  `/var/folders` names, `ps` arguments, `log show`.
 - Leader gains provisioning/export/cleanup steps per
-  task and pushes branches the Coder used to push.
-  Cold package installs per task if caches are
-  per-task (D10).
+  task, pushes branches the Coder used to push, and
+  must run executing gates in sandbox/CI rather than
+  locally as Ben. Cold package installs per task if
+  caches are per-task (D10). Slice-by-default (D4) may
+  break builds that need the full tree; the leader
+  expands the slice or records a whole-repo exception.
 - Ben's home at 700 ends other-user/File-Sharing
   access to it; Ben's own services (doan_cnw, n8n,
-  newsBot) run as Ben and are unaffected, verified at
-  execution step 1.
-- Persistence inside the sandbox uid (LaunchAgents,
-  rc files) remains possible and is handled by audit
-  on cleanup plus account teardown, not prevented.
-- Every execution step is reversible; full teardown is
-  specified in plan section 8.
+  newsBot) run as Ben and are verified unaffected at
+  execution step 1, including OrbStack bind mounts,
+  MySQL, and adb.
+- Persistence inside the sandbox uid (rc, crontab,
+  `at`, user-domain launchd) remains possible and is
+  handled by audit on cleanup plus account teardown,
+  not prevented. Sandbox LaunchAgents need a GUI
+  login, which the sealed password prevents (M4).
+  Disk fill is bounded only by the D11 procedural
+  gate unless Ben chooses an APFS volume cap.
+- Every execution step is reversible; full teardown
+  (pf anchor + persistence, root-owned authorized_keys,
+  VM key + known_hosts, sandbox processes/cron/at,
+  account + verified home removal) is specified in
+  plan section 8.
 
 ## Alternatives considered
 
@@ -114,6 +188,28 @@ Proposed, pending Ben's D1-D10 answers:
   key and a Ben shell before dropping, so the boundary
   rests on agent obedience. Kept only for leader-run
   provisioning.
+- **Sandbox-owned `~/.ssh/authorized_keys`** —
+  rejected (F4): the sandbox could add its own key and
+  bypass `from=` and the sealed password. Root-owned
+  AuthorizedKeysFile instead; no silent fallback.
+- **Whole-repo clone as the default provision** —
+  rejected as default (F2): contradicts spec section
+  4.9 "No whole-repo access by default" and carries
+  full history (deleted secrets, other branches)
+  unless single-ref pinned and history-scanned. Kept
+  only as a recorded per-task exception; Ben may
+  explicitly supersede the spec default under D4, in
+  which case that supersession is recorded, not
+  assumed.
+- **Leader verifies returned code by running gates in
+  Ben's clone** — rejected (F1): tests/lint/build
+  execute agent-written code as Ben, reintroducing the
+  privilege-escalation path the anti-backdoor rule
+  closes. Gates run in sandbox or CI.
+- **Env-value secret injection into the sandbox** —
+  rejected for S1 (F7): contradicts spec section 4.9,
+  readable by every same-uid child, leaks into
+  transcripts. Decision D12, default none.
 - **ACL-only or custom-group fix for the staff hole**
   — rejected as primary control: ACL order/inheritance
   fragility and single-uid scope; custom group leaves
@@ -124,8 +220,9 @@ Proposed, pending Ben's D1-D10 answers:
   rejected as sole control: the tool is DEPRECATED
   (man page, verified 2026-12-13), SBPL is
   undocumented, and toolchain allowances erode
-  profiles silently. Retained as an optional hardening
-  layer (D7) for `/tmp`/`/Users/Shared`/localhost.
+  profiles silently. Retained as optional hardening
+  layer D7b for `/tmp`/`/Users/Shared`, separate from
+  pf D7a.
 - **Container / OrbStack VM** — rejected for S1:
   Ben's OrbStack socket is Ben-equivalent and must
   stay unreachable; a second per-user container stack
@@ -141,11 +238,14 @@ Proposed, pending Ben's D1-D10 answers:
   Ben later executes from are a privilege-escalation
   path (planted hooks/scripts), same-repo `.env`
   becomes readable, and worktree metadata exposes the
-  whole repository. Independent clone + patch return
-  instead.
+  whole repository. Independent slice/clone + hostile-
+  tree import instead.
 - **Give the sandbox a push credential now** —
   rejected: re-creates the blast radius S1 removes.
   Per-repo scoped tokens are S2, separately approved.
 - **Root LaunchDaemon dispatch broker** — rejected:
   new root-running code is a larger attack surface
-  than the S1 problem.
+  than the S1 problem. Also rejected as a pf
+  persistence fix: if the pf anchor does not survive
+  reboot, execution returns to Ben instead of adding
+  root code silently.
