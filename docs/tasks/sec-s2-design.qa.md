@@ -266,3 +266,101 @@ uncited. R-014 traceability row is circular.
   `workflows` permission gating workflow-file pushes.
 - No credential created or handled; design docs not
   edited by QA.
+
+## Re-review — fix round 1 (2026-12-13)
+
+- Reviewed: branch `task/sec-s2-design` at `3056c70`
+  (Architect fix round 1, plan + ADR-0015 +
+  checkpoint; QA report untouched by the fix).
+- Method: per-defect re-read of the changed
+  sections against F1-F10 above, overclaim sweep
+  (blast-radius / meets-R / never claims, bare
+  `D<n>` IDs), decision-list completeness check
+  S2-D1..S2-D13, and local gates on the Mac:
+  correction-rules schema PASS, instruction budget
+  PASS (status 1038/4000). Design docs read-only
+  for QA; no credential created or handled; S3,
+  S4, vm06, fuel, and `docs/handoffs/` untouched.
+
+### Per-defect verdict
+
+| ID | Verdict | Evidence |
+|---|---|---|
+| F1 | FIXED | Section 3 preamble puts the root key inside "credential" scope; R-001/R-002/R-004/R-018/R-019 carry token/key splits; section 12 traces split rows with KNOWN-OPEN for the key; ADR-0015 context and consequences carry the same split; one-app-per-repo alternative and no-silent-waiver rule named in S2-D1/S2-D2 |
+| F2 | FIXED | Section 6.3.1 specifies the attack harness as a reviewed, hash-pinned boundary component: case-ID invocation, scratch allowlist, in-process mint/attack/revoke, status-only output; T-13 rewritten inside it with the bearer-token limit stated; section 9 header bars token entry into QA context |
+| F3 | FIXED | Section 6.2 custody criteria (unattended mint, ACL recorded, T-12b Ben-uid extraction probe) with failure returning to Ben; `600` file fallback moved into S2-D2 with its worse-extraction consequence; hash-pin and mint-log labelled procedural in 6.3, T-17, and section 11; I-8 names the generic-interpreter ACL limit |
+| F4 | FIXED | Leader seizure qualified in 1.2, 1.3 actor 2(c), 2.1, 5.4 verdict, 5.6 leader-seizure row, 6.1, section 11, and ADR-0015 decision 3 and consequences; Phase A benefit restated as token-loss bound, attribution, revocability only |
+| F5 | FIXED | T-04 branch poisoning (other-task, Ben-owned, PR-head), T-05 release create on existing tag plus edit/delete/asset and tag update/delete, T-07 composite-action and CI-script branches with canary check; R-015 baseline-inventory method and ineligibility rule in 6.5; I-6/I-7 labelled with KNOWN-OPEN outcomes |
+| F6 | FIXED, minor M3 | Step 5 excludes suspend/key lines, step 6 is Ben-present, step 7 probe-branch proof with residual inference stated and carried in S2-D5, scratch repos pinned private, teardown step 11 complete (Keychain/file, residue scan, script/harness/log, rulesets, scratch deletion), revocation authentication paths named in 6.6 |
+| F7 | FIXED, minor M3 | Numeric bounds in R-005/R-006 (token 5 min, suspend 15 min, key deletion 24 h, rotation overlap 60 min), fingerprint-pinned key selection and duration recording, weekly reconciliation method with unmatched-event incident path, T-20 reconciliation drill, mint-without-push KNOWN-OPEN |
+| F8 | FIXED, minor M4 | Baseline recorded at step 8 before pilot, denominators defined in section 10 (eligible pushes, fallbacks reported separately), numeric rollback triggers in S2-D13 |
+| F9 | FIXED, minor M5 | Checkpoint has the `## Now` table; correction-rules schema PASS and instruction budget PASS at `3056c70` on the Mac |
+| F10 | FIXED, minor M1 | S2-D8/S2-D10/S2-D11 alternatives stated; IDs prefixed S2-D1..S2-D13 with S1-D and tier-D namespaces separated (no bare `D<n>` left in plan or ADR); I-4 cited with proof line T-19 and the unproven lifetime claim withdrawn in the plan; citations moved to personal-account scope; machine-user claim cited; R-014 traceability row expanded to the actual checklist |
+
+### Decision list and overclaim sweep
+
+- S2-D1..S2-D13 map 1:1 to S2-Q1..S2-Q13 and each
+  carries recommendation, alternative, and
+  consequence. The list is complete for Ben,
+  including the root-key amendment/acceptance
+  decisions (S2-D1, S2-D2) without which execution
+  may not start. Recommendations are unchanged
+  except as the plan header notes.
+- No new material overclaim found. Remaining
+  strong claims are either split token/key,
+  labelled inference with a proof line (I-1..I-8),
+  or KNOWN-OPEN in section 11, which now also
+  covers Keychain-ACL extraction, out-of-script
+  minting, release surface, branch poisoning, and
+  real-`main` guard inference.
+
+### Remaining minors (named, non-blocking)
+
+- M1: ADR-0015 alternatives still say PAT expiry
+  is "a setting measured in days", contradicting
+  the I-4 withdrawal in plan 5.1. Fix when Ben's
+  answers are recorded in the ADR; the PAT
+  rejection rests on identity, not lifetime, so
+  no decision is distorted.
+- M2: Plan 6.5 tag-ruleset bullet says "Blocks
+  tag/release creation (I-1, proven by T-06)" —
+  the proof line is T-05, and release creation on
+  an existing tag is the I-7 surface qualified
+  two paragraphs later. Cross-reference fix only.
+- M3: T-10 "other repo unaffected" after
+  suspension is not provable as sequenced (app
+  installed on scratch A only, step 2); execution
+  must either install on a second scratch repo for
+  that line or record the claim as inferred.
+  Likewise the harness allowlist transition that
+  permits the step 7 probe branch on the real repo
+  is unspecified; define it when the harness is
+  built, keeping the real-`main` refusal intact.
+- M4: S2-D13 cost trigger wording ("exceed
+  baseline by > 25% with attribution already at
+  100%") reads inverted — attribution at 100% is
+  the benefit — and is redundant beside the
+  attribution < 100% trigger. Numeric and
+  decidable as written; clarify at pilot start.
+- M5: `docs/status.md` Now row still says "BA
+  spec" stage; refresh at M4 as F9 assigned to the
+  leader. Schema and budget gates pass regardless.
+- M6: The mint-and-push script (6.3) does not say
+  whether it revokes the token after a successful
+  push. The stated 1-hour window is honest either
+  way; revoking post-push would shrink it and
+  should be specified at execution.
+
+### Final verdict
+
+PASS — F1-F10 are fixed in substance; the design
+no longer claims what Phase A does not prove, and
+S2-D1..S2-D13 are complete for Ben's decision.
+Minors M1-M6 are named above and none blocks Ben
+deciding or M4 merge; M1/M2/M5 are text fixes for
+the M4/ADR-recording step, M3/M4/M6 are execution
+specification details. Execution remains blocked
+on Ben's S2-D1..S2-D13 answers, including explicit
+amendment or acceptance of the root-key gaps
+against R-001/R-002/R-004/R-018/R-019; no
+credential is authorized by this PASS.

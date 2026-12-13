@@ -1,7 +1,7 @@
 # Checkpoint — SEC-S2-DESIGN
 
-- Step: Architect fix round 1 done after M3 QA
-  FAIL at `8aafdb7`; QA re-review next
+- Step: QA re-review of fix round 1 at `3056c70`
+  PASS, minors M1-M6 named; M4 next
 - Done: M1 BA spec sections 1-4; M2 Architect
   sections 5-12 in `docs/plans/sec-s2-tokens.md`
   and `docs/decisions/ADR-0015-per-repo-agent-tokens.md`
@@ -27,27 +27,32 @@
   T-19, personal-account citation scope.
   Recommendations unchanged except as noted in the
   plan header (naming, KNOWN-OPEN release/branch
-  surfaces, numeric triggers)
-- Next milestone: QA re-review of fix round 1;
-  M4 merge + CI green exact SHA after PASS
+  surfaces, numeric triggers); QA re-review
+  appended to `docs/tasks/sec-s2-design.qa.md`:
+  F1-F10 fixed in substance, decision list
+  S2-D1..S2-D13 complete for Ben, PASS with
+  non-blocking minors M1-M6
+- Next milestone: M4 merge + CI green exact SHA;
+  Ben decisions S2-D1..S2-D13 before execution
 - Blocker: execution blocked on Ben decisions
-  S2-D1..S2-D13 after QA PASS; no credential created
+  S2-D1..S2-D13 incl. root-key amendments;
+  no credential created
 - Artefact: `docs/plans/sec-s2-tokens.md`,
   `docs/decisions/ADR-0015-per-repo-agent-tokens.md`,
   `docs/tasks/sec-s2-design.qa.md`
-- Last activity: 2026-12-13 13:29 +07
+- Last activity: 2026-12-13 13:30 +07
 
 ## Now
 
 | Field | Value |
 | --- | --- |
 | Task id | SEC-S2-DESIGN |
-| Owner | Architect (subagent) |
+| Owner | QA (subagent) |
 | State | running |
-| Current step | Fix round 1 done; QA re-review next |
-| Done | M1 BA spec, M2 Architect plan + ADR-0015, M3 QA FAIL F1-F10, fix round 1 |
-| Last activity | 2026-12-13 13:29 +07 |
-| Next milestone | QA re-review, M4 merge + CI green exact SHA |
+| Current step | QA re-review PASS, minors M1-M6 |
+| Done | M1 BA spec, M2 Architect plan + ADR-0015, M3 QA FAIL F1-F10, fix round 1, QA re-review PASS |
+| Last activity | 2026-12-13 13:30 +07 |
+| Next milestone | M4 merge + CI green exact SHA, Ben S2-D1..S2-D13 |
 | Checkpoint pointer | `docs/tasks/sec-s2-design.checkpoint.md` |
-| Blocker | Ben decisions S2-D1..S2-D13 after QA PASS; no credential created |
+| Blocker | Ben decisions S2-D1..S2-D13; no credential created |
 | Artefact | `docs/plans/sec-s2-tokens.md` |
