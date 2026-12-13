@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S1-EXEC | ai-coworkers | Phase 1 steps 0-1 (record/clean, home+Code 700) | Coder (subagent) | running | 2026-12-13 11:17 +07 | Pause at Ben-present step 2 after steps 0-1 verified | `docs/tasks/sec-s1-exec.checkpoint.md` | Ben present for step 2 after steps 0-1 |
+| SEC-S1-EXEC | ai-coworkers | Phase 1 steps 0-1 done, QA PASS; paused at step 2 | Leader | blocked | 2026-12-13 11:20 +07 | Ben-present session steps 2-5 (+7a pf) | `docs/tasks/sec-s1-exec.checkpoint.md` | Ben present: sudo + random password entry (step 2), sshd (4), pf (7a) |
 
 ## Decisions waiting on Ben
 
@@ -22,7 +22,7 @@ enforced in CI.
 
 ## Measurement snapshot
 
-3 measured tasks under the rebuilt harness: CAT-001
+4 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -31,10 +31,14 @@ branches deleted, `skills/rust-anything` kept, per Ben
 verbatim "làm cả 2" 17:53 +07. SEC-S1-DESIGN row #3
 (2026-12-13): S1 design + plan + ADR-0014 Proposed,
 QA FAIL then PASS with minors after 2 fix rounds;
-execution waits Ben D1-D12 decisions. Declaration and gate
+execution decisions accepted 2026-12-13 11:10
+verbatim "continue" (all recommendations);
+SEC-S1-EXEC phase 1 row #4: steps 0-1 done
+(home+Code 700, tmp/Shared cleaned), QA PASS
+minors, paused blocked at Ben-present step 2. Declaration and gate
 checklist in [measurement.md](measurement.md), plan
 section 11. Escaped-defect `pending-14d` revisits
-2026-12-26 (rows #1, #2) and 2026-12-27 (row #3)
+2026-12-26 (rows #1, #2) and 2026-12-27 (rows #3, #4)
 still open.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Artefact completeness %, first-pass acceptance %, escaped
