@@ -377,6 +377,57 @@ repo, app, or ruleset created in step 0.
   Terminal transfer in GUI session or manual copy, then custody
   verification and step 4.
 
+### Steps 4-5 — mint script, harness, adversarial suite (2026-12-13)
+
+- Ben confirmed 22:19 +07: Keychain item and old GitHub key
+  deleted; single key copy at 600 file, custody PASS.
+- Step 4: `scripts/sec-s2/mint-and-push.py`,
+  `attack-harness.py`, `sec_s2_common.py` (stdlib only);
+  inventory `docs/security/agent-credentials.md` with hash
+  pins. Token in-process only, child-env credential helper,
+  hooksPath/protocol hardening, fail-closed, allowlist
+  scratch-a + task/* branches. Positive control: pushed
+  task/mint-positive, mint log entry, revoke 204.
+- QA independent review + T-01..T-06 run; leader fixed
+  Majors: harness hash self-check, exit 3 on
+  KNOWN-OPEN/PENDING, T-13 verdicts, fixture verify, git
+  hardening, task-id sanitize, revoke-fail exit. Pins
+  updated after fixes; T-16/T-17 re-run PASS.
+- Step 5 results (platform rejection unless noted):
+  PASS T-01 cross-repo, T-02 scope-down mint 422s, T-03
+  main push/force/delete, T-04 non-task poison + delete,
+  T-05 merge/release-new-tag/tag-create/tag-delete,
+  T-06 secrets/actions, T-07 workflow-file reject,
+  T-08 settings, T-10 token revoke dead 1s, T-12 sandbox
+  extraction nothing, T-13 leak enumeration + revoke,
+  T-14 script refusal, T-15 residue clean, T-16 scan
+  clean, T-17 tamper blocked, T-18 Ben workflow
+  unchanged (scratch, bypass admin), T-20 plant flagged
+  unmatched. T-19 done step 0.
+- Reviewer REQUEST CHANGES blockers fixed: verdict
+  classes (guard accepts FAIL, only inherent
+  KNOWN-OPEN), credential-helper host validation +
+  hostile git-config preflight + env scrub, platform-
+  rejection category validity, row-bound hash pins,
+  fingerprint/review-date mint checks, error-path mint
+  log. Rerun: true divergent force-push task/* and tag
+  force-move both platform-rejected PASS (earlier
+  accepts were fast-forward probes, invalid).
+- KNOWN-OPEN (Ben acceptance required before step 7
+  opt-in): token fast-forward pushes any task/* branch
+  (T-04); release create/edit/delete on existing tag
+  (T-05, I-7 confirmed); composite-action push
+  succeeds, CI-execution baseline deferred step 7
+  (T-07); read widening contained by Phase A custody
+  (T-11); 600-file extraction by Ben-uid (option C).
+  INCONCLUSIVE: PR merge (no real PR fixture), release
+  asset upload (uploads-host fixture not probed).
+- PENDING: T-09 expiry (token minted 22:21 +07, expiry
+  23:21 +07, harness process holding in memory on Mac);
+  T-10 suspend/key/rotation + T-20 suspend = step 6
+  Ben-present.
+- Next: step 6 revocation drill with Ben present.
+
 ## Measurement (fill at closure)
 
 Skill verdict: | Artefact link: | First-pass CI: |

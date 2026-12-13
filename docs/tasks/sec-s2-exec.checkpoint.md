@@ -84,3 +84,12 @@ Downloads/Desktop/Trash/repo docs/logs: no other key copies.
 Next: Ben deletes Keychain item museagent-pusher-app-key and
 confirms old key deleted on GitHub; then step 4 mint-and-push
 script + harness.
+
+## 2026-12-13 22:30 +07 steps 4-5
+
+Mint script + harness + inventory hash-pinned; QA review,
+Majors fixed, pins updated. Adversarial suite: PASS lines
+and KNOWN-OPEN (task/* force, release on existing tag,
+tag force-move) recorded in brief. T-09 expiry pending
+23:21 +07. Blocked on Ben-present step 6 revocation
+drill + KNOWN-OPEN acceptance before step 7.

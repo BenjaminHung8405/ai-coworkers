@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S2-EXEC | ai-coworkers security | Step 3 option C transfer failed rc36 | Coder (subagent) | blocked | 2026-12-13 21:53 +07 | Ben chooses GUI-session transfer route; custody verification pending | `docs/tasks/sec-s2-exec.checkpoint.md` | SSH security read cannot present Keychain Allow dialog |
+| SEC-S2-EXEC | ai-coworkers security | Steps 4-5 done, KNOWN-OPEN recorded | Leader | blocked | 2026-12-13 22:30 +07 | Ben-present step 6 revocation drill; KNOWN-OPEN acceptance before step 7 | `docs/tasks/sec-s2-exec.checkpoint.md` | T-09 expiry check 23:21 +07; step 6 needs Ben |
 
 ## Decisions waiting on Ben
 
