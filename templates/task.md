@@ -23,6 +23,7 @@
 
 - Allowed scope (files/areas):
 - DO NOT TOUCH (mandatory, never blank):
+- Sandbox tasks: see `docs/sandbox-ops.md`.
 - Contracts / data changes (or "none"):
 - Dependencies: blocked by / blocks:
 - Risks + rollback:
