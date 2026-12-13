@@ -36,7 +36,7 @@
   pre-fix text
 - Artefact: `docs/plans/sec-s1-sandbox.md`,
   `docs/decisions/ADR-0014-agent-sandbox-account.md`
-- Last activity: 2026-12-13 09:42 +07
+- Last activity: 2026-12-13 09:45 +07
 
 ## Now
 
@@ -47,7 +47,7 @@
 | State | running |
 | Current step | QA FAIL fix round: plan + ADR-0014 amended, local gates, commit, push |
 | Done | F1-F7 + M1-M6 closed in design text; decision list revised |
-| Last activity | 2026-12-13 09:42 +07 |
+| Last activity | 2026-12-13 09:45 +07 |
 | Next milestone | QA re-review of fix-round diff; leader verification; decision list to Ben |
 | Checkpoint pointer | `docs/tasks/sec-s1-design.checkpoint.md` |
 | Blocker | Execution blocked on Ben decisions (by design) |

@@ -259,3 +259,206 @@ inventory, not the honesty.
   markdownlint-cli2 0.20.0: 0 errors, 5 files.
 - No execution: one human user, perms unchanged,
   untracked `docs/handoffs/` untouched.
+
+## Re-review — fix round 947681b (2026-12-13 09:44 +07)
+
+Scope: diff `6932402..947681b` only (plan, ADR-0014,
+checkpoint). Design review only; read-only Mac checks;
+nothing executed, no permission/user/sshd/pf change.
+
+### Re-review verdict
+
+**FAIL — must-fix, narrow (3 items).** The fix round
+closes the substance of F1-F7 and M1-M6 as claimed,
+and the decision defaults are the safe side. But three
+closure claims do not hold as written (R1-R3 below),
+two of them in the exact mechanisms F3/F4/M3 were
+about. One short text fix round, then re-review of
+that diff. No execution on the current text; the
+decision list should not go to Ben until R1-R3 are in,
+because D2 and D7a consequences would be misstated.
+
+### Closure verification (text, not claims)
+
+- F1 CLOSED in substance: leader-local verification
+  non-executing only (plan:416-428, ADR decision 4);
+  gates in sandbox/CI (plan:378-381, 429-431);
+  hostile import: list-heads exactly one ref
+  (plan:389-391), quarantine bare repo + `git fsck`
+  (392-394), symlink/gitlink/`.gitmodules`/
+  `.gitattributes`/exec-bit review-or-reject
+  (395-406), `git apply --check` (407-408), hooks
+  neutralized + filter-driver check at checkout
+  (409-415). Residual: R3, minor m1.
+- F2 CLOSED: slice archive + fresh init is the
+  default, history excluded by construction
+  (plan:320-338); whole-repo exception is pinned
+  single-ref bundle, `list-heads` = one ref at pinned
+  sha, `bundle verify`, full-history gitleaks, abort
+  on deleted secret (339-358); spec 4.9 conflict
+  surfaced in D4 with supersession recorded if Ben
+  chooses otherwise (plan:839-854, ADR alternatives).
+- F3 CLOSED in substance: full listener inventory
+  incl. adb phone control (plan:40-52); D7 split
+  D7a pf / D7b sandbox-exec, never bundled
+  (plan:870-889, section 8); pf ranges 127/8 + `::1`,
+  RFC1918, link-local v4/v6, CGNAT 100.64/10, DNS
+  friction stop, anchor load own-anchor-only, never
+  flush all, OrbStack check, reboot-persistence
+  verify-or-stop, no silent root daemon
+  (plan:536-598); bind/listen test + KNOWN-OPEN if pf
+  user matching cannot block (plan:548-556, section
+  10). Residual: R2, minors m3-m4.
+- F4 CLOSED in substance: root-owned
+  `/etc/ssh/authorized_keys/museagent`,
+  `restrict,from=` (plan:259-276), no silent fallback
+  (267-268), tamper test both directions (section
+  10), baseline config labelled convenience not
+  boundary (plan:150-159, step 6). Residual: R1,
+  minor m5.
+- F5 CLOSED: false claim withdrawn (plan:29-32,
+  210-227); step 0 inventories and cleans/chmods
+  `/private/tmp` + `/Users/Shared` incl. `SC Info`
+  before the account exists (section 9 step 0,
+  order note plan:660-664); dispatch TMPDIR inside
+  task dir (plan:287-291).
+- F6 CLOSED: password interactive only, never argv,
+  stop if tool is argv-only (plan:96-105, step 2);
+  FileVault/secure-token/access-group/login-window
+  verifies (106-120, step 2); [sudo] markers +
+  mechanisms steps 5-6 (`sudo install`, `sudo -u`
+  provisioning, never sandbox SSH/rc); sshd Match at
+  end of `sshd_config` after the line-19 Include,
+  `sshd -t` + `sshd -T -C`, new-connection verify,
+  stop rather than improvise reload (step 4); step 1
+  OrbStack bind mounts/MySQL/adb checks; scratch-tree
+  canaries (step 8, section 10); teardown complete:
+  processes/cron/at/launchd, access_ssh, Match block,
+  root-owned key file, pf anchor + persistence, VM
+  key + known_hosts, `deleteUser` home semantics
+  verified (plan:600-640). Residual: minor m6.
+- F7 CLOSED: secret injection removed, D12 default
+  none, spec 4.9 cited, alternative labelled explicit
+  spec exception (plan:499-509, 932-941; ADR
+  decision 5). No residual env-secret text found.
+- M1 CLOSED: metadata KNOWN-OPEN (plan:229-237) +
+  `mdfind`/`pbpaste`/`log show` canaries (section 10).
+- M2 CLOSED: sudo PASS requires not-in-sudoers
+  semantics + `sudo -l -U` (section 10); hardlink
+  target world-readable canary, result recorded
+  verbatim; `::1`, LAN, tailnet probes present.
+  Residual: R2 (no IPv6 ULA/tailnet probe).
+- M3 PARTIAL: wrapper pinned `env -i`, PATH, TMPDIR,
+  umask, `ssh -T`, positive controls through exact
+  shape (plan:278-305, section 10) — but R1: the
+  wrapper does not actually avoid agent rc files.
+- M4 CLOSED: `at`/`launchctl` user-domain audit
+  (plan:141-149, 433-440, section 10); LaunchAgents
+  inert without GUI login stated.
+- M5 CLOSED: D10 standing-vs-recreate + retention,
+  D11 disk quota with procedural floor / APFS
+  alternative, D2 no-passphrase consequence, D8
+  login-window (plan:822-941).
+- M6 CLOSED: D2/D3 merged, numbering otherwise
+  stable, ADR status line matches.
+- Decisions D1, D2, D4, D5, D6, D7a, D7b, D8-D12:
+  defaults genuinely safe on Ben "continue" (slice,
+  pf on, sandbox-exec defer-labelled, no push, no
+  secrets, standing account audited, disk floor),
+  except D2/D7a consequence text inherits R1/R2.
+- Steps ordered and reversible: step 0/1 before
+  account creation, 7a/7b split, scratch tests (8)
+  before pilot (9), per-step rollback, full teardown.
+  Nothing smuggled: diff touches only plan, ADR,
+  checkpoint; no new credential, route, or daemon.
+
+### Must-fix (re-review)
+
+- R1 HIGH-ish (F4/M3 residual): the dispatch wrapper
+  still executes agent rc. Account shell is
+  `/bin/zsh` (plan:90) and the wrapper runs
+  `/bin/zsh -c` (plan:291); zsh reads
+  `$ZDOTDIR/.zshenv` on every invocation unless `-f`,
+  and sshd itself runs the command through the user's
+  zsh, which reads `~/.zshenv` before `env -i` even
+  starts. `restrict` disables `~/.ssh/rc`, not shell
+  rc. So a planted `.zshenv` (functions shadowing
+  `id`, `rm`, `crontab`, `atq`, `launchctl`) intercepts
+  the identity check (plan:296-300), cleanup deletion
+  and persistence audit (plan:433-440) — contradicting
+  "the design routes none" (plan:155-159). Confined
+  to the sandbox uid, so no Ben escalation, but
+  leader verification/audit integrity is the claim
+  being made. Fix: account shell `/bin/sh` (or
+  `/bin/bash` with inner `--noprofile --norc`), wrapper
+  inner shell likewise rc-free; add a section 10 test:
+  planted `.zshenv`/rc shim does not affect identity
+  check or audit output.
+- R2 MEDIUM (F3 residual): pf ranges (plan:538-545)
+  omit IPv6 unique-local `fc00::/7`. Tailscale IPv6
+  addresses live in `fd7a::/48` (inside ULA) and LAN
+  IPv6 is commonly ULA, so "must not reach tailnet
+  peers, including the leader VM" is false over IPv6
+  as written; section 10 probes only `::1` + IPv4
+  LAN/tailnet. Fix: add `fc00::/7` to the deny set
+  and a tailnet-IPv6/ULA probe line; state the D7a
+  consequence accordingly.
+- R3 MEDIUM (F1/F2 residual, default path): slice
+  return integration is undefined. The default slice
+  repo is fresh-init (plan:331-338), so returned
+  commits have a synthetic parent absent from Ben's
+  clone; plan:409-415 then says fetch the inspected
+  commits into Ben's clone and check out, which for
+  the default path means an unrelated-history checkout,
+  not integration onto the pinned sha. The patch route
+  is mentioned (plan:407-408) but `git apply --check`
+  "in quarantine" is specified against a bare repo
+  (392), where apply has no work tree. Fix: pin the
+  slice return as format-patch or cherry-pick onto
+  the pinned sha, `apply --check` in a non-bare
+  quarantine worktree at that sha; bundle-into-clone
+  only for the whole-repo exception (shared history).
+
+### Minors (fix in same round, non-blocking alone)
+
+- m1: quarantine diff review should pin
+  `--no-ext-diff --no-textconv` and an empty/fresh
+  quarantine git config, so no diff driver can
+  execute during "non-executing" inspection.
+- m2: history scan names gitleaks; state tool absent
+  = abort provisioning, never skip the scan. Same
+  for slice archive transfer mechanism into the 700
+  home (scp as sandbox vs leader provisioning).
+- m3: pf persistence: specify `load anchor
+  "museagent" from "/etc/pf.anchors/museagent"` in
+  `pf.conf` (a bare anchor line does not reload rules
+  at reboot); the verify-or-stop condition stays.
+- m4: D7a consequence should name that denying
+  loopback also breaks sandbox-local dev servers /
+  test listeners on 127.0.0.1, not only Ben's
+  services; positive controls should include one
+  executing-gate run under D7a.
+- m5: step 5 `sudo install` needs the parent dir
+  created root-owned first; step 4 should pin the
+  exact Match directives (e.g. `AuthenticationMethods
+  publickey`, forwarding/tunnel off), not only the
+  `sshd -T` outcome.
+- m6: login-window hiding mechanism is deferred to
+  execution (plan:117-120); add stop-and-return if
+  the account cannot be hidden, matching the
+  password/FileVault pattern.
+
+### Gates re-run (read-only, PATH /opt/homebrew/bin)
+
+- Instruction budget: PASS (H1 1757/1800, catalog
+  5907/6000, status 813/4000, descriptions 7).
+- CR-001 schema: PASS (1 running row).
+- Markdown lint, changed files + this report, pinned
+  markdownlint-cli2 0.20.0: 0 errors, 4 files.
+- No execution confirmed 2026-12-13 09:44 +07: one
+  human user (uid 501), `museagent` does not exist,
+  home `drwxr-x---+`, `~/Code` `drwxr-xr-x`,
+  `/etc/ssh/authorized_keys` and
+  `/etc/pf.anchors/museagent` absent, no `museagent`
+  in `sshd_config`/`pf.conf`. Untracked
+  `docs/handoffs/` untouched.
