@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S1-STEP8 | ai-coworkers | Steps 2-7a done with Ben; recording + step 8 adversarial tests | Leader | running | 2026-12-13 12:31 +07 | Test table + QA, then pause blocked on pilot step 9 | `docs/tasks/sec-s1-exec.checkpoint.md` | none yet; pilot decision after step 8 |
+| SEC-S1-PILOT | ai-coworkers | Step 8 PASS + QA PASS; pilot step 9 Coder in sandbox, then step 10 close-out | Leader/Coder | running | 2026-12-13 12:56 +07 | Pilot patch import, QA/Reviewer, ADR-0014 Accepted, merge + CI | `docs/tasks/sec-s1-exec.checkpoint.md` | none; Ben approved pilot slice verbatim 12:56 |
 
 ## Decisions waiting on Ben
 

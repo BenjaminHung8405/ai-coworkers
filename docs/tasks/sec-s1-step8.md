@@ -280,3 +280,18 @@ groups; pfctl anchor dumps not recorded, probes stand
 in. Pilot Coder dispatches stopped twice on an
 execution-risk flag over sandbox repo processing;
 pilot waits Ben explicit approval naming that step.
+
+### Pilot step 9 approval (2026-12-13 12:56 +07)
+
+Ben approved verbatim: "Cho phép Coder xử lý repo
+slice trong sandbox museagent, chạy git, commit và
+format-patch cho pilot S1". Scope is exactly the
+provisioned pilot slice (`templates/task.md` at
+d2ef1d4, synthetic base 2e03aa6, sandbox
+`~/work/sec-s1-pilot/repo`); no scope expansion.
+Pilot task: create `docs/sandbox-ops.md` (cleanup /
+audit procedure, step 10 deliverable) plus a pointer
+of at most 150 chars in `templates/task.md`, one
+linear commit, `format-patch --binary` return against
+the synthetic base, hostile-tree quarantine import by
+leader, executing gates in sandbox/CI only.
