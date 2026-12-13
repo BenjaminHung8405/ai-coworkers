@@ -10,7 +10,7 @@
   doan/n8n 200, OrbStack mounts, MySQL, adb server,
   render parse all verified (phone absent recorded)
 - Next milestone: Ben-present session steps 2-5
-  (+7a pf if Ben agrees same session); leader
+  (and 7a pf if Ben agrees same session); leader
   pre-stages exact commands, Ben enters password
   + sudo interactively
 - Blocker: Ben present for step 2 after steps 0-1
