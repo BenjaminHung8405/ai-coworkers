@@ -312,6 +312,27 @@ repo, app, or ruleset created in step 0.
   Leader and QA verify independently; CI on push
   is the merge gate, and no merge is requested.
 
+### Step 1 — scratch repos + guard rulesets DONE (2026-12-13)
+
+- Ben delegation verbatim 15:45 +07: "Nibbles lên tạo giúp Ben đi"
+  (leader creates step 1 in his place); ruleset creation then
+  moved to Ben Chrome 15:59 +07 so Ben watches and handles
+  passkey himself; leader browser session stopped to avoid
+  duplicate creation.
+- Private repos sec-s2-scratch-a and sec-s2-scratch-b created
+  with README; no secrets, collaborators, or workflows.
+- Each repo: 4 Active guard rulesets, bypass Repository admin
+  only (Always allow): agent-main-guard (main; restrict
+  creations/updates/deletions), agent-ref-guard (all branches;
+  block force pushes, restrict deletions), agent-tag-guard
+  (all tags; restrict creations/updates/deletions),
+  agent-branch-scope (all branches excluding task/*; restrict
+  creations/updates). Ben passkey once at first ruleset.
+- No App/PAT/deploy key; ai-coworkers and main-ci-gate
+  untouched. Verified in Ben chat read-back.
+- Next: Ben-present step 2 register private GitHub App,
+  contents write only, install on scratch repo A only.
+
 ## Measurement (fill at closure)
 
 Skill verdict: | Artefact link: | First-pass CI: |

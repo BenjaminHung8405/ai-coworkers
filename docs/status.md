@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S2-EXEC | ai-coworkers security | Step 0 record done; paused at step 1 | Coder (subagent) | blocked | 2026-12-13 15:45 +07 | Ben-present step 1: private scratch repos A/B + guard rulesets | `docs/tasks/sec-s2-exec.checkpoint.md` | Ben present for step 1 |
+| SEC-S2-EXEC | ai-coworkers security | Step 1 done; paused at step 2 | Coder (subagent) | blocked | 2026-12-13 15:45 +07 | Ben-present step 2: register private GitHub App, install scratch A only | `docs/tasks/sec-s2-exec.checkpoint.md` | Ben present for step 2 |
 
 ## Decisions waiting on Ben
 
