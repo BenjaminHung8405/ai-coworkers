@@ -18,14 +18,14 @@
   key once, Ben places it in login Keychain, custody
   criteria 6.2 tested (exact instructions in leader
   report to Ben)
-- Blocker: Ben present for step 3 (hard stop;
+- Blocker: Keychain item museagent-pusher-app-key absent from login/System keychains (hard stop;
   no key material handled by leader/Coder)
 - Gates: budget PASS (status 1140/4000);
   markdownlint-cli2 0.20.0 4 files 0 errors;
   gitleaks 8.30.1 no leaks on changed docs;
   CR-001 schema PASS (0 running rows, blocked)
 - Artefact: `docs/tasks/sec-s2-exec.md`
-- Last activity: 2026-12-13 16:15 +07
+- Last activity: 2026-12-13 16:45 +07
 
 ## Now
 
@@ -34,10 +34,10 @@
 | Task id | SEC-S2-EXEC |
 | Owner | Coder (subagent) |
 | State | blocked |
-| Current step | Step 2 done; paused at step 3 |
+| Current step | Step 3 custody attempt: Keychain item not found; blocked on Ben |
 | Done | Decisions verbatim; ADR-0015 Accepted; step 1 rulesets; step 2 App 6193760 inst 192332604 scratch-a only |
-| Last activity | 2026-12-13 16:15 +07 |
-| Next milestone | Ben-present step 3 key custody |
+| Last activity | 2026-12-13 16:45 +07 |
+| Next milestone | Ben checks which keychain holds the item / exact name; then custody criteria 6.2 |
 | Checkpoint pointer | `docs/tasks/sec-s2-exec.checkpoint.md` |
-| Blocker | Ben present for step 3 |
+| Blocker | Keychain item museagent-pusher-app-key absent from login/System keychains |
 | Artefact | `docs/tasks/sec-s2-exec.md` |

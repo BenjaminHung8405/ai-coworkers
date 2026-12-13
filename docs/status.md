@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S2-EXEC | ai-coworkers security | Step 2 done; paused at step 3 | Coder (subagent) | blocked | 2026-12-13 16:15 +07 | Ben-present step 3: generate key, Keychain custody criteria | `docs/tasks/sec-s2-exec.checkpoint.md` | Ben present for step 3 |
+| SEC-S2-EXEC | ai-coworkers security | Step 3 custody attempt: Keychain item not found | Coder (subagent) | blocked | 2026-12-13 16:45 +07 | Ben checks keychain location/name of museagent-pusher-app-key; custody criteria 6.2 pending | `docs/tasks/sec-s2-exec.checkpoint.md` | Keychain item absent from login/System keychains |
 
 ## Decisions waiting on Ben
 

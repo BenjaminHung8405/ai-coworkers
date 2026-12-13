@@ -333,6 +333,36 @@ repo, app, or ruleset created in step 0.
 - Next: Ben-present step 2 register private GitHub App,
   contents write only, install on scratch repo A only.
 
+### Step 2 — GitHub App registered DONE (2026-12-13)
+
+- App `museagent-pusher`, App ID 6193760, Installation ID
+  192332604; Contents read/write + Metadata read-only, all
+  else No access; webhook inactive, no events; Only on this
+  account; installed Only select repositories =
+  sec-s2-scratch-a only (not scratch-b, not ai-coworkers).
+  No private key generated at step 2.
+
+### Step 3 — key custody ATTEMPT, item not found (2026-12-13)
+
+- Ben reported done 16:38 +07: generated key once, placed in
+  Keychain item `museagent-pusher-app-key` account `6193760`,
+  deleted the .pem file.
+- Leader custody verification 16:39 +07 via SSH: no .pem
+  remnants in Downloads/Desktop/Trash (scan clean), but
+  `security find-generic-password` for the pinned service/
+  account returns item-not-found (rc 44); item absent from
+  login and System keychains in the search list, no
+  pusher/github/agent service name present. No key or token
+  value was printed or handled.
+- Custody criteria 6.2 therefore NOT met: unattended mint,
+  ACL record, and T-12b could not run. Execution stops;
+  Ben to check which keychain holds the item (login vs
+  iCloud/Passwords) and its exact name. If the key exists
+  only outside login keychain or is lost, fallback/redo
+  (delete key in GitHub, regenerate, place in login
+  keychain) returns to Ben per S2-D2; leader does not
+  improvise a 600-file.
+
 ## Measurement (fill at closure)
 
 Skill verdict: | Artefact link: | First-pass CI: |
