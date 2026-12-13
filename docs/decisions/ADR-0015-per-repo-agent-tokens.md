@@ -8,9 +8,15 @@
   (Ben verbatim "Continue" 15:35 +07, S2-D1..S2-D13
   incl. root-key amendment); execution steps 0-5
   done, step 6+ never run, no real repo opted in.
-  Artefacts (App, key file, scratch repos, rulesets,
-  scripts) retained pending Ben teardown-vs-freeze
-  choice; nothing deleted.
+  Ben then chose teardown verbatim "Dọn sạch S2"
+  22:55 +07; teardown done 2026-12-13 ~23:00 +07:
+  GitHub App museagent-pusher deleted (deletion
+  queued, installation removed with it), scratch
+  repos sec-s2-scratch-a/-b deleted, key dir
+  ~/.local/state/sec-s2 deleted on Mac; read-back
+  No GitHub Apps, repo search 0. Nothing live
+  remains. Scripts/inventory in this repo retained
+  as record only; they reference the deleted App.
 - **Date:** 2026-12-13
 - **Deciders:** Ben (owner), Muse (orchestrator)
 
