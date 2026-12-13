@@ -56,3 +56,10 @@
 | Checkpoint pointer | `docs/tasks/sec-s2-design.checkpoint.md` |
 | Blocker | Ben decisions S2-D1..S2-D13; no credential created |
 | Artefact | `docs/plans/sec-s2-tokens.md` |
+
+## Closure
+
+- QA PASS minors M1-M6 at 35ecd57; leader closure:
+  measurement row #6, Now row removed, decisions
+  S2-D1..S2-D13 pending Ben. Execution blocked.
+- Last activity: 2026-12-13 13:32 +07

@@ -9,7 +9,6 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S2-DESIGN | ai-coworkers | BA spec | coordinator | running | 2026-12-13 13:16 +07 | Architect plan + ADR-0015 | docs/tasks/sec-s2-design.checkpoint.md | Ben decisions before execution |
 
 ## Decisions waiting on Ben
 
@@ -17,12 +16,12 @@ enforced in CI.
 | --- | --- | --- | --- | --- |
 | F1 thumbnail fallback (render): decided 2026-12-12, remove fallback + fail loudly. Caveat: this understanding was stated to Ben for correction if wrong; if Ben corrects it, that correction is a superseding decision, not a silent edit. Execution is a separate render task after the rebuild, brief carries this caveat. | Dispatch as next real task / later | Good first real-task candidate; Ben's call when | 2026-12-12 | Nothing in rebuild |
 | npm/pnpm (aeroponics): decided 2026-12-12, choose what the aeroponics UI side uses; regenerate lockfile, frozen install in CI. Execution is a separate aeroponics task, outside the rebuild. | Dispatch after rebuild / defer with recorded risk (`npm install` in CI, lockfile out of sync) | Dispatch after rebuild | 2026-12-12 | Nothing in rebuild |
-| S2-S4 security follow-ups (per-repo tokens, provider-tier policy, egress allowlist/audit): S1 CLOSED 2026-12-13, ADR-0014 Accepted, KNOWN-OPEN list in `docs/sandbox-ops.md` | S2 approved 2026-12-13 13:15, design running; execution decisions pending | Ben's call; each needs separate approval (Q12) | 2026-12-13 | Nothing |
+| S2-S4 security follow-ups (per-repo tokens, provider-tier policy, egress allowlist/audit): S1 CLOSED 2026-12-13, ADR-0014 Accepted, KNOWN-OPEN list in `docs/sandbox-ops.md` | S2 design DONE 2026-12-13, QA PASS after 1 fix round; decisions S2-D1..S2-D13 in docs/plans/sec-s2-tokens.md pending Ben; execution blocked until answered; S3/S4 separate approval | Ben's call; each needs separate approval (Q12) | 2026-12-13 | Nothing |
 | Smart-irrigation `ci/github-actions` tip commit `52b121b` not on main | Merge the one docs commit / drop it | Merge; it records the CI run | 2026-12-12 | Nothing |
 
 ## Measurement snapshot
 
-5 measured tasks under the rebuilt harness: CAT-001
+6 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -41,7 +40,7 @@ reboot-verified, step 8 adversarial no unexpected
 FAIL, pilot docs task in sandbox merged via
 hostile-tree import, ADR-0014 Accepted; KNOWN-OPEN
 egress/tmp-Shared/metadata/bind-listen; S2-S4 await
-separate approval. Declaration and gate
+separate approval. SEC-S2-DESIGN row #6 (2026-12-13): GitHub App Phase A leader mint+push design, ADR-0015 Proposed, QA FAIL F1-F10 then PASS minors M1-M6; execution blocked on Ben S2-D1..S2-D13 incl. root-key gap. Declaration and gate
 checklist in [measurement.md](measurement.md), plan
 section 11. Escaped-defect `pending-14d` revisits
 2026-12-26 (rows #1, #2) and 2026-12-27 (rows #3, #4)
