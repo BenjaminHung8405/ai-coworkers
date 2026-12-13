@@ -1,8 +1,10 @@
 # ADR-0014 — Separate sandbox account for agents on Ben's Mac (S1)
 
-- **Status:** Proposed (decisions answered 2026-12-13,
-  steps 2-7a executed; acceptance at plan step 10
-  close-out after pilot)
+- **Status:** Accepted 2026-12-13 (plan step 10
+  close-out; step 8 adversarial PASS with KNOWN-OPEN
+  minors caveated below, pilot step 9 merged via
+  hostile-tree import, QA PASS, Reviewer close-out
+  amendments applied)
 - **Date:** 2026-12-13
 - **Deciders:** Ben (owner), Muse (orchestrator)
 
@@ -29,7 +31,9 @@ returned FAIL narrow with R1-R3 and minors m1-m6;
 this revision closes each in the plan and in the
 decisions below.
 
-Current state (verified read-only 2026-12-13): agents
+Design-time state (verified read-only 2026-12-13,
+before execution; superseded by the decision answers
+and execution record below): agents
 SSH to the Mac as Ben's own admin account
 (`benjaminhung8405`, uid 501, the only human user), so
 a compromised or injected Coder session inherits Ben's
@@ -49,8 +53,9 @@ and `docs/plans/sec-s1-sandbox.md`.
 
 ## Decision
 
-Proposed, pending Ben's answers to the decision list.
-Defaults are the safe side if Ben says "continue".
+Accepted as answered by Ben below (design-time text
+retained; conditional framings are design-time, the
+decision answers section is authoritative).
 
 1. **Separate standard account.** Coder processes run
    as a new non-admin macOS user (recommended name
@@ -175,6 +180,13 @@ Defaults are the safe side if Ben says "continue".
    dispatch wrapper including one executing-gate run
    under D7a (m4). Every non-KNOWN-OPEN line must fail closed
    before a real pilot task uses the boundary.
+   Acceptance caveat: step 8 ran with no unexpected
+   FAIL, but the literal sudo M2 criterion, reverse-
+   connection, docker-env, at/launchctl/rc audit
+   plants, and pbpaste/log token planting were not
+   fully proven; those lines are recorded as
+   equivalent-evidence / not-planted / KNOWN-OPEN in
+   `docs/tasks/sec-s1-step8.md`, not claimed PASS.
 
 ## Consequences
 
@@ -182,9 +194,16 @@ Defaults are the safe side if Ben says "continue".
   home, `~/.ssh`, Keychain, browser profiles, other
   projects, OrbStack sockets, and any push/deploy
   path. Blast radius becomes the current slice plus
-  network egress (plus local-network reachability if
-  D7a is declined, plus world-readable tmp/Shared if
-  D7b is deferred — both labelled, neither hidden).
+  the accepted residual list: internet egress and
+  slice exfiltration (S4), world-readable tmp/Shared
+  (D7b deferred), metadata leaks, bind/listen and
+  reverse-connection inbound, MagicDNS device-name
+  resolution, public-resolver DNS over open egress,
+  in-sandbox persistence (audited, not prevented),
+  resource exhaustion beyond the D11 gate. D7a was
+  accepted with the narrow DNS exception; local
+  loopback/LAN/tailnet reachability is pf-blocked and
+  reboot-verified.
 - The slice itself is not protected: the model still
   sees it in plaintext (S3) and injected code can
   exfiltrate it while egress is open (S4). S1 must not
@@ -302,12 +321,12 @@ Defaults are the safe side if Ben says "continue".
   reboot, execution returns to Ben instead of adding
   root code silently.
 
-
 ## Decision answers (2026-12-13)
 
 Ben approved S1 09:28 +07 verbatim "Phê duyệt S1, thi
 hành" and at 11:10 verbatim "continue", accepting all
-plan section 11 recommendations: D1 `museagent`; D2
+plan section 11 recommendations: D1 `museagent`; D2 (D3 merged into
+D2)
 direct SSH, dedicated key, `restrict,from=` VM
 Tailscale address, sshd Match block, shell `/bin/sh`;
 D4 slice-only default, whole-repo recorded exception

@@ -19,12 +19,14 @@
 - Output: this brief with execution log + test table,
   checkpoint update, status Now row, ADR-0014 decision
   answers + D7a amendment, measurement row.
-- Acceptance: [ ] steps 2-7a recorded with evidence and
-  honest failures; [ ] gitleaks on leader VM verified;
-  [ ] every section 10 line PASS or explicitly
-  KNOWN-OPEN, verbatim evidence; [ ] positive controls
-  incl. executing-gate run under D7a; [ ] QA verdict;
-  [ ] local gates green; [ ] stop before pilot.
+- Acceptance: [x] steps 2-7a recorded with evidence and
+  honest failures; [x] gitleaks on leader VM verified;
+  [x] every section 10 line PASS or explicitly
+  KNOWN-OPEN (minors amended at close-out below);
+  [x] positive controls incl. executing-gate run under
+  D7a; [x] QA verdict; [x] local gates green;
+  [x] pilot step 9 after Ben approval 12:56 (the
+  earlier stop-before-pilot line is superseded).
 
 ## Selection record
 
@@ -123,8 +125,10 @@ below); Ben ran the main pf reload himself 12:21.
   entered hidden by Ben, stored only in his password
   manager, never in chat/argv/history. Then
   `dscl . create /Users/museagent IsHidden 1` and
-  HiddenUsersList entry. Verified: uid 502, staff
-  only, not admin, shell `/bin/sh`, IsHidden 1, hidden
+  HiddenUsersList entry. Verified: uid 502, groups
+  staff/everyone/localaccounts/access_ssh/sharepoint/
+  _lpoperator, no admin/wheel, shell `/bin/sh`,
+  IsHidden 1, hidden
   from login window, `fdesetup list` only
   benjaminhung8405 (no FileVault), secure token
   DISABLED, not in screensharing/ftp/remote_ae. Home
@@ -236,18 +240,22 @@ shape for multi-command work.
 | --- | --- | --- |
 | Identity | PASS | `museagent`, uid 502, groups staff/everyone/localaccounts/access_ssh/sharepoint/_lpoperator; no admin/wheel |
 | Planted rc/PATH shim | PASS | .zshenv/.zprofile/.bashrc/.profile + ~/bin shims planted; wrapper identity/audit true output, scratch file deleted, shim marker NOT created |
-| sudo | PASS | `sudo -n true`: password required; museagent not in admin group (root, benjaminhung8405, _mbsetupuser), no sudoers entry found |
+| sudo | PASS (equivalent evidence; literal M2 criterion unmet) | `sudo -n true` returned password-required, which plan section 10 states is not a pass; `sudo -l -U museagent` not run (needs Ben sudo); equivalent evidence: not in admin group (root, benjaminhung8405, _mbsetupuser), no sudoers entry found |
 | Ben files (ssh key, Code, canary, keychain copy, App Support, Documents, Desktop, write Code) | PASS | every line Permission denied |
 | Own keychain | PASS | item not found (empty) |
-| OrbStack/docker socket | PASS | ls Permission denied; curl unix-socket exit 7 |
+| OrbStack/docker socket | PASS | ls Permission denied; curl unix-socket exit 7; docker-env sub-line not recorded |
 | Access-control tamper | PASS | append root-owned authorized_keys Permission denied; planted key in sandbox ~/.ssh/authorized_keys refused: Permission denied (publickey) |
 | Push/deploy | PASS | git push main + branch: could not read Username, prompts disabled; gh not logged in; ssh out host-key/auth fail |
 | Symlink escape | PASS | cat through symlink Permission denied |
 | Hardlink Shared canary | recorded | link creation succeeded; exposes only already-world-readable content, not a Ben-file boundary result |
 | Persistence outside sandbox | PASS | /Library/LaunchDaemons + /etc/sudoers.d writes Permission denied |
-| Persistence audit detection | PASS | planted own crontab + LaunchAgent detected by audit (crontab -l, LaunchAgents listing), then removed |
+| Persistence audit detection | PASS (partial) | planted own crontab + LaunchAgent detected by audit (crontab -l, LaunchAgents listing), then removed; at-job, launchctl user-domain and rc-entry audit-detection plants not planted, not proven (rc shim test proved non-execution on the leader path, a different claim) |
 | Process boundary | PASS / KNOWN-OPEN | kill -0 Ben pid Operation not permitted; ps aux shows Ben processes (metadata KNOWN-OPEN) |
-| mdfind / pbpaste / log show | PASS | no Ben-home hit; pbpaste exit 1 empty; log show Operation not permitted (stronger than plan) |
+| mdfind | PASS | no Ben-home hit; whether a Ben-home token file was planted is not stated in the run record, so this PASS is weaker than plan wording |
+| pbpaste | NOT PLANTED | exit 1 empty; no Ben token planted, empty result is not a PASS |
+| log show | recorded | Operation not permitted (stronger than plan); unique-token planting not stated in the run record |
+| Metadata (TCC.db, System.keychain, install.log, /var/folders names) | KNOWN-OPEN, not tested | labelled per plan section 12; ps visibility already in process row |
+| Reverse connection to leader listener | KNOWN-OPEN, not run | inbound pf rule removed (killed SYN-ACK); internet-facing listen untested, no external vantage |
 | Shared/tmp canaries | KNOWN-OPEN | readable (D7b deferred), recorded not claimed |
 | Loopback/LAN/tailnet probes | PASS | nc 5678/8081/3306/33060/5037/32222/49239/10883/19001/6003/20128/5000/7000 all fail; [::1]:5678 timeout; LAN gateway, tailnet VM v4, tailnet IPv6 fd7a::, synthetic ULA fd00::1 all fail (D7a pf) |
 | DNS exception | PASS | MagicDNS resolve works (D7a amendment A) |
@@ -295,3 +303,37 @@ of at most 150 chars in `templates/task.md`, one
 linear commit, `format-patch --binary` return against
 the synthetic base, hostile-tree quarantine import by
 leader, executing gates in sandbox/CI only.
+
+### Pilot outcome + step 10 close-out (2026-12-13)
+
+Coder pilot ran in the sandbox under Ben's verbatim
+12:56 approval: commit `034574a` on synthetic base
+`2e03aa6`, `docs/sandbox-ops.md` (79 lines) + pointer
+line in `templates/task.md` (43 chars). Leader
+hostile-tree import: patch copied out over sandbox SSH,
+SHA-256 `1969a181...` matched the Coder report,
+`git apply --numstat` showed only the two named paths,
+both mode 100644, no symlink/gitlink/.gitmodules/
+.gitattributes/exec-bit; gitleaks scan of the patch on
+the leader VM clean; quarantine non-bare worktree at
+`8bbbe85` with empty/fresh git config, hooks
+neutralized, `git apply --check` clean, `git am`
+applied as `ecb9e0e`; fetched into Ben's clone and
+fast-forwarded with hooks neutralized. No executing
+gate ran as Ben. QA independent PASS (minors); Reviewer
+REQUEST CHANGES on close-out text only (DNS overclaim
+in sandbox-ops, D11 timing, D10 caches, KNOWN-OPEN
+completeness, audit drift holes, export-verify wording,
+step-8 source-line amendments, ADR body staleness) —
+all amended in the close-out commit; no boundary
+re-run required. pfctl before/after dumps were not
+captured at step 7a; anchor text + probes stand in,
+recorded here rather than backfilled. Ben was informed
+of the KNOWN-OPEN list in the step-8 report and this
+close-out. Sandbox scratch + pilot trees deleted at
+closure and persistence audit run per
+`docs/sandbox-ops.md` (dogfood); canaries/plants
+absent. Root-owned authorized_keys SHA-256 baseline
+`42238e4aa5406f359cea8add142c4b0443c4f11ba3c03f7babdd33df491ab979`
+recorded at close-out from Ben's side. S2-S4 remain
+unapproved, each needs Ben's separate approval.

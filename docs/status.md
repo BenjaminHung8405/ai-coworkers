@@ -9,7 +9,6 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S1-PILOT | ai-coworkers | Step 8 PASS + QA PASS; pilot step 9 Coder in sandbox, then step 10 close-out | Leader/Coder | running | 2026-12-13 12:56 +07 | Pilot patch import, QA/Reviewer, ADR-0014 Accepted, merge + CI | `docs/tasks/sec-s1-exec.checkpoint.md` | none; Ben approved pilot slice verbatim 12:56 |
 
 ## Decisions waiting on Ben
 
@@ -17,12 +16,12 @@ enforced in CI.
 | --- | --- | --- | --- | --- |
 | F1 thumbnail fallback (render): decided 2026-12-12, remove fallback + fail loudly. Caveat: this understanding was stated to Ben for correction if wrong; if Ben corrects it, that correction is a superseding decision, not a silent edit. Execution is a separate render task after the rebuild, brief carries this caveat. | Dispatch as next real task / later | Good first real-task candidate; Ben's call when | 2026-12-12 | Nothing in rebuild |
 | npm/pnpm (aeroponics): decided 2026-12-12, choose what the aeroponics UI side uses; regenerate lockfile, frozen install in CI. Execution is a separate aeroponics task, outside the rebuild. | Dispatch after rebuild / defer with recorded risk (`npm install` in CI, lockfile out of sync) | Dispatch after rebuild | 2026-12-12 | Nothing in rebuild |
-| S1 sandbox execution decisions D1, D2, D4-D12: ACCEPTED 2026-12-13 11:10 +07, Ben verbatim "continue" = all plan section 11 recommendations (D1 museagent, D2 direct SSH restrict/from, D4 slice-only, D5 700, D6 dogfood, D7a pf deny, D7b defer sandbox-exec, D8 random hidden password, D9 leader pushes, D10 standing account, D11 disk floor 10 GiB, D12 no secrets); earlier 09:28 verbatim "Phê duyệt S1, thi hành" | Executing phase 1 steps 0-1; step 2+ Ben-present | Pause at step 2 for Ben | 2026-12-13 | Step 2+ only |
+| S2-S4 security follow-ups (per-repo tokens, provider-tier policy, egress allowlist/audit): S1 CLOSED 2026-12-13, ADR-0014 Accepted, KNOWN-OPEN list in `docs/sandbox-ops.md` | Approve S2 next / defer | Ben's call; each needs separate approval (Q12) | 2026-12-13 | Nothing |
 | Smart-irrigation `ci/github-actions` tip commit `52b121b` not on main | Merge the one docs commit / drop it | Merge; it records the CI run | 2026-12-12 | Nothing |
 
 ## Measurement snapshot
 
-4 measured tasks under the rebuilt harness: CAT-001
+5 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -35,7 +34,13 @@ execution decisions accepted 2026-12-13 11:10
 verbatim "continue" (all recommendations);
 SEC-S1-EXEC phase 1 row #4: steps 0-1 done
 (home+Code 700, tmp/Shared cleaned), QA PASS
-minors, paused blocked at Ben-present step 2. Declaration and gate
+minors. SEC-S1 steps 2-10 row #5 (2026-12-13):
+Ben-present session, pf D7a + DNS exception A,
+reboot-verified, step 8 adversarial no unexpected
+FAIL, pilot docs task in sandbox merged via
+hostile-tree import, ADR-0014 Accepted; KNOWN-OPEN
+egress/tmp-Shared/metadata/bind-listen; S2-S4 await
+separate approval. Declaration and gate
 checklist in [measurement.md](measurement.md), plan
 section 11. Escaped-defect `pending-14d` revisits
 2026-12-26 (rows #1, #2) and 2026-12-27 (rows #3, #4)

@@ -63,3 +63,16 @@ step 8 adversarial tests. State: running. Next
 milestone: record commit, then test table. Blocker
 after step 8: pilot step 9 decision.
 Last activity: 2026-12-13 12:31 +07.
+
+## Closure (leader, 2026-12-13 ~13:05 +07)
+
+Steps 2-10 DONE. Ben-present session 11:37-12:27,
+reboot persistence verified ~12:30, step 8 adversarial
+no unexpected FAIL (KNOWN-OPEN labelled, minors
+amended at source), pilot step 9 Coder in sandbox
+under Ben verbatim approval 12:56, hostile-tree
+quarantine import `ecb9e0e`, QA PASS, Reviewer
+close-out amendments applied, ADR-0014 Accepted,
+measurement row #5, sandbox trees deleted + persistence
+audit clean per `docs/sandbox-ops.md`. State: done.
+S2-S4 unapproved.

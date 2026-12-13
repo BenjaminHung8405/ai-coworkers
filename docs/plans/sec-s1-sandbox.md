@@ -6,8 +6,11 @@
   re-review of 947681b, findings R1-R3 + minors m1-m6 —
   each closed explicitly below; F1-F7/M1-M6 closures from
   fix round 1 stand)
-- Status: DESIGN ONLY. Nothing in this plan is executed
-  until Ben answers the decision list in section 11.
+- Status: EXECUTED AND CLOSED 2026-12-13 (steps 0-10;
+  ADR-0014 Accepted; record in
+  `docs/tasks/sec-s1-step8.md`). Design-time status
+  follows. Nothing in this plan was executed until Ben
+  answered the decision list in section 11.
   Ben approved S1 scope 2026-12-13 09:28 +07
   ("Phê duyệt S1, thi hành"); execution still waits for
   the decisions below, per spec section 10 Q12 per-step
@@ -17,7 +20,7 @@
 - Frozen spec: `docs/tasks/discovery-rebuild.md` section
   4.9 (pain 15) + section 10 Q12. Decision record:
   `docs/decisions/ADR-0014-agent-sandbox-account.md`
-  (Proposed).
+  (Accepted 2026-12-13).
 - Brief: `docs/tasks/sec-s1-design.md`. Current-state
   evidence there was re-verified read-only 2026-12-13,
   and the QA review added verified facts this revision
