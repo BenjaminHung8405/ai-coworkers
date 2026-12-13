@@ -12,7 +12,7 @@
 - Next milestone: Ben-present session steps 2-5
   (and 7a pf if Ben agrees same session); leader
   pre-stages exact commands, Ben enters password
-  + sudo interactively
+  and sudo interactively
 - Blocker: Ben present for step 2 after steps 0-1
   (hard stop; no sudo/user/sshd/pf in phase 1)
 - Artefact: `docs/tasks/sec-s1-exec.md` execution log
