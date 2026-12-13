@@ -363,7 +363,6 @@ repo, app, or ruleset created in step 0.
   keychain) returns to Ben per S2-D2; leader does not
   improvise a 600-file.
 
-
 ### Step 3 — option C transfer attempt failed rc36 (2026-12-13)
 
 - Ben ready at Mac 21:53 +07. One SSH transfer attempt created
@@ -428,9 +427,24 @@ repo, app, or ruleset created in step 0.
   Ben-present.
 - Next: step 6 revocation drill with Ben present.
 
+## Stop decision 2026-12-13 22:55 +07
+
+Ben verbatim: "Dừng S2 tại đây, giữ S1 + leader-push".
+Reason: Phase A too cumbersome versus its value.
+Steps 0-5 done (scratch repos + guard rulesets, App
+museagent-pusher scratch-a only, option-C 600-file
+custody after rotation, mint-and-push script + harness
+hash-pinned, adversarial suite PASS/KNOWN-OPEN as
+recorded above). T-09 expiry check abandoned pending.
+Step 6 revocation drill and steps 7-10 never run; no
+real repo opted in; KNOWN-OPEN list above preserved
+unaccepted. Nothing deleted: App, key file, scratch
+repos, rulesets, scripts retained pending Ben
+teardown-vs-freeze choice.
+
 ## Measurement (fill at closure)
 
 Skill verdict: | Artefact link: | First-pass CI: |
 Fix rounds: | Review verdict/rounds: |
 Wall time/dispatches: | Tokens: | Session-drop: |
-Max silence/escalations: | Row written: [ ]
+Max silence/escalations: | Row written: [x] row #7 SEC-S2-EXEC partial/stopped

@@ -50,7 +50,6 @@ Ben "rồi á" after checking Keychain. Item museagent-pusher-app-key/6193760 no
 
 Ben chose C verbatim relay: file 600 fallback for S2 key custody. Amendment to S2-D2: root key moves from login Keychain item museagent-pusher-app-key to a 600 file under a 700 directory in Ben home (leader pins path ~/.local/state/sec-s2/app-key.pem), knowing extraction is strictly worse (any Ben-uid process reads silently, no ACL/prompt, KNOWN-OPEN) and better only on unattended mint. Keychain item deleted by Ben after leader verification passes, so exactly one copy exists. Transfer is Ben-present: Ben clicks Allow once (not Always Allow) while leader script writes Keychain to file in-process, value never printed/logged/argv. Then leader verifies perms, unattended mint probe scoped sec-s2-scratch-a with immediate token revocation, sandbox/other-uid extraction probe, remnant sweep, fingerprint to inventory. Blocked on Ben-present transfer.
 
-
 ## 2026-12-13 21:53 +07 option C transfer attempt
 
 Ben ready at Mac. One leader transfer attempt via SSH created
@@ -93,3 +92,13 @@ and KNOWN-OPEN (task/* force, release on existing tag,
 tag force-move) recorded in brief. T-09 expiry pending
 23:21 +07. Blocked on Ben-present step 6 revocation
 drill + KNOWN-OPEN acceptance before step 7.
+
+## 2026-12-13 22:55 +07 STOPPED by Ben
+
+Ben verbatim: "Dừng S2 tại đây, giữ S1 + leader-push"
+(Phase A too cumbersome versus value). Steps 0-5 done,
+T-09 expiry abandoned pending, step 6+ never run, no
+real repo opt-in, KNOWN-OPEN preserved unaccepted.
+Nothing deleted; teardown vs freeze awaits Ben.
+ADR-0015 stopped/superseded-by-decision. Measurement
+row #7 written. Task closed on merge.

@@ -1,11 +1,16 @@
 # ADR-0015 — Per-repo agent tokens via GitHub App (S2)
 
-- **Status:** Accepted 2026-12-13 (Ben verbatim
-  "Continue" 2026-12-13 15:35 +07 accepts all 13
-  recommendations S2-D1..S2-D13 in plan section 7,
-  including the root-key amendment; see Decision
-  answers. Execution step 0 record only so far:
-  no credential created yet)
+- **Status:** STOPPED by Ben decision 2026-12-13
+  22:55 +07, verbatim: "Dừng S2 tại đây, giữ S1 + leader-push" (Phase A too cumbersome versus its
+  value). Superseded-by-decision, not active: S1
+  (ADR-0014) + leader-push (S1-D9) remains the
+  operating model. Previously Accepted 2026-12-13
+  (Ben verbatim "Continue" 15:35 +07, S2-D1..S2-D13
+  incl. root-key amendment); execution steps 0-5
+  done, step 6+ never run, no real repo opted in.
+  Artefacts (App, key file, scratch repos, rulesets,
+  scripts) retained pending Ben teardown-vs-freeze
+  choice; nothing deleted.
 - **Date:** 2026-12-13
 - **Deciders:** Ben (owner), Muse (orchestrator)
 
