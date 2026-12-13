@@ -64,3 +64,23 @@ not run because no key file exists. Keychain item was not deleted.
 Leader did not retry or work around the one-attempt stop. Blocked
 on Ben choosing a GUI-session transfer route (local Terminal command
 run by Ben, or manual copy) before custody verification can proceed.
+
+## 2026-12-13 22:15 +07 rotated key custody PASS
+
+Ben local-Terminal transfer produced a single-line file: Keychain
+password item had collapsed PEM newlines to spaces, JWT signing
+failed. During diagnosis the old key content was printed into
+leader context; value never reproduced anywhere, old key treated
+as exposed and rotated. Ben generated a new App key and moved the
+download directly to ~/.local/state/sec-s2/app-key.pem (never via
+Keychain password item). Verification 22:15 +07, diagnostics line
+count/exit codes/fingerprint only: dir 700, file 600 owner Ben,
+1679 bytes, 27 lines, openssl parse rc 0, fingerprint prefix
+a4384100dfcc7ce3. Unattended mint probe: JWT sign rc 0,
+installation token minted 201 scoped only sec-s2-scratch-a,
+contents write + metadata read, revoked immediately 204, no
+dialog. Sandbox museagent read rc 1 Permission denied. Sweep
+Downloads/Desktop/Trash/repo docs/logs: no other key copies.
+Next: Ben deletes Keychain item museagent-pusher-app-key and
+confirms old key deleted on GitHub; then step 4 mint-and-push
+script + harness.
