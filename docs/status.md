@@ -9,6 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEC-S2-EXEC | ai-coworkers security | Step 0 record done; paused at step 1 | Coder (subagent) | blocked | 2026-12-13 15:45 +07 | Ben-present step 1: private scratch repos A/B + guard rulesets | `docs/tasks/sec-s2-exec.checkpoint.md` | Ben present for step 1 |
 
 ## Decisions waiting on Ben
 
@@ -16,7 +17,7 @@ enforced in CI.
 | --- | --- | --- | --- | --- |
 | F1 thumbnail fallback (render): decided 2026-12-12, remove fallback + fail loudly. Caveat: this understanding was stated to Ben for correction if wrong; if Ben corrects it, that correction is a superseding decision, not a silent edit. Execution is a separate render task after the rebuild, brief carries this caveat. | Dispatch as next real task / later | Good first real-task candidate; Ben's call when | 2026-12-12 | Nothing in rebuild |
 | npm/pnpm (aeroponics): decided 2026-12-12, choose what the aeroponics UI side uses; regenerate lockfile, frozen install in CI. Execution is a separate aeroponics task, outside the rebuild. | Dispatch after rebuild / defer with recorded risk (`npm install` in CI, lockfile out of sync) | Dispatch after rebuild | 2026-12-12 | Nothing in rebuild |
-| S2-S4 security follow-ups (per-repo tokens, provider-tier policy, egress allowlist/audit): S1 CLOSED 2026-12-13, ADR-0014 Accepted, KNOWN-OPEN list in `docs/sandbox-ops.md` | S2 design DONE 2026-12-13, QA PASS after 1 fix round; decisions S2-D1..S2-D13 in docs/plans/sec-s2-tokens.md pending Ben; execution blocked until answered; S3/S4 separate approval | Ben's call; each needs separate approval (Q12) | 2026-12-13 | Nothing |
+| S2-S4 security follow-ups: S1 CLOSED 2026-12-13, ADR-0014 Accepted, KNOWN-OPEN in `docs/sandbox-ops.md`; S2 decisions S2-D1..S2-D13 accepted by Ben verbatim "Continue" 2026-12-13 15:35 +07 incl. root-key amendment, ADR-0015 Accepted, step 0 record done on branch task/sec-s2-exec | S2 execution steps 1-10 per plan, Ben-present 1,2,3,6,7,10; S3/S4 separate approval | Proceed step 1 with Ben present; S3/S4 each separate approval | 2026-12-13 | SEC-S2-EXEC step 1 |
 | Smart-irrigation `ci/github-actions` tip commit `52b121b` not on main | Merge the one docs commit / drop it | Merge; it records the CI run | 2026-12-12 | Nothing |
 
 ## Measurement snapshot

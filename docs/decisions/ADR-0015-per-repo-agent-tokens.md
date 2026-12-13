@@ -1,8 +1,11 @@
 # ADR-0015 — Per-repo agent tokens via GitHub App (S2)
 
-- **Status:** Proposed 2026-12-13 (Architect design;
-  Ben decides S2-D1..S2-D13 in the plan before any
-  credential is created)
+- **Status:** Accepted 2026-12-13 (Ben verbatim
+  "Continue" 2026-12-13 15:35 +07 accepts all 13
+  recommendations S2-D1..S2-D13 in plan section 7,
+  including the root-key amendment; see Decision
+  answers. Execution step 0 record only so far:
+  no credential created yet)
 - **Date:** 2026-12-13
 - **Deciders:** Ben (owner), Muse (orchestrator)
 
@@ -59,7 +62,9 @@ adversarial suite, not assumed.
 
 ## Decision
 
-Proposed, pending Ben's S2-D1..S2-D13 answers:
+Accepted by Ben 2026-12-13 15:35 +07 (verbatim
+"Continue", accepting the S2-D1..S2-D13
+recommendations in plan section 7):
 
 1. **Mechanism: one private GitHub App** owned by
    Ben, installed only on repos Ben opts in,
@@ -252,7 +257,84 @@ Proposed, pending Ben's S2-D1..S2-D13 answers:
 
 ## Decision answers
 
-Pending. Ben's answers to S2-D1..S2-D13 in
-`docs/plans/sec-s2-tokens.md` section 7 will be
-recorded here when given; until then this ADR is
-Proposed and no credential may be created under it.
+Ben verbatim 2026-12-13 15:35 +07: "Continue" —
+recorded as accepting all 13 recommendations
+S2-D1..S2-D13 in `docs/plans/sec-s2-tokens.md`
+section 7, including the root-key amendment.
+Wording is not upgraded: this acceptance does
+not approve S3, S4, Phase B, or any credential
+creation outside the plan section 8 steps with
+their Ben-present markers. Each recommendation
+exactly as written in the plan (line-wrapping
+only):
+
+- **S2-D1 (Mechanism).** Recommend: one GitHub App with per-task 1-hour
+  installation tokens (Option C), with Ben explicitly amending or
+  accepting the root-key gaps against R-001/R-002/R-004 (multi-repo
+  minting, no platform expiry, leader seizure unchanged).
+- **S2-D2 (Location and pusher).** Recommend: Phase A — root key on Mac
+  in Ben's Keychain under the section 6.2 custody criteria, leader mints
+  and pushes, sandbox holds nothing; Phase B sandbox push deferred; Ben
+  amends R-018/R-019 for the standing root key by name.
+- **S2-D3 (S1-D12 successor rule).** Recommend: no exception in Phase A;
+  application secrets stay banned without exception in all phases. If
+  Phase B is approved, the sole exception is a per-task app token file
+  as in section 6.7, named per repo.
+- **S2-D4 (Read-scope widening).** Recommend: none for the Coder in
+  Phase A.
+- **S2-D5 (Branch scope and rulesets).** Recommend: add the guard
+  rulesets of section 6.5 per opted-in repo (including `agent-branch-scope` if T-04 proves I-6), bypass = repository admin only, `main-ci-gate` untouched; on a real repo, prove the guard on a disposable probe
+  branch and by ruleset-config read, never by attempting a green-SHA
+  push to real `main` (step 7).
+- **S2-D6 (Lifetime and reissue).** Recommend: token lifetime is the
+  platform 1 hour; leader mints per task within Ben's standing per-repo
+  opt-in, no per-task approval.
+- **S2-D7 (Eligible repos and tiers).** Recommend: pilot on private
+  scratch repos, then ai-coworkers (tier-D1 internal) only, after its
+  R-015 baseline inventory (section 6.5) passes; tier-D2 confidential
+  repos excluded until pilot measurement passes; tier-D3 and fuel never
+  eligible.
+- **S2-D8 (Permissions beyond push).** Recommend: `contents: write` only
+  — no pull requests, issues, actions, checks, workflows, secrets,
+  environments, administration — accepting the I-7 release surface as
+  KNOWN-OPEN if T-05 confirms it.
+- **S2-D9 (Identity).** Recommend: distinct app bot pusher identity;
+  commit author/committer unchanged from today.
+- **S2-D10 (Revocation authority and drills).** Recommend: leader may
+  revoke a held token (5-minute bound) and suspend an installation
+  (15-minute bound) without waiting for Ben, reporting immediately
+  after; root-key deletion is Ben's web-UI action within 24 hours of a
+  key-compromise decision; leaked-token drill at pilot, then quarterly
+  or after any key/script/ harness change, pass = bounds in R-005 met.
+- **S2-D11 (Audit retention).** Recommend: mint log on the Mac plus
+  handoff summaries, retained with task records; weekly reconciliation
+  of GitHub app-bot pushes/releases/tags against the mint log during
+  pilot (section 6.6), any unmatched event = incident + suspend within
+  15 minutes of detection; anomalous-use alerting deferred to S4.
+- **S2-D12 (Rotation).** Recommend: app key rotation on suspicion
+  immediately, otherwise every 6 months, overlap at most 60 minutes with
+  fingerprint-pinned key selection (section 6.6); tokens rotate hourly
+  by expiry.
+- **S2-D13 (Pilot and rollback).** Recommend: private scratch-repo
+  adversarial suite, then pilot on ai-coworkers for 2 weeks or 10 agent
+  pushes, whichever is later, against the baseline recorded at step 8.
+  Rollback to S1-D9 (leader may call it, Ben confirms) if any of: a
+  section 9 line fails unexpectedly; secrets in context/diff > 0; out-of-scope touches > 0; any unmatched app-bot push/release in
+  reconciliation; attribution < 100% of eligible agent pushes (section
+  10 denominator); S1-D9 fallbacks > 20% of agent pushes; revocation
+  drill misses the R-005 bounds; or median leader minutes per push
+  exceed the S1-D9 baseline by > 25% over the pilot with attribution
+  already at 100% (cost without benefit).
+
+Root-key amendment (S2-D1/S2-D2), explicit: Ben
+amends/accepts that the app private key does not
+meet R-001/R-002/R-004 (multi-repo minting, no
+platform expiry, leader seizure unchanged) and
+amends R-018/R-019 for the standing root key by
+name. Those requirements remain unmet for the
+root key and stay KNOWN-OPEN (plan sections
+11-12); acceptance authorizes execution under
+the plan, it does not convert the gaps into
+met requirements. If T-12b shows silent Ben-uid
+extraction, that fact returns to Ben before any
+real repo is opted in (S2-D2).
