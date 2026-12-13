@@ -462,3 +462,155 @@ because D2 and D7a consequences would be misstated.
   `/etc/pf.anchors/museagent` absent, no `museagent`
   in `sshd_config`/`pf.conf`. Untracked
   `docs/handoffs/` untouched.
+
+## Re-review 2 — fix round 7728422 (2026-12-13 09:50 +07)
+
+Scope: diff `9f04917..7728422` only (plan, ADR-0014,
+checkpoint), against R1-R3 and minors m1-m6 plus new
+contradictions. Design review only; read-only Mac
+checks; nothing executed, no user/permission/sshd/pf
+change.
+
+### Re-review 2 verdict
+
+**PASS with minors (non-blocking).** R1-R3 and m1-m6
+are closed in the text, not only in the commit
+message; D2/D7a/D8 consequences now match the
+mechanisms. The decision list may go to Ben. The two
+minors below are wording/test-line gaps to fix
+opportunistically or at execution; neither reopens a
+boundary claim. Execution still requires Ben's
+decision answers.
+
+### Closure verification, re-review 2 (text)
+
+- R1 CLOSED: account shell `/bin/sh`, never zsh
+  (plan:92, 119-134; step 2 verifies `UserShell`);
+  inner wrapper `/bin/sh -c` under
+  `/usr/bin/env -i` with fixed system PATH
+  (plan:316-337); `restrict` blocks `environment=`,
+  step 4 verifies no `AcceptEnv` reopens `ENV`
+  injection into the outer shell (plan:127-129,
+  327-329, step 4); leader identity/cleanup/audit
+  commands absolute-pathed (`/usr/bin/id`,
+  `/bin/rm`, `/usr/bin/crontab`, `/usr/bin/atq`,
+  `/bin/launchctl`, plan:345-356, 576-585; all five
+  paths verified present on the Mac, `/bin/sh` in
+  `/etc/shells`); false "routes none" claim
+  corrected explicitly (plan:179-192); planted-shim
+  adversarial test plants `.zshenv`/`.zprofile`/
+  `.bashrc`/`.profile` functions plus `~/bin` shims
+  and requires true identity/audit output, real
+  deletion, and no shim marker (plan:870-880);
+  D2 consequence updated (plan:1038-1050), ADR
+  decisions 1/3 and rejected-alternative entry
+  match.
+- R2 CLOSED: pf deny set adds IPv6 unique-local
+  `fc00::/7` covering Tailscale `fd7a::/48` and LAN
+  ULA, tailnet unreachable over IPv4 and IPv6
+  (plan:686-695); probes for tailnet IPv6 and LAN
+  ULA, with synthetic `fd00::/8` fallback if no LAN
+  ULA exists (plan:977-983); step 7a/8 verifies and
+  D7a consequence updated (plan:1086-1102); ADR
+  decision 6/7 match.
+- R3 CLOSED: slice return pinned as
+  `git format-patch --binary --stdout
+  <synthetic-base-sha>..HEAD` against the synthetic
+  base recorded at provisioning, linear/no-empty
+  history or reject, patch paths outside the slice
+  rejected via `git apply --numstat`, synthetic
+  commits never fetched into Ben's clone
+  (plan:464-489); bundle return only for the
+  whole-repo exception with exactly one ref
+  (plan:490-496); quarantine is a non-bare worktree
+  at the pinned sha, `git apply --check` there,
+  then `git -c core.hooksPath=<empty-dir> am`
+  hooks-neutralized, parent chain starts at the
+  pinned sha (plan:497-519, 534-545); only
+  quarantine-applied commits fetched into Ben's
+  clone, checkout hooks-neutralized with filter
+  check (plan:546-555). ADR decision 4 matches.
+- m1 CLOSED: quarantine config empty/fresh
+  (`GIT_CONFIG_NOSYSTEM=1`, empty
+  `GIT_CONFIG_GLOBAL`, repo config hooksPath +
+  recorded leader identity only, no filter/diff/
+  merge drivers, aliases, credential helper,
+  fsmonitor) and inspection diffs
+  `--no-ext-diff --no-textconv` (plan:504-516,
+  520-522). Residual wording minor n1 below.
+- m2 CLOSED: gitleaks absent/unavailable aborts
+  slice provisioning, whole-repo history scan, and
+  return import, never skips, no substitute claimed
+  (plan:410-415, 431-434, 522-524, 625-627; step 0
+  records presence up front); transfer pinned `scp`
+  as sandbox over dispatch SSH with SHA-256
+  recorded before and verified in-sandbox via
+  `/usr/bin/shasum -a 256` before unpack, mismatch
+  aborts; same route for bundle and return patch
+  (plan:391-406, 433-440, 482-483).
+- m3 CLOSED: both `anchor "museagent"` and
+  `load anchor "museagent" from
+  "/etc/pf.anchors/museagent"` in `pf.conf`,
+  evaluation point before `com.apple/*`, parse-check
+  and own-anchor load, never flush all; teardown
+  removes both lines (plan:723-745, section 8
+  teardown step 4, step 7a, D7a).
+- m4 CLOSED: loopback deny breaking sandbox-local
+  dev servers/test listeners named with
+  unix-socket/in-process workarounds and
+  D7a-incompatible return-to-Ben, no silent hole
+  (plan:703-714); executing-gate positive control
+  under D7a in section 10, step 7a verify, step 8,
+  D7a consequence, ADR decisions 6/7.
+- m5 CLOSED: parent dir created first root-owned
+  (`sudo install -d -o root -g wheel -m 755
+  /etc/ssh/authorized_keys`) in section 5 and
+  step 5, step 0 records prior existence, teardown
+  removes it only if S1 created it and it is empty;
+  exact Match directives pinned in step 4
+  (`AuthenticationMethods publickey`, pubkey-only,
+  password/kbd-interactive off, root-owned
+  `AuthorizedKeysFile`, TCP/stream-local/agent/X11
+  forwarding, tunnel, TTY, user-rc, gateway ports
+  all off, no added `AcceptEnv`), verified via
+  `sshd -t` + `sshd -T -C` + new connection.
+- m6 CLOSED: login-window hide failure is
+  stop-and-return-to-Ben in section 2, step 2
+  verify, D8, and ADR decision 1 — never a silently
+  visible account.
+- No new contradiction found: no remaining zsh
+  account/wrapper shell, bare-quarantine, or
+  slice-bundle text outside explicit
+  rejected/corrected-claim context; diff touches
+  only plan, ADR, checkpoint; defaults remain the
+  safe side on Ben "continue".
+
+### Minors (non-blocking)
+
+- n1: plan:515 writes inspection commands as
+  `git --no-pager ... --no-ext-diff --no-textconv`;
+  the diff flags belong after the `diff`/`log`
+  subcommand, not as git globals. Literal use fails
+  closed (unknown option), so no boundary risk;
+  fix wording when next touched.
+- n2: planted-shim test (plan:870-880) names the
+  `launchctl` audit in its comment but its command
+  lines run only `id`/`crontab`/`atq`/`rm`; add the
+  `/bin/launchctl` audit line at execution so every
+  absolute-pathed leader command is shim-proven.
+
+### Gates re-run, re-review 2 (PATH /opt/homebrew/bin)
+
+- Instruction budget: PASS (H1 1757/1800, catalog
+  5907/6000, status 813/4000, descriptions 7).
+- CR-001 schema: PASS (1 running row).
+- Markdown lint, changed files + this report, pinned
+  markdownlint-cli2 0.20.0: 0 errors, 4 files
+  (re-run after this append before commit).
+- No execution confirmed 2026-12-13 09:50 +07: one
+  human user (uid 501), `museagent` does not exist,
+  home `drwxr-x---+`, `~/Code` `drwxr-xr-x`,
+  `/etc/ssh/authorized_keys` and
+  `/etc/pf.anchors/museagent` absent, no `museagent`
+  in `sshd_config`/`pf.conf`. Untracked
+  `docs/handoffs/` untouched.

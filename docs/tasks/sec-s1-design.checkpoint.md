@@ -1,10 +1,9 @@
 # Checkpoint — SEC-S1-DESIGN
 
-- Step: QA re-review of fix round 947681b FAIL narrow
-  (R1-R3 + minors m1-m6, report
-  `docs/tasks/sec-s1-design.qa.md` @ 9f04917);
-  Architect fix round 2 amending plan + ADR-0014
-  (design only, nothing executed)
+- Step: QA re-review 2 of fix round 7728422 PASS
+  with minors n1-n2 (R1-R3 + m1-m6 closed, report
+  `docs/tasks/sec-s1-design.qa.md`); design only,
+  nothing executed
 - Done: R1 account shell `/bin/sh` + inner wrapper
   `/bin/sh -c` (zsh `.zshenv` executed on leader
   identity/cleanup/audit path), absolute-path leader
@@ -31,15 +30,14 @@
   Match directives pinned; m6 login-window hide
   failure = stop and return to Ben. Defaults safe on
   "continue" (D4 slice, D7a pf on, D7b defer-labelled)
-- Next milestone: QA re-review of fix-round-2 diff
-  only; then leader verification, merge, decision
-  list (D1, D2, D4-D6, D7a, D7b, D8-D12) to Ben
+- Next milestone: leader verification, merge,
+  decision list (D1, D2, D4-D6, D7a, D7b, D8-D12)
+  to Ben
 - Blocker: none for design; execution blocked on Ben
-  decision list (by design). Decision list must not
-  go to Ben until R1-R3 text is re-reviewed (QA)
+  decision list (by design)
 - Artefact: `docs/plans/sec-s1-sandbox.md`,
   `docs/decisions/ADR-0014-agent-sandbox-account.md`
-- Last activity: 2026-12-13 09:48 +07
+- Last activity: 2026-12-13 09:50 +07
 
 ## Now
 
@@ -48,10 +46,10 @@
 | Task id | SEC-S1-DESIGN |
 | Owner | Architect (subagent) |
 | State | running |
-| Current step | QA re-review FAIL narrow fix round 2: plan + ADR-0014 amended (R1-R3, m1-m6), local gates, commit, push |
-| Done | R1-R3 + m1-m6 closed in design text; D2/D7a/D8 consequences corrected |
-| Last activity | 2026-12-13 09:48 +07 |
-| Next milestone | QA re-review of fix-round-2 diff; leader verification; decision list to Ben |
+| Current step | QA re-review 2 of 7728422: PASS with minors n1-n2, gates re-run, verdict appended |
+| Done | R1-R3 + m1-m6 verified closed in text; D2/D7a/D8 consequences match mechanisms |
+| Last activity | 2026-12-13 09:50 +07 |
+| Next milestone | Leader verification; merge; decision list to Ben |
 | Checkpoint pointer | `docs/tasks/sec-s1-design.checkpoint.md` |
 | Blocker | Execution blocked on Ben decisions (by design) |
 | Artefact | `docs/plans/sec-s1-sandbox.md`; `docs/decisions/ADR-0014-agent-sandbox-account.md` |
