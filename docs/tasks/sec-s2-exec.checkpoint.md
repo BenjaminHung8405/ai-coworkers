@@ -1,7 +1,11 @@
 # Checkpoint — SEC-S2-EXEC
 
-- Step: step 1 DONE (scratch repos + guard rulesets);
-  paused before Ben-present step 2 (register App)
+- Step: step 2 DONE (App museagent-pusher registered,
+  App ID 6193760, Installation ID 192332604, Contents
+  write + Metadata read only, webhook inactive, Only on
+  this account, installed only sec-s2-scratch-a, no
+  private key yet); paused before Ben-present step 3
+  (key custody)
 - Done: branch `task/sec-s2-exec` from main
   `d391738`; brief `docs/tasks/sec-s2-exec.md`
   with Ben verbatim "Continue" 2026-12-13
@@ -10,18 +14,18 @@
   (step 9 discrepancy noted), T-19 re-check;
   ADR-0015 Proposed to Accepted; status Now row
   blocked on Ben step 1
-- Next milestone: Ben-present step 2 — register
-  private GitHub App contents write only, install
-  on scratch repo A only (exact instructions in
-  leader report to Ben)
-- Blocker: Ben present for step 2 (hard stop;
-  no app/token/key created by Coder)
+- Next milestone: Ben-present step 3 — generate private
+  key once, Ben places it in login Keychain, custody
+  criteria 6.2 tested (exact instructions in leader
+  report to Ben)
+- Blocker: Ben present for step 3 (hard stop;
+  no key material handled by leader/Coder)
 - Gates: budget PASS (status 1140/4000);
   markdownlint-cli2 0.20.0 4 files 0 errors;
   gitleaks 8.30.1 no leaks on changed docs;
   CR-001 schema PASS (0 running rows, blocked)
 - Artefact: `docs/tasks/sec-s2-exec.md`
-- Last activity: 2026-12-13 16:11 +07
+- Last activity: 2026-12-13 16:15 +07
 
 ## Now
 
@@ -30,10 +34,10 @@
 | Task id | SEC-S2-EXEC |
 | Owner | Coder (subagent) |
 | State | blocked |
-| Current step | Step 1 done; paused at step 2 |
-| Done | Decisions verbatim; ADR-0015 Accepted; step 1 rulesets |
-| Last activity | 2026-12-13 15:45 +07 |
-| Next milestone | Ben-present step 2 register App |
+| Current step | Step 2 done; paused at step 3 |
+| Done | Decisions verbatim; ADR-0015 Accepted; step 1 rulesets; step 2 App 6193760 inst 192332604 scratch-a only |
+| Last activity | 2026-12-13 16:15 +07 |
+| Next milestone | Ben-present step 3 key custody |
 | Checkpoint pointer | `docs/tasks/sec-s2-exec.checkpoint.md` |
-| Blocker | Ben present for step 2 |
+| Blocker | Ben present for step 3 |
 | Artefact | `docs/tasks/sec-s2-exec.md` |
