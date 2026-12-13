@@ -41,3 +41,7 @@
 | Checkpoint pointer | `docs/tasks/sec-s2-exec.checkpoint.md` |
 | Blocker | Keychain item museagent-pusher-app-key absent from login/System keychains |
 | Artefact | `docs/tasks/sec-s2-exec.md` |
+
+## 2026-12-13 16:50 +07 custody recheck
+
+Ben "rồi á" after checking Keychain. Item museagent-pusher-app-key/6193760 now present in login keychain (created 09:49:59Z), no .pem remnants. Value read via SSH: rc 36 interaction-not-allowed, 0 bytes — ACL requires GUI approval; unattended mint criterion FAILS as-is. No key/token value printed or touched. Blocked on Ben S2-D2 decision: Always-Allow security tool (custody procedural KNOWN-OPEN), signed helper in ACL, 600-file fallback, or stop at S1-D9.
