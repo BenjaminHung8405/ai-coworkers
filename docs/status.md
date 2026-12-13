@@ -9,6 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEC-S1-EXEC | ai-coworkers | Phase 1 steps 0-1 (record/clean, home+Code 700) | Coder (subagent) | running | 2026-12-13 11:14 +07 | Pause at Ben-present step 2 after steps 0-1 verified | `docs/tasks/sec-s1-exec.checkpoint.md` | Ben present for step 2 after steps 0-1 |
 
 ## Decisions waiting on Ben
 
@@ -16,7 +17,7 @@ enforced in CI.
 | --- | --- | --- | --- | --- |
 | F1 thumbnail fallback (render): decided 2026-12-12, remove fallback + fail loudly. Caveat: this understanding was stated to Ben for correction if wrong; if Ben corrects it, that correction is a superseding decision, not a silent edit. Execution is a separate render task after the rebuild, brief carries this caveat. | Dispatch as next real task / later | Good first real-task candidate; Ben's call when | 2026-12-12 | Nothing in rebuild |
 | npm/pnpm (aeroponics): decided 2026-12-12, choose what the aeroponics UI side uses; regenerate lockfile, frozen install in CI. Execution is a separate aeroponics task, outside the rebuild. | Dispatch after rebuild / defer with recorded risk (`npm install` in CI, lockfile out of sync) | Dispatch after rebuild | 2026-12-12 | Nothing in rebuild |
-| S1 sandbox execution decisions D1-D12 (plan docs/plans/sec-s1-sandbox.md section 11; ADR-0014 Proposed) | Accept recommendations (continue) / answer per item | Recommendations; defaults safe-side (D4 slice, D7a pf on, D7b defer, D12 no secrets) | 2026-12-13 | S1 execution |
+| S1 sandbox execution decisions D1, D2, D4-D12: ACCEPTED 2026-12-13 11:10 +07, Ben verbatim "continue" = all plan section 11 recommendations (D1 museagent, D2 direct SSH restrict/from, D4 slice-only, D5 700, D6 dogfood, D7a pf deny, D7b defer sandbox-exec, D8 random hidden password, D9 leader pushes, D10 standing account, D11 disk floor 10 GiB, D12 no secrets); earlier 09:28 verbatim "Phê duyệt S1, thi hành" | Executing phase 1 steps 0-1; step 2+ Ben-present | Pause at step 2 for Ben | 2026-12-13 | Step 2+ only |
 | Smart-irrigation `ci/github-actions` tip commit `52b121b` not on main | Merge the one docs commit / drop it | Merge; it records the CI run | 2026-12-12 | Nothing |
 
 ## Measurement snapshot
