@@ -9,6 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEC-S2-DESIGN | ai-coworkers | BA spec | coordinator | running | 2026-12-13 13:16 +07 | Architect plan + ADR-0015 | docs/tasks/sec-s2-design.checkpoint.md | Ben decisions before execution |
 
 ## Decisions waiting on Ben
 
@@ -16,7 +17,7 @@ enforced in CI.
 | --- | --- | --- | --- | --- |
 | F1 thumbnail fallback (render): decided 2026-12-12, remove fallback + fail loudly. Caveat: this understanding was stated to Ben for correction if wrong; if Ben corrects it, that correction is a superseding decision, not a silent edit. Execution is a separate render task after the rebuild, brief carries this caveat. | Dispatch as next real task / later | Good first real-task candidate; Ben's call when | 2026-12-12 | Nothing in rebuild |
 | npm/pnpm (aeroponics): decided 2026-12-12, choose what the aeroponics UI side uses; regenerate lockfile, frozen install in CI. Execution is a separate aeroponics task, outside the rebuild. | Dispatch after rebuild / defer with recorded risk (`npm install` in CI, lockfile out of sync) | Dispatch after rebuild | 2026-12-12 | Nothing in rebuild |
-| S2-S4 security follow-ups (per-repo tokens, provider-tier policy, egress allowlist/audit): S1 CLOSED 2026-12-13, ADR-0014 Accepted, KNOWN-OPEN list in `docs/sandbox-ops.md` | Approve S2 next / defer | Ben's call; each needs separate approval (Q12) | 2026-12-13 | Nothing |
+| S2-S4 security follow-ups (per-repo tokens, provider-tier policy, egress allowlist/audit): S1 CLOSED 2026-12-13, ADR-0014 Accepted, KNOWN-OPEN list in `docs/sandbox-ops.md` | S2 approved 2026-12-13 13:15, design running; execution decisions pending | Ben's call; each needs separate approval (Q12) | 2026-12-13 | Nothing |
 | Smart-irrigation `ci/github-actions` tip commit `52b121b` not on main | Merge the one docs commit / drop it | Merge; it records the CI run | 2026-12-12 | Nothing |
 
 ## Measurement snapshot
