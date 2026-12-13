@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEC-S2-EXEC | ai-coworkers security | Step 3 custody attempt: Keychain item not found | Coder (subagent) | blocked | 2026-12-13 16:45 +07 | Ben checks keychain location/name of museagent-pusher-app-key; custody criteria 6.2 pending | `docs/tasks/sec-s2-exec.checkpoint.md` | Keychain item absent from login/System keychains |
+| SEC-S2-EXEC | ai-coworkers security | Step 3 option C transfer failed rc36 | Coder (subagent) | blocked | 2026-12-13 21:53 +07 | Ben chooses GUI-session transfer route; custody verification pending | `docs/tasks/sec-s2-exec.checkpoint.md` | SSH security read cannot present Keychain Allow dialog |
 
 ## Decisions waiting on Ben
 

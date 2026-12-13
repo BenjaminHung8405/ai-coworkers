@@ -363,6 +363,20 @@ repo, app, or ruleset created in step 0.
   keychain) returns to Ben per S2-D2; leader does not
   improvise a 600-file.
 
+
+### Step 3 — option C transfer attempt failed rc36 (2026-12-13)
+
+- Ben ready at Mac 21:53 +07. One SSH transfer attempt created
+  `~/.local/state/sec-s2` mode 700; `security` read exited rc36
+  interaction-not-allowed, so no GUI Allow dialog was presented.
+- Partial temp file removed; directory empty, no `app-key.pem`;
+  Downloads/Desktop/Trash sweep clean; no key/token value printed
+  or handled; Keychain item not deleted.
+- Mint and sandbox extraction probes did not run. Leader stopped
+  without retry/workaround. Next route is Ben decision: local
+  Terminal transfer in GUI session or manual copy, then custody
+  verification and step 4.
+
 ## Measurement (fill at closure)
 
 Skill verdict: | Artefact link: | First-pass CI: |

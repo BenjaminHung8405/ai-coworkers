@@ -34,12 +34,12 @@
 | Task id | SEC-S2-EXEC |
 | Owner | Coder (subagent) |
 | State | blocked |
-| Current step | Step 3 custody attempt: Keychain item not found; blocked on Ben |
+| Current step | Step 3 option C transfer attempt failed rc36; blocked on Ben transfer route |
 | Done | Decisions verbatim; ADR-0015 Accepted; step 1 rulesets; step 2 App 6193760 inst 192332604 scratch-a only |
-| Last activity | 2026-12-13 16:45 +07 |
-| Next milestone | Ben checks which keychain holds the item / exact name; then custody criteria 6.2 |
+| Last activity | 2026-12-13 21:53 +07 |
+| Next milestone | Ben chooses local-Terminal transfer or manual copy; then custody verification |
 | Checkpoint pointer | `docs/tasks/sec-s2-exec.checkpoint.md` |
-| Blocker | Keychain item museagent-pusher-app-key absent from login/System keychains |
+| Blocker | SSH security read rc36 interaction-not-allowed; no GUI Allow dialog presented |
 | Artefact | `docs/tasks/sec-s2-exec.md` |
 
 ## 2026-12-13 16:50 +07 custody recheck
@@ -49,3 +49,18 @@ Ben "rồi á" after checking Keychain. Item museagent-pusher-app-key/6193760 no
 ## 2026-12-13 21:41 +07 S2-D2 amendment: option C
 
 Ben chose C verbatim relay: file 600 fallback for S2 key custody. Amendment to S2-D2: root key moves from login Keychain item museagent-pusher-app-key to a 600 file under a 700 directory in Ben home (leader pins path ~/.local/state/sec-s2/app-key.pem), knowing extraction is strictly worse (any Ben-uid process reads silently, no ACL/prompt, KNOWN-OPEN) and better only on unattended mint. Keychain item deleted by Ben after leader verification passes, so exactly one copy exists. Transfer is Ben-present: Ben clicks Allow once (not Always Allow) while leader script writes Keychain to file in-process, value never printed/logged/argv. Then leader verifies perms, unattended mint probe scoped sec-s2-scratch-a with immediate token revocation, sandbox/other-uid extraction probe, remnant sweep, fingerprint to inventory. Blocked on Ben-present transfer.
+
+
+## 2026-12-13 21:53 +07 option C transfer attempt
+
+Ben ready at Mac. One leader transfer attempt via SSH created
+`~/.local/state/sec-s2` mode 700, then `security` read of item
+`museagent-pusher-app-key`/6193760 exited rc36
+interaction-not-allowed before any GUI Allow dialog could be used.
+Partial temp file was removed; directory is empty, no
+`app-key.pem`, Downloads/Desktop/Trash sweep clean, no key/token
+value printed or handled. Mint and sandbox extraction probes did
+not run because no key file exists. Keychain item was not deleted.
+Leader did not retry or work around the one-attempt stop. Blocked
+on Ben choosing a GUI-session transfer route (local Terminal command
+run by Ben, or manual copy) before custody verification can proceed.
