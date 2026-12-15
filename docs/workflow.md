@@ -6,8 +6,9 @@ Agent files English; deliverables to Ben Vietnamese.
 
 ## Steps
 
-0. **Initiation:** sponsor, decider per decision, outcome +
-   non-goals, charter, data/privacy.
+0. **Preflight + Initiation** ([gates/preflight.md](gates/preflight.md)):
+   workspace audit PASS/SETUP/SKIP before any spec; then
+   sponsor, decider, outcome + non-goals, charter, privacy.
 1. **Discovery / BA** ([roles/ba.md](roles/ba.md)) →
    `docs/srs.md` + decision memo.
 2. **Spec freeze — approval #1 (Ben).** Scope change → 1.
@@ -49,8 +50,7 @@ defect `pending-14d` + revisit); Now row removed
 Checkpoint per task (path in brief + Now row; default
 `docs/tasks/<task-id>.checkpoint.md`): step, done, next
 milestone + time, blocker, artefact, last-activity. Update
-per milestone, ≥ every 15 min; commit/push small. Activity = checkpoint, commit, artefact,
-declared long run (ETA+10, cap 60). Silence 20 min = breach;
+per milestone, ≥ every 15 min; commit/push small. Silence 20 min = breach;
 watchdog polls every 5 min while a Now row runs, marks
 `stale`, alerts leader. Ladder: self-check → nudge (10-min
 deadline) → at 30 min take over / re-spawn narrowed (original

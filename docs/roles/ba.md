@@ -8,7 +8,8 @@ recorded decisions, before the Architect starts.
 ## Inputs
 
 Raw idea (chat/notes/docs); business documents, regulations,
-existing spec of the target project. The leader puts relevant
+existing spec of the target project; preflight report
+(workflow Step 0) — no report, no SRS. The leader puts relevant
 status rows in the brief; the board is not must-read.
 
 ## Outputs

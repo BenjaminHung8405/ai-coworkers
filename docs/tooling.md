@@ -20,6 +20,10 @@ two-strike circuit breaker.
 
 ## Tier 2 — Pre-dispatch checklist (leader, per project)
 
+Items 1–4 are checked at the workspace preflight gate
+([gates/preflight.md](gates/preflight.md), workflow Step 0)
+on new/unclear projects, and re-checked here per dispatch.
+
 1. **Graph fresh.** Project has `graphify-out/GRAPH_REPORT.md`;
    missing/stale → generate first. Binary `~/.local/bin/graphify`
    (not on non-interactive SSH PATH; `gmap` alias interactive

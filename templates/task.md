@@ -6,17 +6,20 @@
 - Output (file + schema):
 - Acceptance (mapped to tests/artefacts): [ ]
 
+## Preflight (PASS/SETUP/SKIP+reason; no waiver)
+structure: | charter/SRS/ADR: | ponytail+graphify:
+superpowers: | skills: | dirty/DO NOT TOUCH:
+
 ## Selection record
 
 - Task class + failure mode to prevent:
 - Skill: name or "none" | Catalog pin: | Why this one:
 - Rejected alternatives + why:
 - Token cost vs 8000 soft cap: | Lands in project at:
-- Brief style: prescriptive / direction-first | Load est.:
 
 ## Reuse lookup
 
-- Graph read: | Searches (name/synonyms/domain):
+- Graph read: | Searches:
 - Existing utilities found: | Decision: reuse/extend/new, why:
 
 ## Scope
@@ -43,7 +46,7 @@ Failing command + exact failure, before code:
 
 ## Definition of ready (or waiver + reason)
 
-- [ ] Goal/scope/files/contracts/data; selection + reuse done
+- [ ] Goal/scope/files/contracts/data; preflight + selection + reuse done
 - [ ] Testable steps; criteria + related work named
 - [ ] Milestones + path; budget; DO NOT TOUCH
 
