@@ -24,7 +24,7 @@ recorded at the brief's path.
 No generic remarks. Checked: matches task + contract, breaks
 no existing tests/contracts, adds no silent debt (related
 work done, not-applicable with reason, or debt-ledger entry),
-reuse-lookup record plausible, diff inside brief scope, QA
+reuse-lookup + preflight records present, diff in scope, QA
 artefact reviewed — not just the diff.
 
 ## Must-read

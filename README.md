@@ -29,6 +29,7 @@ Promote-after-3 positive verdicts; delete-after-20 unpulled.
 - Approvals: Ben approves spec freeze (#1), plan (#2, big
   work), release (#3), denylist, spending, production.
   Everything else is standing authority (workflow matrix).
+- Preflight before spec ([docs/gates/preflight.md](docs/gates/preflight.md)).
 - Selection before dispatch: named failure mode or no skill;
   record in the brief; implement first, then use.
 - Closure: handoff + skill verdict + measurement row + board
@@ -54,7 +55,7 @@ docs/
   trust-ladder.md    L1/L2/L3, promotion/demotion
   ci.md              Hosted CI: jobs, pins, ruleset
   roles/             ba, architect, qa, reviewer cards
-  gates/             ci, verification, pr-walkthrough, shared-context
+  gates/             preflight, ci, verification, pr-walkthrough, shared-context
   decisions/         ADR-0001..0013, append-only
   skills/            7 core skills only, mirrored to the VM
   correction-rules/  Registry (CR-001 lands with the watchdog)
@@ -68,7 +69,8 @@ scripts/             Budget + correction-rule checkers,
 
 ## How to use
 
-1. Ben gives a raw idea; leader + BA settle it into an SRS.
+1. Ben gives a raw idea; preflight workspace audit runs,
+   then leader + BA settle it into an SRS.
 2. Ben freezes the spec (#1); Architect designs and splits
    tasks; Ben approves the plan (#2) for big work.
 3. Leader selects a skill from the catalog (or none),
