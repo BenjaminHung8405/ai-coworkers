@@ -14,10 +14,10 @@ untracked `docs/handoffs/`, S3/S4, vm06, fuel, main
 | Task id | research-first-gate |
 | Owner | Coder (subagent) |
 | State | running |
-| Current step | M4 commits + push + report |
+| Current step | Done: pushed, awaiting QA + leader closure |
 | Done | Gate + pointers + CR-002 + registry; budget/CR/lint PASS, negative demo exit 1 as expected |
-| Last activity | 2026-12-16T18:37:51+07:00 |
-| Next milestone | Push branch; QA + leader closure (no merge, no measurement row yet) |
+| Last activity | 2026-12-16T18:38:22+07:00 |
+| Next milestone | QA, then leader closure (no merge, no measurement row yet) |
 | Checkpoint pointer | `docs/tasks/research-first-gate.checkpoint.md` |
 | Blocker | None |
 | Artefact | Branch `task/research-first-gate` |

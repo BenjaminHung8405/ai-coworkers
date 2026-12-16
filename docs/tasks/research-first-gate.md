@@ -16,7 +16,7 @@
 - Acceptance: [x] gate covers trigger/sources/checklist/
   deviation/QA; [x] budget caps PASS unraised; [x] CR-002
   schema PASS + negative demo fails; [x] markdown lint
-  clean, gitleaks on range (report); [ ] branch pushed,
+  clean, gitleaks clean on range; [x] branch pushed,
   not merged, no measurement row yet.
 
 ## Ben instruction (recorded)
@@ -164,7 +164,7 @@ reviewer 3376 of 3400 (checker, 2026-12-16).
 
 - Budget: PASS — H1 1788/1800 (was 1791), H2 ba 3346 /
   architect 3272 / reviewer 3373 / qa 3368 of 3400,
-  descriptions 7/7, catalog 5907/6000, status 1099/4000
+  descriptions 7/7, catalog 5907/6000, status 1100/4000
   (`node scripts/check-instruction-budget.mjs
   --expect-descriptions 7`, exit 0; caps unraised, wording
   traded in workflow/principles/template).
@@ -185,8 +185,8 @@ reviewer 3376 of 3400 (checker, 2026-12-16).
   0 errors (untracked `docs/handoffs/` excluded from this
   claim). One pre-existing MD022 in `templates/task.md`
   (present on main, verified) fixed with a blank line.
-- Gitleaks: run on commit range `main..HEAD` after
-  commits; result in Coder report to leader.
+- Gitleaks: PASS — `gitleaks git
+  --log-opts="main..HEAD"` no leaks found, exit 0.
 
 ## Measurement (fill at closure)
 
