@@ -11,22 +11,23 @@ agent. Agent files English; deliverables to Ben Vietnamese.
    decider, outcome + non-goals, charter, privacy.
 1. **Discovery / BA** ([roles/ba.md](roles/ba.md)) →
    `docs/srs.md` + decision memo; research-first domain
-   source named ([gate](gates/research-first.md)).
+   flagged only ([gate](gates/research-first.md)).
 2. **Spec freeze — #1 (Ben).** Scope change → 1.
 3. **Architect** ([roles/architect.md](roles/architect.md)):
    architecture/contract/schema/ADRs, bounded tasks;
-   research-first checklist done before dispatch.
+   owns research-first: sourced checklist frozen in
+   plan/ADR before dispatch.
 4. **Plan approval — #2 (Ben, big work);** small tasks:
    leader ready-check only.
 5. **Selection** (leader, pre-dispatch). Name task class +
-   failure mode a skill must prevent; none → no skill.
+   failure mode a skill prevents; none → no skill.
    Consult [catalog.md](catalog.md); ≤1 primary skill/job;
    checker/test/lint cheaper? Brief records skill/"none",
-   pin, why, rejected alternatives, cost vs 8000 cap, where
-   it lands. Implement into the project first, then use.
-6. **Code.** Coder on the Mac (SSH), written brief: files,
+   pin, why, rejected alternatives, cost vs 8000 soft cap,
+   where it lands. Implement in project first, then use.
+6. **Code.** Coder on Mac (SSH), written brief: files,
    commands, evidence, branch, budget, scope + DO NOT
-   TOUCH, checkpoint milestones + path; research-first
+   TOUCH, checkpoint milestones+path; frozen research-first
    checklist followed, deviation stops. Leader
    verifies itself (diff, tests, negative demos). One task,
    one branch, CI runs; no scope/contract change alone.

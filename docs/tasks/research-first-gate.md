@@ -103,6 +103,43 @@ with reason for tasks with no technology domain at all
 - Deviations: none planned; any deviation stops, recorded
   here + leader approval.
 
+## Fix round — placement at Architect/plan (QA FAIL F1)
+
+QA FAIL F1: gate placed source-naming at BA/Step 1. Ben
+refinement 2026-12-16 18:39: research-first sits at
+Architect/plan, not Coder. Leader dogfood research record
+(primary sources relied on; access date 2026-12-16):
+
+- NIST SP 800-218 SSDF v1.1 (2022): PW.1 design to meet
+  requirements and PW.2 review design precede the
+  implementation practices PW.4 onward.
+  <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf>
+- ISO/IEC/IEEE 12207:2017 Design Definition process
+  (6.4.5): sufficient detailed data to enable
+  implementation consistent with the architecture;
+  architecture/design before construction.
+- Anthropic, Building effective agents (2024):
+  orchestrator-workers — central agent breaks down,
+  delegates, synthesizes; multi-agent research lead plans
+  first, then spawns search subagents.
+  <https://www.anthropic.com/research/building-effective-agents>
+  <https://www.anthropic.com/research/multi-agent-research-system>
+- YouTube searched: only secondary talks found, labelled
+  secondary, not relied on.
+
+Conclusion (inference + Ben 18:39): BA flags the
+technology domain only in the SRS; Architect owns
+research, authoritative source selection, and the sourced
+checklist frozen in plan/ADR at Step 3; leader
+ready-checks; Coder executes the frozen checklist,
+deviation stops; QA maps verification. Wording fixed in
+gate owner section (+ Placement rationale), BA card,
+Architect card, workflow Steps 1/3/6, template
+Research-first block (Architect-owned, frozen + Sources).
+Minors: M1 restore `8000 soft cap` x2 (workflow,
+template) and `vet on first pull` (principles) within
+caps; M2 scope above now lists `docs/principles.md`.
+
 ## Reuse lookup
 
 - Graph read: none (graphify SKIP above). Searches: repo
@@ -116,7 +153,8 @@ with reason for tasks with no technology domain at all
 ## Scope
 
 - Allowed scope: `docs/gates/research-first.md`,
-  `docs/workflow.md`, `templates/task.md`,
+  `docs/workflow.md`, `docs/principles.md`,
+  `templates/task.md`,
   `docs/roles/ba.md`, `docs/roles/architect.md`,
   `docs/roles/qa.md`, `README.md`,
   `scripts/correction-rules/CR-002-research-first-gate.mjs`,
@@ -187,6 +225,21 @@ reviewer 3376 of 3400 (checker, 2026-12-16).
   (present on main, verified) fixed with a blank line.
 - Gitleaks: PASS — `gitleaks git
   --log-opts="main..HEAD"` no leaks found, exit 0.
+- Fix round (F1 + M1/M2): placement moved to
+  Architect/plan in gate owner section (+ Placement
+  rationale with NIST SSDF / ISO 12207 / Anthropic
+  citations), BA card (flag domain only), Architect card
+  (own research + source + frozen checklist), workflow
+  Steps 1/3/6, template block label; `8000 soft cap`
+  restored x2 and `vet on first pull` restored in
+  principles; scope lists `docs/principles.md`.
+- Fix-round budget: PASS — H1 1799/1800 (workflow 875 +
+  principles 525 + template 399), H2 ba 3369 / architect
+  3317 / reviewer 3384 / qa 3379 of 3400, descriptions
+  7/7 (331/350), catalog 5907/6000, status 1100/4000;
+  caps unraised. CR runner `--mode=schema` PASS
+  (CR-001 + CR-002, markers kept). Markdown lint PASS —
+  markdownlint-cli2 0.20.0, 7 changed files, 0 errors.
 
 ## Measurement (fill at closure)
 

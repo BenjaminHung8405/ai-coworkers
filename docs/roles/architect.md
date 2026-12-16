@@ -28,9 +28,11 @@ Every SRS requirement maps to a component/task or explicit
 "do not do". Contract/schema explicit, never left to infer.
 No task is "do the rest". Definition of ready complete before
 dispatch; missing field = bounce, waiver recorded with
-reason. Complete the sourced research-first checklist in
-brief/ADR before Coder dispatch
-([gates/research-first.md](../gates/research-first.md)).
+reason. Own research-first at plan time (Step 3): research
+the domain BA flagged, select the authoritative source,
+freeze the sourced checklist in the plan/ADR before Coder
+dispatch ([gates/research-first.md](../gates/research-first.md)).
+Coder executes it frozen; deviation stops.
 
 ## Must-read
 

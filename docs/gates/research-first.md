@@ -2,9 +2,9 @@
 
 No agent self-infers code or process for a technology domain
 without a standard reference. Before the Coder implements,
-the brief/ADR names the authoritative source for the domain
-and carries a sourced standard-process checklist derived
-from it. Origin: TFT incident, 2026-12-16 — firmware lacked
+the Architect freezes in the plan/ADR the authoritative
+source for the domain plus a sourced standard-process
+checklist derived from it; the Coder only executes it. Origin: TFT incident, 2026-12-16 — firmware lacked
 periodic full refresh, SPI ran too fast for the breadboard,
 stripes persisted; only an audit against ESP-IDF/LVGL/
 TFT_eSPI sources produced the standard checklist that
@@ -23,21 +23,59 @@ feature touches hardware, a library, framework, protocol,
 external component/service, or vendor platform behaviour,
 or when correctness depends on externally documented
 behaviour: init, timing, refresh, bus/rate, lifecycle,
-error/recovery. The brief names the technology domain
-(framework, SDK, API provider, protocol standard, vendor
-platform) and its authoritative source, plus the checklist
-path. Only a task with no technology domain at all (pure
+error/recovery. BA flags the technology domain (framework,
+SDK, API provider, protocol standard, vendor platform) in
+the SRS; the Architect names its authoritative source plus
+the checklist path, frozen in the plan/ADR. Only a task with no technology domain at all (pure
 prose/admin) may record explicit `N/A` + reason in the
 brief. Silent skip is a bounce, never a waiver.
 
 ## Owner and timing
 
-BA names the domain + authoritative source at Discovery
-(workflow Step 1). Architect completes the sourced
-checklist in the brief/ADR before Coder dispatch (Step 3).
-Leader ready-check bounces a brief with no source/checklist
-or an unexplained N/A. Coder follows the checklist
-(Step 6); QA verifies against it (Step 7).
+Research-first sits at Architect/plan, not Coder (Ben,
+2026-12-16 18:39). BA only flags the technology domain in
+the SRS at Discovery (workflow Step 1) — no source
+selection, no checklist. Architect owns the research at
+Step 3: authoritative source selection plus the sourced
+checklist, frozen in the plan/ADR before Coder dispatch.
+Leader ready-check bounces a brief with no frozen
+source/checklist or an unexplained N/A. Coder executes
+the frozen checklist (Step 6); any deviation stops work
+(see Deviation below). QA maps every item to a
+case/artefact (Step 7).
+
+## Placement rationale
+
+Why Architect/plan, not BA or Coder. Dogfood research by
+the leader, 2026-12-16; primary sources relied on:
+
+- NIST SP 800-218, Secure Software Development Framework
+  (SSDF) v1.1 (2022): PW.1 (design software to meet
+  security requirements) and PW.2 (review the design) come
+  before the implementation practices PW.4 onward —
+  design-time source/checklist work precedes coding.
+  <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf>
+- ISO/IEC/IEEE 12207:2017, Design Definition process
+  (6.4.5): design must provide sufficient detailed data to
+  enable implementation consistent with the architecture —
+  architecture/design definition before construction.
+- Anthropic, Building effective agents (2024):
+  orchestrator-workers — a central agent breaks down,
+  delegates, and synthesizes; its multi-agent research
+  system has the lead plan first, then spawn search
+  subagents. Research is planned and owned above the
+  worker, not improvised by it.
+  <https://www.anthropic.com/research/building-effective-agents>
+  <https://www.anthropic.com/research/multi-agent-research-system>
+
+YouTube was searched; only secondary talks were found,
+labelled secondary and not relied on for this placement.
+
+Conclusion (inference from the above, per Ben 18:39): BA
+flags the domain only; Architect owns research, source
+selection, and the checklist frozen in the plan/ADR;
+leader ready-checks it; Coder executes the frozen
+checklist, deviation stops; QA maps verification to it.
 
 ## Source hierarchy
 

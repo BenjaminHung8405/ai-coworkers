@@ -2,7 +2,7 @@
 
 ## 1. Inverted pyramid — 5 layers
 
-Invest most at the bottom: (1) codebase/API/architecture,
+Invest at the bottom: (1) codebase/API/architecture,
 (2) lint/type/compiler/tests in CI, (3) runtime + formal
 verification, (4) prose/skills, (5) human. Push catching
 down: lint bans nuance-heavy patterns, not prose; one
@@ -13,12 +13,12 @@ bans; guidance as lint diagnostics, not comments.
 
 Repeated mistake (2nd): never a note. Change the API so
 it is hard to express, and/or add a CI check that catches
-it and says what to fix, same task as the fix.
+it and says what to fix, same task as fix.
 Record in measurement log/ADR. Only CI-run rules enforce.
 
 ## 3. Codebase is memory
 
-Standards, contracts, state, decisions live in the repo.
+Standards, contracts, state, decisions live in repo.
 Hallucinated API → fix schema/lint/source, not a longer
 prompt. Agents differ → fix the single source. Files
 trusted; chat not. Skill files here only if core; rest =
@@ -48,7 +48,7 @@ NOT do (log it). No decision memo → no Architect.
 
 ## 7. Hard gates — and what is not one
 
-Hard: blocking deterministic CI; Reviewer without write
+Hard: blocking deterministic CI; Reviewer, no write
 permission; independent diff verification. Not hard:
 unenforced whitelists; guidance conventions. "Code is
 good" ≠ "right card read"; neither guarantees the other.
@@ -57,4 +57,5 @@ good" ≠ "right card read"; neither guarantees the other.
 
 No separate orchestrator (ADR-0001/0009); no auto-merge
 until measured except L3 ([trust-ladder.md](trust-ladder.md));
-no role to "complete the set"; no skill banking.
+no role to "complete the set"; no banking skills — vet on
+first pull.

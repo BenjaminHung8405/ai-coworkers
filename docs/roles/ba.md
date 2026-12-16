@@ -22,9 +22,10 @@ status rows in the brief; the board is not must-read.
   work.
 
 Every requirement: ID, one sentence, measurable acceptance
-criteria, priority. No criteria = not done. Name the
-research-first domain + authoritative source in the SRS/
-brief ([gates/research-first.md](../gates/research-first.md));
+criteria, priority. No criteria = not done. Flag the
+research-first technology domain only in the SRS
+([gates/research-first.md](../gates/research-first.md)) —
+source selection + checklist are the Architect's (Step 3);
 N/A only with reason, never silent.
 
 ## Acceptance
