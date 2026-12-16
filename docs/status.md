@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| research-first-gate | ai-coworkers | Code (Step 6) | Coder (subagent) | running | 2026-12-16T18:38:22+07:00 | QA, then leader closure | `docs/tasks/research-first-gate.checkpoint.md` | None |
+| research-first-gate | ai-coworkers | Code (Step 6) | Coder (subagent) | running | 2026-12-16T18:43:24+07:00 | QA re-check, then leader closure | `docs/tasks/research-first-gate.checkpoint.md` | None |
 
 ## Decisions waiting on Ben
 
