@@ -178,6 +178,5 @@ this task; budget H1 1799/1800 at start (checker,
 
 ## Measurement (fill at closure)
 
-Skill verdict: none pulled. Row written: [ ] —
-placeholder only: measurement row #9 is written by the
-coordinator at closure, not in this task.
+Skill verdict: none pulled. Row written: [x] — measurement row #9 at closure;
+QA PASS minors (word-order fixed at closure).

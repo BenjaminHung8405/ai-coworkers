@@ -26,7 +26,7 @@ Agent files English; deliverables Vietnamese.
    only. UI/design brief: pulled design skill or explicit
    rejection. ≤1 primary/job; checker cheaper? Record
    skill, pin, why, rejected, cost vs 8000 soft cap, lands.
-   Implement in project, vet first pull, then use.
+   Vet first pull, implement in project, then use.
 6. **Code.** Coder on Mac (SSH), written brief: files,
    commands, evidence, branch, budget, scope + DO NOT
    TOUCH, checkpoint milestones+path; frozen research-first
