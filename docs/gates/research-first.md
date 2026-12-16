@@ -111,6 +111,21 @@ that does not apply says why, it is not deleted.
 7. Errata/pitfalls: known bugs, version-specific traps.
 8. Acceptance test per item: how QA proves each row.
 
+## UI/design catalog check
+
+UI/design tasks check catalog design skills at
+Architect/plan, alongside research-first — e.g.
+`ui-ux-pro-max`, `hallmark`, `design-taste-frontend`,
+`modern-web-guidance`, `astryx` in
+[catalog.md](../catalog.md). A UI task is a pull trigger:
+leader selects from catalog, vets on first pull,
+implements into the project, records choice + rejected
+alternatives in the brief; or records explicit rejection
+with reason. "No skill" describes core/mirror only —
+absence there never skips the catalog check. Origin: Ben
+correction 2026-12-16 18:46, after the TFT framing error
+treated a catalog skill as no skill.
+
 ## Deviation, conflict, missing source
 
 Coder deviation from the checklist stops work: record it

@@ -9,6 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| catalog-skill-lesson | ai-coworkers | Coder | Coder (subagent) | running | 2026-12-16T18:50:14+07:00 | QA, then coordinator closure | docs/tasks/catalog-skill-lesson.checkpoint.md | None |
 
 ## Decisions waiting on Ben
 

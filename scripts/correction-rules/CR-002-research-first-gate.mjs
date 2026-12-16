@@ -25,7 +25,10 @@
 // the gate; templates/task.md carries the Research-first
 // block (trigger, sources, checklist path, deviations) and
 // a definition-of-ready line; BA/Architect/QA role cards
-// each mention research-first. Exit 0 = pass, 1 = check
+// each mention research-first. Also the UI/design catalog
+// check (Ben 2026-12-16 18:46): gate section + no-skip
+// rule, workflow Step 5, template catalog-check field.
+// Exit 0 = pass, 1 = check
 // failure (`CR-002: FAIL — ... <file>`), 2 = usage.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -121,6 +124,9 @@ requireMarkers('docs/gates/research-first.md', [
   ['checklist errata/pitfalls item', /[Ee]rrata\/pitfalls/],
   ['checklist acceptance-test item', /[Aa]cceptance test per item/],
   ['QA Not verified rule', /Not verified/],
+  ['UI/design catalog check section', /^## UI\/design catalog check$/m],
+  ['catalog no-skip rule', /never skips the catalog/],
+  ['ui-ux-pro-max catalog example', /ui-ux-pro-max/],
 ]);
 
 // Workflow: links the gate; Steps 1/3/6/7 mention it.
@@ -143,6 +149,15 @@ if (workflow !== null) {
       fail(`workflow Step ${step} does not mention research-first in`, 'docs/workflow.md');
     }
   }
+  const s5 = lines.findIndex((l) => /^5\. \*\*/.test(l));
+  const block5lines = s5 === -1 ? [] : [lines[s5]];
+  for (let i = s5 + 1; s5 !== -1 && i < lines.length && /^ {3}\S/.test(lines[i]); i += 1) {
+    block5lines.push(lines[i]);
+  }
+  const block5 = block5lines.join('\n');
+  if (!/UI\/design/.test(block5) || !/catalog/.test(block5)) {
+    fail('workflow Step 5 does not state UI/design catalog check in', 'docs/workflow.md');
+  }
 }
 
 // Task template: Research-first block + definition of ready.
@@ -153,6 +168,8 @@ requireMarkers('templates/task.md', [
   ['checklist path field', /[Cc]hecklist path:/],
   ['deviations field', /[Dd]eviations:/],
   ['definition-of-ready research-first line', /research-first/],
+  ['UI/design catalog check field', /UI\/design catalog check: pulled\/rejected/],
+  ['core/mirror-only none', /core\/mirror only/],
 ]);
 
 // Role cards: BA / Architect / QA duties.
