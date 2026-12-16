@@ -9,7 +9,6 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| research-first-gate | ai-coworkers | Code (Step 6) | Coder (subagent) | running | 2026-12-16T18:43:24+07:00 | QA re-check, then leader closure | `docs/tasks/research-first-gate.checkpoint.md` | None |
 
 ## Decisions waiting on Ben
 
@@ -22,7 +21,7 @@ enforced in CI.
 
 ## Measurement snapshot
 
-7 measured tasks under the rebuilt harness: CAT-001
+8 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -45,7 +44,7 @@ separate approval. SEC-S2-DESIGN row #6 (2026-12-13): GitHub App Phase A leader 
 checklist in [measurement.md](measurement.md), plan
 section 11. Escaped-defect `pending-14d` revisits
 2026-12-26 (rows #1, #2) and 2026-12-27 (rows #3, #4)
-still open.
+still open. RESEARCH-FIRST-GATE row #8 (2026-12-16): research-first gate all IT tasks, Architect-owned at plan, CR-002, QA FAIL placement then fix PASS checks.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Artefact completeness %, first-pass acceptance %, escaped
 defects: pending first 10-task review. Catalog: 21 full

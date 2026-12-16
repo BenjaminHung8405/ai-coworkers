@@ -13,7 +13,7 @@ untracked `docs/handoffs/`, S3/S4, vm06, fuel, main
 | --- | --- |
 | Task id | research-first-gate |
 | Owner | Coder (subagent) |
-| State | running |
+| State | done |
 | Current step | Done: fix round pushed, awaiting QA re-check + leader closure |
 | Done | Gate + pointers + CR-002 + registry; fix round F1 placement at Architect/plan + M1/M2; budget/CR/lint/gitleaks PASS, negative demo exit 1 as expected |
 | Last activity | 2026-12-16T18:43:24+07:00 |
