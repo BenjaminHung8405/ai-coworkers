@@ -30,6 +30,9 @@ Promote-after-3 positive verdicts; delete-after-20 unpulled.
   work), release (#3), denylist, spending, production.
   Everything else is standing authority (workflow matrix).
 - Preflight before spec ([docs/gates/preflight.md](docs/gates/preflight.md)).
+- Research-first: every IT task names its domain
+  authoritative source + sourced checklist before coding
+  ([docs/gates/research-first.md](docs/gates/research-first.md)).
 - Selection before dispatch: named failure mode or no skill;
   record in the brief; implement first, then use.
 - Closure: handoff + skill verdict + measurement row + board
@@ -55,10 +58,11 @@ docs/
   trust-ladder.md    L1/L2/L3, promotion/demotion
   ci.md              Hosted CI: jobs, pins, ruleset
   roles/             ba, architect, qa, reviewer cards
-  gates/             preflight, ci, verification, pr-walkthrough, shared-context
+  gates/             preflight, research-first, ci, verification,
+                     pr-walkthrough, shared-context
   decisions/         ADR-0001..0013, append-only
   skills/            7 core skills only, mirrored to the VM
-  correction-rules/  Registry (CR-001 lands with the watchdog)
+  correction-rules/  Registry (CR-001 watchdog, CR-002 research-first)
   plans/             Execution plans
   tasks/             Frozen spec, task checkpoints (transient)
 templates/           task, handoff, decision-memo,

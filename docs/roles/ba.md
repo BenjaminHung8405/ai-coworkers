@@ -22,7 +22,10 @@ status rows in the brief; the board is not must-read.
   work.
 
 Every requirement: ID, one sentence, measurable acceptance
-criteria, priority. No criteria = not done.
+criteria, priority. No criteria = not done. Name the
+research-first domain + authoritative source in the SRS/
+brief ([gates/research-first.md](../gates/research-first.md));
+N/A only with reason, never silent.
 
 ## Acceptance
 

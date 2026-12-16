@@ -27,7 +27,10 @@ puts relevant status rows in the brief; board not must-read.
 Every SRS requirement maps to a component/task or explicit
 "do not do". Contract/schema explicit, never left to infer.
 No task is "do the rest". Definition of ready complete before
-dispatch; missing field = bounce, waiver recorded with reason.
+dispatch; missing field = bounce, waiver recorded with
+reason. Complete the sourced research-first checklist in
+brief/ADR before Coder dispatch
+([gates/research-first.md](../gates/research-first.md)).
 
 ## Must-read
 

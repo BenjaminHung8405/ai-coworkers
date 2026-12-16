@@ -25,7 +25,11 @@ branch/code to test.
 
 ## Acceptance
 
-Every acceptance criterion maps to ≥1 case. Tests pass in CI,
+Every acceptance criterion maps to ≥1 case; every
+research-first checklist item maps to a case/artefact —
+triggered task without checklist = Not verified
+([gates/research-first.md](../gates/research-first.md)).
+Tests pass in CI,
 not only locally. Real app run like a user. Bugs: repro steps,
 expected vs actual, severity, file/line if known. Conclusion
 one line: Verified / Not verified + conditions.
