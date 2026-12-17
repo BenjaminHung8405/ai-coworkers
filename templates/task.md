@@ -13,7 +13,7 @@
 ## Preflight (PASS/SETUP/SKIP+reason; no waiver)
 
 structure: | charter/SRS/ADR: | ponytail+graphify:
-superpowers: | skills: | dirty/DO NOT TOUCH:
+superpowers: | skills: | dirty/DO NOT TOUCH: | harness:
 
 ## Research-first (Architect)
 
@@ -35,7 +35,7 @@ Graph: | Searches: | Reuse/extend/new+why:
 ## Scope
 
 - Allowed (files/areas): | Sandbox: `docs/sandbox-ops.md`.
-- DO NOT TOUCH (mandatory, never blank):
+- DO NOT TOUCH (never blank):
 - Contracts/data (or "none"): | Dependencies:
 - Risks+rollback:
 

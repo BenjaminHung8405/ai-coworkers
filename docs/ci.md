@@ -16,7 +16,7 @@ All four jobs must pass. CI fails means no merge, no review pass, no release ([d
 | `instruction-budget` | `node scripts/check-instruction-budget.mjs --expect-descriptions 7` (Node 26) | H1 over 1800, any role H2 over 3400, catalog over 6000, status over 4000, description sub-cap over 350, or counted core descriptions not exactly 7; unknown flags exit 2 |
 | `markdown-lint` | `DavidAnson/markdownlint-cli2-action@v22` with no `globs` input, so the action default `**/*.md` applies, under `.markdownlint-cli2.jsonc` | Any markdownlint error in any repo markdown file; config `ignores` is empty (lint-all, since RB-8) |
 | `secret-scan` | `gitleaks/gitleaks-action@v2` after `actions/checkout@v6` with `fetch-depth: 0` (full history) | Any secret found in any commit |
-| `correction-rules` | `node scripts/check-correction-rules.mjs --mode=schema` + `node scripts/check-lane.mjs --demo` + `node scripts/extract-metrics.mjs --demo` + `node scripts/extract-metrics.mjs > /dev/null` (Node 26) | Any registered rule fails in schema mode, registry/script disagree, lane examples fail, auth can enter fast lane, the six-metrics extractor demo/negatives fail, or real measurement rows fail extraction (missing/malformed canonical token from row #11); missing/unknown mode or flag exits 2 |
+| `correction-rules` | `node scripts/check-correction-rules.mjs --mode=schema` + `node scripts/check-lane.mjs --demo` + `node scripts/extract-metrics.mjs --demo` + `node scripts/extract-metrics.mjs > /dev/null` + `node scripts/check-project-harness.mjs --demo` + expected-fail `node scripts/check-project-harness.mjs --file templates/project-harness.json` (Node 26) | Any registered rule fails in schema mode, registry/script disagree, lane examples fail, auth can enter fast lane, the six-metrics extractor demo/negatives fail, real measurement rows fail extraction (missing/malformed canonical token from row #11), the project-harness checker demo (valid fixture + negatives) fails, or the REPLACE-placeholder template validates (copy-paste false-pass); missing/unknown mode or flag exits 2 |
 
 ## Instruction-budget job
 
@@ -60,6 +60,8 @@ The `correction-rules` job runs the checks produced by the correction-to-rule lo
 **Mode contract (RB-5):** the runner takes an explicit required `--mode=schema|runtime` (no default; `--now <ISO 8601>` required in runtime, rejected in schema; missing/unknown mode or flag exits 2) and forwards exactly those arguments to each rule script. Every rule script must accept `--mode`/`--now` (it may ignore them) and reject unknown flags with exit 2; there is no per-rule opt-out.
 
 - **CI runs schema mode only** (`--mode=schema`): structure, never a clock, so an aged but well-formed Now row stays green between pushes.
+The same job also runs the project-harness checker demo (`node scripts/check-project-harness.mjs --demo`, valid example fixture + negatives + temp-file cases, [docs/gates/project-harness.md](gates/project-harness.md)) and an expected-fail step proving the shipped `templates/project-harness.json` (all REPLACE placeholders) does not validate — a copied template must never false-pass. Real project manifests are checked from an ai-coworkers checkout with `--file <project-repo>/project-harness.json`; that cross-repo check is a preflight step, not a CI job here.
+
 - **Runtime mode is the watchdog/leader path, not CI:** the watchdog invokes CR-001 directly against a fetched tree every 5 min, `node scripts/correction-rules/CR-001-stale-checkpoint.mjs --mode=runtime --now <poll time>`, and a running row silent over 20 min fails naming the task and the silence duration.
 
 CR-001 (stale checkpoint, landed RB-5 from the 102-min silent-coordinator incident of 2026-12-12) is currently the only registered rule; its registry row carries the origin evidence and the seeded negative demos, including the demo-branch proof that runtime mode fails only this job. A lint rule is a correction rule with Kind `lint` in the registry — same script location, same runner, same job; no new linter is adopted for that (Oxlint is JavaScript/TypeScript-only; this repo is Markdown plus check scripts).
@@ -125,6 +127,9 @@ node scripts/check-correction-rules.mjs --mode=schema
 node scripts/check-lane.mjs --demo
 node scripts/extract-metrics.mjs --demo
 node scripts/extract-metrics.mjs > /dev/null
+node scripts/check-project-harness.mjs --demo
+# Template must NOT validate (expected exit 1, REPLACE placeholders)
+node scripts/check-project-harness.mjs --file templates/project-harness.json
 
 # Mirror check (leader-run on the VM, not CI)
 node scripts/check-mirror.mjs
