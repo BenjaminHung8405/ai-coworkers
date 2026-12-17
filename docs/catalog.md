@@ -204,7 +204,7 @@ Lifecycle rules (spec §4.3):
 ### hallmark
 
 - Source: Nutlope/hallmark @ `04977e1` (MIT, v2.0.0)
-- Vetting: 2026-11-26, conditions: drop installers/hooks/plugin/`agents/`; shorten frontmatter; signals 8/9 disabled, not copied; 0-dep, photos Wikimedia-only.
+- Vetting: 2026-11-26: drop installers/hooks/plugin/`agents/`; shorten frontmatter; signals 8/9 disabled; 0-dep, Wikimedia photos only.
 - Use when: broad default: new pages, app screens, redesign/audit (Floor/Reflex/Finish gates).
 - Do not use when: public landing/marketing (`design-taste-frontend` wins); one builder per job.
 - Cost: body ~4.5k tokens; 7.0 MB/180 files re-fetched at pull; render tier needs `puppeteer-core` + Chrome, else static only.
@@ -214,7 +214,7 @@ Lifecycle rules (spec §4.3):
 ### astryx
 
 - Source: meta/astryx @ `286b4a1` (MIT, CLI 0.7.17)
-- Vetting: 2026-11-26: exact pin `@astryxdesign/*` (never `@latest`/`^`/`~`); per-project only, prefer pnpm, no global install/`init --user`; `--ignore-scripts` till postinstall inspected; local MCP only; fonts per project (neutral: local woff2; non-neutral: re-check Google Fonts); no swizzle unless a prop cannot express the need; re-evaluate at 1.0. Trial (not pull) `trial/astryx-setup` `1735c22`: 22/0/0, green, unmerged, Ben stopped.
+- Vetting: 2026-11-26: exact pin `@astryxdesign/*`; per-project, prefer pnpm, no global/`init --user`; `--ignore-scripts` till postinstall inspected; local MCP only; fonts per project; no swizzle unless prop cannot express need; re-evaluate at 1.0. Trial `1735c22` green, unmerged, Ben stopped.
 - Use when: new React 19 UI component library under taste/process.
 - Do not use when: React 18/Flutter; taste/process alone (`hallmark`/`ui-ux-pro-max`).
 - Cost: pointer ~1.4k tokens; CLI+packages; React 19+, Node ≥22.13.
@@ -224,11 +224,21 @@ Lifecycle rules (spec §4.3):
 ### ui-ux-pro-max
 
 - Source: nextlevelbuilder/ui-ux-pro-max-skill @ `a0d04109` (MIT, Basic/free version only — Premium excluded)
-- Vetting: 2026-11-26: upstream only, not vendored (overwrote `MASTER.md`, unsanitised slug; `safe_slug` confirmed upstream, re-check); stdlib-only; no `--persist`/`--force` without Ben; never copy `__pycache__/*.pyc`; replace `${CLAUDE_PLUGIN_ROOT}` with `<skill-dir>`; drop `/plugin`+`npx` routes; exclude `cli/`, `.claude-plugin/`, `design`/`brand`/`banner` subskills, Premium.
+- Vetting: 2026-11-26: upstream only (vendored copy overwrote `MASTER.md`, unsanitised slug; re-check `safe_slug`); stdlib-only; no `--persist`/`--force` without Ben; replace `${CLAUDE_PLUGIN_ROOT}` with `<skill-dir>`; drop `/plugin`+`npx`, `cli/`, `.claude-plugin/`, `design`/`brand`/`banner`, Premium, `__pycache__`.
 - Use when: searchable design data/process beyond builders.
 - Do not use when: building page (`hallmark`/`design-taste-frontend` win), API correctness (`modern-web-guidance`); project system overrides.
 - Cost: body ~4.5k tokens; 3.4 MB/48 files.
 - Pull procedure: lean copy at pin from upstream only, never whole repo; apply exclusions/replacement; re-check slug first.
+- Usage: never pulled
+
+### antialgorithm
+
+- Source: mankidev/antialgorithm @ `8e00a8e` (MIT, v1.1.0)
+- Vetting: 2026-12-17 PASS w/ scope: no network; local Python scripts (seed/moves history, SVG check/rough; numpy/Pillow/rsvg). Standing design-system/rules win.
+- Use when: Architect creative direction (UI/poster/naming) risks the default/generic pick: name it, move off it for a project-specific reason.
+- Do not use when: technical/farmer/academic UI correctness; no random seed/hand-drawn SVG unless justified. Builders (`hallmark` etc.) still implement.
+- Cost: body ~2.5k tokens + visuals ~2k; scripts optional.
+- Pull procedure: fetch SKILL.md (+visuals.md if visual) at pin into project; record rejected default + reason in brief; scripts only if justified, `ANTIALGORITHM_HISTORY` project-local.
 - Usage: never pulled
 
 ## Candidate notes
@@ -272,8 +282,8 @@ first pull, never ahead of a real task.
 ### muse4ai (candidate)
 
 - Source: andrew-babo/muse4ai, MIT, Electron desktop app; 2,585 stars, 52 commits, created 2026-11-03, v2.1.0-beta.2 public beta (observed 2026-12-12, no pin). Reference only (Ben, 2026-12-12): not a skill, unvetted; do not install, adopt, or clone.
-- What: each Muse account becomes an "AI employee" (identity/soul/memory/skills as files); external agents (Claude/ChatGPT/Cursor) assign work via MCP (33 tools), REST, or CLI (19 commands); local-first, no telemetry, drives a logged-in Muse session; one employee per account, team scales with accounts owned.
-- Not adopted: Windows + Linux experimental only, no macOS (Ben's main machine is a Mac mini); conflicts ADR-0009 Muse-only orchestrator; duplicates identity/memory/skills Muse already provides.
+- What: each Muse account becomes an "AI employee" (files); external agents assign via MCP/REST/CLI; local-first, drives a logged-in Muse session.
+- Not adopted: no macOS; conflicts ADR-0009; duplicates Muse identity/memory/skills.
 - Risks: 5-week-old repo, beta, unsigned installer; session-driving breaks if Muse changes the site; README puts Muse ToS compliance on the user, no commercial use; login sessions + API keys on disk (pain 15).
 - Reference ideas: task codes + per-task file history; per-agent API keys, read→generate→staff scopes; profile transfer backup–verify–attach–record, failure leaves state unchanged.
 - First pull: Ben owns multiple Muse accounts and wants external agents to assign work, or a macOS build exists and a real task needs it; vet on first pull then.
