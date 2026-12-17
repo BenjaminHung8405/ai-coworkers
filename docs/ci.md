@@ -2,7 +2,7 @@
 
 - **Workflow file:** `.github/workflows/ci.yml`
 - **Runners:** GitHub-hosted `ubuntu-latest` (decision D1, 2026-11-26: no Mac-hosted runner, no self-hosted runner).
-- **Triggers:** `push` to `main` plus `pull_request` to `main` (changed 2026-12-17, Ben cost cut: GitHub bills each job rounded up to a whole minute and the account hit 90% of monthly quota; branch pushes no longer run CI, open a PR to get checks on a branch, removing duplicate branch-push + PR runs on the same SHA). All four former jobs (instruction-budget, markdown-lint, secret-scan, correction-rules) now run as steps in the single `ci` job: est. 1-2 billed minutes per run instead of 4 (measure on first runs). Independent steps carry `if: !cancelled()` so one failure does not hide the others. Branch protection must require the `ci` check (see Branch protection below).
+- **Triggers:** `push` to `main` plus `pull_request` to `main` (changed 2026-12-17, Ben cost cut: GitHub bills each job rounded up to a whole minute and the account hit 90% of monthly quota; branch pushes no longer run CI, open a PR to get checks on a branch, removing duplicate branch-push + PR runs on the same SHA). All four former jobs (instruction-budget, markdown-lint, secret-scan, correction-rules) now run as steps in the single `ci` job: 1 billed minute per run instead of 4 (PR run green in 17s). Independent steps carry `if: !cancelled()` so one failure does not hide the others. Branch protection must require the `ci` check (see Branch protection below).
 - **Permissions:** top-level `contents: read` plus `pull-requests: read`. The second is required because gitleaks in ScanPullRequest mode lists the PR commits via the API (`GET /repos/.../pulls/:number/commits`); without it the secret-scan job fails 403 on `pull_request` events (found on PR #1, run #3, 2026-12-03).
 - **Concurrency:** one run per workflow + ref, `cancel-in-progress: true`. A cancelled run is not a green run; the leader waits for the run on the exact head SHA before declaring a step green.
 - **Cost:** private repo; account hit 90% of monthly Actions quota 2026-12-17 (2700/3000 min) because each job bills rounded up to a whole minute and branch-push + PR duplicated runs. Job merge + PR-only branch checks + account budget $0 are the countermeasures.
@@ -89,7 +89,7 @@ Node in CI is major `26` (the Mac uses Node v26.10.0). Bump a pin only with a re
 
 ## Branch protection
 
-Ruleset `main-ci-gate`, Active (<https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>), set 2026-12-03 and updated 2026-12-04 to require all four checks, verified live by browser. PENDING 2026-12-17: ruleset must be updated to require the single `ci` check instead of the four old checks before this change merges, otherwise required checks never report and merging sticks. Target: branch `main` only. "Require status checks to pass" is on with exactly the `ci` check. "Require a pull request before merging" is OFF (this repo merges directly; the checks gate pull-request merges). "Restrict deletions" and "Block force pushes" are ON. The bypass list is empty, so the rule applies to everyone, including the owner/admin.
+Ruleset `main-ci-gate`, Active (<https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>), set 2026-12-03 and updated 2026-12-04 to require all four checks, verified live by browser. Updated 2026-12-17 via `gh` CLI to require the single `ci` check instead of the four old checks, before PR #12 merged. Target: branch `main` only. "Require status checks to pass" is on with exactly the `ci` check. "Require a pull request before merging" is OFF (this repo merges directly; the checks gate pull-request merges). "Restrict deletions" and "Block force pushes" are ON. The bypass list is empty, so the rule applies to everyone, including the owner/admin.
 
 Consequence (verified in smart-irrigation 2026-11-29): the ruleset gates direct pushes too, not only pull-request merges. A push to `main` is declined unless the pushed SHA already has the `ci` check green. So the workflow for every change is: push to a branch, open a PR, wait for CI green on that exact SHA, then merge (or push the same SHA to `main`). "CI fails means no merge" is then enforced by GitHub itself, and the orchestrator still checks it by hand before merging ([docs/gates/ci.md](gates/ci.md)). If the repo adopts a PR-only flow later, turn on "Require a pull request" in this ruleset.
 
@@ -105,7 +105,7 @@ Consequence (verified in smart-irrigation 2026-11-29): the ruleset gates direct 
 - Run #2 — negative demo, branch `ci-negative-demo`, commit `387d209` (reviewer card padded past the then-current cap), push event: Failure; instruction-budget fails, the other jobs pass. Branch deleted after verification. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47032361243>
 - Run #5 — PR #1, commit `6fcf8d3` (permission fix: `pull-requests: read` so gitleaks can scan PRs), pull_request event: Success, all checks green. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076699966>
 - Run #6 — first green run on `main` after the merge, commit `b395106`, push event: Success, all 3 then-existing jobs pass. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/47076938655>
-- Ruleset `main-ci-gate`: Active since 2026-12-03; updated 2026-12-04 to require all four checks; 2026-12-17 update to the single `ci` check pending (must land before the job-merge PR merges). <https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>
+- Ruleset `main-ci-gate`: Active since 2026-12-03; updated 2026-12-04 to require all four checks; 2026-12-17 updated to the single `ci` check via `gh` CLI before PR #12 merged. <https://github.com/BenjaminHung8405/ai-coworkers/settings/rules/28644172>
 - CR-001 demo run #110 (RB-5, 2026-12-12): seeded stale row plus CI flipped to runtime mode on a throwaway branch; overall failure, only `correction-rules` failed, the other three jobs succeeded; branch deleted. <https://github.com/BenjaminHung8405/ai-coworkers/actions/runs/48955024539>
 
 Note (non-blocking): runs show Node.js 20 deprecation warnings in the markdown-lint and secret-scan jobs; the pinned actions still run on Node 20. A future pin bump will address it.
@@ -136,3 +136,11 @@ node scripts/check-mirror.mjs
 ```
 
 Local runs use the same `.markdownlint-cli2.jsonc` config as CI. One difference: a local `**/*.md` glob also lints untracked markdown in the working tree, which a CI checkout never contains — a local-only lint failure in an untracked file is not a CI failure, and a clean local run must still name how many tracked files it covered.
+
+## Cost-cut closure (2026-12-17)
+
+Complete: single  job (1 billed minute per run, PR run green in 17s),  to  only plus  for branches, ruleset  updated to require exactly , PR #12 merged. Aeroponics likewise:  +  (2 jobs per run), ruleset updated, PR #24 merged.
+
+Default GitHub path is  CLI over SSH with a fine-grained token in  (mode 600) passed via ; the keyring-backed  token is unreadable in an SSH session (401), so do not rely on it. PR, CI checks, merge, and ruleset edits go through this CLI path with no browser approval cards. Token needs Administration write for ruleset edits and Workflows write to merge PRs touching workflow files.
+
+Budget zsh: Ben self-sets it in account billing (personal accounts have no budgets API). Quota was about 300 minutes left on 2026-12-17, resetting 2027-01-01; the new rate is about 1 billed minute per ai-coworkers run and 2 jobs per aeroponics run.

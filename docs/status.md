@@ -95,3 +95,4 @@ Muse scheduled job ai-coworkers-watchdog polling every
 - Roles: [roles/](roles/); templates:
   [../templates/](../templates/); gates: [gates/](gates/);
   decisions: [decisions/](decisions/); CI: [ci.md](ci.md)
+CI-COST-CUT (2026-12-17): ai-coworkers 1 job  1 billed min/run, aeroponics + 2 jobs/run, push main only + PR branches, rulesets updated via  CLI token file 600 over SSH (keyring unreadable in SSH), PR/CI/merge/ruleset default CLI no approval cards; budget zsh Ben self-sets in billing, quota ~300 min left, reset 2027-01-01.
