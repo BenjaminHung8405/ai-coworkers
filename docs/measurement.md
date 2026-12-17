@@ -194,6 +194,47 @@ First review at row 10, then every 10 measured tasks:
 | Data tier (D0–D3) | Highest tier in the task's context packet |
 | Security: out-of-scope files touched; secrets in context/diff | Both target 0; any hit is an incident, recorded with cause |
 
+## Factory six metrics (from row #11)
+
+Every closure records one canonical token in the Task cell;
+the row fields above stay. Six metrics: end-to-end time,
+change failure, rework, batch size, human interventions,
+cost.
+
+```text
+metrics: type=harness lane=standard e2e_min=20 failure=pending-14d rework_min=5 fix_rounds=1 batch_files=7 batch_add=120 batch_del=30 interventions=3 review_wait_min=unavailable:not-recorded cost=unavailable:platform-no-usage-report
+```
+
+- `type`: `harness|feature|bugfix|docs|design|research|ops|security`;
+  `lane`: `fast|standard|high-risk` (lane gate).
+- `e2e_min`: dispatch to merge/closure wall minutes.
+- `failure`: `pending-14d` at closure, amended by the revisit
+  date to `none|revert|hotfix|escaped` (escaped: defect found
+  within 14 days, fixed by neither revert nor hotfix).
+- Rework: `rework_min` + `fix_rounds`. Batch: merged-diff
+  `batch_files`/`batch_add`/`batch_del`.
+- Human: `interventions` (approvals, decisions, interruptions)
+  + `review_wait_min` (waiting on human review/approval).
+- `cost`: amount+currency (`cost=1.23USD`), only when the
+  platform reports it.
+- Any numeric field or `cost` may be
+  `unavailable:<reason-slug>`; never estimate, never record 0
+  for unknown. The extractor excludes unavailable values from
+  medians and counts them separately. `type`/`lane`/`failure`
+  are always known, so they take no unavailable form.
+- Minimal manual work: leader fills the token at closure from
+  merge diff, timestamps, and the intervention count already
+  in the row; provisional values are amended at closure.
+- Legacy rows #1-#10 are frozen, unchanged, carry no token.
+  Every row from #11 must carry the canonical token; a missing,
+  malformed, or near-miss token (reordered, wrong spacing)
+  fails extraction, never legacy fallback. CI validates the
+  real rows, not only `--demo`.
+  `node scripts/extract-metrics.mjs` derives legacy e2e
+  minutes, fix rounds, batch, and failure from the row text;
+  rework minutes, interventions, review wait, type, lane, and
+  cost stay unavailable unless the row states them explicitly.
+
 ## Rows
 
 | Date | Task | Project | Role | Brief | Skill + verdict | Artefact | 1st CI / fix rounds | Review | Escaped 14d | Wall / dispatches | Load est. | Tokens | Drop | Silence/esc/latency | Ben appr. | Tier | Sec. |
@@ -208,3 +249,4 @@ First review at row 10, then every 10 measured tasks:
 | 2026-12-16 | RESEARCH-FIRST-GATE harness update (brief `docs/tasks/research-first-gate.md`, gate `docs/gates/research-first.md`, CR-002) | ai-coworkers | Leader + Coder + QA | prescriptive | none pulled (gate+CR checker cheaper; rejected catalog/core) — verdict n/a | yes: gate all IT tasks Architect-owned frozen checklist, workflow/template/role pointers, CR-002 + negative demos | local gates green (budget H1 1799/1800, CR schema PASS, lint changed 0, gitleaks range clean); live CI parent-verified post-merge / 1 fix round (QA FAIL placement F1, fixed) | QA FAIL F1 then fix checks PASS, 2 rounds | pending-14d, revisit 2026-12-30 | ~12 min (18:32-18:44 +07) / 3 dispatches | ~2400 (H1 + brief) | unavailable | none | max gap ~5 min; escalations none | Ben instructions 18:32 all tasks, 18:34 scope expansion, 18:39 Architect placement; 0 interruptions | D0 | out-of-scope 0; secrets 0 |
 | 2026-12-16 | CATALOG-SKILL-LESSON harness fix (brief ) | ai-coworkers | Leader + Coder + QA | prescriptive | none pulled (catalog-check rule itself; rejected core) — verdict n/a | yes: UI/design catalog check at Architect/plan in workflow Step 5 + research-first gate + template; CR-002 markers extended + negative demo | local gates green (budget H1 1795/1800, CR schema PASS, lint changed 0, gitleaks range clean); live CI parent-verified post-merge / 0 fix rounds | QA PASS minors, 1 round | pending-14d, revisit 2026-12-30 | ~8 min (18:46-18:54 +07) / 2 dispatches | ~2400 (H1 + brief) | unavailable | none | max gap ~4 min; escalations none | Ben correction 18:46 ui-ux-pro-max catalog framing; 0 interruptions | D0 | out-of-scope 0; secrets 0 |
 | 2026-12-17 | FACTORY-PR-A blast-radius lanes row #10 (PR #4 merged 50d585b; six metrics: end-to-end ~20 min incl. approvals, change failure pending-14d, rework 2 fix rounds, batch 16 files +244/-102, human interventions Ben plan/pilot/wrapper decisions + PR/merge approvals, cost unavailable) | ai-coworkers | Leader + Coder + QA + Reviewer | prescriptive | none pulled (workflow failure mode; gates/checker cheaper) — verdict n/a | yes: lanes gate, workflow/README/template/role triggers, check-lane six examples + negatives, graphify setup, status sync | local budget/lane/CR green; PR mergeable clean after CI / 2 fix rounds (QA FAIL, Reviewer request changes, both fixed) | QA FAIL then PASS gates; Reviewer REQUEST CHANGES fixed, 2 rounds | pending-14d, revisit 2026-12-31 | ~20 min / 4 dispatches | ~2400 (H1 + brief) | unavailable | none | max gap ~8 min; escalations none | Ben approved plan+weekly scouting, aeroponics pilot, wrapper Phase 2; PR/merge approvals | D0 | out-of-scope 0; secrets 0 |
+| 2026-12-17 | FACTORY-PR-B six factory metrics row #11 (provisional; leader closure-amends exact merge stats) metrics: type=harness lane=standard e2e_min=unavailable:provisional-closure-pending failure=pending-14d rework_min=unavailable:provisional-closure-pending fix_rounds=1 batch_files=7 batch_add=unavailable:provisional-closure-pending batch_del=unavailable:provisional-closure-pending interventions=unavailable:provisional-closure-pending review_wait_min=unavailable:provisional-closure-pending cost=unavailable:platform-no-usage-report | ai-coworkers | Leader + Coder + QA + Reviewer | prescriptive | none pulled (checker/script cheaper; rejected catalog/core) — verdict n/a | yes, provisional: six-metric schema, extractor + demo, template closure fields, CI demo + real-row step, status sync | pending leader CI / 1 fix round (QA FAIL + Reviewer REQUEST CHANGES) | QA FAIL + Reviewer REQUEST CHANGES, fix round 1 | pending-14d, revisit 2026-12-31 | provisional / 2 Coder dispatches so far | provisional | unavailable | none so far | provisional | provisional; leader records approvals at closure | D0 | out-of-scope 0; secrets 0 |

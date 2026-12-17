@@ -52,5 +52,10 @@ Red-Before-Green: failing command + exact failure, pre-code:
 
 ## Cost / measurement
 
-Tokens (or unavailable): | Fix rounds: | Time: | Dispatches:
+Dispatches: | Tokens (or unavailable): |
 First-pass CI: | Session-drop: | Max silence/escalations:
+Closure token for the measurement row (schema and enums in
+docs/measurement.md; unavailable:<reason>, never estimate):
+metrics: type= lane= e2e_min= failure=pending-14d rework_min=
+fix_rounds= batch_files= batch_add= batch_del=
+interventions= review_wait_min= cost=

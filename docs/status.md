@@ -21,7 +21,7 @@ enforced in CI.
 
 ## Measurement snapshot
 
-10 measured tasks under the rebuilt harness: CAT-001
+11 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -46,6 +46,9 @@ section 11. Escaped-defect `pending-14d` revisits
 2026-12-26 (rows #1, #2) and 2026-12-27 (rows #3, #4)
 still open. SEC-S2-EXEC row #7 (2026-12-13): partial, stopped by Ben, teardown verified, no live credential. Rows #5-#7 revisit 2026-12-27; rows #8-#9 revisit 2026-12-30. RESEARCH-FIRST-GATE row #8 (2026-12-16): research-first gate all IT tasks, Architect-owned at plan, CR-002, QA FAIL placement then fix PASS checks. CATALOG-SKILL-LESSON row #9 (2026-12-16): UI/design catalog check at Architect/plan, QA PASS minors.
 FACTORY-PR-A row #10 (2026-12-17): blast-radius lanes PR #4 merged 50d585b, QA/Reviewer findings fixed, revisit 2026-12-31.
+FACTORY-PR-B row #11 (2026-12-17, provisional until leader
+closure): factory six-metric schema + extractor, real-row CI
+validation, fix round 1; revisit 2026-12-31.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Preliminary 10-task review: artefact 10/10 rows; escaped
 defects still pending-14d (final review after 2026-12-31);

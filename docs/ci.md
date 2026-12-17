@@ -16,7 +16,7 @@ All four jobs must pass. CI fails means no merge, no review pass, no release ([d
 | `instruction-budget` | `node scripts/check-instruction-budget.mjs --expect-descriptions 7` (Node 26) | H1 over 1800, any role H2 over 3400, catalog over 6000, status over 4000, description sub-cap over 350, or counted core descriptions not exactly 7; unknown flags exit 2 |
 | `markdown-lint` | `DavidAnson/markdownlint-cli2-action@v22` with no `globs` input, so the action default `**/*.md` applies, under `.markdownlint-cli2.jsonc` | Any markdownlint error in any repo markdown file; config `ignores` is empty (lint-all, since RB-8) |
 | `secret-scan` | `gitleaks/gitleaks-action@v2` after `actions/checkout@v6` with `fetch-depth: 0` (full history) | Any secret found in any commit |
-| `correction-rules` | `node scripts/check-correction-rules.mjs --mode=schema` + `node scripts/check-lane.mjs --demo` (Node 26) | Any registered rule fails in schema mode, registry/script disagree, lane examples fail, or auth can enter fast lane; missing/unknown mode or flag exits 2 |
+| `correction-rules` | `node scripts/check-correction-rules.mjs --mode=schema` + `node scripts/check-lane.mjs --demo` + `node scripts/extract-metrics.mjs --demo` + `node scripts/extract-metrics.mjs > /dev/null` (Node 26) | Any registered rule fails in schema mode, registry/script disagree, lane examples fail, auth can enter fast lane, the six-metrics extractor demo/negatives fail, or real measurement rows fail extraction (missing/malformed canonical token from row #11); missing/unknown mode or flag exits 2 |
 
 ## Instruction-budget job
 
@@ -123,6 +123,8 @@ gitleaks detect
 # Correction rules (exact CI command, schema mode)
 node scripts/check-correction-rules.mjs --mode=schema
 node scripts/check-lane.mjs --demo
+node scripts/extract-metrics.mjs --demo
+node scripts/extract-metrics.mjs > /dev/null
 
 # Mirror check (leader-run on the VM, not CI)
 node scripts/check-mirror.mjs
