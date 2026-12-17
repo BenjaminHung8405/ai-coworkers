@@ -3,6 +3,10 @@
 QA is the tester: writes tests and verifies by running the
 real app. No separate tester role.
 
+## Trigger
+
+Open for behaviour/integration or checklist mapping.
+
 ## Goal
 
 Prove the feature works as required, with runnable tests and

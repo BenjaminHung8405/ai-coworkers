@@ -1,5 +1,9 @@
 # Role card — BA (Discovery)
 
+## Trigger
+
+Open when users, scope, or acceptance are unclear.
+
 ## Goal
 
 Turn Ben's raw idea into clear, verifiable requirements with

@@ -1,5 +1,9 @@
 # Role card — Architect
 
+## Trigger
+
+Open for contract/schema/design or a new tech domain.
+
 ## Goal
 
 Design the architecture and split tasks so the Coder can work

@@ -138,8 +138,10 @@ misnamed re-runs this gate for the real domain.
 
 ## QA and Reviewer
 
-QA maps every checklist item to a case/artefact; an
-unmapped item is uncovered, not passed. A triggered task
+QA maps every checklist item to a case/artefact; in fast
+lane with an existing frozen checklist, deterministic
+checks may map items, and any item needing judgement
+opens QA. An unmapped item is uncovered, not passed. A triggered task
 without a checklist is `Not verified` by definition,
 however green the tests. Reviewer bounces a missing,
 unsourced, or unmapped checklist.
