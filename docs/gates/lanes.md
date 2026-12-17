@@ -15,9 +15,10 @@ contract, data, auth, billing, secret, production,
 firmware, migration, or external-behaviour change.
 Owner + implementer + deterministic verifier; no
 BA/Architect/QA/Reviewer by default. Frame must be a
-pre-existing Ben-approved scope. Fast waives #3 only at
-earned L3 in that scope for small maintenance
-([trust-ladder.md](../trust-ladder.md)); otherwise Ben #3.
+pre-existing Ben-approved scope. Fast waives release #3 only at earned L3 small
+maintenance ([trust-ladder.md](../trust-ladder.md));
+otherwise Ben release #3. ai-coworkers PR merge follows
+workflow authority matrix, not lane #3.
 No per-task #1/#2 inside the approved frame. Examples:
 docs typo; known bug with test.
 
@@ -25,7 +26,7 @@ docs typo; known bug with test.
 
 Unclear scope, behaviour/contract change, cross-module,
 new domain, or UI/design. Roles by trigger. #1 on spec
-change, #2 for big work, #3 by trust/release. Examples:
+change, #2 for big work, release #3 by trust. Examples:
 UI feature; API contract change.
 
 ## High-risk

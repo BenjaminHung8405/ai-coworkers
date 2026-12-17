@@ -2,12 +2,11 @@
 
 ## 1. Inverted pyramid — 5 layers
 
-Invest at bottom: (1) codebase/API/architecture,
-(2) lint/type/compiler/tests in CI, (3) runtime + formal
-verification, (4) prose/skills, (5) human. Push catching
-down: lint bans nuance-heavy patterns, not prose; one
-folder/feature; boundaries via dependency-graph + import
-bans; guidance as lint diagnostics, not comments.
+Invest at bottom: (1) codebase/API/architecture, (2) lint/
+type/compiler/tests in CI, (3) runtime + formal verification,
+(4) prose/skills, (5) human. Push catching down: lint bans
+nuance-heavy patterns; one folder/feature; boundaries via
+dependency-graph + import bans; guidance as lint diagnostics.
 
 ## 2. Correction → rule
 
@@ -19,10 +18,9 @@ Record in measurement log/ADR. Only CI-run rules enforce.
 ## 3. Codebase is memory
 
 Standards/contracts/state/decisions live in repo.
-Hallucinated API → fix schema/lint/source, not longer
-prompt. Agents differ → fix single source. Files trusted;
-chat not. Skill files here only if core; rest = catalog
-entry until pulled.
+Hallucinated API → fix schema/lint/source, not prompt.
+Agents differ → fix single source. Files trusted; chat not.
+Skill files here only if core; rest catalog until pulled.
 
 ## 4. Verification artefacts, not diff reading
 
@@ -52,7 +50,7 @@ unenforced whitelists; guidance conventions. "Code good"
 
 ## 8. Do not do
 
-No separate orchestrator (ADR-0001/0009); no auto-merge
-until measured except L3 ([trust-ladder.md](trust-ladder.md));
-no role to "complete the set"; no banking skills — vet on
-first pull.
+No separate orchestrator (ADR-0001/0009); no agent
+auto-merge except L3 ([trust-ladder.md](trust-ladder.md));
+leader standing ai-coworkers merge ≠ L3. No role to
+"complete the set"; no banking skills — vet on first pull.

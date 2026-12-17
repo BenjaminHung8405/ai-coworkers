@@ -1,18 +1,17 @@
 # Workflow
 
-Leader settles decisions, dispatches roles; no one large
-plan. Agent files English; deliverables Vietnamese.
+Leader settles/dispatches. Agent files
+English; deliverables Vietnamese.
 
 ## Lanes ([gates/lanes.md](gates/lanes.md))
 
 Classify Step 0 by highest trigger; uncertainty escalates.
-Fast = reversible/local/known in Ben-approved frame,
-owner+implementer+verifier; #3 waived only earned-L3
-small maintenance. Standard = scope/behaviour/contract/
-new domain/UI/cross-module, roles by trigger. High-risk =
-auth/billing/data/migration/secret/production/firmware/
-network/safety/irreversible: full roles, exact #3,
-rollback; never fast. No frozen checklist ⇒ ≥standard.
+Fast = reversible/local/known, Ben-approved frame;
+#3 waived only earned-L3 small maintenance. Standard =
+scope/behaviour/contract/new domain/UI/cross-module.
+High-risk = auth/billing/data/migration/secret/production/
+firmware/network/safety/irreversible: full roles, exact
+#3, rollback; never fast. No checklist ⇒ ≥standard.
 
 ## Steps
 
@@ -28,16 +27,16 @@ rollback; never fast. No frozen checklist ⇒ ≥standard.
    research-first checklist frozen before dispatch.
 4. **Plan approval — #2 (Ben, big work);** else leader
    ready-check.
-5. **Selection** (leader; UI/design at Architect/plan). Name
-   class + failure mode; check [catalog.md](catalog.md) —
-   absent from core/mirror ≠ skip. UI/design: pulled skill or
-   explicit rejection. ≤1 primary; checker cheaper? Record
-   pin/why/rejected/cost vs 8000/lands. Vet, implement, use.
-6. **Code.** Coder on Mac, brief: files/commands/evidence/
-   branch/budget/scope/DO NOT TOUCH/checkpoints; frozen
-   research-first checklist, deviation stops. Leader
-   verifies diff/tests/negatives. One task/branch; CI;
-   no solo scope/contract change ([tooling.md](tooling.md)).
+5. **Selection** (leader; UI/design at Architect/plan): class
+   + failure mode; check [catalog.md](catalog.md) — absent
+   core/mirror ≠ skip; UI/design pulled or explicit rejection.
+   ≤1 primary; checker cheaper? Record pin/why/rejected/cost
+   vs 8000/lands. Vet, implement, use.
+6. **Code.** Coder on Mac; brief: files/commands/evidence/
+   branch/budget/scope/DO NOT TOUCH/checkpoints; frozen research-first
+   checklist, deviation stops. Leader verifies diff/tests/
+   negatives. One task/branch; CI; no solo scope/contract
+   change ([tooling.md](tooling.md)).
 7. **QA** (triggered; [roles/qa.md](roles/qa.md)): tests +
    real-app artefact; research-first checklist → cases; no
    checklist = Not verified.
@@ -56,22 +55,23 @@ skill verdict + evidence → catalog; measurement row
 
 ## Checkpoint / watchdog / escalation
 
-Checkpoint/task (Now row; default
-`docs/tasks/<id>.checkpoint.md`): step/done/next/blocker/
-artefact/activity. Update ≥ every 15 min; push small.
-Silence 20 min = breach; watchdog 5 min marks `stale`,
-alerts leader. Ladder: self-check → nudge (10 min) →
-30 min take over/re-spawn narrowed (branch kept).
-Interrupt Ben only if leader silent, blocker is Ben's,
-or re-spawn breaches. >10 min late without revised
-estimate+reason triggers ladder; second revision →
-leader review. No Now row+checkpoint = not dispatched.
+Checkpoint/task (Now row; `docs/tasks/<id>.checkpoint.md`):
+step/done/next/blocker/artefact/activity; update ≥15 min,
+push small. Silence 20 min = breach; watchdog 5 min marks
+`stale`, alerts leader. Ladder: self-check → nudge 10 min →
+30 min take over/re-spawn narrowed. Interrupt Ben only if
+leader silent, blocker Ben's, or re-spawn breaches.
+>10 min late, no revised estimate+reason → ladder; second
+revision → leader review. No Now row+checkpoint = no dispatch.
 
 ## Authority matrix
 
-Ben: #1/#2/#3 per lane, denylist, decisions, spending,
-production. Else leader dispatches/verifies/merges within
-trust. Small decisions batch (recommendation/default/date).
+Ben: #1/#2, denylist, decisions, spending, production/
+release #3. ai-coworkers PR merge ≠ release: leader merges
+without per-PR ask iff QA+Reviewer pass, CI green exact
+SHA, orchestrator independently verifies (Ben 2026-12-17);
+L3 auto-merge unchanged. Else leader dispatches/verifies
+within trust; small decisions batch.
 
 ## Lost result / budget
 

@@ -5,7 +5,7 @@
   behaviour/contract/data/auth/billing/secret/prod/
   firmware/migration/network/safety/irreversible/UI/
   new-domain/cross-module/unclear
-- Roles+why: | Approvals #1/#2/#3/frame:
+- Roles+why: | Approvals #1/#2/#3: | Merge: standing(ai-coworkers)/Ben
 - Goal (1 sentence):
 - Input (files/links,SRS IDs): | Output (file+schema):
 - Acceptance (→ tests/artefacts): [ ]

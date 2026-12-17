@@ -21,7 +21,7 @@ enforced in CI.
 
 ## Measurement snapshot
 
-11 measured tasks under the rebuilt harness: CAT-001
+12 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -49,10 +49,13 @@ FACTORY-PR-A row #10 (2026-12-17): blast-radius lanes PR #4 merged 50d585b, QA/R
 FACTORY-PR-B row #11 (2026-12-17): six-metric schema +
 extractor merged PR #6 34f3b84, real-row CI validation,
 fix round 1; revisit 2026-12-31.
+MERGE-AUTHORITY row #12 (2026-12-17): standing ai-coworkers
+PR merge without per-PR ask iff QA+Reviewer pass, CI green
+exact SHA, orchestrator independently verifies (Ben 17:07 +07).
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Preliminary 10-task review: artefact 10/10 rows; escaped
 defects still pending-14d (final review after 2026-12-31);
-caps H1 1784/1800, catalog 5983/6000; no cap change. Catalog: 22 full
+caps H1 1799/1800, catalog 5983/6000; no cap change. Catalog: 22 full
 entries + candidates/parked, 5983/6000 tokens. Core skills: 7. Pain register:
 15 entries, 0 untriaged. Watchdog: CR-001 landed at RB-5;
 Muse scheduled job ai-coworkers-watchdog polling every

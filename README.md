@@ -31,9 +31,11 @@ Promote-after-3 positive verdicts; delete-after-20 unpulled.
   high-risk (auth/billing/data/migration/secret/production/
   firmware/network/safety/irreversible; never fast).
 - Approvals map by lane: fast needs Ben-approved frame
-  (#3 waived only earned-L3 small maintenance); standard
-  #1 on spec change, #2 big work, #3 by trust; high-risk
-  exact-artifact #3. Denylist/spending/production stay Ben's.
+  (release #3 waived only earned-L3 small maintenance);
+  standard #1 on spec change, #2 big work, release #3 by
+  trust; high-risk exact-artifact #3. ai-coworkers PR merge
+  follows workflow authority matrix. Denylist/spending/
+  production stay Ben's.
 - Preflight before spec ([docs/gates/preflight.md](docs/gates/preflight.md)).
 - Research-first: every IT task names its domain
   authoritative source + sourced checklist before coding
