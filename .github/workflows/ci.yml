@@ -93,3 +93,7 @@ jobs:
         run: node scripts/check-correction-rules.mjs --mode=schema
       - name: Lane examples + auth negative demo
         run: node scripts/check-lane.mjs --demo
+      - name: Six-metrics extractor demo
+        run: node scripts/extract-metrics.mjs --demo
+      - name: Six-metrics real measurement rows
+        run: node scripts/extract-metrics.mjs > /dev/null

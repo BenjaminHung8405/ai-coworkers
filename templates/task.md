@@ -1,7 +1,7 @@
 # Task
 
 - ID: `TASK-___` | Project: | Role: | Trust level:
-- Lane: fast/standard/high-risk | Triggers (circle):
+- Lane: fast/standard/high-risk | Triggers:
   behaviour/contract/data/auth/billing/secret/prod/
   firmware/migration/network/safety/irreversible/UI/
   new-domain/cross-module/unclear
@@ -15,10 +15,10 @@
 structure: | charter/SRS/ADR: | ponytail+graphify:
 superpowers: | skills: | dirty/DO NOT TOUCH:
 
-## Research-first (Architect, frozen plan/ADR)
+## Research-first (Architect)
 
-- Trigger: Y/N+reason (N/A: no tech domain):
-- Sources: domain + authoritative (title/version/URL/date):
+- Trigger: Y/N+reason (N/A+reason):
+- Sources: authoritative (title/version/URL/date):
 - Checklist path: | Deviations: stop+approval
 
 ## Selection record
@@ -30,14 +30,14 @@ superpowers: | skills: | dirty/DO NOT TOUCH:
 
 ## Reuse lookup
 
-Graph: | Searches/utilities: | Reuse/extend/new+why:
+Graph: | Searches: | Reuse/extend/new+why:
 
 ## Scope
 
 - Allowed (files/areas): | Sandbox: `docs/sandbox-ops.md`.
 - DO NOT TOUCH (mandatory, never blank):
 - Contracts/data (or "none"): | Dependencies:
-- Risks + rollback:
+- Risks+rollback:
 
 ## Checkpoint
 
@@ -51,13 +51,15 @@ Dispatches: | Fix rounds: | Wall time: | Over: stop+report.
 
 Failing command+failure first:
 
-## Definition of ready (or waiver+reason)
+## Ready (or waiver+reason)
 
 - [ ] Lane/roles/approvals; goal/scope/contracts
 - [ ] Preflight/selection/reuse/research-first frozen
 - [ ] Steps; milestones; budget; DO NOT TOUCH
 
-## Measurement (fill at closure)
+## Measurement (closure; measurement.md)
 
-Verdict: | Artefact: | 1st CI/fix: | Review:
-Wall/dispatches: | Tokens: | Drop/silence: | Row: [ ]
+Verdict: | Artefact: | Review: | Dispatches: | Tokens: | Row: [ ]
+metrics: type= lane= e2e_min= failure= rework_min=
+fix_rounds= batch_files= batch_add= batch_del=
+interventions= review_wait_min= cost=
