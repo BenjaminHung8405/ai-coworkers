@@ -1,13 +1,10 @@
 # Task
 
 - ID: `TASK-___` | Project: | Role: | Trust level:
-- Lane: fast/standard/high-risk | Triggers:
-  behaviour/contract/data/auth/billing/secret/prod/
-  firmware/migration/network/safety/irreversible/UI/
-  new-domain/cross-module/unclear
+- Lane: fast/standard/high-risk | Triggers: (docs/gates/lanes.md)
 - Roles+why: | Approvals #1/#2/#3: | Merge: standing(ai-coworkers)/Ben
-- Goal (1 sentence):
-- Input (files/links,SRS IDs): | Output (file+schema):
+- Goal:
+- Input (files/links/IDs): | Output (file+schema):
 - Acceptance (→ tests/artefacts): [ ]
 
 ## Preflight (PASS/SETUP/SKIP+reason; no waiver)
@@ -30,14 +27,20 @@ superpowers: | skills: | dirty/DO NOT TOUCH: | harness:
 
 ## Reuse lookup
 
-Graph: | Searches: | Reuse/extend/new+why:
+Graph/searches: | Reuse/extend/new+why:
 
 ## Scope
 
-- Allowed (files/areas): | Sandbox: `docs/sandbox-ops.md`.
+- Allowed files/areas: | Sandbox: `docs/sandbox-ops.md`.
 - DO NOT TOUCH (never blank):
 - Contracts/data (or "none"): | Dependencies:
 - Risks+rollback:
+
+## Queue (docs/gates/queue.md)
+
+Running __/2 | Review __/3 | Age/blocker/owner/next:
+Slice files/contracts: | Checker action/warnings:
+Review wait: | Interventions/approvals/audit:
 
 ## Checkpoint
 
@@ -45,7 +48,7 @@ Graph: | Searches: | Reuse/extend/new+why:
 
 ## Budget
 
-Dispatches: | Fix rounds: | Wall time: | Over: stop+report.
+Dispatches/fix rounds/wall: | Over: stop+report.
 
 ## Red-Before-Green (mandatory)
 
@@ -54,8 +57,7 @@ Failing command+failure first:
 ## Ready (or waiver+reason)
 
 - [ ] Lane/roles/approvals; goal/scope/contracts
-- [ ] Preflight/selection/reuse/research-first frozen
-- [ ] Steps; milestones; budget; DO NOT TOUCH
+- [ ] Preflight/selection/reuse/research-first; steps/budget
 
 ## Measurement (closure; measurement.md)
 
