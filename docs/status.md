@@ -7,7 +7,16 @@ enforced in CI.
 
 ## Now
 
-| Task | Project | Step | Owner | State | Last activity | Next milestone + expected | Checkpoint | Blocker |
+| Task | Project | Step | Owner | State | Age | Last activity | Next milestone + expected | Checkpoint | Blocker |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+WIP limits: ≤2 running, ≤3 in review
+([gates/queue.md](gates/queue.md)); review full stops
+generation. Blocked items still count.
+
+## Review queue
+
+| PR/task | Project | State/ready | Head SHA | Age | Review wait | Blocker | Owner | Next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## Decisions waiting on Ben
@@ -61,7 +70,7 @@ revisit 2026-12-31.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Preliminary 10-task review: artefact 10/10 rows; escaped
 defects still pending-14d (final review after 2026-12-31);
-caps H1 1795/1800, catalog 5983/6000; no cap change. Catalog: 22 full
+caps H1 1797/1800, catalog 5983/6000; no cap change. Catalog: 22 full
 entries + candidates/parked, 5983/6000 tokens. Core skills: 7. Pain register:
 15 entries, 0 untriaged. Watchdog: CR-001 landed at RB-5;
 Muse scheduled job ai-coworkers-watchdog polling every
