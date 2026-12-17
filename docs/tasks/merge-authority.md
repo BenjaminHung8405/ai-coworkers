@@ -14,8 +14,8 @@
   L3 distinction, lanes/README #3 scoping,
   templates/task.md merge field, status snapshot,
   measurement row #12, this brief. Budget trades:
-  wording compression only; checkpoint branch-kept and
-  fast owner/verifier retained in lanes gate. DO NOT TOUCH:
+  wording compression; fast owner/verifier retained
+  in lanes gate; checkpoint branch-kept dropped for budget. DO NOT TOUCH:
   docs/handoffs/, other repos, production/release #3,
   trust-ladder L3 criteria (separate scope promotion).
 - Rule recorded: ai-coworkers PRs merge without per-PR ask
