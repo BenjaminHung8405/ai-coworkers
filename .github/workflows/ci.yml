@@ -2,7 +2,7 @@
 # GitHub bills each job rounded up to a whole minute, so the former
 # 4 short jobs (instruction-budget, markdown-lint, secret-scan,
 # correction-rules) cost 4 billed minutes for ~11s of work. All steps
-# now run in one job `ci`: 1 billed minute per run. Step names keep
+# now run in one job `ci`: est. 1-2 billed minutes per run (measure on first runs). Step names keep
 # failure attribution. See docs/ci.md.
 #
 # Triggers: push to main + pull requests to main. Branch pushes do
@@ -58,10 +58,12 @@ jobs:
       # DavidAnson/markdownlint-cli2-action v22 — bundles markdownlint-cli2
       # v0.20.0 / markdownlint v0.40.0. Rules in .markdownlint-cli2.jsonc.
       - name: Markdown lint
+        if: ${{ !cancelled() }}
         uses: DavidAnson/markdownlint-cli2-action@v22
       # gitleaks/gitleaks-action v2 — current major line. Scans the whole
       # checkout for secrets; any finding fails the job.
       - name: Gitleaks secret scan
+        if: ${{ !cancelled() }}
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -70,6 +72,7 @@ jobs:
       # Runtime staleness is the watchdog job, invoking CR-001
       # directly (docs/correction-rules/registry.md).
       - name: Correction rules (schema mode)
+        if: ${{ !cancelled() }}
         run: node scripts/check-correction-rules.mjs --mode=schema
       - name: Lane examples + auth negative demo
         run: node scripts/check-lane.mjs --demo
