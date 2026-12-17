@@ -35,16 +35,13 @@ lint rule per repeated bug. Formal verification opt-in
 
 ## 5. Skills written through to their destination
 
-Skill states when to select, procedure, interpretation,
-where recorded; guidance-only is unfinished.
-Credentials: never agent-readable, write-only outside
-sandbox, swapped per approved domain, never in
-prompt/file/task.
+Skill: when, procedure, interpretation, record.
+Credentials never agent-readable or in prompt/file/task;
+write-only outside sandbox, swapped per domain.
 
 ## 6. Product judgment is the bottleneck
 
-Before coding: who for, problem, success measure, NOT do
-(log it). No decision memo → no Architect.
+Who for, problem, success, NOT do. No memo → no Architect.
 
 ## 7. Hard gates — and what is not one
 

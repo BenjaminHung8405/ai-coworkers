@@ -26,9 +26,14 @@ Promote-after-3 positive verdicts; delete-after-20 unpulled.
 
 ## Rules that bind every task
 
-- Approvals: Ben approves spec freeze (#1), plan (#2, big
-  work), release (#3), denylist, spending, production.
-  Everything else is standing authority (workflow matrix).
+- Lanes by blast radius: fast (reversible/local/known),
+  standard (scope/behaviour/contract/new domain/UI),
+  high-risk (auth/billing/data/migration/secret/production/
+  firmware/network/safety/irreversible; never fast).
+- Approvals map by lane: fast needs Ben-approved frame
+  (#3 waived only earned-L3 small maintenance); standard
+  #1 on spec change, #2 big work, #3 by trust; high-risk
+  exact-artifact #3. Denylist/spending/production stay Ben's.
 - Preflight before spec ([docs/gates/preflight.md](docs/gates/preflight.md)).
 - Research-first: every IT task names its domain
   authoritative source + sourced checklist before coding
@@ -51,14 +56,14 @@ docs/
   workflow.md        Steps, selection, closure, checkpoint, authority
   principles.md      One-page principles
   tooling.md         Ponytail + graphify baseline, budget caps
-  catalog.md         Pullable skills (21 entries + candidates)
+  catalog.md         Pullable skills (22 entries + candidates)
   status.md          Now / decisions waiting / snapshot / pointers
   measurement.md     One row per task, pilot baseline
   pain-points.md     Pain register (15 entries)
   trust-ladder.md    L1/L2/L3, promotion/demotion
   ci.md              Hosted CI: jobs, pins, ruleset
   roles/             ba, architect, qa, reviewer cards
-  gates/             preflight, research-first, ci, verification,
+  gates/             preflight, lanes, research-first, ci, verification,
                      pr-walkthrough, shared-context
   decisions/         ADR-0001..0013, append-only
   skills/            7 core skills only, mirrored to the VM
@@ -67,19 +72,19 @@ docs/
   tasks/             Frozen spec, task checkpoints (transient)
 templates/           task, handoff, decision-memo,
                      guardrail-template, feature-map
-scripts/             Budget + correction-rule checkers,
+scripts/             Budget, lane + correction-rule checkers,
                      guardrail skeleton
 ```
 
 ## How to use
 
-1. Ben gives a raw idea; preflight workspace audit runs,
-   then leader + BA settle it into an SRS.
-2. Ben freezes the spec (#1); Architect designs and splits
-   tasks; Ben approves the plan (#2) for big work.
+1. Ben gives a raw idea; preflight runs and leader assigns
+   the lane by highest trigger.
+2. Triggered roles settle spec/design; approvals follow
+   the lane map above.
 3. Leader selects a skill from the catalog (or none),
    records it, dispatches with checkpoint milestones.
-4. Coder implements in the project; QA proves with an
-   artefact; Reviewer verifies independently.
-5. Ben approves release (#3); closure writes handoff,
-   verdict, measurement row, and board update together.
+4. Implementer codes; deterministic verifier always runs;
+   QA/Reviewer prove by artefact when triggered.
+5. Release per lane/trust; closure writes handoff, verdict,
+   measurement row, and board update together.

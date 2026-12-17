@@ -1,5 +1,9 @@
 # Role card — Reviewer
 
+## Trigger
+
+Open for contract/security/debt or high-risk diffs.
+
 ## Goal
 
 Block bad, contract-breaking, or debt-adding code before
@@ -61,8 +65,7 @@ QA proves the demo.
 A worker stopping at a false assertion in its brief is correct:
 restate the assertion, record the correction, never weaken it.
 Verify independently — diff, tests, mutation demo re-run; a
-completion claim is not evidence. Hooks must not assume the
-caller's PATH.
+claim is not evidence. Hooks must not assume caller PATH.
 
 ## Output format
 

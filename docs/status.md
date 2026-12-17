@@ -21,7 +21,7 @@ enforced in CI.
 
 ## Measurement snapshot
 
-8 measured tasks under the rebuilt harness: CAT-001
+9 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -44,12 +44,11 @@ separate approval. SEC-S2-DESIGN row #6 (2026-12-13): GitHub App Phase A leader 
 checklist in [measurement.md](measurement.md), plan
 section 11. Escaped-defect `pending-14d` revisits
 2026-12-26 (rows #1, #2) and 2026-12-27 (rows #3, #4)
-still open. RESEARCH-FIRST-GATE row #8 (2026-12-16): research-first gate all IT tasks, Architect-owned at plan, CR-002, QA FAIL placement then fix PASS checks.
+still open. SEC-S2-EXEC row #7 (2026-12-13): partial, stopped by Ben, teardown verified, no live credential. Rows #5-#7 revisit 2026-12-27; rows #8-#9 revisit 2026-12-30. RESEARCH-FIRST-GATE row #8 (2026-12-16): research-first gate all IT tasks, Architect-owned at plan, CR-002, QA FAIL placement then fix PASS checks. CATALOG-SKILL-LESSON row #9 (2026-12-16): UI/design catalog check at Architect/plan, QA PASS minors.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Artefact completeness %, first-pass acceptance %, escaped
-defects: pending first 10-task review. Catalog: 21 full
-entries + candidates/parked, 5907/6000 tokens (muse4ai
-candidate added CAT-001). Core skills: 7. Pain register:
+defects: pending first 10-task review. Catalog: 22 full
+entries + candidates/parked, 5983/6000 tokens. Core skills: 7. Pain register:
 15 entries, 0 untriaged. Watchdog: CR-001 landed at RB-5;
 Muse scheduled job ai-coworkers-watchdog polling every
 5 min since 2026-12-12 16:02 +07, demo (f) PASS (seeded

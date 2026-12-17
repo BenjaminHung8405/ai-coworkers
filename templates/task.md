@@ -1,6 +1,11 @@
 # Task
 
 - ID: `TASK-___` | Project: | Role: | Trust level:
+- Lane: fast/standard/high-risk | Triggers (circle):
+  behaviour/contract/data/auth/billing/secret/prod/
+  firmware/migration/network/safety/irreversible/UI/
+  new-domain/cross-module/unclear
+- Roles+why: | Approvals #1/#2/#3/frame:
 - Goal (1 sentence):
 - Input (files/links,SRS IDs): | Output (file+schema):
 - Acceptance (→ tests/artefacts): [ ]
@@ -10,7 +15,7 @@
 structure: | charter/SRS/ADR: | ponytail+graphify:
 superpowers: | skills: | dirty/DO NOT TOUCH:
 
-## Research-first (Architect, frozen in plan/ADR)
+## Research-first (Architect, frozen plan/ADR)
 
 - Trigger: Y/N+reason (N/A: no tech domain):
 - Sources: domain + authoritative (title/version/URL/date):
@@ -21,25 +26,22 @@ superpowers: | skills: | dirty/DO NOT TOUCH:
 - Task class + failure mode:
 - Skill/none (core/mirror only): | Pin: | Why:
 - UI/design catalog check: pulled/rejected+why:
-- Rejected + why:
-- Cost vs 8000 soft cap: | Lands at:
+- Rejected + why: | Cost vs 8000: | Lands at:
 
 ## Reuse lookup
 
-- Graph read: | Searches: | Utilities:
-- Reuse/extend/new, why:
+Graph: | Searches/utilities: | Reuse/extend/new+why:
 
 ## Scope
 
 - Allowed (files/areas): | Sandbox: `docs/sandbox-ops.md`.
 - DO NOT TOUCH (mandatory, never blank):
-- Contracts/data (or "none"): | Dependencies: blocked-by/blocks:
+- Contracts/data (or "none"): | Dependencies:
 - Risks + rollback:
 
 ## Checkpoint
 
-- Record path: | Milestones (relative):
-  - M1 +__m: | M2 +__m:
+- Record path: | Milestones: M1 +__m: | M2 +__m:
 
 ## Budget
 
@@ -51,12 +53,11 @@ Failing command+failure first:
 
 ## Definition of ready (or waiver+reason)
 
-- [ ] Goal/scope/contracts; preflight+selection+reuse+research-first frozen
-- [ ] Testable steps; criteria + related named
-- [ ] Milestones+path; budget; DO NOT TOUCH
+- [ ] Lane/roles/approvals; goal/scope/contracts
+- [ ] Preflight/selection/reuse/research-first frozen
+- [ ] Steps; milestones; budget; DO NOT TOUCH
 
 ## Measurement (fill at closure)
 
-Skill verdict: | Artefact: | First-pass CI: | Fix rounds:
-Review/rounds: | Wall time/dispatches: | Tokens:
-Session-drop: | Max silence/escalations: | Row: [ ]
+Verdict: | Artefact: | 1st CI/fix: | Review:
+Wall/dispatches: | Tokens: | Drop/silence: | Row: [ ]
