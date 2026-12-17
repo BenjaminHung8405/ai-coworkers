@@ -97,3 +97,16 @@ jobs:
         run: node scripts/extract-metrics.mjs --demo
       - name: Six-metrics real measurement rows
         run: node scripts/extract-metrics.mjs > /dev/null
+      # Demo holds the valid example fixture + negatives.
+      # The shipped template is all REPLACE placeholders and
+      # must NOT validate (copy-paste false-pass guard).
+      - name: Project harness checker demo
+        run: node scripts/check-project-harness.mjs --demo
+      - name: Project harness template must not validate
+        run: |
+          if node scripts/check-project-harness.mjs --file templates/project-harness.json > /tmp/harness-template.out 2>&1; then
+            cat /tmp/harness-template.out
+            echo "template validated; REPLACE placeholders must fail"
+            exit 1
+          fi
+          grep -q REPLACE /tmp/harness-template.out

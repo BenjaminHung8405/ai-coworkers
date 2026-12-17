@@ -65,16 +65,16 @@ docs/
   trust-ladder.md    L1/L2/L3, promotion/demotion
   ci.md              Hosted CI: jobs, pins, ruleset
   roles/             ba, architect, qa, reviewer cards
-  gates/             preflight, lanes, research-first, ci, verification,
-                     pr-walkthrough, shared-context
+  gates/             preflight, project-harness, lanes, research-first,
+                     ci, verification, pr-walkthrough, shared-context
   decisions/         ADR-0001..0013, append-only
   skills/            7 core skills only, mirrored to the VM
   correction-rules/  Registry (CR-001 watchdog, CR-002 research-first)
   plans/             Execution plans
   tasks/             Frozen spec, task checkpoints (transient)
-templates/           task, handoff, decision-memo,
-                     guardrail-template, feature-map
-scripts/             Budget, lane + correction-rule checkers,
+templates/           task, handoff, decision-memo, guardrail-template,
+                     feature-map, project-harness.json
+scripts/             Budget/lane/harness/correction checkers,
                      guardrail skeleton
 ```
 

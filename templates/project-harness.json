@@ -1,0 +1,23 @@
+{
+  "project": "REPLACE_WITH_PROJECT_NAME",
+  "type": "REPLACE_WITH_TYPE_web_api_mobile_embedded_docs_mixed",
+  "setup_command": "REPLACE_WITH_EXACT_SETUP_COMMAND_e.g._npm_ci",
+  "verify_command": "REPLACE_WITH_EXACT_VERIFY_COMMAND_e.g._npm_run_verify",
+  "environment": {
+    "runtime": "REPLACE_WITH_PINNED_RUNTIME_e.g._Node_26.10.0_pinned_in_.nvmrc",
+    "lockfiles": ["REPLACE_WITH_LOCKFILE_PATH_e.g._package-lock.json"]
+  },
+  "env_example": { "path": "REPLACE_WITH_ENV_EXAMPLE_PATH_or_use_na_reason" },
+  "seed_fixture": { "command": "REPLACE_WITH_SEED_COMMAND_or_use_na_reason" },
+  "checks": {
+    "smoke": { "command": "REPLACE_WITH_SMOKE_COMMAND_required_all_types" },
+    "preview": { "command": "REPLACE_WITH_PREVIEW_COMMAND_or_use_na_reason" },
+    "hil": { "na_reason": "REPLACE_WITH_SPECIFIC_REASON_or_use_command_required_embedded_mobile" }
+  },
+  "ci": { "duration_budget_min": 15, "flaky_budget": 1 },
+  "test_quality": {
+    "fail_before_fix": true,
+    "negative_case": { "command": "REPLACE_WITH_NEGATIVE_CASE_COMMAND_or_use_na_reason" }
+  },
+  "architecture": { "command": "REPLACE_WITH_ARCHITECTURE_CHECK_COMMAND_or_use_na_reason" }
+}

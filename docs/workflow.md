@@ -16,8 +16,8 @@ firmware/network/safety/irreversible: full roles, exact
 ## Steps
 
 0. **Preflight + Initiation** ([gates/preflight.md](gates/preflight.md)):
-   audit PASS/SETUP/SKIP before spec; sponsor, decider,
-   outcome + non-goals, charter, privacy; assign lane.
+   audit PASS/SETUP/SKIP+harness pre-spec; sponsor/decider,
+   outcome/non-goals, charter, privacy; lane.
 1. **Discovery / BA** (triggered; [roles/ba.md](roles/ba.md)) →
    `docs/srs.md` + decision memo; research-first domain
    flagged only ([gate](gates/research-first.md)).
@@ -38,8 +38,8 @@ firmware/network/safety/irreversible: full roles, exact
    negatives. One task/branch; CI; no solo scope/contract
    change ([tooling.md](tooling.md)).
 7. **QA** (triggered; [roles/qa.md](roles/qa.md)): tests +
-   real-app artefact; research-first checklist → cases; no
-   checklist = Not verified.
+   app artefact; research-first checklist → cases;
+   no checklist = Not verified.
 8. **Reviewer** (triggered; [roles/reviewer.md](roles/reviewer.md)):
    independent, no write access; repeat → correction→rule.
 9. **Release — #3** per lane/trust ([trust-ladder.md](trust-ladder.md));
@@ -47,8 +47,8 @@ firmware/network/safety/irreversible: full roles, exact
 
 ## Closure rule
 
-One update: handoff ([templates/handoff.md](../templates/handoff.md));
-skill verdict + evidence → catalog; measurement row
+Update: handoff ([templates/handoff.md](../templates/handoff.md));
+skill verdict+evidence → catalog; measurement row
 ([measurement.md](measurement.md); escaped defect
 `pending-14d` + revisit); Now row removed
 ([status.md](status.md)). No verdict/row = not closed.
