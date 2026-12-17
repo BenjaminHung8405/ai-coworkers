@@ -30,7 +30,7 @@ generation. Blocked items still count.
 
 ## Measurement snapshot
 
-13 measured tasks under the rebuilt harness: CAT-001
+14 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -67,6 +67,11 @@ one-command gate + manifest checker merged PR #8 c6e66c6
 3 fix rounds; pilot SETUP gap (aeroponics: no root
 setup/verify or manifest, separate project-repo task);
 revisit 2026-12-31.
+FACTORY-PR-D row #14 (2026-12-17): queue/WIP/review
+capacity gate + checker merged PR #10 a590cb4, CI all
+pass, QA PASS, Reviewer findings fixed 3 rounds;
+Phase 1 implementation slices PR-A..D done, pilot gate
+remains data-based; revisit 2026-12-31.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Preliminary 10-task review: artefact 10/10 rows; escaped
 defects still pending-14d (final review after 2026-12-31);
