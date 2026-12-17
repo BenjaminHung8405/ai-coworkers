@@ -116,7 +116,7 @@ that does not apply says why, it is not deleted.
 UI/design tasks check catalog design skills at
 Architect/plan, alongside research-first — e.g.
 `ui-ux-pro-max`, `hallmark`, `design-taste-frontend`,
-`modern-web-guidance`, `astryx` in
+`modern-web-guidance`, `astryx`, `antialgorithm` in
 [catalog.md](../catalog.md). A UI task is a pull trigger:
 leader selects from catalog, vets on first pull,
 implements into the project, records choice + rejected
