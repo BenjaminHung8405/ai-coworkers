@@ -36,7 +36,8 @@ concurrency:
 jobs:
   ci:
     name: ci
-    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, mac-mini-ai]
     steps:
       # actions/checkout v6, actions/setup-node v6 — current majors, also used
       # in the team repos (see docs/ci.md). fetch-depth 0 so gitleaks
