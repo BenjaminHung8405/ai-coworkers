@@ -9,6 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Age | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| hard-gate-default | ai-coworkers | 6 Code | Coder (subagent) | running | 0m | 2026-12-18T09:55:27+07:00 | QA + Reviewer on PR this session | `docs/tasks/hard-gate-default.checkpoint.md` | None |
 
 WIP limits: ≤2 running, ≤3 in review
 ([gates/queue.md](gates/queue.md)); review full stops
