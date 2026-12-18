@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Age | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| hard-gate-default | ai-coworkers | 6 Code | Coder (subagent) | running | 0m | 2026-12-18T09:55:27+07:00 | QA + Reviewer on PR this session | `docs/tasks/hard-gate-default.checkpoint.md` | None |
+| hard-gate-default | ai-coworkers | 6 Code fix round | Coder (subagent) | running | 0m | 2026-12-18T10:00:00+07:00 | QA + Reviewer re-check PR #14 this session | `docs/tasks/hard-gate-default.checkpoint.md` | None |
 
 WIP limits: ≤2 running, ≤3 in review
 ([gates/queue.md](gates/queue.md)); review full stops
@@ -19,6 +19,16 @@ generation. Blocked items still count.
 
 | PR/task | Project | State/ready | Head SHA | Age | Review wait | Blocker | Owner | Next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## One-line ops log
+
+Hard-gate one-line ops exceptions
+([gates/hard-gate.md](gates/hard-gate.md)): the leader
+appends one line per op when it runs. No log line, no
+exception.
+
+| Date | Op | Why exception | Result |
+| --- | --- | --- | --- |
 
 ## Decisions waiting on Ben
 

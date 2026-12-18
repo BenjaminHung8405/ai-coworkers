@@ -5,11 +5,11 @@ Leader settles/dispatches. Agent files EN; deliverables VI.
 ## Hard gate ([gate](gates/hard-gate.md))
 
 No Step 0 preflight+brief ⇒ leader blocks Coder dispatch,
-no silent waiver; logged one-line exception only.
+no silent waiver; logged one-line ops exception only.
 
 ## Lanes ([gate](gates/lanes.md))
 
-Classify Step 0 by highest trigger; doubt escalates.
+Classify Step 0 by top trigger; doubt escalates.
 Fast = reversible/local/known, Ben-approved frame; #3
 waived only earned-L3 small maintenance. Standard = scope/
 behaviour/contract/new domain/UI/cross-module. High-risk =
@@ -65,7 +65,7 @@ step/done/next/blocker/artefact/activity; update ≥15m, push
 small. Silence 20m = breach; watchdog 5m marks `stale`, alerts
 leader. Ladder: self-check → nudge 10m → 30m take over/re-spawn
 narrowed. Interrupt Ben only if leader silent, blocker
-Ben's, or re-spawn breaches. >10m late, no revised
+Ben's, or re-spawn breaches. >10m late, no new
 estimate+reason → ladder; second revision → leader review. No Now row+checkpoint = no dispatch.
 
 ## Authority matrix

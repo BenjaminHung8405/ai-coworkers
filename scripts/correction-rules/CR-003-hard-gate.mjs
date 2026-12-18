@@ -21,13 +21,24 @@
 // Checks (both modes): the gate file exists with Trigger,
 // Rule, One-line ops exception, Logging, and Approvals
 // sections plus the load-bearing markers (every code/IT
-// task, leader blocks Coder dispatch, no silent waiver,
-// QA Not verified / Reviewer bounce, exception bounds,
-// log-line fields, #1/#2 unchanged, fuel off-limits);
+// task, no other bypass, leader blocks Coder dispatch,
+// brief per templates/task.md incl. research-first
+// checklist + lane/roles/approvals, no silent/general
+// waiver with the harness-gap waiver named as preflight
+// item 7 only, QA Not verified / Reviewer bounce,
+// exception every-condition bounds incl. no landed repo
+// change / committed change = open task / no compound
+// commands or scripts / no git push or gh pr merge /
+// auth-billing-data-network-external-behaviour excluded,
+// uncertainty/growth ends exception, single log home in
+// status One-line ops log with leader appending and
+// no-log-no-exception, #1/#2 unchanged, fuel off-limits);
 // workflow links the gate and states the block rule +
-// one-line exception; templates/task.md Ready checklist
-// carries the hard-gate line; README rules bullet points
-// at the gate. Exit 0 = pass, 1 = check failure
+// logged one-line ops exception; templates/task.md Ready
+// checklist carries the hard-gate line and Input keeps
+// files/links/IDs; status carries the One-line ops log
+// section; README rules bullet points at the gate.
+// Exit 0 = pass, 1 = check failure
 // (`CR-003: FAIL — ... <file>`), 2 = usage.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -115,16 +126,34 @@ requireMarkers('docs/gates/hard-gate.md', [
   ['every code/IT task trigger', /[Ee]very code\/IT task/],
   ['Step 0 preflight + brief precondition', /Step 0 preflight/],
   ['leader blocks Coder dispatch rule', /leader blocks Coder\s+dispatch/],
-  ['no silent waiver rule', /[Nn]o silent\s+waiver/],
+  ['no other bypass rule', /no other\s+bypass/],
+  ['brief per templates/task.md', /templates\/task\.md/],
+  ['brief incl. research-first checklist, lane/roles/approvals', /incl\. research-first\s+checklist,\s*lane\/roles\/approvals/],
+  ['no silent waiver rule', /[Nn]o\s+silent waiver/],
+  ['no general waiver rule', /no general waiver/],
+  ['harness-gap waiver named', /harness-gap\s+waiver/],
+  ['harness-gap waiver is preflight item 7', /item 7/],
   ['QA Not verified rule', /Not verified/],
   ['Reviewer bounce rule', /Reviewer bounces/],
-  ['exception single command/read-only bound', /single command or a read-only check/],
+  ['exception every-condition bound', /every condition holds/],
+  ['exception read-only bound', /a read-only check/],
+  ['exception no landed repo change bound', /landing no change in repo/],
+  ['committed change means open task', /committed file or code\s+change means open a task/],
+  ['exception single command bound', /a single command, one step/],
+  ['compound commands/scripts excluded', /no compound commands or\s+scripts/],
+  ['git push excluded', /no `git push`/],
+  ['gh pr merge excluded', /no `gh pr merge`/],
+  ['auth/billing/data/network/external-behaviour excluded', /auth\/billing\/data\/network\/external-behaviour/],
   ['exception no contract/schema bound', /no contract or schema change/],
   ['exception no production/deploy/flash bound', /no production, deploy, or flash/],
   ['exception no secret/credential bound', /no secret or credential/],
   ['exception no spending bound', /no spending/],
-  ['exception growth rule', /grows past one line or one step/],
-  ['log-line fields', /date,\s*\n?op, why exception, result/],
+  ['uncertainty ends exception', /ends\s+the exception/],
+  ['exception growth rule', /grows past one line or one\s+step/],
+  ['single log home status ops log', /One-line ops log/],
+  ['log owner leader appends', /only\s+writer\) appends one line/],
+  ['log-line fields', /date, op, why exception,\s*\n?result/],
+  ['no log no exception', /No log line, no\s+exception/],
   ['big work #1/#2 unchanged', /#1 spec freeze and #2 plan/],
   ['fuel off-limits rule', /fuel (is|remains) off-limits/i],
 ]);
@@ -135,12 +164,19 @@ requireMarkers('docs/workflow.md', [
   ['link to gates/hard-gate.md', /\(gates\/hard-gate\.md\)/],
   ['leader blocks Coder dispatch wording', /leader blocks Coder dispatch/],
   ['no silent waiver wording', /no silent waiver/],
-  ['one-line exception pointer', /one-line exception/],
+  ['logged one-line ops exception wording', /logged one-line ops exception only/],
 ]);
 
 // Task template: Ready checklist hard-gate line.
 requireMarkers('templates/task.md', [
   ['Ready hard-gate line', /- \[ \] Hard gate: Step 0\+brief or logged one-line exception/],
+  ['Input files/links/IDs', /Input \(files\/links\/IDs\)/],
+]);
+
+// Status board: single exception-log home.
+requireMarkers('docs/status.md', [
+  ['One-line ops log section', /^## One-line ops log$/m],
+  ['ops log no-log-no-exception', /No log line, no\s+exception/],
 ]);
 
 // README: rules bullet pointer.

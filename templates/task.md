@@ -4,7 +4,7 @@
 - Lane: fast/standard/high-risk | Triggers: docs/gates/lanes.md
 - Roles+why: | Approvals #1/#2/#3: | Merge: standing(ai-coworkers)/Ben
 - Goal:
-- Input (files/links): | Output (file+schema):
+- Input (files/links/IDs): | Output (file+schema):
 - Acceptance (→tests/artefacts): [ ]
 
 ## Preflight (PASS/SETUP/SKIP+reason; no waiver)

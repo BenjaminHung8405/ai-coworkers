@@ -19,50 +19,63 @@ applies means it does not apply.
 
 ## Rule — leader blocks Coder dispatch
 
-Before Coder dispatch, the brief (per
-`templates/task.md`) must carry the Step 0 preflight
+Before Coder dispatch, the brief per
+`templates/task.md` incl. research-first checklist,
+lane/roles/approvals must carry the Step 0 preflight
 report or a valid citation per
-[preflight.md](preflight.md), plus the brief itself:
-goal, scope, DO NOT TOUCH, acceptance, selection record,
-checkpoint, budget. Missing Step 0 preflight or missing
-brief: the leader blocks Coder dispatch. No silent
-waiver — proceeding anyway and noting it later is a
-breach, not a waiver; any waiver is explicit in the
-brief with owner, reason, scope, and expiry, or it does
-not exist. If work was dispatched without Step 0 +
-brief (and is not a logged one-line exception), QA
-marks it `Not verified` and the Reviewer bounces it,
-however green the tests.
+[preflight.md](preflight.md). Missing Step 0 preflight
+or missing brief: the leader blocks Coder dispatch. No
+silent waiver and no general waiver — proceeding anyway
+and noting it later is a breach, not a waiver. The only
+waiver in this gate's scope is the pre-existing
+harness-gap waiver in [preflight.md](preflight.md)
+item 7 (owner + reason + scope + expiry ≤30 days,
+harness gap only, recorded in the Step 0 report); it
+never waives the Step 0 report/citation or the brief
+itself. If work was dispatched without Step 0 + brief
+(and is not a logged one-line ops exception), QA marks
+it `Not verified` and the Reviewer bounces it, however
+green the tests.
 
 ## One-line ops exception
 
 A quick one-line op may run without Step 0 + brief only
 when every condition holds:
 
-- a single command or a read-only check, one step;
-- no code or file change beyond a trivial, reversible
-  one;
+- a read-only check, or ops landing no change in repo —
+  any committed file or code change means open a task
+  (Step 0 + brief) first, fast lane included;
+- a single command, one step — no compound commands or
+  scripts;
+- no `git push`, no `gh pr merge`;
 - no contract or schema change;
+- no auth/billing/data/network/external-behaviour
+  change;
 - no production, deploy, or flash touch;
 - no secret or credential touch;
 - no spending;
 - not fuel — fuel is off-limits and is never an
   exception.
 
-If the op grows past one line or one step, it stops
-being an exception: stop, open the task through Step 0
-preflight + brief, and only then continue. Growth is
-judged by what the op turned into, not by what it was
-called at the start.
+Uncertainty about whether every condition holds ends
+the exception: open the task through Step 0 preflight +
+brief instead. If the op grows past one line or one
+step, it stops being an exception: stop, open the task
+through Step 0 preflight + brief, and only then
+continue. Growth is judged by what the op turned into,
+not by what it was called at the start.
 
 ## Logging
 
-Every one-line exception leaves one log line — date,
-op, why exception, result — in the task checkpoint or
-status board, or in the brief if one exists. No log
-line, no exception: an unlogged op is treated as work
-dispatched without the gate (QA `Not verified`,
-Reviewer bounce).
+Single home: the `## One-line ops log` section in
+[status.md](../status.md). The leader (the board's only
+writer) appends one line — date, op, why exception,
+result — when the op runs: op + why recorded as it
+runs, result filled into the same line right after. A
+parent-task checkpoint may link the line; it never
+substitutes for it. No log line, no exception: an
+unlogged op is treated as work dispatched without the
+gate (QA `Not verified`, Reviewer bounce).
 
 ## Approvals and boundaries unchanged
 

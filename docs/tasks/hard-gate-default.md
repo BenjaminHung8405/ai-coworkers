@@ -24,8 +24,10 @@
   additions offset by trims; [x] CR-003 schema PASS +
   negative demo fails; [x] markdown lint clean on
   changed files (full-repo pre-existing errors noted in
-  Evidence); [ ] branch pushed, PR open, not merged,
-  no measurement row yet (Coder report carries PR).
+  Evidence); [x] branch pushed, PR #14 open, not merged,
+  no measurement row yet; fix round after QA PASS +
+  Reviewer REQUEST CHANGES (waiver/exception/logging
+  tightened, see Evidence).
 
 ## Ben decision (recorded)
 
@@ -117,7 +119,8 @@ approvals spec/plan (#1/#2); fuel off-limits unchanged.
   `templates/task.md`, `README.md`,
   `scripts/correction-rules/CR-003-hard-gate.mjs`,
   `docs/correction-rules/registry.md`, this brief,
-  checkpoint, `docs/status.md` Now row.
+  checkpoint, `docs/status.md` Now row + One-line ops
+  log section (single exception-log home).
 - DO NOT TOUCH: main clone `~/Code/ai-coworkers` and
   untracked `docs/handoffs/`, fuel, main (no merge),
   measurement row (closure after QA + Reviewer),
@@ -187,6 +190,30 @@ budget H1 1797/1800, H2 reviewer 3394/3400, catalog
   `templates/handoff.md` MD033 — out of this task's
   scope, flagged for leader; PR CI lint may fail on
   those regardless of this change.
+
+- Fix round (QA PASS, Reviewer REQUEST CHANGES, PR #14):
+  general waiver removed — only pre-existing harness-gap
+  waiver (preflight item 7, named as such) remains;
+  exception tightened to read-only check / ops landing
+  no repo change (any committed change = open task;
+  compound commands/scripts, `git push`, `gh pr merge`,
+  auth/billing/data/network/external-behaviour excluded;
+  uncertainty/growth ends it); single log home = status
+  `## One-line ops log`, leader appends when op runs,
+  no-log-no-exception; CR-003 markers added (no other
+  bypass, every-condition/exclusion bounds, log home,
+  workflow logged wording, template Input IDs) +
+  registry row updated, blank line before CR-003 row
+  removed; brief enumeration per templates/task.md incl.
+  research-first checklist, lane/roles/approvals;
+  template Input (files/links/IDs) restored. Budget:
+  H1 1796/1800 PASS (workflow 3457→3453 chars, template
+  1783→1787 chars, caps unraised), status 1686/4000.
+  Correction rules schema PASS (CR-001/002/003).
+  Negative demo scratch: push/merge exclusion line
+  replaced → runner exit 1 naming
+  `docs/gates/hard-gate.md`; scratch deleted.
+  Markdown lint changed files: 0 errors.
 
 ## Measurement (fill at closure)
 
