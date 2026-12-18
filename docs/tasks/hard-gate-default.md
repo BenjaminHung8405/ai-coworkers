@@ -258,7 +258,18 @@ budget H1 1797/1800, H2 reviewer 3394/3400, catalog
   re-breach the H1 cap. Accepted as cosmetic only,
   recorded here per Reviewer.
 
+- Closure (leader): QA PASS 10/10, Reviewer APPROVE;
+  minors non-blocking, listed: minor 6 H1-offset
+  wording trims accepted as cosmetic (above), no rule
+  or checker marker dropped. CI run 50214658652 green
+  exact head `e9fedd5`. Status Now row removed,
+  one-line ops log kept. Merge PR #14 under standing
+  authority after closure CI green exact closure SHA.
+
 ## Measurement (fill at closure)
 
-Skill verdict: none pulled. Row written: [ ] — leader
-closure after QA + Reviewer, not in this task.
+Skill verdict: none pulled — verdict n/a. Row written:
+[x] row #15 in `docs/measurement.md` (type=harness
+lane=standard, fix_rounds=2, failure=pending-14d,
+revisit 2027-01-01; unavailable fields recorded
+honestly, never estimated).
