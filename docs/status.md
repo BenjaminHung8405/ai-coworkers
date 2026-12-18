@@ -19,6 +19,18 @@ generation. Blocked items still count.
 | PR/task | Project | State/ready | Head SHA | Age | Review wait | Blocker | Owner | Next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
+## One-line ops log
+
+Hard-gate one-line ops exceptions
+([gates/hard-gate.md](gates/hard-gate.md)): the leader
+appends one line per op when it runs. No log line, no
+exception. A dirty-tree line counts as logged; it
+lands with the next leader commit (board maintenance,
+neither Coder dispatch nor a second exception).
+
+| Date | Op | Why exception | Result |
+| --- | --- | --- | --- |
+
 ## Decisions waiting on Ben
 
 | Decision | Options | Recommendation | Asked | Blocking |
@@ -30,7 +42,7 @@ generation. Blocked items still count.
 
 ## Measurement snapshot
 
-14 measured tasks under the rebuilt harness: CAT-001
+15 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -72,6 +84,10 @@ capacity gate + checker merged PR #10 a590cb4, CI all
 pass, QA PASS, Reviewer findings fixed 3 rounds;
 Phase 1 implementation slices PR-A..D done, pilot gate
 remains data-based; revisit 2026-12-31.
+HARD-GATE-DEFAULT row #15 (2026-12-18): Step 0 preflight +
+brief hard gate before Coder dispatch, logged one-line ops
+exception, CR-003; PR #14, QA PASS 10/10, Reviewer APPROVE
+(minors non-blocking), 2 fix rounds; revisit 2027-01-01.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Preliminary 10-task review: artefact 10/10 rows; escaped
 defects still pending-14d (final review after 2026-12-31);

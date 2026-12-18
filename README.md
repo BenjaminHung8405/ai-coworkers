@@ -36,6 +36,10 @@ Promote-after-3 positive verdicts; delete-after-20 unpulled.
   trust; high-risk exact-artifact #3. ai-coworkers PR merge
   follows workflow authority matrix. Denylist/spending/
   production stay Ben's.
+- Hard gate: no Step 0 preflight + brief, no Coder
+  dispatch — leader blocks, no silent waiver; logged
+  one-line ops exception only
+  ([docs/gates/hard-gate.md](docs/gates/hard-gate.md)).
 - Preflight before spec ([docs/gates/preflight.md](docs/gates/preflight.md)).
 - Research-first: every IT task names its domain
   authoritative source + sourced checklist before coding
@@ -65,11 +69,13 @@ docs/
   trust-ladder.md    L1/L2/L3, promotion/demotion
   ci.md              Hosted CI: jobs, pins, ruleset
   roles/             ba, architect, qa, reviewer cards
-  gates/             preflight, project-harness, lanes, research-first,
+  gates/             preflight, hard-gate, project-harness, lanes,
+                     research-first,
                      ci, verification, pr-walkthrough, shared-context
   decisions/         ADR-0001..0013, append-only
   skills/            7 core skills only, mirrored to the VM
-  correction-rules/  Registry (CR-001 watchdog, CR-002 research-first)
+  correction-rules/  Registry (CR-001 watchdog, CR-002 research-first,
+                     CR-003 hard-gate)
   plans/             Execution plans
   tasks/             Frozen spec, task checkpoints (transient)
 templates/           task, handoff, decision-memo, guardrail-template,
