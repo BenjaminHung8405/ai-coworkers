@@ -23,9 +23,9 @@ superpowers: | skills: | dirty/DO NOT TOUCH: | harness:
 - Task class+failure mode:
 - Skill/none (core/mirror only): | Pin: | Why:
 - UI/design catalog check: pulled/rejected+why:
-- Rejected+why: | Cost vs 8000: | Lands at:
+- Rejected+why: | Cost/8000: | Lands at:
 
-## Reuse lookup
+## Reuse
 
 Graph/search: | Reuse/extend/new+why:
 
@@ -50,11 +50,11 @@ Review wait: | Interventions/approvals/audit:
 
 Dispatches/fix/wall: | Over: stop+report.
 
-## Red-Before-Green (mandatory)
+## Red-Before-Green (must)
 
-Failing command+failure first:
+Failing cmd+failure first:
 
-## Ready (or waiver+reason)
+## Ready (waiver+reason; hard gate excepted)
 
 - [ ] Lane/roles/approvals; goal/scope/contracts
 - [ ] Preflight/selection/reuse/research-first; steps/budget

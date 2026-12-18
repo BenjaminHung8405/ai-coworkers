@@ -23,19 +23,30 @@
 // sections plus the load-bearing markers (every code/IT
 // task, no other bypass, leader blocks Coder dispatch,
 // brief per templates/task.md incl. research-first
-// checklist + lane/roles/approvals, no silent/general
-// waiver with the harness-gap waiver named as preflight
-// item 7 only, QA Not verified / Reviewer bounce,
-// exception every-condition bounds incl. no landed repo
-// change / committed change = open task / no compound
+// checklist (or explicit N/A + reason where the
+// research-first gate allows) + lane/roles/approvals,
+// no silent/general waiver with the harness-gap waiver
+// named as preflight item 7 only (expiry <=30 days,
+// never waives Step 0/brief), QA Not verified /
+// Reviewer bounce, exception every-condition bounds
+// incl. no landed repo change / no working-tree, index,
+// or commit change (no pre-task edit laundering) /
+// committed change = open task, fast lane included /
+// denylist+fuel bullet / no compound
 // commands or scripts / no git push or gh pr merge /
 // auth-billing-data-network-external-behaviour excluded,
 // uncertainty/growth ends exception, single log home in
-// status One-line ops log with leader appending and
-// no-log-no-exception, #1/#2 unchanged, fuel off-limits);
-// workflow links the gate and states the block rule +
-// logged one-line ops exception; templates/task.md Ready
-// checklist carries the hard-gate line and Input keeps
+// status One-line ops log with leader appending when
+// the op runs, result right after, checkpoint never
+// substitutes, dirty-tree line counts as logged and
+// rides the next leader commit / same-session board-
+// maintenance commit+push (neither Coder dispatch nor
+// a second exception), no-log-no-exception, #1/#2
+// unchanged, fuel off-limits); workflow links the gate
+// and states the block rule + logged one-line ops
+// exception; templates/task.md Ready heading excepts
+// the hard gate, its checklist carries the hard-gate
+// line, and Input keeps
 // files/links/IDs; status carries the One-line ops log
 // section; README rules bullet points at the gate.
 // Exit 0 = pass, 1 = check failure
@@ -128,17 +139,24 @@ requireMarkers('docs/gates/hard-gate.md', [
   ['leader blocks Coder dispatch rule', /leader blocks Coder\s+dispatch/],
   ['no other bypass rule', /no other\s+bypass/],
   ['brief per templates/task.md', /templates\/task\.md/],
-  ['brief incl. research-first checklist, lane/roles/approvals', /incl\. research-first\s+checklist,\s*lane\/roles\/approvals/],
+  ['brief incl. research-first checklist or N/A+reason, lane/roles/approvals', /incl\. research-first checklist\s+\(or explicit `N\/A` \+ reason where\s+\[research-first\.md\]\(research-first\.md\) allows it\),\s+lane\/roles\/approvals/],
   ['no silent waiver rule', /[Nn]o\s+silent waiver/],
   ['no general waiver rule', /no general waiver/],
   ['harness-gap waiver named', /harness-gap\s+waiver/],
   ['harness-gap waiver is preflight item 7', /item 7/],
+  ['harness-gap waiver expiry ≤30 days', /expiry ≤30 days/],
+  ['waiver never waives Step 0/brief', /never waives the Step 0 report\/citation or the brief/],
   ['QA Not verified rule', /Not verified/],
   ['Reviewer bounce rule', /Reviewer bounces/],
   ['exception every-condition bound', /every condition holds/],
   ['exception read-only bound', /a read-only check/],
   ['exception no landed repo change bound', /landing no change in repo/],
   ['committed change means open task', /committed file or code\s+change means open a task/],
+  ['exception no working-tree/index/commit change', /no working-tree, index, or commit\s+change/],
+  ['pre-task edit laundering barred', /pre-task\s+edit cannot be laundered/],
+  ['fast lane included', /fast lane included/],
+  ['denylist+fuel exception bullet', /- not denylist, not fuel/],
+  ['denylist/fuel never an exception', /never an exception/],
   ['exception single command bound', /a single command, one step/],
   ['compound commands/scripts excluded', /no compound commands or\s+scripts/],
   ['git push excluded', /no `git push`/],
@@ -154,6 +172,14 @@ requireMarkers('docs/gates/hard-gate.md', [
   ['log owner leader appends', /only\s+writer\) appends one line/],
   ['log-line fields', /date, op, why exception,\s*\n?result/],
   ['no log no exception', /No log line, no\s+exception/],
+  ['checkpoint never substitutes', /never\s+substitutes for it/],
+  ['result right after', /result filled into the same line right after/],
+  ['log line appended when op runs', /appended to the status board when the\s+op runs/],
+  ['dirty-tree line counts as logged', /dirty-tree line counts as logged/],
+  ['log line rides next leader commit', /ride the next leader commit/],
+  ['same-session board-maintenance commit', /no\s+commit lands within the same session/],
+  ['log landing board-maintenance commit/push', /maintenance commit\/push of the log line/],
+  ['log landing neither dispatch nor second exception', /neither\s+Coder dispatch nor a second exception/],
   ['big work #1/#2 unchanged', /#1 spec freeze and #2 plan/],
   ['fuel off-limits rule', /fuel (is|remains) off-limits/i],
 ]);
@@ -169,6 +195,7 @@ requireMarkers('docs/workflow.md', [
 
 // Task template: Ready checklist hard-gate line.
 requireMarkers('templates/task.md', [
+  ['Ready heading hard gate excepted', /^## Ready \(waiver\+reason; hard gate excepted\)$/m],
   ['Ready hard-gate line', /- \[ \] Hard gate: Step 0\+brief or logged one-line exception/],
   ['Input files/links/IDs', /Input \(files\/links\/IDs\)/],
 ]);

@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Age | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| hard-gate-default | ai-coworkers | 6 Code fix round | Coder (subagent) | running | 0m | 2026-12-18T10:00:00+07:00 | QA + Reviewer re-check PR #14 this session | `docs/tasks/hard-gate-default.checkpoint.md` | None |
+| hard-gate-default | ai-coworkers | 6 Code fix round 2 | Coder (subagent) | running | 0m | 2026-12-18T10:06:00+07:00 | QA + Reviewer re-check PR #14 this session | `docs/tasks/hard-gate-default.checkpoint.md` | None |
 
 WIP limits: ≤2 running, ≤3 in review
 ([gates/queue.md](gates/queue.md)); review full stops
@@ -25,7 +25,9 @@ generation. Blocked items still count.
 Hard-gate one-line ops exceptions
 ([gates/hard-gate.md](gates/hard-gate.md)): the leader
 appends one line per op when it runs. No log line, no
-exception.
+exception. A dirty-tree line counts as logged; it
+lands with the next leader commit (board maintenance,
+neither Coder dispatch nor a second exception).
 
 | Date | Op | Why exception | Result |
 | --- | --- | --- | --- |

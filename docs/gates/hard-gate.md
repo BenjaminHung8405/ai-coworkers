@@ -20,7 +20,9 @@ applies means it does not apply.
 ## Rule — leader blocks Coder dispatch
 
 Before Coder dispatch, the brief per
-`templates/task.md` incl. research-first checklist,
+`templates/task.md` incl. research-first checklist
+(or explicit `N/A` + reason where
+[research-first.md](research-first.md) allows it),
 lane/roles/approvals must carry the Step 0 preflight
 report or a valid citation per
 [preflight.md](preflight.md). Missing Step 0 preflight
@@ -42,7 +44,9 @@ green the tests.
 A quick one-line op may run without Step 0 + brief only
 when every condition holds:
 
-- a read-only check, or ops landing no change in repo —
+- a read-only check, or ops landing no change in repo:
+  no working-tree, index, or commit change — a pre-task
+  edit cannot be laundered through the exception, and
   any committed file or code change means open a task
   (Step 0 + brief) first, fast lane included;
 - a single command, one step — no compound commands or
@@ -54,8 +58,8 @@ when every condition holds:
 - no production, deploy, or flash touch;
 - no secret or credential touch;
 - no spending;
-- not fuel — fuel is off-limits and is never an
-  exception.
+- not denylist, not fuel — denylist work and fuel are
+  off-limits and never an exception.
 
 Uncertainty about whether every condition holds ends
 the exception: open the task through Step 0 preflight +
@@ -76,6 +80,18 @@ parent-task checkpoint may link the line; it never
 substitutes for it. No log line, no exception: an
 unlogged op is treated as work dispatched without the
 gate (QA `Not verified`, Reviewer bounce).
+
+The line must be appended to the status board when the
+op runs; a dirty-tree line counts as logged. Landing
+it is leader board maintenance, not part of the op:
+the line may ride the next leader commit, and if no
+commit lands within the same session the leader
+commits it as board maintenance. That board-
+maintenance commit/push of the log line is neither
+Coder dispatch nor a second exception. The exception
+op itself still lands no working-tree, index, or
+commit change; the leader's log line in `status.md`
+is the sole board change, landed only by this route.
 
 ## Approvals and boundaries unchanged
 

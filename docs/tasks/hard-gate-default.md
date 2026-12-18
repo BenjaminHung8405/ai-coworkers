@@ -27,7 +27,11 @@
   Evidence); [x] branch pushed, PR #14 open, not merged,
   no measurement row yet; fix round after QA PASS +
   Reviewer REQUEST CHANGES (waiver/exception/logging
-  tightened, see Evidence).
+  tightened, see Evidence); fix round 2 after QA PASS +
+  Reviewer REQUEST CHANGES (Ready heading excepts hard
+  gate, log landing route, working-tree/denylist
+  bounds, CR-003 markers, research-first N/A carve-out;
+  minor 6 accepted not restored, see Evidence).
 
 ## Ben decision (recorded)
 
@@ -214,6 +218,45 @@ budget H1 1797/1800, H2 reviewer 3394/3400, catalog
   replaced → runner exit 1 naming
   `docs/gates/hard-gate.md`; scratch deleted.
   Markdown lint changed files: 0 errors.
+
+- Fix round 2 (QA PASS, Reviewer REQUEST CHANGES,
+  PR #14): template Ready heading is now
+  `## Ready (waiver+reason; hard gate excepted)` so the
+  waiver cannot be read over the hard-gate checkbox,
+  offset by template trims (Reuse lookup→Reuse,
+  (mandatory)→(must), command→cmd, Cost vs 8000→
+  Cost/8000); exception now bars any working-tree,
+  index, or commit change (pre-task edit cannot be
+  laundered) and excludes denylist alongside fuel;
+  logging landing route stated: line appended to the
+  status board when the op runs, dirty-tree line counts
+  as logged, rides the next leader commit or a
+  same-session board-maintenance commit, and that
+  commit/push is neither Coder dispatch nor a second
+  exception; brief requirement references the
+  research-first explicit `N/A` + reason carve-out;
+  CR-003 markers added (never waives Step 0/brief,
+  expiry ≤30 days, fast lane included, checkpoint never
+  substitutes, result right after, denylist+fuel
+  exception bullet, Ready heading, working-tree/index,
+  denylist, log landing route) and registry claim
+  aligned. Budget: H1 1796/1800 PASS (template
+  1787→1785 chars, heading +17 offset by trims, caps
+  unraised), status 1722/4000. Correction rules schema
+  PASS (CR-001/002/003; CR-003 runtime with `--now`
+  exit 0). Negative demo scratch outside repo: Ready
+  heading reverted → runner exit 1 naming
+  `templates/task.md`; dirty-tree log line removed →
+  runner exit 1 naming `docs/gates/hard-gate.md`;
+  scratch deleted. Markdown lint changed files
+  (6 `.md`): 0 errors.
+- Minor 6 accepted, not restored: the H1-offset wording
+  trims in workflow/template (abbreviated labels and
+  link text) stand as-is. No rule or checker marker was
+  dropped — CR-001/002/003 schema PASS proves the
+  markers — and restoring the longer wording would
+  re-breach the H1 cap. Accepted as cosmetic only,
+  recorded here per Reviewer.
 
 ## Measurement (fill at closure)
 
