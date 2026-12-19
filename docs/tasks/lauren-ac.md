@@ -26,14 +26,14 @@ superpowers: n/a | skills: none pulled (template edit; systematic-debugging is t
 
 ## Scope
 
-- Allowed: templates/task.md, docs/catalog.md, docs/tasks/lauren-ac.md, docs/measurement.md row, docs/status.md snapshot
-- DO NOT TOUCH (never blank): workflow/roles/gates prose, main clone dirty tree, fuel, production
+- Allowed: templates/task.md, templates/handoff.md, docs/catalog.md, docs/workflow.md + docs/principles.md (effort line + budget trims only, no rule loss), docs/tasks/lauren-ac.md, docs/measurement.md row, docs/status.md snapshot
+- DO NOT TOUCH (never blank): roles/gates prose, workflow rules (trims must not drop meaning), main clone dirty tree, fuel, production
 - Contracts/data (or none): none | Dependencies: self-hosted runner mac-mini-ai
 - Risks+rollback: budget caps; revert PR
 
 ## Queue (docs/gates/queue.md)
 
-Running 1/2 | Review 0/3 | Slice files: templates/task.md, docs/catalog.md
+Running 1/2 | Review 0/3 | Slice files: templates/task.md, templates/handoff.md, docs/catalog.md, docs/workflow.md
 
 ## Budget
 

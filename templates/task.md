@@ -1,13 +1,13 @@
 # Task
 
 - ID: TASK-___ | Project: | Role: | Trust:
-- Lane: fast/standard/high-risk (docs/gates/lanes.md) | Effort: low/standard/deep=derived lane, override+why:
-- Roles+why: | Approvals #1/#2/#3: | Merge: standing/Ben
+- Lane: fast/standard/high-risk (docs/gates/lanes.md) | Effort: low/standard/deep=fast/standard/high-risk, override+why:
+- Roles+why: | Approvals #1/#2/#3: | Merge: standing(ai-coworkers)/Ben
 - Goal:
 - Input (files/links/IDs): | Output (file+schema):
-- Acceptance: [ ]
+- Acceptance (→tests): [ ]
 
-## Preflight (PASS/SETUP/SKIP+why)
+## Preflight (PASS/SETUP/SKIP+why; no waiver)
 
 structure: | charter/SRS/ADR: | ponytail/graphify:
 superpowers: | skills: | dirty/DO-NOT-TOUCH: | harness:
@@ -36,11 +36,11 @@ Graph: | Reuse/extend/new+why:
 - Contracts/data (or none): | Dependencies:
 - Risks+rollback:
 
-## Queue (gates/queue.md)
+## Queue (docs/gates/queue.md)
 
-Running n/2 | Review n/3 | Age/blocker/next:
-Slice files: | Checker/warnings:
-Review wait: | Interventions/audit:
+Running n/2 | Review n/3 | Age/blocker/owner/next:
+Slice files/contracts: | Checker/warnings:
+Review wait: | Interventions/approvals/audit:
 
 ## Checkpoint
 
@@ -48,19 +48,19 @@ Review wait: | Interventions/audit:
 
 ## Budget
 
-Dispatches/fix/wall: | Over: stop.
+Dispatches/fix/wall: | Over: stop+report.
 
 ## Red-Before-Green (must)
 
 Failing cmd+failure first:
-Bug: root-cause hypothesis: | repro fail: | fix attempts:
+Bug (else N/A): root-cause hypothesis: | repro fail: | fix attempts:
 Unclear/hard or 1 failed fix -> pull `systematic-debugging`
-(catalog) pre-dispatch; closure compares `fix_rounds`.
+(catalog) pre-dispatch; closure `fix_rounds` vs prior bugs.
 
 ## Ready (waiver+reason; hard gate excepted)
 
 - [ ] Lane/roles/approvals; goal/scope/contracts
-- [ ] Preflight/selection/research-first; steps/budget
+- [ ] Preflight/selection/reuse/research-first; budget
 - [ ] Hard gate: Step 0+brief or logged one-line exception
 
 ## Measurement (closure)
