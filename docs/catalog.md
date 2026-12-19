@@ -34,8 +34,8 @@ Lifecycle rules (spec §4.3):
 ### systematic-debugging
 
 - Source: obra/superpowers @ `22f0b46` (MIT, v7.0.2)
-- Vetting: 2026-11-26, adopted: map TDD/verification cross-refs to `tdd-test-writing`; exclude `find-polluter.sh` (runs `npm test` per file).
-- Use when: hard bug needs root-cause work (4 phases, 3-fix limit, then question architecture).
+- Vetting: 2026-11-26, adopted: map cross-refs to `tdd-test-writing`; exclude `find-polluter.sh`.
+- Use when: hard/unclear bug, or 1 failed fix (4 phases, 3-fix limit, then question architecture); brief bug fields are the pull trigger.
 - Do not use when: tests for known behaviour (`tdd-test-writing` wins) or one safety fact (`blast-radius`).
 - Cost: body ~2.5k tokens + 3 refs (27.7 KB dir); markdown only.
 - Pull procedure: fetch at pin into project; apply mapping + exclusion above.
@@ -297,10 +297,10 @@ first pull, never ahead of a real task.
 
 ## Source index — rejected / retired
 
-One line each: name, source + pin, verdict, reason. Re-proposal
-must answer the recorded reason first.
+One line each: name, source+pin, verdict, reason.
 
-- pstack poteto-mode — cursor/plugins @ `b7b93c36`: rejected as a whole (Cursor machinery, duplicates roles/workflow/ponytail); mine playbooks selectively.
+- pstack poteto-mode — cursor/plugins @ `b7b93c36`: rejected whole (Cursor machinery, duplicates harness); mine playbooks.
+- Lauren Tan/Grok Bot 12 prompts — via Ben 2026-12-19, secondary, verbatim unverified: reference; 8/12 covered; gaps adopted LAUREN-AC.
 - pstack tdd — cursor/plugins @ `b7b93c36`: rejected, duplicates `tdd-test-writing`, narrower.
 - pstack architect — cursor/plugins @ `b7b93c36`: rejected, duplicates `adr-writing`, far less complete.
 - pstack no-comments — cursor/plugins @ `b7b93c36`: rejected, needs Cursor-only agent type; idea covered by ponytail + `correct`.

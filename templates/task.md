@@ -1,46 +1,46 @@
 # Task
 
 - ID: TASK-___ | Project: | Role: | Trust:
-- Lane: fast/standard/high-risk | Triggers: docs/gates/lanes.md
-- Roles+why: | Approvals #1/#2/#3: | Merge: standing(ai-coworkers)/Ben
+- Lane: fast/standard/high-risk (docs/gates/lanes.md) | Effort: low/standard/deep=derived lane, override+why:
+- Roles+why: | Approvals #1/#2/#3: | Merge: standing/Ben
 - Goal:
 - Input (files/links/IDs): | Output (file+schema):
-- Acceptance (→tests/artefacts): [ ]
+- Acceptance: [ ]
 
-## Preflight (PASS/SETUP/SKIP+reason; no waiver)
+## Preflight (PASS/SETUP/SKIP+why)
 
-structure: | charter/SRS/ADR: | ponytail+graphify:
-superpowers: | skills: | dirty/DO NOT TOUCH: | harness:
+structure: | charter/SRS/ADR: | ponytail/graphify:
+superpowers: | skills: | dirty/DO-NOT-TOUCH: | harness:
 
-## Research-first (Architect)
+## Research-first
 
 - Trigger: Y/N+reason (N/A+reason):
-- Sources: authoritative title/version/URL/date:
+- Sources: title/version/URL/date:
 - Checklist path: | Deviations: stop+approval
 
 ## Selection
 
-- Task class+failure mode:
+- Class+failure mode:
 - Skill/none (core/mirror only): | Pin: | Why:
 - UI/design catalog check: pulled/rejected+why:
 - Rejected+why: | Cost/8000: | Lands at:
 
 ## Reuse
 
-Graph/search: | Reuse/extend/new+why:
+Graph: | Reuse/extend/new+why:
 
 ## Scope
 
-- Allowed: | Sandbox: docs/sandbox-ops.md.
+- Allowed: | Sandbox: docs/sandbox-ops.md
 - DO NOT TOUCH (never blank):
 - Contracts/data (or none): | Dependencies:
 - Risks+rollback:
 
-## Queue (docs/gates/queue.md)
+## Queue (gates/queue.md)
 
-Running n/2 | Review n/3 | Age/blocker/owner/next:
-Slice files/contracts: | Checker/warnings:
-Review wait: | Interventions/approvals/audit:
+Running n/2 | Review n/3 | Age/blocker/next:
+Slice files: | Checker/warnings:
+Review wait: | Interventions/audit:
 
 ## Checkpoint
 
@@ -48,19 +48,22 @@ Review wait: | Interventions/approvals/audit:
 
 ## Budget
 
-Dispatches/fix/wall: | Over: stop+report.
+Dispatches/fix/wall: | Over: stop.
 
 ## Red-Before-Green (must)
 
 Failing cmd+failure first:
+Bug: root-cause hypothesis: | repro fail: | fix attempts:
+Unclear/hard or 1 failed fix -> pull `systematic-debugging`
+(catalog) pre-dispatch; closure compares `fix_rounds`.
 
 ## Ready (waiver+reason; hard gate excepted)
 
 - [ ] Lane/roles/approvals; goal/scope/contracts
-- [ ] Preflight/selection/reuse/research-first; steps/budget
+- [ ] Preflight/selection/research-first; steps/budget
 - [ ] Hard gate: Step 0+brief or logged one-line exception
 
-## Measurement (closure; measurement.md)
+## Measurement (closure)
 
 Verdict: | Artefact: | Review: | Dispatches: | Tokens: | Row: [ ]
 metrics: type= lane= e2e_min= failure= rework_min=

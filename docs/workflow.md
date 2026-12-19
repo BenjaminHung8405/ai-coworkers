@@ -1,6 +1,6 @@
 # Workflow
 
-Leader settles/dispatches. Agent files EN; deliverables VI.
+Leader dispatches. Agent files EN; deliverables VI.
 
 ## Hard gate ([gate](gates/hard-gate.md))
 
@@ -9,7 +9,8 @@ no silent waiver; logged one-line ops exception only.
 
 ## Lanes ([gate](gates/lanes.md))
 
-Classify Step 0 by top trigger; doubt escalates.
+Classify Step 0 by top trigger; doubt escalates. Effort
+low/standard/deep derives from lane (brief field).
 Fast = reversible/local/known, Ben-approved frame; #3
 waived only earned-L3 small maintenance. Standard = scope/
 behaviour/contract/new domain/UI/cross-module. High-risk =
@@ -19,9 +20,8 @@ rollback; never fast. No checklist ⇒ ≥standard.
 
 ## Queue ([gate](gates/queue.md))
 
-WIP ≤2 running, ≤3 review; review full ⇒ stop generation.
-No unsequenced overlap. Age/blocker/wait/load count;
-check `check-queue.mjs`.
+WIP ≤2 running, ≤3 review; review full ⇒ stop.
+No unsequenced overlap; check `check-queue.mjs`.
 
 ## Steps
 
@@ -61,12 +61,11 @@ No verdict/row = not closed.
 ## Checkpoint/watchdog/escalation
 
 Checkpoint/task (Now row; `docs/tasks/<id>.checkpoint.md`):
-step/done/next/blocker/artefact/activity; update ≥15m, push
-small. Silence 20m = breach; watchdog 5m marks `stale`, alerts
-leader. Ladder: self-check → nudge 10m → 30m take over/re-spawn
-narrowed. Interrupt Ben only if leader silent, blocker
-Ben's, or re-spawn breaches. >10m late, no new
-estimate+reason → ladder; second revision → leader review. No Now row+checkpoint = no dispatch.
+step/done/next/blocker/artefact; update ≥15m, push small.
+Silence 20m = breach; watchdog 5m marks `stale`. Ladder:
+self-check → nudge 10m → 30m take over/re-spawn narrowed.
+Interrupt Ben only if leader silent, blocker Ben's, or
+re-spawn breaches. No Now row+checkpoint = no dispatch.
 
 ## Authority matrix
 

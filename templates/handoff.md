@@ -15,18 +15,16 @@
 ## Decisions settled
 
 - Decision, date, decider:
-- Contract change: if any API schema/contract changed, state
-  it here and notify the Reviewer; do NOT merge until the
-  Reviewer agrees.
-- Decision trace: non-trivial changes cite ADR-XXXX or
-  frozen-spec section satisfied.
+- Contract change: state here, notify Reviewer; no merge
+  until Reviewer agrees.
+- Decision trace: cite ADR-XXXX or frozen-spec section.
 
 ## Skill verdict
 
 Skill: | helped / neutral / hurt | Evidence:
 Artefact implemented in project at:
 
-## Definition of done (each: done / n-a + reason / debt entry)
+## Definition of done (done / n-a+why / debt)
 
 - [ ] Callers updated; tests added/updated; docs/contract done
 - [ ] Duplicates removed or ledgered; reuse record honoured
@@ -54,8 +52,8 @@ Red-Before-Green: failing command + exact failure, pre-code:
 
 Dispatches: | Tokens (or unavailable): |
 First-pass CI: | Session-drop: | Max silence/escalations:
-Closure token for the measurement row (schema and enums in
-docs/measurement.md; unavailable:<reason>, never estimate):
+Closure token (schema docs/measurement.md;
+unavailable:REASON, never estimate):
 metrics: type= lane= e2e_min= failure=pending-14d rework_min=
 fix_rounds= batch_files= batch_add= batch_del=
 interventions= review_wait_min= cost=
