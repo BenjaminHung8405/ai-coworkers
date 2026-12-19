@@ -42,7 +42,7 @@ neither Coder dispatch nor a second exception).
 
 ## Measurement snapshot
 
-15 measured tasks under the rebuilt harness: CAT-001
+16 measured tasks under the rebuilt harness: CAT-001
 (2026-12-12), T9 row #1, Ben reviewed the summary
 2026-12-12 (verbatim reply "continue"), RB-10 closed,
 rebuild complete; HK-001 housekeeping row #2
@@ -88,11 +88,14 @@ HARD-GATE-DEFAULT row #15 (2026-12-18): Step 0 preflight +
 brief hard gate before Coder dispatch, logged one-line ops
 exception, CR-003; PR #14, QA PASS 10/10, Reviewer APPROVE
 (minors non-blocking), 2 fix rounds; revisit 2027-01-01.
+LAUREN-AC row #16 (2026-12-19): bug root-cause brief +
+effort tier, Lauren reference; QA PASS, Reviewer APPROVE
+after 1 fix round; revisit 2027-01-02.
 Pilot baseline: 9 tasks, 0 reverts, 0 escaped defects.
 Preliminary 10-task review: artefact 10/10 rows; escaped
 defects still pending-14d (final review after 2026-12-31);
-caps H1 1797/1800, catalog 5983/6000; no cap change. Catalog: 22 full
-entries + candidates/parked, 5983/6000 tokens. Core skills: 7. Pain register:
+caps H1 1784/1800, catalog 5999/6000; no cap change. Catalog: 22 full
+entries + candidates/parked, 5999/6000 tokens. Core skills: 7. Pain register:
 15 entries, 0 untriaged. Watchdog: CR-001 landed at RB-5;
 Muse scheduled job ai-coworkers-watchdog polling every
 5 min since 2026-12-12 16:02 +07, demo (f) PASS (seeded

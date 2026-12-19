@@ -2,18 +2,16 @@
 
 ## 1. Inverted pyramid — 5 layers
 
-Invest at bottom: (1) codebase/API/architecture, (2) lint/
-type/compiler/tests in CI, (3) runtime + formal verification,
+Invest at bottom: (1) codebase/API/architecture, (2) lint/type/
+compiler/tests in CI, (3) runtime + formal verification,
 (4) prose/skills, (5) human. Push catching down: lint bans
-nuance-heavy patterns; one folder/feature; boundaries via
-dependency-graph + import bans; guidance as lint diagnostics.
+nuance patterns; one folder/feature; import bans; lint diagnostics.
 
 ## 2. Correction → rule
 
-Repeated mistake (2nd): never a note. Change API so it is
-hard to express, and/or add CI check catching it + saying
-what to fix, same task as fix.
-Record in measurement log/ADR. Only CI-run rules enforce.
+Repeated mistake (2nd): never a note. Change API so hard to
+express, and/or CI check catching it + fix hint, same task.
+Record in measurement/ADR. Only CI-run rules enforce.
 
 ## 3. Codebase is memory
 

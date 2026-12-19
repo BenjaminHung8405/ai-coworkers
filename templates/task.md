@@ -1,37 +1,37 @@
 # Task
 
 - ID: TASK-___ | Project: | Role: | Trust:
-- Lane: fast/standard/high-risk | Triggers: docs/gates/lanes.md
+- Lane: fast/standard/high-risk (docs/gates/lanes.md) | Effort: low/standard/deep=fast/standard/high-risk, override+why:
 - Roles+why: | Approvals #1/#2/#3: | Merge: standing(ai-coworkers)/Ben
 - Goal:
 - Input (files/links/IDs): | Output (file+schema):
-- Acceptance (→tests/artefacts): [ ]
+- Acceptance (→tests): [ ]
 
-## Preflight (PASS/SETUP/SKIP+reason; no waiver)
+## Preflight (PASS/SETUP/SKIP+why; no waiver)
 
-structure: | charter/SRS/ADR: | ponytail+graphify:
-superpowers: | skills: | dirty/DO NOT TOUCH: | harness:
+structure: | charter/SRS/ADR: | ponytail/graphify:
+superpowers: | skills: | dirty/DO-NOT-TOUCH: | harness:
 
-## Research-first (Architect)
+## Research-first
 
 - Trigger: Y/N+reason (N/A+reason):
-- Sources: authoritative title/version/URL/date:
+- Sources: title/version/URL/date:
 - Checklist path: | Deviations: stop+approval
 
 ## Selection
 
-- Task class+failure mode:
+- Class+failure mode:
 - Skill/none (core/mirror only): | Pin: | Why:
 - UI/design catalog check: pulled/rejected+why:
 - Rejected+why: | Cost/8000: | Lands at:
 
 ## Reuse
 
-Graph/search: | Reuse/extend/new+why:
+Graph: | Reuse/extend/new+why:
 
 ## Scope
 
-- Allowed: | Sandbox: docs/sandbox-ops.md.
+- Allowed: | Sandbox: docs/sandbox-ops.md
 - DO NOT TOUCH (never blank):
 - Contracts/data (or none): | Dependencies:
 - Risks+rollback:
@@ -53,14 +53,17 @@ Dispatches/fix/wall: | Over: stop+report.
 ## Red-Before-Green (must)
 
 Failing cmd+failure first:
+Bug (else N/A): root-cause hypothesis: | repro fail: | fix attempts:
+Unclear/hard or 1 failed fix -> pull `systematic-debugging`
+(catalog) pre-dispatch; closure `fix_rounds` vs prior bugs.
 
 ## Ready (waiver+reason; hard gate excepted)
 
 - [ ] Lane/roles/approvals; goal/scope/contracts
-- [ ] Preflight/selection/reuse/research-first; steps/budget
+- [ ] Preflight/selection/reuse/research-first; budget
 - [ ] Hard gate: Step 0+brief or logged one-line exception
 
-## Measurement (closure; measurement.md)
+## Measurement (closure)
 
 Verdict: | Artefact: | Review: | Dispatches: | Tokens: | Row: [ ]
 metrics: type= lane= e2e_min= failure= rework_min=
