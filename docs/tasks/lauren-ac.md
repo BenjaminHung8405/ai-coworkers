@@ -4,7 +4,7 @@
 - Lane: standard | Effort: standard (derived from lane)
 - Roles+why: Leader edits, QA+Reviewer independent | Approvals: Ben chose A+C 2026-12-19 13:14 +07 | Merge: standing(ai-coworkers)
 - Goal: (A) bug brief requires root-cause hypothesis + repro fail + fix attempts; unclear/hard bug or 1 failed fix pulls systematic-debugging; measure fix_rounds. (C) Effort low/standard/deep derived from lane. Reference line Lauren Tan 12-prompt, secondary source, verbatim unverified, 8/12 already covered.
-- Acceptance: [ ] template fields; [ ] catalog trigger + reference; [ ] budget/CR/lint pass; [ ] QA+Reviewer pass; [ ] CI green exact SHA; [ ] measurement row #16
+- Acceptance: [x] template fields; [x] catalog trigger + reference; [x] budget/CR/lint pass; [x] QA+Reviewer pass (1 fix round); [ ] CI green exact SHA; [x] measurement row #16
 
 ## Preflight (PASS/SETUP/SKIP+reason; no waiver)
 
@@ -51,5 +51,5 @@ Failing cmd+failure first: grep Effort templates/task.md -> no match (field abse
 
 ## Measurement (closure; measurement.md)
 
-Verdict: pending | Row: [ ]
-metrics: type=harness lane=standard fix_rounds=pending
+Verdict: QA PASS / Reviewer APPROVE | Row: [x] #16
+metrics: type=harness lane=standard fix_rounds=1
