@@ -243,7 +243,7 @@ Lifecycle rules (spec §4.3):
 
 ### mobile-android-ios-ops
 
-- Source: Ben-supplied skill 2026-12-20, adapted in-repo  (SKILL.md + audit script + checklist), mirrored custom-skills; not core-loaded.
+- Source: Ben-supplied skill 2026-12-20, adapted in-repo (SKILL.md + audit script + checklist), mirrored custom-skills; not core-loaded.
 - Vetting: DROP verdict overridden by Ben 09:55; smart-quotes fixed, MASVS/Six Sigma narrowed to measurement targets, script dry-run/sample/SPKI tested.
 - Use when: mobile audit, store release, SPKI pinning, staged rollout, perf measurement. Pull trigger: real mobile task naming one.
 - Do not use when: claiming MASVS L2 certification; gitleaks wins secret scan; project fastlane wins release lanes.

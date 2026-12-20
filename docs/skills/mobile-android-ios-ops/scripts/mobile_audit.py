@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Thin MASVS-aligned static audit. Not an L2 certification."""
-import argparse, json, os, re, subprocess, sys
+import argparse, json, os, re, shlex, subprocess, sys
 
 SIGNING = (".keystore", ".jks", ".p12", ".pfx", ".mobileprovision")
 SECRETS = [
@@ -40,9 +40,11 @@ def audit(root):
     return findings
 
 def spki(host, port):
+    if not re.fullmatch(r"[A-Za-z0-9.-]+", host) or not str(port).isdigit():
+        raise SystemExit("invalid host/port")
     cmd = ("echo | openssl s_client -connect %s:%s -servername %s 2>/dev/null "
            "| openssl x509 -pubkey -noout | openssl pkey -pubin -outform der "
-           "| openssl dgst -sha256 -binary | openssl enc -base64" % (host, port, host))
+           "| openssl dgst -sha256 -binary | openssl enc -base64" % (shlex.quote(host), port, shlex.quote(host)))
     pin = subprocess.check_output(cmd, shell=True, text=True).strip()
     if not pin or pin == "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=":
         raise SystemExit("SPKI failed: no certificate retrieved (network/host?)")
