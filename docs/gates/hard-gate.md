@@ -99,6 +99,18 @@ This gate adds no approval and removes none. Big work
 still needs Ben's #1 spec freeze and #2 plan approval
 (workflow Steps 2 and 4) on top of Step 0 + brief.
 Fuel remains off-limits, unchanged, exception included.
+
+Attestation (Ben 2026-12-20, OpenAI reference; part of
+this gate, not a new gate): at #1 and #2 the leader
+records one line in the brief — what Ben understands
+he is approving, and what evidence would change the
+decision. If Ben cannot state it, the spec/plan is not
+legible yet: shorten/restructure before approval, do
+not ask Ben to attest to a long report he cannot
+restate. Long reports get the same legibility check:
+decision + evidence-that-would-change-it up front,
+detail behind it. Attestation never substitutes for
+QA/Reviewer evidence or Ben's approval itself.
 Lane, research-first, selection, checkpoint, and
 closure rules are unchanged; this gate only makes
 Step 0 + brief a hard precondition for Coder dispatch.
