@@ -2,7 +2,7 @@
 """Thin MASVS-aligned static audit. Not an L2 certification."""
 import argparse, json, os, re, shlex, subprocess, sys
 
-SIGNING = (".keystore", ".jks", ".p12", ".pfx", ".mobileprovision")
+SIGNING = (".keystore", ".jks", ".p12", ".pfx")
 SECRETS = [
     (r"-----BEGIN (RSA |EC )?PRIVATE KEY-----", "critical", "private key"),
     (r"sk-[A-Za-z0-9]{20,}", "high", "possible API secret key"),
@@ -21,12 +21,17 @@ FLAGS = [
 def audit(root):
     findings = []
     for dirpath, dirs, files in os.walk(root):
-        dirs[:] = [d for d in dirs if d not in {".git", "build", "node_modules", ".dart_tool"}]
+        dirs[:] = [d for d in dirs if d not in {".git", "build", "node_modules", ".dart_tool", "Pods", ".gradle", "DerivedData", "vendor"}]
         for name in files:
             path = os.path.join(dirpath, name)
             rel = os.path.relpath(path, root)
+            if os.path.islink(path) or os.path.getsize(path) > 2_000_000:
+                continue
             if name.lower().endswith(SIGNING):
                 findings.append({"severity": "critical", "check": "signing file in repo", "file": rel})
+                continue
+            if name.lower().endswith(".mobileprovision"):
+                findings.append({"severity": "info", "check": "provisioning profile (no private key)", "file": rel})
                 continue
             if os.path.splitext(name)[1].lower() not in TEXT_EXT and name != ".env":
                 continue

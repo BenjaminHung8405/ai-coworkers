@@ -18,7 +18,7 @@ vet on first pull against the project, record verdict in catalog Usage.
 - Six Sigma numbers are measurement targets, not release gates:
   cold start p50 <2s on a reference device (not <1s hard gate),
   janky/frozen frame %, crash-free and ANR tracked per Android vitals
-  (ANR good <0.1%; crash-free 99.95% needs large session volume).
+  (ANR internal target <0.1% (vitals bad-behavior 0.47%); crash-free 99.95% needs large session volume).
 - Secret scanning: gitleaks/CI secret-scan is stronger; this script is
   a quick local complement. Firebase/Google API keys (AIza...) are
   designed to ship in apps; protect by restriction, not secrecy.
