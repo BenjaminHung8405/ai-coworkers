@@ -2,7 +2,8 @@
 
 - ID: TASK-___ | Project: | Role: | Trust:
 - Lane: fast/standard/high-risk (docs/gates/lanes.md) | Effort: low/standard/deep=fast/standard/high-risk, override+why:
-- Roles+why: | Approvals #1/#2/#3: | Merge: standing(ai-coworkers)/Ben
+- Roles+why: | Approvals #1/#2/#3: | Merge: standing/Ben
+- Attestation #1/#2: Ben understands: | Evidence changing decision:
 - Goal:
 - Input (files/links/IDs): | Output (file+schema):
 - Acceptance (→tests): [ ]
