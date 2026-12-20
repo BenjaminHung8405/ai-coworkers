@@ -241,6 +241,16 @@ Lifecycle rules (spec §4.3):
 - Pull procedure: fetch SKILL.md (+visuals.md if visual) at pin into project; record rejected default + reason in brief; scripts only if justified, `ANTIALGORITHM_HISTORY` project-local.
 - Usage: never pulled
 
+### mobile-android-ios-ops
+
+- Source: Ben-supplied skill 2026-12-20, adapted in-repo (SKILL.md + audit script + checklist), mirrored custom-skills; not core-loaded.
+- Vetting: DROP verdict overridden by Ben 09:55; smart-quotes fixed, MASVS/Six Sigma narrowed to measurement targets, script dry-run/sample/SPKI tested.
+- Use when: mobile audit, store release, SPKI pinning, staged rollout, perf measurement. Pull trigger: real mobile task naming one.
+- Do not use when: claiming MASVS L2 certification; gitleaks wins secret scan; project fastlane wins release lanes.
+- Cost: body ~0.6k tokens + script/checklist on demand.
+- Pull procedure: vet on first pull vs project, record verdict in Usage.
+- Usage: never pulled
+
 ## Candidate notes
 
 Not entries: a candidate becomes a full entry only when a source
@@ -261,7 +271,7 @@ first pull, never ahead of a real task.
 ### app-store-compliance (candidate)
 
 - Source: not recorded — absent from the repo record; no vetting row, no pin, no license. Cannot fill Source; not an entry until source + when-to-use exist.
-- First pull: plausible, since store submission is a recurring real task class; plausibility is not vetting. Vet on that submission task.
+- First pull: vet on a real store submission task.
 
 ### last30days (candidate)
 
@@ -271,21 +281,19 @@ first pull, never ahead of a real task.
 ### RPI (candidate)
 
 - Source: HumanLayer RPI skill (research → design → implement in fresh sessions); no pin or license recorded, so Source is incomplete and it is not yet an entry.
-- Use when: a real task pulls it despite overlap with the harness workflow; vet on first pull only — standalone vetting repeats the banking error.
+- Use when: a real task pulls it; vet then only.
 
 ### cloudflare-platform (candidate)
 
 - Source: cloudflare/skills (13 skills), unvetted, no pin recorded; per-skill only — no pack entry (spec §4.3).
-- Starting vetting input: external Waxell scan scored 11 findings, highest severity high, mostly installs of unpinned packages; vet scripts before running any.
+- Vet scripts before running any (Waxell scan: 11 findings).
 - First pull: a Cloudflare task pulls one named skill; pin + vet that skill then.
 
 ### muse4ai (candidate)
 
 - Source: andrew-babo/muse4ai, MIT, Electron desktop app; 2,585 stars, 52 commits, created 2026-11-03, v2.1.0-beta.2 public beta (observed 2026-12-12, no pin). Reference only (Ben, 2026-12-12): not a skill, unvetted; do not install, adopt, or clone.
-- What: each Muse account becomes an "AI employee" (files); external agents assign via MCP/REST/CLI; local-first, drives a logged-in Muse session.
-- Not adopted: no macOS; conflicts ADR-0009; duplicates Muse identity/memory/skills.
-- Risks: 5-week-old repo, beta, unsigned installer; session-driving breaks if Muse changes the site; README puts Muse ToS compliance on the user, no commercial use; login sessions + API keys on disk (pain 15).
-- Reference ideas: task codes + per-task file history; per-agent API keys, read→generate→staff scopes; profile transfer backup–verify–attach–record, failure leaves state unchanged.
+- Not adopted: no macOS; conflicts ADR-0009.
+- Risks: beta, unsigned, ToS on user, sessions+keys on disk (pain 15).
 - First pull: Ben owns multiple Muse accounts and wants external agents to assign work, or a macOS build exists and a real task needs it; vet on first pull then.
 
 ## Parked
