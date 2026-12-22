@@ -75,9 +75,17 @@ at the 10-task review).
 | H1 | workflow + principles + largest template | 1800 |
 | H2 | H1 + role card + core skill + other core descriptions | 3400/role |
 | Descriptions | all 7 core frontmatter descriptions | 350 total |
-| Catalog | whole `docs/catalog.md` | 6000 |
+| Catalog | whole `docs/catalog.md` | 6400 |
 | Status | whole `docs/status.md` | 4000 |
 | Per-task skill load | pulled skill bodies in one brief | 8000 soft |
+
+Catalog cap 6400 from 2026-12-22 (Ben-authorized exception
+to the 10-task-review rule: 3 official mobile pack-index
+entries + 3 references; compression preserving per-entry
+schema did not offset within 6000; 6400 = minimal usable
+headroom — 6300 left only 13 tok pre-restore (6287) and
+breaks on first Usage verdict, restored catalog exceeds
+6300; reason in catalog header + brief).
 
 Not in H2: `vn-law-check`/`statechart` bodies (pulled per
 task, count against the soft cap) and `muse_mac_work` body

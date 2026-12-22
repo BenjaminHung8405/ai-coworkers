@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 26
-      # H1 1800 / H2 3400 / catalog 6000 / status 4000 /
+      # H1 1800 / H2 3400 / catalog 6400 / status 4000 /
       # description sub-cap 350 (spec section 4.2), flipped at
       # RB-4d after the harness slimming fit the caps. The
       # counted-descriptions assertion pins all 7 core skills.
