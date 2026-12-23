@@ -39,7 +39,7 @@ Graph | Reuse/extend/new+why:
 
 ## Queue docs/gates/queue.md
 
-Running n/2 | Review n/3 | Age/blocker/owner/next
+Running n/2 | Review n/3 | Age/blocker/next
 Slice files/contracts | Checker/warnings
 Review wait | Interventions/approvals/audit:
 
@@ -56,7 +56,7 @@ Dispatches/fix/wall: | Over stop+report
 Failing cmd+failure first
 Bug/N/A: root-cause hypothesis | repro fail: | fix attempts:
 Unclear/hard/1 failed fix -> pull `systematic-debugging`
-catalog pre-dispatch closure `fix_rounds` vs prior bugs
+catalog closure `fix_rounds` vs prior bugs
 
 ## Ready (waiver+reason; hard gate excepted)
 
@@ -66,7 +66,7 @@ catalog pre-dispatch closure `fix_rounds` vs prior bugs
 
 ## Measurement closure
 
-Verdict: | Artefact: | Review: | Dispatches: | Tokens: | Row: [ ]
+Verdict | Artefact | Review | Dispatches | Tokens | Row [ ]
 metrics: type= lane= e2e_min= failure= rework_min=
-fix_rounds= batch_files= batch_add= batch_del=
+fix_rounds= qa_blocks= gate_reminder= batch_files= batch_add= batch_del=
 interventions= review_wait_min= cost=
