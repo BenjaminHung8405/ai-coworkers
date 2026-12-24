@@ -38,6 +38,8 @@ writer: add its row in the same task that creates it.
 | `docs/gates/verification.md` | What counts as proof | QA, Reviewer | Leader/Architect |
 | `docs/gates/pr-walkthrough.md` | Review presentation order | Reviewer | Leader/Architect |
 | `docs/gates/shared-context.md` | This contract | All roles | Leader; writer change = recorded decision |
+| `docs/gates/incident-log.md` | Incident trigger, skeleton, do-not-retry, closure, bounce | All roles | Leader/Architect (gate change = decision) |
+| `<project>/.agent/incidents/*.md` (or project-named home) | Incident state, timeline, do-not-retry, closure evidence | All roles on that project; preflight item 8 | Leader only; workers supply evidence |
 | `docs/correction-rules/registry.md` | Correction rules, demos | Reviewer, Coder, QA, CI | Coder lands row + script with the fix; Reviewer assigns id |
 | `docs/decisions/ADR-*.md` | Architecture decisions, append-only | All roles | Architect; supersede, never edit landed |
 | `docs/plans/*.md` | Execution plans | All roles | Leader (Architect drafts); change = decision |

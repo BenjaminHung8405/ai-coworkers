@@ -41,6 +41,11 @@ Promote-after-3 positive verdicts; delete-after-20 unpulled.
   one-line ops exception only
   ([docs/gates/hard-gate.md](docs/gates/hard-gate.md)).
 - Preflight before spec ([docs/gates/preflight.md](docs/gates/preflight.md)).
+- Incident gate: trigger ⇒ leader skeleton ≤30m before a
+  repeat intervention, cite + do-not-retry read in the
+  brief, QA/Reviewer bounce when missing or stale;
+  non-trigger is one `Trigger: N` line
+  ([docs/gates/incident-log.md](docs/gates/incident-log.md)).
 - Research-first: every IT task names its domain
   authoritative source + sourced checklist before coding
   ([docs/gates/research-first.md](docs/gates/research-first.md)).
@@ -69,13 +74,13 @@ docs/
   trust-ladder.md    L1/L2/L3, promotion/demotion
   ci.md              Hosted CI: jobs, pins, ruleset
   roles/             ba, architect, qa, reviewer cards
-  gates/             preflight, hard-gate, project-harness, lanes,
-                     research-first,
+  gates/             preflight, hard-gate, incident-log,
+                     project-harness, lanes, research-first,
                      ci, verification, pr-walkthrough, shared-context
   decisions/         ADR-0001..0013, append-only
   skills/            7 core skills only, mirrored to the VM
   correction-rules/  Registry (CR-001 watchdog, CR-002 research-first,
-                     CR-003 hard-gate)
+                     CR-003 hard-gate, CR-004 incident-log)
   plans/             Execution plans
   tasks/             Frozen spec, task checkpoints (transient)
 templates/           task, handoff, decision-memo, guardrail-template,
