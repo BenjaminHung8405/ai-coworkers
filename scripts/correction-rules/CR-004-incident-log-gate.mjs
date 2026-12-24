@@ -25,9 +25,10 @@
 // blocks; QA Not verified + Reviewer bounce lines;
 // shared-context source-of-truth rows; README bullet.
 // Plus the bounce simulation: a simulated triggered task
-// missing its incident cite must bounce, the same task with
-// cite + do-not-retry read must pass, a non-trigger task
-// with a reason must pass, and one without must bounce.
+// missing its incident cite, cite status, Trigger Y reason,
+// or do-not-retry read must bounce; the same task with cite
+// (incl. status) + do-not-retry read must pass; a non-trigger
+// task with a reason must pass, and one without must bounce.
 // Exit 0 = pass, 1 = check failure
 // (`CR-004: FAIL — ... <file>`), 2 = usage.
 import fs from 'node:fs';
@@ -218,10 +219,17 @@ function incidentBounce(taskText) {
     const reason = rest.replace(/^\+reason:/, '').split('|')[0].trim();
     return reason === '' ? 'Trigger N without reason' : null;
   }
+  const yReason = /^\s*\+reason:\s*([^|]*)/.exec(rest);
+  if (yReason === null || yReason[1].trim() === '') {
+    return 'Trigger Y without reason';
+  }
   const cite = /Cite path\+status \(Y\):\s*([^|]*)/.exec(line);
   const citeText = cite === null ? '' : cite[1].trim();
   if (citeText === '' || /^(path|_|-+)$/i.test(citeText)) {
     return 'triggered task missing incident cite';
+  }
+  if (!/\b(OPEN|MITIGATED|CLOSED)\b/.test(citeText)) {
+    return 'triggered task cite missing status OPEN/MITIGATED/CLOSED';
   }
   if (!/do-not-retry read:\s*Y\b/.test(line)) {
     return 'triggered task missing do-not-retry read';
@@ -246,6 +254,12 @@ const cases = [
     false],
   ['non-trigger without reason => bounce',
     sim('Trigger: N+reason: | Cite path+status (Y): | do-not-retry read: N'),
+    true],
+  ['triggered, cite without status => bounce',
+    sim('Trigger: Y+reason: field failure, repeat intervention | Cite path+status (Y): .agent/incidents/2026-12-23-24-field-clock.md | do-not-retry read: Y'),
+    true],
+  ['triggered, Trigger Y without reason => bounce',
+    sim('Trigger: Y+reason: | Cite path+status (Y): .agent/incidents/2026-12-23-24-field-clock.md OPEN | do-not-retry read: Y'),
     true],
   ['missing Incident block => bounce',
     '# Task\n\nGoal: republish the schedule sequence again.\n',
