@@ -128,7 +128,10 @@ the checklist is not frozen and there is no dispatch
 until it is fixed. Relabelling an item `inference` is
 not a pass-through: it requires re-freeze plus rework
 of every decision that relied on the citation, and its
-proving test. A failure surfacing after implementation
+proving test. Mobile UI: attestation cites
+[mobile-development §Mobile UI loop](../references/mobile-development.md#mobile-ui-loop--mandatory)
+and names design-system patterns + mock/sample; missing
+either blocks checklist freeze/dispatch. A failure surfacing after implementation
 stops work; QA re-verifies every affected checklist
 item and decision before any of them can pass. Zero
 citations, or all items `inference`, is vacuous: the
