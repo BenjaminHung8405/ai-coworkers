@@ -11,13 +11,17 @@
 ## Preflight PASS/SETUP/SKIP+why no waiver
 
 structure | charter/SRS/ADR | ponytail/graphify:
-superpowers | skills | dirty/DO-NOT-TOUCH | harness:
+superpowers | skills | dirty/DO-NOT-TOUCH | harness: | incidents:
 
 ## Research-first
 
 - Trigger: Y/N+reason (N/A+reason)
 - Sources: read/items/rejected+why title/ver/URL/date gate §Attestation
 - Checklist path: | QA spot-check 1-2 cites pre-freeze fail→Architect | Deviations: stop+approval
+
+## Incident (docs/gates/incident-log.md)
+
+- Trigger: Y/N+reason: | Cite path+status (Y): | do-not-retry read: Y/N
 
 ## Selection
 

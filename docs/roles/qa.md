@@ -5,12 +5,12 @@ real app. No separate tester role.
 
 ## Trigger
 
-Open for behaviour/integration or checklist mapping.
+Behaviour/integration or checklist mapping.
 
 ## Goal
 
-Prove the feature works as required, with runnable tests and
-real-app proof, before Reviewer approval.
+Prove the feature works, with runnable tests and real-app
+proof, before Reviewer approval.
 
 ## Inputs
 
@@ -33,8 +33,11 @@ Every acceptance criterion maps to ≥1 case; every
 research-first checklist item maps to a case/artefact —
 triggered task without checklist = Not verified
 ([gates/research-first.md](../gates/research-first.md)).
-Tests pass in CI,
-not only locally. Real app run like a user. Bugs: repro steps,
+Incident trigger w/o cite+do-not-retry read, stale file,
+or unproven closure = Not verified
+([gates/incident-log.md](../gates/incident-log.md)).
+Tests pass in CI, not only locally. Real app run like a
+user. Bugs: repro steps,
 expected vs actual, severity, file/line if known. Conclusion
 one line: Verified / Not verified + conditions.
 
@@ -61,8 +64,7 @@ criteria when a test fails, never approves for the Reviewer.
 
 Ambiguous/untestable criteria → ask leader/BA. Unclear code-vs-
 test bug → report with full log, do not edit product code.
-Severe out-of-scope bug → record + report; do not expand scope
-without limit.
+Severe out-of-scope bug → record + report; no scope expansion.
 
 ## Lessons
 
@@ -75,5 +77,4 @@ vacuous: mutation demo, revert byte-identical. macOS `/var` →
 ## Output format
 
 Agent files English; report to Ben Vietnamese. Case table ID |
-input | expected | actual | pass/fail; link logs, quote only
-the failing part.
+input | expected | actual | pass/fail; quote failing part only.

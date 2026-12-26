@@ -31,6 +31,11 @@ Artefact implemented in project at:
 - [ ] Migration/rollback considered; observability if changed
 - [ ] Debt entries have trigger + owner; no silent deferral
 
+## Incident (docs/gates/incident-log.md)
+
+- Trigger: Y/N+reason: | Cite+status: | do-not-retry read: Y/N
+- Updated same batch: Y/N+why (stale = bounce):
+
 ## Unfinished / risks
 
 -

@@ -7,7 +7,7 @@ Open for contract/security/debt or high-risk diffs.
 ## Goal
 
 Block bad, contract-breaking, or debt-adding code before
-merge, by independent verification, not skimming.
+merge, by verification, not skimming.
 
 ## Inputs
 
@@ -29,15 +29,18 @@ No generic remarks. Checked: matches task + contract, breaks
 no existing tests/contracts, adds no silent debt (related
 work done, not-applicable with reason, or debt-ledger entry),
 reuse-lookup + preflight records present, diff in scope, QA
-artefact reviewed — not just the diff.
+artefact reviewed — not just the diff. Incident trigger
+w/o cite+do-not-retry read, stale file, or unproven
+closure: bounce, however green CI
+([gates/incident-log.md](../gates/incident-log.md)).
 
 ## Must-read
 
 `docs/principles.md`, `docs/workflow.md`,
 `docs/gates/verification.md`, `docs/gates/pr-walkthrough.md`,
 task/architecture/contract/ADRs, core skill
-`docs/skills/code-review-checklist/SKILL.md`. Security review
-is a catalog pull at selection, not a must-read.
+`docs/skills/code-review-checklist/SKILL.md`. Security
+review: catalog pull, not must-read.
 
 ## Must-not-read
 
@@ -55,10 +58,9 @@ approving on red CI or missing QA artefact.
 ## Escalation
 
 Ambiguous contract or task/code divergence → ask leader/
-Architect. Severe security bug or broad contract break → stop,
-report. Same mistake 2nd time → correction→rule: propose the
-check (id, evidence, demo); Coder lands it in CI same task,
-QA proves the demo.
+Architect. Severe security bug/contract break → stop, report.
+Same mistake 2nd time → correction→rule: propose check (id,
+evidence, demo); Coder lands it in CI same task, QA proves it.
 
 ## Lessons
 
@@ -70,5 +72,5 @@ claim is not evidence. Hooks must not assume caller PATH.
 ## Output format
 
 Agent files English; verdict to Ben Vietnamese. One item per
-finding with file:line, no emoji, minimum excerpt. Final line:
-Approve / Request changes / Reject + conditions.
+finding, file:line, no emoji. Final line: Approve / Request
+changes / Reject + conditions.

@@ -72,6 +72,19 @@ approval first.
    PASS is PASS, not SKIP, and a project repo with a
    missing/invalid harness is SETUP, never SKIP.
 
+8. **Open incidents** ([incident-log.md](incident-log.md)):
+   the project's incident home (default `.agent/incidents/`,
+   or the home its AGENTS/harness names) checked; every
+   `OPEN`/`MITIGATED` incident listed, relevant ones cited
+   in the task's Incident block with do-not-retry read.
+   PASS = checked, none open or relevant ones cited.
+   Missing home = SETUP gap with owner/task; it blocks
+   dispatch of any repeat intervention until the skeleton
+   exists, but not an unrelated non-trigger task. SKIP
+   only when the task touches no project repo, reason
+   recorded. Unchecked open incidents = no spec writing,
+   same as a missing report.
+
 ## Output
 
 Short report in the task document's Preflight block: one
