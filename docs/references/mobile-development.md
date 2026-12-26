@@ -1,11 +1,12 @@
 # Mobile development — reference map
 
-Reference only (Ben 2026-12-22): no install, no pull by
-itself. Official docs win over skills; a skill that
+Reference map only (Ben 2026-12-22): no install/pull by
+itself; §Mobile UI loop below is mandatory process, not
+reference. Official docs win over skills; a skill that
 conflicts with the official source loses. Catalog entries
 `flutter-agent-plugins`, `android-skills`, `expo-skills`
 stay vet-on-first-pull (one named skill, copy/adapt at
-pin, never bulk/plugin); this map only routes the
+pin, never bulk/plugin); this map routes the
 research-first lookup ([gate](../gates/research-first.md),
 [catalog](../catalog.md)).
 
@@ -27,7 +28,9 @@ copy doc bodies here.
 
 ## Mobile UI loop — mandatory
 
-Mobile UI only; else N/A+reason.
+Flutter UI: mandatory as written. Other mobile stacks:
+equivalent live-reload/screenshot/device loop, named in
+attestation. Non-mobile-UI: N/A+reason.
 
 1. Design first, same slice: name design-system tokens/components/
    patterns; missing pattern→design system same batch, no

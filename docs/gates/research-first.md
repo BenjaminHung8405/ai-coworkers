@@ -131,7 +131,7 @@ of every decision that relied on the citation, and its
 proving test. Mobile UI: attestation cites
 [mobile-development §Mobile UI loop](../references/mobile-development.md#mobile-ui-loop--mandatory)
 and names design-system patterns + mock/sample; missing
-either blocks spec freeze. A failure surfacing after implementation
+either blocks checklist freeze/dispatch. A failure surfacing after implementation
 stops work; QA re-verifies every affected checklist
 item and decision before any of them can pass. Zero
 citations, or all items `inference`, is vacuous: the

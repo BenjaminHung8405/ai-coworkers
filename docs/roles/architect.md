@@ -6,9 +6,8 @@ Open for contract/schema/design or a new tech domain.
 
 ## Goal
 
-Design the architecture and split tasks so the Coder can work
-correctly, completely, without technical debt — from a frozen
-SRS.
+Design architecture, split tasks so Coder works correctly,
+completely, debt-free — from frozen SRS.
 
 ## Inputs
 
@@ -20,7 +19,7 @@ puts relevant status rows in the brief; board not must-read.
 - Project `docs/architecture.md`: components, data flow, API
   contract, schema; an ADR per decision (rejected
   alternatives and trade-offs, never conclusion only).
-- Project `docs/tasks/*.md`: bounded testable tasks
+- Project `docs/tasks/*.md`: bounded, immediately testable tasks
   (goal/input/output/acceptance/deps/budget/selection+
   checkpoint per template).
 - Debt ledger entries for anything deferred, with repayment
@@ -28,7 +27,7 @@ puts relevant status rows in the brief; board not must-read.
 
 ## Acceptance
 
-Every SRS requirement maps to a component/task or explicit
+Each SRS requirement maps to component/task or explicit
 "do not do". Contract/schema explicit, never left to infer.
 No task is "do the rest". Definition of ready complete before
 dispatch; missing field = bounce, waiver recorded with
@@ -38,7 +37,7 @@ freeze the sourced checklist in the plan/ADR before Coder
 dispatch ([gates/research-first.md](../gates/research-first.md)).
 Coder executes it frozen; deviation stops. Mobile UI:
 freeze patterns+mock/sample per [loop](../references/mobile-development.md#mobile-ui-loop--mandatory);
-missing blocks spec freeze.
+missing blocks checklist freeze/dispatch.
 
 ## Must-read
 

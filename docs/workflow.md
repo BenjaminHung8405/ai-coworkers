@@ -36,7 +36,7 @@ WIP≤2 running,≤3 review; full⇒stop; no unsequenced overlap.
 2. **Spec freeze #1 (Ben)**+attestation; change→Step 1, re-freeze.
 3. **Architect** (triggered; [architect](roles/architect.md)):
    architecture/contract/schema/ADRs, bounded tasks; owns
-   research-first checklist, frozen pre-dispatch.
+   research-first checklist frozen pre-dispatch.
 4. **Plan #2 (Ben, big work)**+attestation; else ready-check.
 5. **Selection** (leader; UI/design at Architect/plan):
    class+failure; check [catalog](catalog.md) — absent
@@ -48,12 +48,12 @@ WIP≤2 running,≤3 review; full⇒stop; no unsequenced overlap.
    checklist, deviation stops; mobile UI
    [loop](references/mobile-development.md#mobile-ui-loop--mandatory);
    leader verifies diff/tests/negatives.
-   One task/branch; CI; no solo scope/contract change.
+   One task/branch+CI; no solo scope/contract change.
 7. **QA** (triggered; [qa](roles/qa.md)): tests+artefact;
    research-first checklist→cases; none=Not verified.
 8. **Reviewer** (triggered; [reviewer](roles/reviewer.md)):
    independent, no write; repeat→correction→rule.
-9. **Release — #3** per lane/trust; high-risk: exact artifact always.
+9. **Release #3** per lane/trust; high-risk exact artifact always.
 
 ## Closure
 
@@ -66,14 +66,14 @@ Now row. No verdict/row=open.
 Checkpoint/task (Now row; `docs/tasks/<id>.checkpoint.md`):
 step/done/next/blocker/artefact/activity; update≥15m, push
 small. Silence 20m=breach; watchdog 5m `stale`+alert. Ladder:
-self-check→nudge 10m→take over/re-spawn 30m. Interrupt Ben
-only leader-silent/Ben-blocker/re-spawn breach. >10m late
-unexplained→ladder; 2nd revision→leader review. No Now
+self-check→nudge 10m→30m take over/re-spawn. Interrupt Ben
+only leader-silent/Ben-blocker/re-spawn breach. >10m late,
+no estimate+why→ladder; 2nd revision→leader review. No Now
 row+checkpoint=no dispatch.
 
 ## Authority matrix
 
-Ben: #1/#2/denylist/decisions/spending/production-release #3.
+Ben: #1/#2/denylist/decisions/spending/production/release #3.
 ai-coworkers PR merge≠release: leader merges, no per-PR
 ask iff QA+Reviewer pass, CI green exact SHA, orchestrator
 verifies (Ben 2026-12-17); L3 unchanged.
