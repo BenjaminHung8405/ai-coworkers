@@ -1,9 +1,13 @@
 # Spec — Verification control surface + feature map
 
-Status: DRAFT for Ben Approval #1 (spec freeze). Not approved,
-not implemented. No code, install, merge-to-main, deploy, or
-flash is authorized by this document. Approval #2 (plan) is a
-separate decision after #1.
+Status: APPROVED — Ben Approval #1 (spec freeze), 2026-12-26.
+Ben approved D1-D7 at the recommended defaults, explicitly
+including D2 (ticket storage + privacy) and D7 (binding
+success/kill criteria). Not implemented. This approval freezes
+scope and measurement only; it authorizes merging this spec PR
+once QA/Reviewer approval and CI green hold on the exact head
+SHA. No code, install, deploy, or flash is authorized.
+Approval #2 (plan) is a separate decision after #1.
 
 Origin: Ben, 2026-12-26, after the ticket-inbox discussion and
 the OpenUI catalog entry: "Lập spec bổ sung verification +
@@ -17,10 +21,8 @@ transfer to ai-coworkers is labelled inference.
 ## Decision for Ben (read this first)
 
 Seven decisions, D1-D7, same numbering as section 13.
-Silence at #1 freezes D1, D3-D6 only. D2 and D7 need
-Ben's explicit word; without them the spec PR does not
-merge, intake storage does not start, and no slice runs.
-Partial approval freezes only the approved lines.
+Ben approved all seven at the recommended defaults on
+2026-12-26, explicitly including D2 and D7.
 
 - D1 Pilot project: fuel-mobile-app, mobile-only, web/
   backend read-only. Aeroponics is the second rollout
