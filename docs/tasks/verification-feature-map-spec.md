@@ -1,17 +1,26 @@
 # Spec — Verification control surface + feature map
 
-Status: APPROVED — Ben Approval #1 (spec freeze), 2026-12-26.
-Ben approved D1-D7 at the recommended defaults, explicitly
-including D2 (ticket storage + privacy) and D7 (binding
-success/kill criteria). Not implemented. This approval freezes
-scope and measurement only; it authorizes merging this spec PR
-once QA/Reviewer approval and CI green hold on the exact head
-SHA. No code, install, deploy, or flash is authorized.
-Approval #2 (plan) is a separate decision after #1.
+Status: APPROVED as amended — Ben Approval #1 (spec freeze),
+2026-12-26, then amended the same day (below). Not implemented.
+No code, install, deploy, or flash is authorized. Approval #2
+(plan) is a separate decision after #1.
 
-Origin: Ben, 2026-12-26, after the ticket-inbox discussion and
-the OpenUI catalog entry: "Lập spec bổ sung verification +
-feature map", referencing the Lauren Tan workshop
+Amendment (Ben, 2026-12-26, after Approval #1): ticket
+management is dropped entirely — not needed. Verification
+control surface + feature map are kept. This amendment
+supersedes every ticket clause in the original freeze: D2
+(ticket storage) is withdrawn, P2 and section 6 are withdrawn,
+D3/D5/D7 and sections 2, 4, 9-13 are narrowed as marked
+"(amended)". History is not rewritten: the original D1-D7
+approval stands as the record of what was frozen, and this
+amendment is the later, controlling decision. Do not propose
+ticket storage, an inbox, labels, intake classification, or
+retention for tickets unless Ben reopens the topic. Tasks keep
+entering through the existing Step 0 + brief hard-gate path.
+
+Origin: Ben, 2026-12-26, after the OpenUI catalog entry:
+"Lập spec bổ sung verification + feature map", referencing
+the Lauren Tan workshop
 <https://youtu.be/Cmoh-yR-usA>. Video claims are practitioner
 self-report from Cursor/Grok Bot with an unusually large token
 budget; they are design input, never evidence for this repo.
@@ -22,38 +31,39 @@ transfer to ai-coworkers is labelled inference.
 
 Seven decisions, D1-D7, same numbering as section 13.
 Ben approved all seven at the recommended defaults on
-2026-12-26, explicitly including D2 and D7.
+2026-12-26, then dropped ticket management the same day;
+the list below is the amended, controlling form.
 
 - D1 Pilot project: fuel-mobile-app, mobile-only, web/
   backend read-only. Aeroponics is the second rollout
   project after the pilot, never a pilot slice.
-- D2 Ticket storage + privacy (explicit approval):
-  GitHub Issues in the private project repo; scrub
-  secrets/PII before capture; access follows repo
-  visibility; one artefact home per project, retained
-  90 days from pilot end, then leader prunes.
-- D3 Pilot size: first 10 consecutive eligible fuel
-  units or 4 weeks; minimum 4 intake tickets and 6
-  verifiable units or the pilot is inconclusive.
+- D2 (amended) Artefact home + privacy: one evidence
+  artefact home per project; scrub secrets/PII before
+  storage; access follows repo visibility; artefacts
+  retained 90 days from pilot end, then leader prunes.
+  The original ticket-storage clause is withdrawn.
+- D3 (amended) Pilot size: first 10 consecutive eligible
+  fuel units or 4 weeks; minimum 6 verifiable units or
+  the pilot is inconclusive.
 - D4 No new gate: extend verification gate + project-
   harness manifest; hard/research/queue gates unchanged.
-- D5 Intake authority: read-only classify only; never
-  fix, never write production or test stores. A run
-  whose mutation capability cannot be excluded before
-  execution is write-capable and needs write approval
-  before it runs.
+- D5 (amended) Verification-run authority: read-only by
+  default; a verification run never writes production or
+  test stores on its own authority. A run whose mutation
+  capability cannot be excluded before execution is
+  write-capable and needs write approval before it runs.
 - D6 Skill evals + invariant promotion: non-binding
   follow-ups, separate spec/pilot each; pilot success
-  covers pains P1-P3 only.
-- D7 Binding criteria (explicit approval): at least 80%
+  covers pains P1 and P3 only.
+- D7 (amended) Binding criteria: at least 80%
   before/after artefacts from the declared driver on
-  verifiable units; intake median latency at most 24h;
-  per-unit fix rounds/interventions no worse than
-  baseline; median verify at most 15 min and 2 dispatches
-  per unit; kill on maintenance over 20% of pilot time,
-  5 consecutive verdict-unchanged units, cost breach on
-  5 consecutive units, or any prod write/PII capture/
-  unauthorized action (immediate stop).
+  verifiable units; per-unit fix rounds/interventions
+  no worse than baseline; median verify at most 15 min
+  and 2 dispatches per unit; kill on maintenance over
+  20% of pilot time, 5 consecutive verdict-unchanged
+  units, cost breach on 5 consecutive units, or any
+  prod write/PII capture/unauthorized action
+  (immediate stop).
 
 Attestation line for #1 (hard gate): Ben understands this
 freezes scope and measurement only; evidence that would change
@@ -125,10 +135,8 @@ conceptual:
   flow tasks still close on unit/golden tests or a single
   screenshot; the agent invents a new way to run the app
   each time, so evidence is not comparable across tasks.
-- P2 Ticket intake is manual memory (Ben, 2026-12-25):
-  tasks sit in Zalo notes; when Ben recalls one, triage
-  starts from zero — no reproduction on the reported version,
-  no fixed/still-broken classification before Coder dispatch.
+- P2 (withdrawn 2026-12-26): the ticket-intake pain is
+  dropped with ticket management; not a pilot pain.
 - P3 Feature knowledge is prose, not a route (pain #4, #8):
   fuel `.agent/features/` describes features; it does not
   give stable selectors/keys, preconditions, expected state,
@@ -147,7 +155,7 @@ reports that screenshot/trace fragments produced confident
 wrong diagnoses, and that a repeatable control surface plus
 feature map made verification reusable by other agents
 (00:07:30, 00:11:54, 00:24:22). Inference for ai-coworkers:
-the same failure mode matches P1–P3; the remedy transfers
+the same failure mode matches P1 and P3; the remedy transfers
 only if measured on Ben's projects, hence the pilot.
 
 ## 2. Scope and non-goals
@@ -159,8 +167,8 @@ In scope:
 - A feature-map schema (section 5) extending
   `templates/feature-map.md`, backward compatible with the
   existing table.
-- A ticket-intake reproduction flow (section 6) feeding the
-  existing brief/hard-gate path.
+- Before/after reproduction evidence inside the existing
+  brief/hard-gate path (section 6, as amended).
 - Follow-up intent only: skill evals (section 7) and CI
   invariant promotion (section 8), non-binding, separate
   spec/pilot each.
@@ -168,14 +176,13 @@ In scope:
 
 Non-goals (explicit):
 
-- No new gate, no new role, no ticket product, no dashboard
-  build. OpenUI stays catalog vet-on-first-pull; a ticket UI
-  is a separate spec if the pilot earns it.
+- No new gate, no new role, no ticket management, no
+  dashboard build. OpenUI stays catalog vet-on-first-pull.
 - No auto-merge, no concurrency increase, no cloud agents.
   WIP limits (queue gate) unchanged.
 - No production writes, deploy, flash, or schedule change
-  from intake or verification runs. Those keep separate
-  per-instance approval.
+  from verification runs. Those keep separate per-instance
+  approval.
 - No heartbeat/activity tracking of Ben or agents.
 - No bulk feature-map backfill: maps grow per touched
   feature (section 5), never as a documentation project.
@@ -189,10 +196,10 @@ Non-goals (explicit):
    do not improvise launch/navigation per task.
 3. User vocabulary first: feature names are Ben's/the user's
    words; selectors are implementation detail behind them.
-4. Read-only by default: verification and intake observe;
+4. Read-only by default: verification runs observe;
    mutation needs the task's own approval lane.
 5. Lean: every artefact must change a decision (merge,
-   classify, kill). Anything else is cut at review.
+   kill). Anything else is cut at review.
 
 ## 4. Control-surface contract (per project)
 
@@ -243,7 +250,7 @@ embedded as applicable):
   (before and after builds differ by design); the diff is the evidence. A
   fixed-on-main claim requires the after run on main's build
   and, where feasible, the before run on the reported
-  version (section 6).
+  version.
 - Cleanup: processes/devices/data restored; leftover state
   is reported, never silently left for the next task.
 - Failure visibility: driver failure, selector miss, or
@@ -260,8 +267,8 @@ embedded as applicable):
   attachment, screenshots avoid real customer data or are
   cropped/redacted with the redaction noted.
 - Cost bound: binding cost proxies are wall time and
-  dispatches. One pilot unit (intake reproduction + before
-  + after + QA verification combined) defaults to at most
+  dispatches. One pilot unit (before + after + QA
+  verification combined) defaults to at most
   15 minutes verification wall and 2 dispatches, where a
   dispatch is one subagent tasking. Token volume is
   recorded where the harness reports it
@@ -284,8 +291,8 @@ embedded as applicable):
   the fact never retroactively authorizes it.
 - Artefact home: exactly one per project, named in
   preflight before slice 2 (fuel default
-  `.agent/verify/artefacts/` in the project repo); PRs and
-  tickets link to it, never hold the only copy; access
+  `.agent/verify/artefacts/` in the project repo); PRs link
+  to it, never hold the only copy; access
   follows repo visibility; retention is 90 days from
   pilot end, then leader prunes;
   screenshots/traces are scrubbed before storage, and
@@ -359,70 +366,33 @@ Rules:
 - Selector additions are code changes under normal review;
   adding a test key must not change user-visible behaviour.
 
-## 6. Ticket-intake reproduction flow
+## 6. Reproduction evidence (amended; intake withdrawn)
 
-Purpose: replace Zalo-note memory with an inbox that
-classifies before it dispatches. Storage (GitHub Issues per
-project repo) is the earlier recommendation; this spec
-freezes the flow, the storage choice is decision D2 below.
+The original ticket-intake reproduction flow is withdrawn
+(Ben, 2026-12-26: ticket management dropped, not needed).
+No inbox, capture, triage, or classification step exists in
+this spec. What remains, inside the existing hard-gate path:
 
-Flow:
-
-1. Capture: Ben drops a raw note (chat, paste from Zalo,
-   screenshot). Leader scrubs secrets/PII first, then
-   creates one inbox ticket per distinct ask with the
-   scrubbed source preserved; project guessed and labelled
-   as guess until confirmed. Unscrubbable source stays in
-   chat, ticket records that fact instead of the content.
-2. Triage (leader, same session where possible): project,
-   type (bug/feature/question/ops), lane guess, missing
-   facts listed. No Coder dispatch from inbox.
-3. Reproduce (bugs and behaviour claims): run the project's
-   control surface on the reported version/build where
-   feasible, else on main with the gap stated. Record
-   build identity, route (feature-map ID), seed, artefact.
-4. Classify exactly one of:
-   - `fixed-on-main`: before fails on reported version,
-     after passes on main; ticket closes with evidence and
-     release note question for Ben if users still see it.
-   - `still-broken`: reproduction artefact attached; ticket
-     becomes ready for brief (root-cause hypothesis +
-     failing repro per Lauren A+C rule).
-   - `blocked`: missing access, data, device, or decision;
-     blocker owner named; no silent parking.
-   - `not-a-bug / by-design`: evidence cited; Ben confirms
-     before closure where user expectation is involved.
-   - `needs-spec`: feature-sized; routes to Discovery/BA
-     and Approval #1, never straight to Coder.
-   - `cannot-reproduce`: passes on main but reported
-     version unavailable, intermittent, or old-build
-     reproduction unsafe/infeasible (signing, downgrade,
-     backend compatibility); records what was tried and
-     what evidence would reopen it. Never labelled
-     `fixed-on-main` without both runs.
-   - `answered` (question) / `done-ops` (ops): terminal
-     classes for non-bug types, with the answer/action
-     recorded. Urgent production bugs may bypass intake
-     classification only by Ben's explicit word, logged in
-     the ticket; the bypass never waives Step 0 + brief.
-5. Brief: ready tickets enter the normal hard-gate path
-   (Step 0 + brief + research-first). Intake evidence is
-   linked, not copied, so it cannot drift.
-6. Digest: leader reports inbox counts (new, classified,
-   blocked, ready) when Ben asks or at session start;
-   no proactive pinging beyond standing rules.
-
-Boundaries: intake never fixes, never writes production,
-never messages third parties, and never mutates even a
-designated test store (fuel test stores live in the
-production system); test-store mutation belongs to the
-fix/verification task under its own approval. Reproduction
-against production data is read-only and only where Ben has
-already authorized that surface; otherwise seeded/test
-data only. Execution stays Muse-only (ADR-0009):
-leader/subagents on the Mac, no external agent service;
-a model judge in section 7 is a Muse subagent, not a new
-provider route.
+- A bug/behaviour task's brief carries the root-cause
+  hypothesis + failing reproduction (Lauren A+C rule); the
+  before run uses the control surface on the reported
+  version/build where feasible, else on main with the gap
+  stated. Build identity, feature-map route ID, seed/state,
+  and artefact are recorded with the task evidence.
+- `fixed-on-main` may be claimed only with both runs
+  (before fails on the reported version, after passes on
+  main); otherwise the task records what was tried and what
+  evidence would settle it. This is an evidence label in the
+  brief/measurement row, not an intake classification.
+- Boundaries unchanged: verification runs never fix on
+  their own authority, never write production, never
+  message third parties, and never mutate even a designated
+  test store (fuel test stores live in the production
+  system); test-store mutation belongs to the fix/
+  verification task under its own approval. Reproduction
+  against production data is read-only and only where Ben
+  has already authorized that surface; otherwise seeded/
+  test data only. Execution stays Muse-only (ADR-0009).
 
 ## 7. Skill evals with held-out cases (follow-up, non-binding)
 
@@ -489,19 +459,17 @@ the trigger and budget, not a new gate.
 ## 9. Pilot design and metrics
 
 Pilot: fuel-mobile-app. Eligible unit = a real fuel
-UI/flow task or bug ticket that reaches intake
-classification or Coder dispatch. Pilot takes the first
-10 consecutive eligible units after slice 2 lands, or
+UI/flow task that reaches Coder dispatch through the
+normal Step 0 + brief path. Pilot takes the first 10
+consecutive eligible units after slice 2 lands, or
 4 weeks, whichever ends first; no selection, no skipping.
-Composition floors: at least 4 intake-classified tickets
-(P2 denominator) and at least 6 verifiable units (P1/P3
+Composition floor: at least 6 verifiable units (P1/P3
 denominator: units where before/after verification was
-physically possible). Below either floor the pilot is
-inconclusive for that pain, not a pass, and returns to
-Ben. Units blocked solely by Ben login/device availability
-or classified `cannot-reproduce` stay in the intake
-denominator, leave the verifiable denominator, and are
-reported as external blockage; more than 4 such units
+physically possible). Below that floor the pilot is
+inconclusive, not a pass, and returns to Ben. Units
+blocked solely by Ben login/device availability stay in
+the eligible count, leave the verifiable denominator, and
+are reported as external blockage; more than 4 such units
 makes the pilot inconclusive overall.
 
 Baseline (slice 0, before slice 2): last 10 consecutive
@@ -517,12 +485,6 @@ never silently passes.
 
 Metrics per unit (extend measurement row, no new log):
 
-- `repro_class`: fixed-on-main / still-broken / blocked /
-  not-a-bug / needs-spec / cannot-reproduce / answered /
-  done-ops / n-a (non-intake task).
-- `capture_ts` (when Ben dropped the note, or leader
-  ticket creation if drop time unknown, labelled),
-  `classify_ts`; latency = classify minus capture, hours.
 - `verify_artefact`: none / before-after-screenshot /
   before-after-state / before-after-both / after-only;
   `driver_declared`: yes/no.
@@ -531,8 +493,7 @@ Metrics per unit (extend measurement row, no new log):
   `unavailable:<reason>`, non-binding observation).
 - `driver_maintenance_min`: driver/selector fixing time,
   logged by task owner, leader spot-checks.
-- `verdict_changed`: yes/no, judged by QA/Reviewer for
-  tasks and by leader classification record for intake.
+- `verdict_changed`: yes/no, judged by QA/Reviewer.
 - `feature_map`: row-added / row-updated / stale-caught /
   stale-clean-check / none-with-reason. `legacy` alone
   does not satisfy the staleness criterion.
@@ -540,9 +501,8 @@ Metrics per unit (extend measurement row, no new log):
   (escaped <=14d), `gate_reminder`, interventions, e2e_min.
 
 Pain traceability: P1 -> artefact rate + verdict_changed;
-P2 -> intake count, latency, zero unclassified dispatch;
-P3 -> feature_map values on verifiable units. P4/P5 are
-out of pilot scope (sections 7-8 follow-ups).
+P3 -> feature_map values on verifiable units. P2 is
+withdrawn; P4/P5 are out of pilot scope (sections 7-8).
 
 Success criteria (all; escape criterion judged at the
 maturation checkpoint 14 days after the last pilot unit
@@ -550,11 +510,6 @@ closes; no rollout decision before that checkpoint):
 
 - At least 80% of verifiable units close with
   before-after artefacts and `driver_declared=yes`.
-- Intake median latency at most 24 hours over at least
-  4 intake tickets; zero Coder dispatches from
-  unclassified tickets. One logged urgent bypass fails
-  this criterion unless Ben explicitly waives it at
-  review; bypasses are never invisible.
 - Per-unit fix_rounds and interventions each no worse
   than baseline per-unit rates; verify_min median at
   most 15 over verifiable units.
@@ -577,7 +532,7 @@ measurement row and status board, Ben decides restart):
 - Median verify_dispatches over 2 or median verify_min
   over 15 across any 5 consecutive verifiable units.
 - Any production write, secret/PII capture into a store,
-  or unauthorized action from a verification/intake run.
+  or unauthorized action from a verification run.
   Immediate stop, incident log, Ben decides restart.
 - Two or more units blocked solely by driver/map defects.
 
@@ -600,8 +555,7 @@ this rollout.
   before/after, marks absent routes Not verified.
 - Reviewer: checks artefact identity (build, seed, route),
   not just presence; proposes invariant promotions.
-- Leader: inbox triage/classification, digest, measurement
-  rows, kill-criteria watch.
+- Leader: measurement rows, kill-criteria watch.
 - Gates: verification gate gains the contract reference;
   project-harness manifest gains fields (plan detail);
   hard/research/queue/incident gates unchanged. No new gate
@@ -618,8 +572,8 @@ Risks:
   check paired with human artefact; kill criterion.
 - Token/time blowup → per-run budget, verify_min metric,
   no fixed verification token share.
-- Scope creep into ticket product/dashboard → non-goals;
-  OpenUI remains catalog-only until a UI spec is approved.
+- Scope creep into ticket management/dashboard →
+  non-goals; OpenUI remains catalog-only.
 - Privacy leak via artefacts → scrub/redact rule, synthetic
   seed default, immediate-stop kill criterion.
 - Fuel production-data exposure → test-store-only writes,
@@ -627,9 +581,8 @@ Risks:
 
 Alternatives considered and rejected:
 
-- Adopt a ticket SaaS (Linear/Jira) now: adds sync surface
-  before the flow is proven; GitHub Issues or even a
-  markdown inbox can carry the pilot. Revisit after pilot.
+- Ticket management in any form: dropped by Ben
+  2026-12-26 (amendment above); reopen only on his word.
 - One shared cross-project driver framework: projects differ
   (Flutter device, ESP32 bench, web); a shared abstraction
   now is AI slop risk. Contract is shared, drivers are not.
@@ -637,21 +590,21 @@ Alternatives considered and rejected:
   project with stale-on-arrival risk; per-touched-feature
   growth instead.
 - Cloud triage agents (workshop Benny pattern): single Mac,
-  $0 CI, S1 boundaries; local leader-run intake first.
+  $0 CI, S1 boundaries; not adopted.
 - New verification gate: existing gate already states the
   rule; the gap is contract + measurement, not another gate.
 
 ## 12. Rollout slices (after #1, plan needs #2)
 
-- Slice 0: baseline extraction only (no pilot ticket
+- Slice 0: baseline extraction only (no pilot unit
   selection; units are first-10-consecutive per section 9).
   Docs only.
 - Slice 1: schema/contract templates in ai-coworkers
   (feature-map template extension, harness manifest fields,
   verification-gate pointer) + checker updates. No project
   runtime change.
-- Slice 2: fuel control surface + map rows for pilot
-  features; intake flow live for fuel tickets.
+- Slice 2: fuel control surface + map rows for the
+  driver-proof route.
 - Slice 3: pilot run (10 consecutive eligible units) +
   maturation checkpoint. Skill evals/invariant promotion
   are separate follow-up specs, not pilot slices.
@@ -670,12 +623,12 @@ for Approval #2 (plan).
 | # | Decision | Recommended default |
 | --- | --- | --- |
 | D1 | Pilot project | fuel-mobile-app (mobile-only) |
-| D2 | Ticket storage + privacy | GitHub Issues in the private project repo; scrub before capture; repo-visibility access; 90-day artefact retention. Explicit approval required, no silence-freeze |
-| D3 | Pilot size | 10 tasks or 4 weeks |
+| D2 | Artefact home + privacy (amended; ticket storage withdrawn) | One artefact home per project; scrub before storage; repo-visibility access; 90-day artefact retention from pilot end |
+| D3 | Pilot size (amended) | 10 consecutive eligible units or 4 weeks; at least 6 verifiable or inconclusive |
 | D4 | New gate? | No; extend verification + harness |
-| D5 | Intake authority | Read-only classify; never fix/write prod |
+| D5 | Verification-run authority (amended) | Read-only by default; write-capable needs write approval; never write prod/test stores on run authority |
 | D6 | Skill evals + invariant promotion | Non-binding follow-ups, separate spec/pilot each |
-| D7 | Success/kill criteria | Section 9 as written, binding. Explicit approval required, no silence-freeze |
+| D7 | Success/kill criteria (amended) | Section 9 as amended, binding |
 
 ## References
 
