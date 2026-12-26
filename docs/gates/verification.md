@@ -59,3 +59,39 @@ Tan reports that about 70% of her team's daily tokens go into verification. This
 - Artefacts are stored with the QA report (path in the brief), with a clear link/path, not just described in words.
 - Artefacts must be reproducible: record the exact command, environment, and version.
 - The Reviewer checks the artefact, not just the QA report.
+
+## Control-surface contract + feature map (spec sections 4-5)
+
+No new gate: this section points at the contract frozen in
+`docs/tasks/verification-feature-map-spec.md` sections 4-5
+(Ben Approval #1 + amendment 2026-12-26; plan Approval #2
+PL1-PL5). A project with a runtime surface declares its
+verification control surface in its own repo:
+`.agent/verify/README.md` (human contract semantics) plus
+the `verification` block in `project-harness.json`
+(machine fields win on conflict: `driver_command`,
+`artefact_home`, `feature_map_path`, `budgets`,
+`allowlist`; validated by
+`scripts/check-project-harness.mjs`). The feature map
+(template: [templates/feature-map.md](../../templates/feature-map.md))
+carries route, selectors/keys, preconditions, expected
+state, evidence, driver command, owner, updated, and
+staleness check per feature; legacy rows warn, new rows
+missing fields fail.
+
+Binding rules from the spec, restated as pointers only:
+one declared driver (agents do not improvise launch or
+navigation); build identity read back from the running
+app (SHA/build number, never marketing version alone);
+before/after on the same route and seed; one artefact
+home, scrubbed of secrets/PII before storage, 90-day
+retention after pilot end; read-only by default — before
+every run the leader classifies it read-only or
+write-capable, and a run whose mutation cannot be
+excluded beforehand needs write approval before it runs;
+driver/selector failure fails loudly with the artefact
+captured, no retry-until-green; cost bound 15 min and
+2 dispatches per pilot unit. A project without a control
+surface records SETUP in preflight; its UI/flow tasks
+close as Not verified for runtime behaviour until it
+exists or Ben waives per task.

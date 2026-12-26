@@ -19,5 +19,12 @@
     "fail_before_fix": true,
     "negative_case": { "command": "REPLACE_WITH_NEGATIVE_CASE_COMMAND_or_use_na_reason" }
   },
-  "architecture": { "command": "REPLACE_WITH_ARCHITECTURE_CHECK_COMMAND_or_use_na_reason" }
+  "architecture": { "command": "REPLACE_WITH_ARCHITECTURE_CHECK_COMMAND_or_use_na_reason" },
+  "verification": {
+    "driver_command": "REPLACE_WITH_EXACT_DRIVER_COMMAND_e.g._bash_.agent/verify/drive.sh",
+    "artefact_home": "REPLACE_WITH_ARTEFACT_HOME_PATH_e.g._.agent/verify/artefacts",
+    "feature_map_path": "REPLACE_WITH_FEATURE_MAP_PATH_e.g._.agent/testing/feature-map.md",
+    "budgets": { "verify_min_max": 15, "verify_dispatches_max": 2, "stale_after_days": 45, "artefact_retention_days": 90 },
+    "allowlist": ["REPLACE_WITH_READ_ONLY_ALLOWLIST_ENTRY_e.g._GET_/api/health"]
+  }
 }
