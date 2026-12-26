@@ -20,10 +20,19 @@ const FAILURES = new Set(['pending-14d', 'none', 'revert',
 const NUMERIC = ['e2e_min', 'rework_min', 'fix_rounds',
   'batch_files', 'batch_add', 'batch_del', 'interventions',
   'review_wait_min'];
-const INTEGER = new Set(['fix_rounds', 'batch_files',
+const INTEGER = new Set(['fix_rounds', 'qa_blocks', 'batch_files',
   'batch_add', 'batch_del', 'interventions']);
-const KEYS = ['type', 'lane', ...NUMERIC.slice(0, 1), 'failure',
-  ...NUMERIC.slice(1), 'cost'];
+// Rows #11-#19: six-metric token. From row #20 (Karpathy loop 1,
+// Ben 2026-12-23) the token also carries qa_blocks +
+// gate_reminder; schema is enforced by row ordinal.
+const KEYS_OLD = ['type', 'lane', 'e2e_min', 'failure',
+  'rework_min', 'fix_rounds', 'batch_files', 'batch_add',
+  'batch_del', 'interventions', 'review_wait_min', 'cost'];
+const KEYS_NEW = ['type', 'lane', 'e2e_min', 'failure',
+  'rework_min', 'fix_rounds', 'qa_blocks', 'gate_reminder',
+  'batch_files', 'batch_add', 'batch_del', 'interventions',
+  'review_wait_min', 'cost'];
+const GATE_REMINDERS = new Set(['yes', 'no']);
 const UNAVAILABLE = /^unavailable:([a-z0-9][a-z0-9-]*)$/;
 
 const POSITIVE = new Set(['e2e_min', 'batch_files']);
@@ -60,7 +69,8 @@ function parseCost(value) {
 }
 
 // Parse one canonical "metrics: k=v k=v ..." token string.
-export function parseToken(token) {
+export function parseToken(token, ordinal = 20) {
+  const KEYS = ordinal >= 20 ? KEYS_NEW : KEYS_OLD;
   // Strict canonical form: exact prefix, single spaces, keys in
   // schema order. Near-miss tokens fail; they never fall back.
   const shape = /^metrics: [a-z][a-z0-9_]*=[^\s|]+( [a-z][a-z0-9_]*=[^\s|]+)*$/;
@@ -99,8 +109,18 @@ export function parseToken(token) {
     throw new Error(`invalid failure: ${fields.failure}`);
   }
   const out = { type: fields.type, lane: fields.lane,
-    failure: fields.failure, cost: parseCost(fields.cost) };
+    failure: fields.failure, cost: parseCost(fields.cost),
+    qa_blocks: unavailable('pre-loop1-not-recorded'),
+    gate_reminder: unavailable('pre-loop1-not-recorded') };
   for (const key of NUMERIC) out[key] = parseNumeric(key, fields[key]);
+  if (ordinal >= 20) {
+    out.qa_blocks = parseNumeric('qa_blocks', fields.qa_blocks);
+    if (!GATE_REMINDERS.has(fields.gate_reminder)) {
+      throw new Error('gate_reminder must be yes or no, got ' +
+        fields.gate_reminder);
+    }
+    out.gate_reminder = fields.gate_reminder;
+  }
   return out;
 }
 
@@ -125,6 +145,8 @@ function legacyMetrics(cells, line) {
     interventions: unavailable('legacy-not-recorded'),
     review_wait_min: unavailable('legacy-not-recorded'),
     cost: unavailable('legacy-no-usage-report'),
+    qa_blocks: unavailable('legacy-not-recorded'),
+    gate_reminder: unavailable('legacy-not-recorded'),
   };
   const compound = wall.match(
     /(\d+(?:\.\d+)?)\s*h\s*(\d+(?:\.\d+)?)\s*min\b/);
@@ -182,7 +204,9 @@ function six(m) {
   return {
     e2e_min: m.e2e_min,
     failure: m.failure,
-    rework: { rework_min: m.rework_min, fix_rounds: m.fix_rounds },
+    rework: { rework_min: m.rework_min, fix_rounds: m.fix_rounds,
+      qa_blocks: m.qa_blocks },
+    gate_reminder: m.gate_reminder,
     batch: { files: m.batch_files, add: m.batch_add, del: m.batch_del },
     human: { interventions: m.interventions,
       review_wait_min: m.review_wait_min },
@@ -228,7 +252,7 @@ export function extract(text) {
       source = 'canonical';
       const token = line.slice(hits[0].index).split('|')[0].trim();
       try {
-        metrics = parseToken(token);
+        metrics = parseToken(token, ordinal);
       } catch (err) {
         throw new Error(`${date} ${task}: ${err.message}`);
       }
@@ -274,6 +298,7 @@ export function summarize(rows) {
     e2e_min: row.metrics.e2e_min,
     rework_min: row.metrics.rework.rework_min,
     fix_rounds: row.metrics.rework.fix_rounds,
+    qa_blocks: row.metrics.rework.qa_blocks,
     batch_files: row.metrics.batch.files,
     batch_add: row.metrics.batch.add,
     batch_del: row.metrics.batch.del,
@@ -283,7 +308,7 @@ export function summarize(rows) {
   });
   const medians = {};
   const unavailableCounts = {};
-  for (const key of [...NUMERIC, 'cost']) {
+  for (const key of [...NUMERIC, 'qa_blocks', 'cost']) {
     const values = rows.map((r) => flat(r)[key]);
     unavailableCounts[key] = values.filter(
       (v) => typeof v === 'string').length;
@@ -309,6 +334,7 @@ export function summarize(rows) {
     by_type: count((r) => r.type),
     by_lane: count((r) => r.lane),
     by_failure: count((r) => r.metrics.failure),
+    by_gate_reminder: count((r) => r.metrics.gate_reminder),
     medians,
     unavailable_counts: unavailableCounts,
   };
@@ -391,6 +417,17 @@ function demo() {
     if (!ok) { console.error(`FAIL demo: ${name}`); process.exit(1); }
     console.log(`PASS demo: ${name}`);
   }
+  const NEW = CANONICAL.replace('fix_rounds=1',
+    'fix_rounds=1 qa_blocks=2 gate_reminder=no');
+  const parsedNew = parseToken(NEW, 20);
+  const newChecks = [
+    ['loop1 token parsed', parsedNew.qa_blocks === 2 &&
+      parsedNew.gate_reminder === 'no'],
+  ];
+  for (const [name, ok] of newChecks) {
+    if (!ok) { console.error(`FAIL demo: ${name}`); process.exit(1); }
+    console.log(`PASS demo: ${name}`);
+  }
   const negatives = [
     ['invalid lane', CANONICAL.replace('lane=standard', 'lane=turbo')],
     ['invalid type', CANONICAL.replace('type=harness', 'type=chore')],
@@ -440,7 +477,26 @@ function demo() {
   ];
   for (const [name, token] of negatives) {
     let rejected = false;
-    try { parseToken(token); } catch { rejected = true; }
+    try { parseToken(token, 11); } catch { rejected = true; }
+    if (!rejected) {
+      console.error(`FAIL negative demo: ${name} accepted`);
+      process.exit(1);
+    }
+    console.log(`PASS negative demo: ${name} rejected`);
+  }
+  const loop1Negatives = [
+    ['row #20 missing qa_blocks', CANONICAL],
+    ['row #20 missing gate_reminder',
+      NEW.replace(' gate_reminder=no', '')],
+    ['gate_reminder invalid',
+      NEW.replace('gate_reminder=no', 'gate_reminder=maybe')],
+    ['qa_blocks non-integer',
+      NEW.replace('qa_blocks=2', 'qa_blocks=1.5')],
+    ['old row with loop1 fields', NEW, 19],
+  ];
+  for (const [name, token, ord] of loop1Negatives) {
+    let rejected = false;
+    try { parseToken(token, ord ?? 20); } catch { rejected = true; }
     if (!rejected) {
       console.error(`FAIL negative demo: ${name} accepted`);
       process.exit(1);
