@@ -24,3 +24,27 @@ Use: Architect cites the source actually read in the
 brief attestation; QA spot-checks citations pre-freeze (gate).
 Update this map when an official source moves; do not
 copy doc bodies here.
+
+## Mobile UI loop — mandatory
+
+Mobile UI only; else N/A+reason.
+
+1. Design first, same slice: name design-system tokens/components/
+   patterns; missing pattern→design system same batch, no
+   one-off; mock/component sample or sibling screenshot before
+   deep impl; logic-first/design-later banned.
+2. Live loop: `flutter run` debug session kept — Dart/UI
+   hot reload; `main`/initState/globals/enums/structure hot
+   restart; native/plugin/dependency/asset/font/pubspec/
+   permission/config full build; build-install per tweak banned
+   ([hot reload](https://docs.flutter.dev/tools/hot-reload)).
+3. Screenshot self-critique/meaningful round:
+   hierarchy/overflow/ellipsis/thumb reach/first-3s/state matrix.
+4. Tests: unit/widget 320dp+large textScaler, selective
+   golden pinned; green tests ≠ real-device screenshot.
+5. A11y floor: target ≥48dp, contrast ≥4.5:1, status
+   never colour-only, textScaler 1.3–2.0, disabled legible.
+6. Merge gate: clean full build+real-device verify (correct
+   app/package, account/data cross-check, clean logs,
+   user-approved screenshot); analyze+tests green; debug ≠
+   perf/release proof.

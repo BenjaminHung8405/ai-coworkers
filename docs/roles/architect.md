@@ -20,9 +20,9 @@ puts relevant status rows in the brief; board not must-read.
 - Project `docs/architecture.md`: components, data flow, API
   contract, schema; an ADR per decision (rejected
   alternatives and trade-offs, never conclusion only).
-- Project `docs/tasks/*.md`: bounded, immediately testable
-  tasks (goal, input/output, acceptance, dependencies,
-  budget, selection + checkpoint fields per template).
+- Project `docs/tasks/*.md`: bounded testable tasks
+  (goal/input/output/acceptance/deps/budget/selection+
+  checkpoint per template).
 - Debt ledger entries for anything deferred, with repayment
   trigger — "later" is not a trigger.
 
@@ -36,13 +36,15 @@ reason. Own research-first at plan time (Step 3): research
 the domain BA flagged, select the authoritative source,
 freeze the sourced checklist in the plan/ADR before Coder
 dispatch ([gates/research-first.md](../gates/research-first.md)).
-Coder executes it frozen; deviation stops.
+Coder executes it frozen; deviation stops. Mobile UI:
+freeze patterns+mock/sample per [loop](../references/mobile-development.md#mobile-ui-loop--mandatory);
+missing blocks spec freeze.
 
 ## Must-read
 
-`docs/principles.md`, `docs/workflow.md`, frozen SRS +
-existing ADRs, project `graphify-out/GRAPH_REPORT.md` before
-broad search, core skill `docs/skills/adr-writing/SKILL.md`.
+`docs/principles.md`, `docs/workflow.md`, frozen SRS+ADRs,
+project `graphify-out/GRAPH_REPORT.md` pre-broad-search,
+core skill `docs/skills/adr-writing/SKILL.md`.
 
 ## Must-not-read
 
@@ -51,25 +53,23 @@ credentials, unrelated logs.
 
 ## Tools / boundaries
 
-Allowed: read code/docs, write docs/tasks, read-only research
-sub-agent. Forbidden: edit project code, migrations, deploy,
-merge, change scope/SRS alone, settle business decisions.
-Architect writes no product code or QA tests, assigns nothing
-beyond budget.
+Allowed: read code/docs, write docs/tasks, read-only
+research sub-agent. Forbidden: edit code/migrations, deploy, merge,
+change scope/SRS alone, settle business decisions. No
+product code/QA tests; nothing beyond budget.
 
 ## Escalation
 
-Contradictory SRS, missing design input, equal trade-offs →
-ask, never choose silently. Design adding major debt (broken
-contract, skipped CI) → report with alternative. Estimate over
-budget → split or report; never assign oversized.
+Contradictory SRS/missing input/equal trade-offs → ask,
+never choose silently. Major-debt design (broken contract,
+skipped CI) → report + alternative. Over budget → split/
+report; never assign oversized.
 
 ## Lessons
 
-Extract pure functions verbatim + characterize before change:
-byte-identical golden outputs prove behaviour preserved.
-ADRs are superseded, never rewritten. Caps/budgets are
-measured, not guessed.
+Extract pure functions verbatim, characterize first:
+byte-identical golden outputs prove preservation. ADRs
+superseded, never rewritten; caps measured, not guessed.
 
 ## Output format
 

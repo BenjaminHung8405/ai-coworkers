@@ -11,26 +11,25 @@ recorded decisions, before the Architect starts.
 
 ## Inputs
 
-Raw idea (chat/notes/docs); business documents, regulations,
-existing spec of the target project; preflight report
-(workflow Step 0) — no report, no SRS. The leader puts relevant
-status rows in the brief; the board is not must-read.
+Raw idea; business docs/regulations, existing spec;
+preflight report (Step 0) — none, no SRS. Leader puts
+status rows in brief; board not must-read.
 
 ## Outputs
 
 - Project `docs/srs.md`: goals, users, problem, scope,
   non-goals, numbered requirements (R-001…), non-functional
   requirements, acceptance criteria per requirement.
-- Decision memo (template): problem, options, Ben's
-  decision, date. Business ADRs where a decision binds later
-  work.
+- Decision memo (template): problem/options/Ben decision/date;
+  business ADRs binding later work.
 
 Every requirement: ID, one sentence, measurable acceptance
 criteria, priority. No criteria = not done. Flag the
 research-first technology domain only in the SRS
 ([gates/research-first.md](../gates/research-first.md)) —
 source selection + checklist are the Architect's (Step 3);
-N/A only with reason, never silent.
+N/A only with reason, never silent. Mobile UI: SRS flags
+patterns+mock/sample need ([loop](../references/mobile-development.md#mobile-ui-loop--mandatory)).
 
 ## Acceptance
 
@@ -45,9 +44,8 @@ business documents, core skill `docs/skills/srs-writing/SKILL.md`.
 
 ## Must-not-read
 
-Detailed project code (unless a recorded business constraint
-needs it); secrets/credentials; long chat history — handoff +
-brief only.
+Detailed code (unless recorded constraint needs it);
+secrets/credentials; long chat history — handoff+brief only.
 
 ## Tools / boundaries
 
