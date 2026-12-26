@@ -208,7 +208,7 @@ kill criterion, which stops rollout instead of expanding it.
   14 days after the last pilot unit closes. No rollout
   decision before maturation.
 - Files: `docs/tasks/verification-pilot-review.md` with
-  per-pain verdicts P1-PL3 against D7, baseline comparison
+  per-pain verdicts P1-P3 against D7, baseline comparison
   per-unit rates, inconclusive items named, waiver requests
   labelled as waivers never passes.
 - Decision to Ben: rollout one project at a time
@@ -236,7 +236,7 @@ kill criterion, which stops rollout instead of expanding it.
 
 ## Approval #2 ask
 
-Approve P1-PL6 defaults and slices 0-4 as written, or name
+Approve PL1-PL6 defaults and slices 0-4 as written, or name
 the lines to change. On approval: slice 0 starts; each
 slice still needs Step 0 + brief + QA/Reviewer + CI green
 exact SHA, and fuel slices keep Ben's per-batch
