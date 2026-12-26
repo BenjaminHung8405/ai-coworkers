@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Age | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Verification + feature map slices 0-2 | ai-coworkers + fuel-mobile-app | Slice 1 schema/checker, then slice 2 fuel surface (branch only, Ben push/merge approval) | Leader | Running | 2026-12-26 | Slice 0 baseline INCONCLUSIVE merged PR #28; plan PR #25 merged Approval #2 PL1-PL5 | Slice 1 PR merged, slice 2 branch ready for Ben | docs/plans/verification-feature-map-plan.md | Baseline-relative PL5 criteria inconclusive (0/10 eligible); fuel push/merge needs Ben batch approval |
+| Verification + feature map slices 0-2 | ai-coworkers + fuel-mobile-app | Slice 1 schema/checker, then slice 2 fuel surface (branch only, Ben push/merge approval) | Leader | Running | 2026-12-26 | 2026-12-26 12:26 +07 slice 1 PR #29, slice 0 baseline inconclusive merged PR #28 | Slice 1 PR merged, slice 2 branch ready for Ben | docs/tasks/verification-slice1-brief.md | Baseline-relative PL5 criteria inconclusive (0/10 eligible); fuel push/merge needs Ben batch approval |
 
 WIP limits: ≤2 running, ≤3 in review
 ([gates/queue.md](gates/queue.md)); review full stops

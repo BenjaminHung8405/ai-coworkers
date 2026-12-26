@@ -89,3 +89,17 @@ documented. No version-specific behaviour is relied on.
 
 Rollback: revert the slice PR; templates are additive,
 legacy manifests keep passing with a warning.
+
+## Now
+
+| Field | Value |
+| --- | --- |
+| Task id | VERIFY-SLICE1 |
+| Owner | Leader |
+| State | running |
+| Current step | Slice 1 PR #29 open 2026-12-26; slice 0 merged, baseline inconclusive |
+| Done | Plan PR #25 + baseline PR #28 merged; schema/templates/checker implemented, local demos PASS |
+| Next milestone | CI green exact SHA, QA/Reviewer, merge PR #29, then slice 2 fuel branch ready for Ben, expected 2026-12-26 |
+| Checkpoint pointer | `docs/tasks/verification-slice1-brief.md` |
+| Blocker | Baseline-relative PL5 criteria inconclusive; fuel push/merge needs Ben |
+| Last activity | 2026-12-26 12:26 +07 |
