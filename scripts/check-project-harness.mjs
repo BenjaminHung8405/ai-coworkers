@@ -16,6 +16,12 @@
 // failure-masking commands, denylisted na_reasons, and
 // absurd budgets are rejected so a copied template cannot
 // false-pass.
+// Verification block (spec sections 4-5, slice 1): optional
+// for legacy manifests (warns, still passes); when present
+// it is validated strictly and the declared feature map is
+// checked: legacy-schema rows warn, new-schema rows missing
+// required fields fail, routes past the staleness budget
+// warn as stale.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,7 +29,14 @@ import path from 'node:path';
 const TYPES = new Set(['web', 'api', 'mobile', 'embedded', 'docs', 'mixed']);
 const TOP = ['project', 'type', 'setup_command', 'verify_command',
   'environment', 'env_example', 'seed_fixture', 'checks', 'ci',
-  'test_quality', 'architecture'];
+  'test_quality', 'architecture', 'verification'];
+// Legacy manifests predate the verification block; absence
+// warns (SETUP in preflight), presence is strict.
+const TOP_OPTIONAL = new Set(['verification']);
+const VERIFICATION_KEYS = ['driver_command', 'artefact_home',
+  'feature_map_path', 'budgets', 'allowlist'];
+const BUDGET_CAPS = { verify_min_max: 120, verify_dispatches_max: 10,
+  stale_after_days: 365, artefact_retention_days: 3650 };
 const USAGE = 'usage: check-project-harness.mjs --demo | --file PATH';
 // Caps justified in docs/gates/project-harness.md (CI budget).
 const MAX_DURATION_MIN = 120;
@@ -292,13 +305,13 @@ function checkString(errors, value, field, { command = false, na = false } = {})
   return true;
 }
 
-function exactKeys(errors, obj, allowed, field) {
+function exactKeys(errors, obj, allowed, field, optional = new Set()) {
   if (!isObject(obj)) {
     errors.push(`${field}: must be an object; fix: provide {${allowed.join(', ')}}`);
     return false;
   }
   for (const k of allowed) {
-    if (!(k in obj)) {
+    if (!(k in obj) && !optional.has(k)) {
       errors.push(`${field}.${k}: missing; fix: add ${k} (see templates/project-harness.json)`);
     }
   }
@@ -338,12 +351,152 @@ function valueOrNa(errors, value, field, key = 'command') {
   }
 }
 
-function validate(m) {
+// Feature-map schema (spec section 5). New-schema columns;
+// legacy schema (Entry point / Main steps / End state) maps
+// to Route / Expected state and warns until upgraded.
+const MAP_NEW_COLUMNS = ['id', 'feature', 'route', 'selectors/keys',
+  'preconditions', 'expected state', 'evidence', 'driver command',
+  'owner', 'updated', 'staleness check'];
+const MAP_LEGACY_COLUMNS = ['id', 'feature', 'entry point',
+  'main steps', 'end state'];
+
+function splitRow(line) {
+  return line.trim().replace(/^\||\|$/g, '').split('|')
+    .map((c) => c.trim());
+}
+const normHeader = (c) => c.toLowerCase()
+  .replace(/\s*\(user's words\)\s*/, '').trim();
+
+// Returns { errors, warnings } for one feature-map text.
+// now: Date for staleness; staleAfterDays from budgets.
+function validateFeatureMap(text, { now = new Date(), staleAfterDays = 45 } = {}) {
   const errors = [];
+  const warnings = [];
+  const lines = String(text).split('\n');
+  let header = null;
+  let schema = null;
+  const seenIds = new Set();
+  let dataRows = 0;
+  for (const line of lines) {
+    if (!line.trim().startsWith('|')) { header = null; schema = null; continue; }
+    const cells = splitRow(line);
+    const norm = cells.map(normHeader);
+    if (norm.includes('id') && norm.includes('feature')) {
+      header = norm;
+      if (MAP_NEW_COLUMNS.every((c) => norm.includes(c))) schema = 'new';
+      else if (MAP_LEGACY_COLUMNS.every((c) => norm.includes(c))) schema = 'legacy';
+      else {
+        schema = 'unknown';
+        errors.push(`feature_map header: unrecognized schema [${cells.join(', ')}]; fix: use the spec section 5 columns (${MAP_NEW_COLUMNS.join(', ')}) or the legacy columns until the feature is touched`);
+      }
+      continue;
+    }
+    if (!header || cells.every((c) => /^:?-{2,}:?$/.test(c))) continue;
+    const idIdx = header.indexOf('id');
+    const id = cells[idIdx] ?? '';
+    if (!/^F-\d+$/.test(id)) continue; // not a feature row
+    if (cells.some((c) => c.includes('_example'))) continue;
+    dataRows += 1;
+    if (seenIds.has(id)) {
+      errors.push(`feature_map ${id}: duplicate ID; fix: IDs are stable and never reused, give the new feature a fresh F-### id`);
+    }
+    seenIds.add(id);
+    if (schema === 'legacy') {
+      warnings.push(`feature_map ${id}: legacy row (old schema); fix: upgrade to spec section 5 columns when this feature is next touched`);
+      continue;
+    }
+    if (schema !== 'new') continue;
+    for (const col of MAP_NEW_COLUMNS) {
+      const v = cells[header.indexOf(col)] ?? '';
+      if (v === '' || v === '-') {
+        errors.push(`feature_map ${id}.${col}: missing required field; fix: fill ${col} for ${id} (spec section 5) in the same PR that touches the feature`);
+      }
+    }
+    const updated = cells[header.indexOf('updated')] ?? '';
+    const dateMatch = updated.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (updated !== '' && !dateMatch) {
+      errors.push(`feature_map ${id}.updated: no YYYY-MM-DD date in "${clean(updated)}"; fix: record date + commit/PR that last verified the route`);
+    } else if (dateMatch) {
+      const when = Date.UTC(+dateMatch[1], +dateMatch[2] - 1, +dateMatch[3]);
+      const ageDays = Math.floor((now.getTime() - when) / 86400000);
+      if (ageDays > staleAfterDays) {
+        warnings.push(`feature_map ${id}: stale route, last verified ${dateMatch[0]} (${ageDays}d ago, budget ${staleAfterDays}d); fix: re-run the route smoke read-only and update the row, or mark the feature Not verified`);
+      }
+    }
+  }
+  if (dataRows === 0) {
+    warnings.push('feature_map: no feature rows found; fix: add a row per touched feature (no bulk backfill), absent features are Not verified');
+  }
+  return { errors, warnings };
+}
+
+function checkRepoPath(errors, value, field) {
+  if (!nonEmpty(value)) {
+    errors.push(`${field}: must be a non-empty repo-relative path; fix: declare the path inside the project repo`);
+    return false;
+  }
+  checkString(errors, value, field);
+  if (path.isAbsolute(value) || value.split('/').includes('..')) {
+    errors.push(`${field}: must stay inside the project repo (no absolute path, no ..); fix: use a repo-relative path`);
+    return false;
+  }
+  return true;
+}
+
+// Strict when present; absence is handled by the caller as
+// a legacy warning, never a silent pass for new projects
+// (preflight records SETUP).
+function validateVerification(errors, v) {
+  if (!exactKeys(errors, v, VERIFICATION_KEYS, 'verification')) return;
+  if ('driver_command' in v) {
+    if (!nonEmpty(v.driver_command)) {
+      errors.push('verification.driver_command: must be one exact non-empty command; fix: declare the single driver command agents run (no improvised launch)');
+    } else {
+      checkString(errors, v.driver_command,
+        'verification.driver_command', { command: true });
+    }
+  }
+  if ('artefact_home' in v) {
+    checkRepoPath(errors, v.artefact_home, 'verification.artefact_home');
+  }
+  if ('feature_map_path' in v) {
+    checkRepoPath(errors, v.feature_map_path,
+      'verification.feature_map_path');
+  }
+  if ('budgets' in v
+      && exactKeys(errors, v.budgets, Object.keys(BUDGET_CAPS),
+        'verification.budgets')) {
+    for (const [k, cap] of Object.entries(BUDGET_CAPS)) {
+      if (!(k in v.budgets)) continue;
+      const n = v.budgets[k];
+      if (!(typeof n === 'number' && Number.isFinite(n)
+          && n > 0 && n <= cap)) {
+        errors.push(`verification.budgets.${k}: must be a number > 0 and <= ${cap}; fix: record the real budget within the cap (spec defaults: 15 min, 2 dispatches, 45d stale, 90d retention)`);
+      }
+    }
+  }
+  if ('allowlist' in v) {
+    const list = v.allowlist;
+    if (!Array.isArray(list) || list.length === 0
+        || list.some((e) => !nonEmpty(e))) {
+      errors.push('verification.allowlist: must be a non-empty array of read-only allowlist entries (endpoint + method); fix: declare what a read-only run may touch, e.g. ["GET /api/health"]');
+    } else {
+      list.forEach((e, i) =>
+        checkString(errors, e, `verification.allowlist[${i}]`));
+      if (new Set(list).size !== list.length) {
+        errors.push('verification.allowlist: duplicate entries; fix: list each entry once');
+      }
+    }
+  }
+}
+
+function validate(m, opts = {}) {
+  const errors = [];
+  const warnings = opts.warnings ?? [];
   if (!isObject(m)) {
     return ['manifest: must be a JSON object; fix: copy templates/project-harness.json and replace every REPLACE placeholder'];
   }
-  exactKeys(errors, m, TOP, 'manifest');
+  exactKeys(errors, m, TOP, 'manifest', TOP_OPTIONAL);
   if ('project' in m) {
     if (!nonEmpty(m.project)) {
       errors.push('project: must be a non-empty string; fix: name the project');
@@ -439,6 +592,35 @@ function validate(m) {
     }
   }
   if ('architecture' in m) valueOrNa(errors, m.architecture, 'architecture');
+  if (!('verification' in m)) {
+    warnings.push('verification: no verification block (legacy manifest); fix: declare driver_command/artefact_home/feature_map_path/budgets/allowlist, or record SETUP in preflight');
+  } else {
+    validateVerification(errors, m.verification);
+    // Feature-map contents: opts.featureMapText (demo/tests)
+    // or read from feature_map_path relative to the manifest.
+    let mapText = opts.featureMapText;
+    if (mapText === undefined && opts.manifestDir
+        && isObject(m.verification)
+        && nonEmpty(m.verification.feature_map_path)
+        && !path.isAbsolute(m.verification.feature_map_path)
+        && !m.verification.feature_map_path.split('/').includes('..')) {
+      try {
+        mapText = fs.readFileSync(path.join(opts.manifestDir,
+          m.verification.feature_map_path), 'utf-8');
+      } catch {
+        errors.push(`verification.feature_map_path: cannot read ${clean(m.verification.feature_map_path)} relative to the manifest; fix: create the feature map at that path or correct the path`);
+      }
+    }
+    if (mapText !== undefined) {
+      const stale = isObject(m.verification?.budgets)
+        && typeof m.verification.budgets.stale_after_days === 'number'
+        ? m.verification.budgets.stale_after_days : 45;
+      const map = validateFeatureMap(mapText,
+        { now: opts.now ?? new Date(), staleAfterDays: stale });
+      errors.push(...map.errors);
+      warnings.push(...map.warnings);
+    }
+  }
   return errors;
 }
 
@@ -499,7 +681,19 @@ const VALID = {
     negative_case: { command: 'npm run test:negative' },
   },
   architecture: { command: 'npm run check:boundaries' },
+  verification: {
+    driver_command: 'bash .agent/verify/drive.sh',
+    artefact_home: '.agent/verify/artefacts',
+    feature_map_path: '.agent/testing/feature-map.md',
+    budgets: { verify_min_max: 15, verify_dispatches_max: 2,
+      stale_after_days: 45, artefact_retention_days: 90 },
+    allowlist: ['GET /api/health'],
+  },
 };
+const MAP_HEADER = '| ID | Feature (user\'s words) | Route | Selectors/keys | Preconditions | Expected state | Evidence | Driver command | Owner | Updated | Staleness check | State chart |';
+const MAP_VALID = [MAP_HEADER,
+  '| F-001 | Login | launch, submit | login.submit | seeded account | Home shown | screenshot + state dump | route F-001 | task owner | 2026-12-20, PR #1 | route smoke | none |',
+].join('\n');
 
 function runDemo() {
   let failures = 0;
@@ -546,6 +740,9 @@ function runDemo() {
     }],
     ['redirection 2>&1 accepted (not background)', (m) => {
       m.verify_command = 'npm run verify 2>&1';
+    }],
+    ['legacy manifest without verification accepted (warns)', (m) => {
+      delete m.verification;
     }],
   ];
   for (const [name, mutate] of variants) {
@@ -760,6 +957,35 @@ function runDemo() {
     ['empty runtime', (m) => { m.environment.runtime = ''; },
       'environment.runtime'],
     ['empty project', (m) => { m.project = ' '; }, 'project'],
+    ['placeholder driver_command',
+      (m) => { m.verification.driver_command = 'REPLACE_WITH_DRIVER'; },
+      'verification.driver_command'],
+    ['trivial driver_command',
+      (m) => { m.verification.driver_command = 'echo drive'; },
+      'verification.driver_command'],
+    ['missing artefact_home',
+      (m) => { delete m.verification.artefact_home; },
+      'verification.artefact_home'],
+    ['absolute artefact_home',
+      (m) => { m.verification.artefact_home = '/tmp/artefacts'; },
+      'verification.artefact_home'],
+    ['feature_map_path escapes repo',
+      (m) => { m.verification.feature_map_path = '../feature-map.md'; },
+      'verification.feature_map_path'],
+    ['verify budget absurd',
+      (m) => { m.verification.budgets.verify_min_max = 999; },
+      'verification.budgets.verify_min_max'],
+    ['stale budget zero',
+      (m) => { m.verification.budgets.stale_after_days = 0; },
+      'verification.budgets.stale_after_days'],
+    ['allowlist empty',
+      (m) => { m.verification.allowlist = []; },
+      'verification.allowlist'],
+    ['allowlist placeholder entry',
+      (m) => { m.verification.allowlist = ['REPLACE_ENTRY']; },
+      'verification.allowlist[0]'],
+    ['unknown verification field',
+      (m) => { m.verification.extra = 1; }, 'verification.extra'],
   ];
   for (const [name, mutate, field] of negatives) {
     const m = structuredClone(VALID);
@@ -768,6 +994,58 @@ function runDemo() {
     check(errors.some((e) => e.includes(field) && e.includes('fix:')),
       `negative: ${name} rejected naming ${field} + fix`,
       errors.join('; ') || '(no errors)');
+  }
+  // Feature-map schema cases (spec section 5): valid new
+  // row passes, legacy row warns only, new row missing a
+  // field fails, stale route warns, duplicate ID fails.
+  const mapNow = new Date('2026-12-26T00:00:00Z');
+  const mapCases = [
+    ['valid new-schema row accepted',
+      validateFeatureMap(MAP_VALID, { now: mapNow }),
+      (r) => r.errors.length === 0 && r.warnings.length === 0],
+    ['legacy row warns, does not fail',
+      validateFeatureMap([
+        '| ID | Feature (user\'s words) | Entry point | Main steps | End state | State chart |',
+        '| F-001 | Login | Login screen | submit | Home | none |',
+      ].join('\n'), { now: mapNow }),
+      (r) => r.errors.length === 0
+        && r.warnings.some((w) => w.includes('legacy'))],
+    ['new row missing selectors fails',
+      validateFeatureMap([MAP_HEADER,
+        '| F-001 | Login | launch |  | seeded | Home | screenshot | route F-001 | owner | 2026-12-20, PR #1 | smoke | none |',
+      ].join('\n'), { now: mapNow }),
+      (r) => r.errors.some((e) => e.includes('selectors/keys')
+        && e.includes('fix:'))],
+    ['stale route warns past 45d budget',
+      validateFeatureMap(MAP_VALID.replace('2026-12-20', '2026-10-01'),
+        { now: mapNow }),
+      (r) => r.errors.length === 0
+        && r.warnings.some((w) => w.includes('stale'))],
+    ['duplicate ID fails',
+      validateFeatureMap(`${MAP_VALID}\n${MAP_VALID.split('\n')[1]}`,
+        { now: mapNow }),
+      (r) => r.errors.some((e) => e.includes('duplicate'))],
+    ['updated without date fails',
+      validateFeatureMap(MAP_VALID.replace('2026-12-20, PR #1', 'recently'),
+        { now: mapNow }),
+      (r) => r.errors.some((e) => e.includes('updated'))],
+  ];
+  for (const [name, result, ok] of mapCases) {
+    check(ok(result), `feature-map: ${name}`,
+      [...result.errors, ...result.warnings].join('; '));
+  }
+  // Shipped template must not validate (REPLACE values).
+  try {
+    const template = JSON.parse(fs.readFileSync(
+      new URL('../templates/project-harness.json', import.meta.url),
+      'utf-8'));
+    const templateErrors = validate(template);
+    check(templateErrors.length > 0
+      && templateErrors.some((e) => e.includes('verification')),
+    'template project-harness.json does not validate',
+    templateErrors.join('; ') || '(no errors)');
+  } catch (err) {
+    check(false, 'template project-harness.json readable', err.message);
   }
   const usageCases = [[], ['--bogus'], ['--demo', '--file', 'x'], ['--file'],
     ['--file='], ['--demo', 'extra'], ['--file', 'a', '--file', 'b']];
@@ -812,7 +1090,7 @@ function runDemo() {
     console.error(`FAIL demo: ${failures} case(s) failed`);
     return 1;
   }
-  console.log(`PASS demo: 1 valid + ${variants.length} variant + ${negatives.length} negative + ${usageCases.length} usage + 3 file cases`);
+  console.log(`PASS demo: 1 valid + ${variants.length} variant + ${negatives.length} negative + ${mapCases.length} feature-map + 1 template + ${usageCases.length} usage + 3 file cases`);
   return 0;
 }
 
@@ -834,7 +1112,12 @@ if (error) {
   console.error(error);
   process.exit(1);
 }
-const errors = validate(manifest);
+const warnings = [];
+const errors = validate(manifest, {
+  warnings,
+  manifestDir: path.dirname(path.resolve(parsed.path)),
+});
+for (const w of warnings) console.error(`WARN ${w}`);
 if (errors.length > 0) {
   for (const e of errors) console.error(`FAIL ${e}`);
   process.exit(1);

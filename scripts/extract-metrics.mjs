@@ -21,7 +21,8 @@ const NUMERIC = ['e2e_min', 'rework_min', 'fix_rounds',
   'batch_files', 'batch_add', 'batch_del', 'interventions',
   'review_wait_min'];
 const INTEGER = new Set(['fix_rounds', 'qa_blocks', 'batch_files',
-  'batch_add', 'batch_del', 'interventions']);
+  'batch_add', 'batch_del', 'interventions', 'verify_dispatches',
+  'verify_tokens']);
 // Rows #11-#19: six-metric token. From row #20 (Karpathy loop 1,
 // Ben 2026-12-23) the token also carries qa_blocks +
 // gate_reminder; schema is enforced by row ordinal.
@@ -33,6 +34,21 @@ const KEYS_NEW = ['type', 'lane', 'e2e_min', 'failure',
   'batch_files', 'batch_add', 'batch_del', 'interventions',
   'review_wait_min', 'cost'];
 const GATE_REMINDERS = new Set(['yes', 'no']);
+// Verification pilot fields (spec section 9, slice 1):
+// optional trailing group after cost, all-or-none, fixed
+// order. Only pilot-unit rows carry them; other rows omit
+// the whole group. Enums are the spec's exact values.
+const PILOT_KEYS = ['verify_artefact', 'driver_declared',
+  'verify_min', 'verify_dispatches', 'verify_tokens',
+  'driver_maintenance_min', 'verdict_changed', 'feature_map'];
+const PILOT_ENUMS = {
+  verify_artefact: new Set(['none', 'before-after-screenshot',
+    'before-after-state', 'before-after-both', 'after-only']),
+  driver_declared: new Set(['yes', 'no']),
+  verdict_changed: new Set(['yes', 'no']),
+  feature_map: new Set(['row-added', 'row-updated', 'stale-caught',
+    'stale-clean-check', 'none-with-reason']),
+};
 const UNAVAILABLE = /^unavailable:([a-z0-9][a-z0-9-]*)$/;
 
 const POSITIVE = new Set(['e2e_min', 'batch_files']);
@@ -86,7 +102,7 @@ export function parseToken(token, ordinal = 20) {
       throw new Error(`malformed metrics token part: ${part}`);
     }
     const key = part.slice(0, eq);
-    if (!KEYS.includes(key)) {
+    if (!KEYS.includes(key) && !PILOT_KEYS.includes(key)) {
       throw new Error(`unknown metrics key: ${key}`);
     }
     if (key in fields) throw new Error(`duplicate metrics key: ${key}`);
@@ -95,7 +111,14 @@ export function parseToken(token, ordinal = 20) {
   for (const key of KEYS) {
     if (!(key in fields)) throw new Error(`metrics missing ${key}`);
   }
-  if (order.join(' ') !== KEYS.join(' ')) {
+  const pilotPresent = PILOT_KEYS.filter((k) => k in fields);
+  if (pilotPresent.length > 0 && pilotPresent.length < PILOT_KEYS.length) {
+    throw new Error('pilot metrics group is all-or-none, missing ' +
+      PILOT_KEYS.filter((k) => !(k in fields)).join(' '));
+  }
+  const expectedOrder = pilotPresent.length > 0
+    ? [...KEYS, ...PILOT_KEYS] : KEYS;
+  if (order.join(' ') !== expectedOrder.join(' ')) {
     throw new Error('metrics keys out of canonical order: ' +
       order.join(' '));
   }
@@ -120,6 +143,19 @@ export function parseToken(token, ordinal = 20) {
         fields.gate_reminder);
     }
     out.gate_reminder = fields.gate_reminder;
+  }
+  if (pilotPresent.length > 0) {
+    for (const [key, allowed] of Object.entries(PILOT_ENUMS)) {
+      if (!allowed.has(fields[key])) {
+        throw new Error(`${key} must be one of ` +
+          `${[...allowed].join('/')}, got ${fields[key]}`);
+      }
+      out[key] = fields[key];
+    }
+    for (const key of ['verify_min', 'verify_dispatches',
+      'verify_tokens', 'driver_maintenance_min']) {
+      out[key] = parseNumeric(key, fields[key]);
+    }
   }
   return out;
 }
@@ -484,6 +520,17 @@ function demo() {
     }
     console.log(`PASS negative demo: ${name} rejected`);
   }
+  const PILOT = `${NEW} verify_artefact=before-after-both driver_declared=yes verify_min=12 verify_dispatches=1 verify_tokens=unavailable:platform-no-usage-report driver_maintenance_min=0 verdict_changed=yes feature_map=row-updated`;
+  const parsedPilot = parseToken(PILOT, 23);
+  const pilotChecks = [
+    ['pilot group parsed', parsedPilot.verify_artefact ===
+      'before-after-both' && parsedPilot.verify_min === 12 &&
+      parsedPilot.feature_map === 'row-updated'],
+  ];
+  for (const [name, ok] of pilotChecks) {
+    if (!ok) { console.error(`FAIL demo: ${name}`); process.exit(1); }
+    console.log(`PASS demo: ${name}`);
+  }
   const loop1Negatives = [
     ['row #20 missing qa_blocks', CANONICAL],
     ['row #20 missing gate_reminder',
@@ -493,6 +540,11 @@ function demo() {
     ['qa_blocks non-integer',
       NEW.replace('qa_blocks=2', 'qa_blocks=1.5')],
     ['old row with loop1 fields', NEW, 19],
+    ['pilot group partial', `${NEW} verify_artefact=none`, 23],
+    ['pilot enum invalid',
+      PILOT.replace('feature_map=row-updated', 'feature_map=done'), 23],
+    ['pilot verify_min negative',
+      PILOT.replace('verify_min=12', 'verify_min=-1'), 23],
   ];
   for (const [name, token, ord] of loop1Negatives) {
     let rejected = false;

@@ -9,6 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Age | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Verification + feature map slices 0-2 | ai-coworkers + fuel-mobile-app | Slice 1 schema/checker, then slice 2 fuel surface (branch only, Ben push/merge approval) | Leader | Running | 2026-12-26 | Slice 0 baseline INCONCLUSIVE merged PR #28; plan PR #25 merged Approval #2 PL1-PL5 | Slice 1 PR merged, slice 2 branch ready for Ben | docs/plans/verification-feature-map-plan.md | Baseline-relative PL5 criteria inconclusive (0/10 eligible); fuel push/merge needs Ben batch approval |
 
 WIP limits: ≤2 running, ≤3 in review
 ([gates/queue.md](gates/queue.md)); review full stops
@@ -39,6 +40,7 @@ neither Coder dispatch nor a second exception).
 | npm/pnpm (aeroponics): decided 2026-12-12, choose what the aeroponics UI side uses; regenerate lockfile, frozen install in CI. Execution is a separate aeroponics task, outside the rebuild. | Dispatch after rebuild / defer with recorded risk (`npm install` in CI, lockfile out of sync) | Dispatch after rebuild | 2026-12-12 | Nothing in rebuild |
 | S2 stopped by Ben 2026-12-13 22:55 +07 verbatim "Dừng S2 tại đây, giữ S1 + leader-push"; steps 0-5 done, ADR-0015 stopped/superseded-by-decision, torn down 2026-12-13 (Ben verbatim Dọn sạch S2 22:55): App/scratch repos/key deleted, nothing live remains, scripts retained as record | none | closed; S3/S4 separate approval | 2026-12-13 | Nothing; S1 + leader-push operating |
 | Smart-irrigation `ci/github-actions` tip commit `52b121b` not on main | Merge the one docs commit / drop it | Merge; it records the CI run | 2026-12-12 | Nothing |
+| Verification pilot baseline inconclusive (slice 0: 0/10 eligible fuel tasks in measurement log) | Waive baseline-relative PL5 criteria at review / name another baseline source / judge absolute criteria only | Judge absolute criteria; record baseline-relative as inconclusive or explicit waiver at slice 4, never as pass | 2026-12-26 | Slice 4 review only; slices 1-2 proceed |
 
 ## Measurement snapshot
 
