@@ -134,14 +134,14 @@ kill criterion, which stops rollout instead of expanding it.
   no raw UUIDs/PII in artefacts or logs.
 - Files (fuel repo): `.agent/verify/README.md` (contract
   semantics), `project-harness.json` (machine fields win
-  on conflict), `.agent/verify/` driver scripts per P2,
-  `.agent/verify/artefacts/` (P3), rows added to existing
+  on conflict), `.agent/verify/` driver scripts per PL2,
+  `.agent/verify/artefacts/` (PL3), rows added to existing
   `.agent/testing/feature-map.md` for the driver-proof
   route only (further rows grow per touched feature
   during the pilot; no backfill, no pre-selection),
   `.gitlab/issue_templates/inbox.md` (capture template:
   scrubbed source, project guess, reported version/build,
-  route ID, classification, artefact links), labels per P4.
+  route ID, classification, artefact links), labels per PL4.
 - Before every driver/intake run, leader classifies it
   read-only or write-capable (spec D5): network/mutation
   allowlist (endpoints + methods) declared; if mutation
@@ -218,7 +218,7 @@ kill criterion, which stops rollout instead of expanding it.
 
 ## Risks and mitigations
 
-- GitLab/GitHub deviation (P1) rejected by Ben: fall back
+- GitLab/GitHub deviation (PL1) rejected by Ben: fall back
   to ai-coworkers GitHub Issues; artefact links cross-repo;
   slice 2 file list changes only in template/label home.
 - Driver brittleness on Realme/adb (ports change per
