@@ -9,7 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Age | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Verification + feature map slices 0-2 | ai-coworkers + fuel-mobile-app | Slice 1 schema/checker, then slice 2 fuel surface (branch only, Ben push/merge approval) | Leader | Running | 2026-12-26 | 2026-12-26 12:26 +07 slice 1 PR #29, slice 0 baseline inconclusive merged PR #28 | Slice 1 PR merged, slice 2 branch ready for Ben | docs/tasks/verification-slice1-brief.md | Baseline-relative PL5 criteria inconclusive (0/10 eligible); fuel push/merge needs Ben batch approval |
+| Verification pilot slice 3 | ai-coworkers + fuel-mobile-app | Pilot pending first eligible real fuel task; slices 0-2 closed (slice 1 PR #29 merged 78deef3; slice 2 fuel merged/pushed ffdc5a0f) | Leader | Blocked | 2026-12-26 | 2026-12-26 12:52 +07 slices 1-2 closed; pilot not started | First eligible real fuel task starts pilot unit 1; no fabricated units | docs/tasks/verification-pilot.checkpoint.md | No eligible real task yet; baseline inconclusive (0/10 eligible), baseline-relative PL5 criteria cannot pass/fail |
 
 WIP limits: ≤2 running, ≤3 in review
 ([gates/queue.md](gates/queue.md)); review full stops
