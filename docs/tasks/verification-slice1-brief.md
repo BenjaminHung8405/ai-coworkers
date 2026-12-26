@@ -96,10 +96,10 @@ legacy manifests keep passing with a warning.
 | --- | --- |
 | Task id | VERIFY-SLICE1 |
 | Owner | Leader |
-| State | running |
-| Current step | Slice 1 PR #29 open 2026-12-26; slice 0 merged, baseline inconclusive |
-| Done | Plan PR #25 + baseline PR #28 merged; schema/templates/checker implemented, local demos PASS |
-| Next milestone | CI green exact SHA, QA/Reviewer, merge PR #29, then slice 2 fuel branch ready for Ben, expected 2026-12-26 |
+| State | blocked |
+| Current step | Closed: slice 1 PR #29 merged 78deef3; slice 2 fuel merged/pushed ffdc5a0f; pilot slice 3 not started |
+| Done | Plan PR #25 + baseline PR #28 merged; schema/templates/checker merged PR #29; fuel control surface merged/pushed ffdc5a0f |
+| Next milestone | Pilot slice 3 starts at first eligible real fuel task; checkpoint docs/tasks/verification-pilot.checkpoint.md |
 | Checkpoint pointer | `docs/tasks/verification-slice1-brief.md` |
-| Blocker | Baseline-relative PL5 criteria inconclusive; fuel push/merge needs Ben |
-| Last activity | 2026-12-26 12:26 +07 |
+| Blocker | Pilot only: no eligible real task yet; baseline inconclusive (0/10 eligible) |
+| Last activity | 2026-12-26 12:52 +07 |
