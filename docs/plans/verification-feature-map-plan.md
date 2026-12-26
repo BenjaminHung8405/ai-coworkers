@@ -1,13 +1,15 @@
-# Plan — Verification control surface + feature map (Approval #2 draft)
+# Plan — Verification control surface + feature map (Approved)
 
-Status: DRAFT for Ben Approval #2 (plan). Spec frozen by
-Approval #1 on 2026-12-26, then amended the same day by
-Ben's decision: ticket management dropped entirely, not
-needed; verification control surface + feature map kept
+Status: APPROVED — Ben Approval #2 on 2026-12-26: PL1-PL5
+approved as written and slice 0 authorized to start. Spec
+frozen by Approval #1 on 2026-12-26, then amended the same
+day by Ben's decision: ticket management dropped entirely,
+not needed; verification control surface + feature map kept
 (spec amendment PR #27). Spec merged in PR #24, merge
-commit `a3f4590`. This plan authorizes nothing until Ben
-approves it. No implementation, install, fuel
-push/merge/release, deploy, or flash is authorized here.
+commit `a3f4590`. This approval authorizes slices 0-4 as
+sequenced below; it does not authorize fuel
+push/merge/release, deploy, or flash, which keep their
+per-batch / per-instance approvals.
 
 Spec: `docs/tasks/verification-feature-map-spec.md` (as
 amended). Attestation for #2 (hard gate): Ben understands
@@ -36,7 +38,7 @@ driver tooling research is slice 1/2 brief work below.
 - Runner `mac-mini-ai` is online again: PR #20, #21, #23,
   #24 merged 2026-12-26 with CI green on exact SHAs.
 
-## Decisions for Ben at #2 (recommended defaults)
+## Decisions approved at #2 (PL1-PL5, Ben 2026-12-26)
 
 - PL1 Driver technology: decided in the slice 2 brief
   after research-first check of official Flutter/Android
@@ -224,10 +226,10 @@ driver tooling research is slice 1/2 brief work below.
 - Runner offline again: CI queued blocks merges; report
   blocker, never merge without green exact SHA.
 
-## Approval #2 ask
+## Approval #2 record
 
-Approve PL1-PL5 defaults and slices 0-4 as written, or name
-the lines to change. On approval: slice 0 starts; each
-slice still needs Step 0 + brief + QA/Reviewer + CI green
-exact SHA, and fuel slices keep Ben's per-batch
-push/merge approval.
+Ben approved PL1-PL5 and slices 0-4 as written on
+2026-12-26 and authorized starting slice 0. Each slice
+still needs Step 0 + brief + QA/Reviewer + CI green exact
+SHA, and fuel slices keep Ben's per-batch push/merge
+approval.
