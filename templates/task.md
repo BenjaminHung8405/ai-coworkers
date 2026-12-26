@@ -11,7 +11,7 @@
 ## Preflight PASS/SETUP/SKIP+why no waiver
 
 structure | charter/SRS/ADR | ponytail/graphify:
-superpowers | skills | dirty/DO-NOT-TOUCH | harness | incidents:
+superpowers | skills | dirty/DO-NOT-TOUCH | harness: | incidents:
 
 ## Research-first
 
@@ -21,7 +21,7 @@ superpowers | skills | dirty/DO-NOT-TOUCH | harness | incidents:
 
 ## Incident (docs/gates/incident-log.md)
 
-- Trigger Y/N+reason | Cite path+status (Y) | do-not-retry read Y/N
+- Trigger: Y/N+reason: | Cite path+status (Y): | do-not-retry read: Y/N
 
 ## Selection
 

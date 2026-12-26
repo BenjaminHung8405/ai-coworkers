@@ -4,7 +4,7 @@
 
 Invest at bottom: (1) codebase/API, (2) lint/type/tests
 in CI, (3) runtime+formal, (4) prose/skills, (5) human.
-Push catching down: lint/import bans, one folder/feature.
+Push down: lint/import bans, folder/feature.
 
 ## 2. Correction → rule
 
@@ -23,8 +23,8 @@ Skills here only if core; rest catalog until pulled.
 
 Never "ok" from reading code. Run real app; attach proof.
 No artefact = no pass ([gates/verification.md](gates/verification.md)).
-Order (ADR-0007): property tests, schema, smoke, lint per
-repeated bug. Formal verification opt-in (ADR-0011).
+Order ADR-0007: property, schema, smoke, lint/bug.
+Formal opt-in ADR-0011.
 
 ## 5. Skills written through to their destination
 
