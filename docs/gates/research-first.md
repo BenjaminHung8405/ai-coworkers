@@ -111,6 +111,31 @@ that does not apply says why, it is not deleted.
 7. Errata/pitfalls: known bugs, version-specific traps.
 8. Acceptance test per item: how QA proves each row.
 
+## Attestation and citation spot-check
+
+Same gate, no new gate (Ben 2026-12-22). Architect
+attests in the brief: docs actually read (title,
+version, section, URL, access date — not a copied
+source list), checklist items that apply, and points
+rejected with reasons. Before the checklist is frozen
+or the Coder dispatched, QA — not the Architect —
+selects the sample and spot-checks 1-2 citations: each
+must be real (resolves to the cited source and
+section) and in-context (supports the item/claim it is
+cited for). A failed spot-check (missing, fabricated,
+or out-of-context) returns the brief to the Architect;
+the checklist is not frozen and there is no dispatch
+until it is fixed. Relabelling an item `inference` is
+not a pass-through: it requires re-freeze plus rework
+of every decision that relied on the citation, and its
+proving test. A failure surfacing after implementation
+stops work; QA re-verifies every affected checklist
+item and decision before any of them can pass. Zero
+citations, or all items `inference`, is vacuous: the
+checklist is not frozen unless the Architect attests
+no applicable official source exists and every item
+carries a proving test.
+
 ## UI/design catalog check
 
 UI/design tasks check catalog design skills at

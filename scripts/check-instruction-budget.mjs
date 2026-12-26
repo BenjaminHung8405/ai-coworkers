@@ -47,8 +47,10 @@
 //     bodies are not in H2 (pulled per task against the 8000
 //     soft cap); muse_mac_work body is leader load. Only
 //     their descriptions count here.
-//   Catalog (cap 6000) = whole docs/catalog.md. Whole-file
-//     tokens only; the entry average is reported, not
+//   Catalog (cap 6400; raised 2026-12-22, Ben-authorized,
+//     minimal usable headroom, reason in catalog header)
+//     = whole docs/catalog.md.
+//     Whole-file tokens only; the entry average is reported, not
 //     enforced (full entry = `### ` block under `## Entries`,
 //     heading and blanks included, ceil(block chars / 4)).
 //   Status (cap 4000) = whole docs/status.md.
@@ -137,7 +139,7 @@ const TEMPLATES = [
   'templates/decision-memo.md',
 ];
 
-const CAPS = { h1: 1800, h2: 3400, catalog: 6000, status: 4000, descriptions: 350 };
+const CAPS = { h1: 1800, h2: 3400, catalog: 6400, status: 4000, descriptions: 350 };
 const ROLE_CORE_SKILL = {
   ba: 'srs-writing',
   architect: 'adr-writing',
