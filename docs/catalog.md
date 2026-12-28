@@ -442,4 +442,5 @@ References (§3); conclusions here.
 - qa-skills mobile-testing — petrkindlmann/qa-skills@`5087a34` MIT, `mobile-android-ios-ops`/testing-core overlap; ref only (Appium/Detox/Maestro/Patrol)
 - testland qa-mobile — testland/qa@`cfa6817` MIT, `mobile-android-ios-ops`/testing-core overlap; ref only (Maestro/a11y/device matrix)
 - mobile-development — `docs/references/mobile-development.md`; ref only, no install
+- blood — `docs/references/blood.md`; ref only, no install/pull
 - vibe-coding-rust-slop — trend-driven adoption=failure gates prevent; only measured
