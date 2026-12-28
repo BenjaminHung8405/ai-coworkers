@@ -98,3 +98,5 @@ jobs:
             exit 1
           fi
           grep -q REPLACE /tmp/harness-template.out
+      - name: WakaTime heartbeat tests
+        run: python3 scripts/test_wakatime_heartbeat.py
