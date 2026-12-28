@@ -29,7 +29,7 @@ class TestPrivacyPayload(unittest.TestCase):
             "--plugin", "ai-coworkers/1.0",
             "--hostname", "ai-coworkers",
             "--hide-branch-names", "true",
-            "--sync-ai-disabled",
+            "--exclude-ai", "^/",
             "--heartbeat-rate-limit-seconds", "0",
         ])
 
@@ -163,7 +163,7 @@ class TestIntegration(unittest.TestCase):
         self.assertLessEqual(len(lines), 4)
         for line in lines:
             self.assertIn("--category ai coding", line)
-            self.assertIn("--sync-ai-disabled", line)
+            self.assertIn("--exclude-ai ^/", line)
         self.run_cli("stop", a)
         self.run_cli("stop", b)
         self.assertTrue(self.wait_daemon_dead(), "daemon must auto-exit")

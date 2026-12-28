@@ -39,8 +39,8 @@ Inspect: `python3 scripts/wakatime-heartbeat.py status`.
 - Payload allowlist only: generic entity `ai-coworkers-agent`
   (type `app`), category `ai coding`, project, generic hostname.
   No file paths, branch, task text, prompts, session ids, tokens,
-  or code content. `--sync-ai-disabled` always (no AI transcript
-  parsing by wakatime-cli).
+  or code content. `--exclude-ai ^/` always (blocks file-entity heartbeats
+  wakatime-cli would derive from AI transcript logs).
 - The existing official `wakatime-cli` reads the API key from
   `~/.wakatime.cfg` itself. This script never reads the key or
   config contents and never downloads binaries. Missing CLI/config

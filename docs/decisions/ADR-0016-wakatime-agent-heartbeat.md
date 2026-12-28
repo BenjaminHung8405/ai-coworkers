@@ -34,10 +34,15 @@ write-only and must never enter chat, logs, repo, or our code.
 - Payload allowlist: `--entity ai-coworkers-agent --entity-type app
   --category "ai coding" --project <sanitized> --plugin
   ai-coworkers/1.0 --hostname ai-coworkers --hide-branch-names true
-  --sync-ai-disabled --heartbeat-rate-limit-seconds 0`.
-  `--sync-ai-disabled` is mandatory: by default the CLI parses AI
-  transcript logs on every heartbeat, which would add uncontrolled
-  heartbeats. No file paths, branch, task text, prompts, session ids,
+  --exclude-ai ^/ --heartbeat-rate-limit-seconds 0`.
+  `--exclude-ai ^/` is mandatory: by default the CLI parses AI
+  transcript logs on every heartbeat and sends extra file-entity
+  heartbeats; excluding absolute paths blocks those while keeping
+  our app entity. `--sync-ai-disabled` was the first choice but
+  probing on 2026-12-28 showed it makes the CLI skip this
+  ai-coding heartbeat itself ("skipping ai coding heartbeat for
+  excluded entity", exit 0, nothing received) — a silent-failure
+  trap, recorded here so it is not reintroduced. No file paths, branch, task text, prompts, session ids,
   tokens, or code content are sent.
 - `--project` (explicit override) instead of `--alternate-project`:
   the entity is synthetic, so auto-detection has nothing correct to

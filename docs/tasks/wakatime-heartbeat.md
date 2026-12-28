@@ -50,7 +50,12 @@ Trigger: Y — new external API/CLI domain, privacy + double-count risk.
 
 1. Heartbeats sent only via official wakatime-cli; our code never reads/prints/copies the API key or `~/.wakatime.cfg` contents. [src 1,2]
 2. Category exactly `ai coding`; project = sanitized explicit name; entity generic (no path/task text); branch/file/language/dependencies/session/token fields absent or obfuscated by hide flags; hostname generic. [src 1,3,4]
-3. `--sync-ai-disabled` always passed (no transcript parsing, no extra AI heartbeats). [src 4]
+3. No extra AI heartbeats from transcript parsing. First frozen as
+   `--sync-ai-disabled`; probing 2026-12-28 proved that flag makes
+   the CLI skip our own ai-coding heartbeat (silent, exit 0).
+   Deviation approved by evidence: `--exclude-ai ^/` blocks
+   transcript-derived file entities, keeps our app entity; real
+   heartbeat then verified in API read-back. [src 4 + probe]
 4. Cadence 120 s while active (official plugin cadence); first heartbeat immediate on lease start. [src 2,3]
 5. Single global sender: parallel leases (any projects) produce one heartbeat stream — wall-clock counted once; distinct active projects rotate attribution per heartbeat. [design; src 3 duration joining]
 6. Anti-idle: lease TTL default 240 s, renewable only by explicit activity (`renew` or wrapper child alive); expired leases pruned; sender exits when no active lease. Note server joins gaps <15 min, so stopping promptly is the only idle control. [src 3]
@@ -89,3 +94,33 @@ Write tests first, run, record failure, then implement.
 ## Measurement closure
 
 Row #25 at closure, `pending-14d`, revisit 2027-01-11. gate_reminder=yes (Ben mandated extra research reminder 2026-12-28).
+
+## QA evidence (2026-12-28)
+
+Checklist mapping: 1 CLI-only/key untouched — code has no config
+read except existence; grep clean. 2 Payload — unit test exact argv
+allowlist + API read-back row: entity `ai-coworkers-agent`, type
+`app`, category `AI Coding`, project `ai-coworkers`, branch null.
+3 Exclude-ai deviation — probe evidence in checklist item 3.
+4 Cadence — daemon log beats 120 s apart. 5 Parallel single stream
++ rotation — unit + integration tests (2 leases, ~1 beat/s at test
+interval, not 2). 6 Idle — TTL expiry integration test, daemon
+self-exits. 7 Auto-stop — stop + wrapper success/failure tests,
+exit-code passthrough. 8 Failure honesty — missing CLI/config
+tests fail loudly; the sync-ai-disabled silent skip was caught by
+read-back, not by exit code. 9 Real heartbeat — API heartbeats
+read-back 2026-12-28 (row above) + summaries project/category
+present; stats helper ranges exclude today, so heartbeats/
+summaries endpoints used. 10 Tests — 12/12 pass on Mac, red first
+(script missing), CI step added.
+
+Citation spot-check (QA): developers page heartbeats POST +
+"should use wakatime-cli" verified; FAQ 2-min cadence + 15-min
+default timeout + hide options verified; local CLI v2.28.5
+--help flags verified. Architect attestation stands; one deviation
+(item 3) evidence-approved and recorded in ADR-0016.
+
+Reviewer (self, independent pass): daemon start race fixed with
+lifetime flock; SIGTERM forwarding added to `run`; residual risks
+recorded in docs/wakatime-heartbeat.md limits. Verdict APPROVE
+after CI green exact SHA.

@@ -60,8 +60,11 @@ def build_argv(cli_path, project):
         "--hostname", "ai-coworkers",
         "--hide-branch-names", "true",
         # Mandatory: CLI otherwise parses AI transcript logs on every
-        # heartbeat and sends extra uncontrolled heartbeats.
-        "--sync-ai-disabled",
+        # heartbeat and sends extra file-entity heartbeats. Excluding
+        # absolute paths blocks those while keeping our app entity.
+        # (--sync-ai-disabled cannot be used: verified 2026-12-28 it
+        # makes the CLI skip this ai-coding heartbeat itself.)
+        "--exclude-ai", "^/",
         "--heartbeat-rate-limit-seconds", "0",
     ]
 
@@ -234,9 +237,12 @@ def run_daemon():
     cli = check_prereqs()
     interval = float(os.environ.get("AI_WAKA_INTERVAL", DEFAULT_INTERVAL))
     pid_file = directory / "daemon.pid"
-    # Single-sender guard: if another daemon is alive, exit quietly.
-    existing = daemon_alive(directory)
-    if existing and existing != os.getpid():
+    # Single-sender guard: hold an flock for the daemon lifetime; a
+    # second daemon (start race) fails the lock and exits quietly.
+    lock_handle = open(directory / "daemon.lock", "a+")
+    try:
+        fcntl.flock(lock_handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
         return 0
     pid_file.write_text(str(os.getpid()))
 
@@ -283,6 +289,10 @@ def cmd_run(args):
     lease_id = store.add(args.project, args.ttl, time.time())
     ensure_daemon(state_dir())
     child = subprocess.Popen(args.command)
+
+    def forward(signum, _frame):
+        child.send_signal(signum)
+    signal.signal(signal.SIGTERM, forward)
     try:
         while True:
             try:
