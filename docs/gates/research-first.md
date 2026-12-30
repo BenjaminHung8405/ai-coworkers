@@ -131,7 +131,10 @@ of every decision that relied on the citation, and its
 proving test. Mobile UI: attestation cites
 [mobile-development §Mobile UI loop](../references/mobile-development.md#mobile-ui-loop--mandatory)
 and names design-system patterns + mock/sample; missing
-either blocks checklist freeze/dispatch. A failure surfacing after implementation
+either blocks checklist freeze/dispatch. Firmware/IIoT: attestation cites
+[firmware gate](firmware-iiot.md) and [skill](../skills/firmware-iiot/SKILL.md)
+and names the applicable lifecycle, SIL/HIL, release, and
+rollback items; missing citation blocks freeze/dispatch. A failure surfacing after implementation
 stops work; QA re-verifies every affected checklist
 item and decision before any of them can pass. Zero
 citations, or all items `inference`, is vacuous: the

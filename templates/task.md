@@ -15,9 +15,10 @@ structure|charter/SRS/ADR|ponytail/graphify/superpowers|skills|dirty/DO-NOT-TOUC
 ## Research-first
 
 - Trigger: Y/N+reason (N/A+reason)
-- Sources: read/items/rejected+why title/ver/URL/date §Attestation
+- Sources: read/items/rejected+why, title/ver/URL/date
+- Firmware gate docs/gates/firmware-iiot.md: trigger|checklist|evidence|artifact;else N/A+reason
 - Mobile UI docs/references/mobile-development.md#mobile-ui-loop--mandatory: patterns|mock|loop+screenshot|widget/golden|clean-build+real-device;else N/A+reason
-- Checklist path:|QA spot-check 1-2 cites pre-freeze, fail→Architect|Deviations: stop+approval
+- Checklist path:|QA spot-check 1-2 cites pre-freeze|Deviations: stop+approval
 
 ## Incident (docs/gates/incident-log.md)
 
@@ -55,7 +56,7 @@ Review wait|Interventions/approvals/audit
 
 Dispatches/fix/wall|Over stop+report
 
-## Red-Before-Green (must)
+## Red-Before-Green
 
 Failing cmd+failure first
 Bug/N/A root-cause hypothesis|repro fail|fix attempts

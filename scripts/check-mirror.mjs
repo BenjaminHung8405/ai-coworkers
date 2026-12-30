@@ -1,10 +1,10 @@
 // scripts/check-mirror.mjs
 //
 // Leader-run check that the VM skill mirror matches this repo
-// for the 7 core skills (rebuild plan section 3 RB-7).
+// for the 7 core skills plus mandatory-on-trigger firmware-iiot.
 // Recomputes SHA-256 per file under the mirror and compares
 // against scripts/mirror-manifest.json, naming every drifted,
-// missing, or extra file inside the 7 core skill dirs.
+// missing, or extra file inside covered skill dirs.
 //
 // Deliberately NOT a CI job: CI cannot see the VM mirror, so
 // claiming CI coverage for it would be a fiction. The leader
@@ -17,7 +17,7 @@
 //
 // Defaults: --mirror ~/workspace/custom-skills,
 // --manifest scripts/mirror-manifest.json next to this script.
-// Non-core dirs in the mirror (beamer_overleaf_deck,
+// Other non-core dirs in the mirror (beamer_overleaf_deck,
 // pipedream_workflow_maintenance, jev_decisions) are out of
 // scope and never flagged. Exit 0 = mirror matches manifest;
 // exit 1 = drift/missing/extra, each named; exit 2 = usage
@@ -93,8 +93,8 @@ try {
 } catch (err) {
   usageError(`cannot read manifest ${opts.manifest}: ${err.message}`);
 }
-if (!manifest || typeof manifest.files !== 'object' || !Array.isArray(manifest.coreSkills)) {
-  usageError(`manifest ${opts.manifest} lacks coreSkills/files`);
+if (!manifest || typeof manifest.files !== 'object' || !Array.isArray(manifest.coreSkills) || !Array.isArray(manifest.mandatorySkills)) {
+  usageError(`manifest ${opts.manifest} lacks coreSkills/mandatorySkills/files`);
 }
 if (!fs.existsSync(opts.mirror) || !fs.statSync(opts.mirror).isDirectory()) {
   usageError(`mirror ${opts.mirror} is not a directory`);
@@ -113,7 +113,7 @@ for (const [rel, want] of Object.entries(expected)) {
   if (got !== want) problems.push(`drifted: ${rel} (manifest ${want}, mirror ${got})`);
 }
 
-for (const skill of manifest.coreSkills) {
+for (const skill of [...manifest.coreSkills, ...manifest.mandatorySkills]) {
   for (const rel of listFiles(path.join(opts.mirror, skill), skill, [])) {
     if (!(rel in expected)) problems.push(`extra: ${rel}`);
   }
@@ -131,5 +131,5 @@ if (problems.length > 0) {
 
 console.log(
   `check-mirror: OK — ${Object.keys(expected).length} files in ` +
-    `${manifest.coreSkills.length} core skills match ${opts.manifest}`,
+    `${manifest.coreSkills.length} core + ${manifest.mandatorySkills.length} mandatory skills match ${opts.manifest}`,
 );

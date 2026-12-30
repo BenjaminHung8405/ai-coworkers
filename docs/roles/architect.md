@@ -37,7 +37,7 @@ freeze the sourced checklist in the plan/ADR before Coder
 dispatch ([gates/research-first.md](../gates/research-first.md)).
 Coder executes it frozen; deviation stops. Mobile UI:
 freeze patterns+mock/sample per [loop](../references/mobile-development.md#mobile-ui-loop--mandatory);
-missing blocks checklist freeze/dispatch.
+missing blocks checklist freeze/dispatch. Firmware/IIoT: freeze hazards, sourced checklist, SIL/HIL/soak and release/rollback evidence per [gate](../gates/firmware-iiot.md); missing blocks dispatch.
 
 ## Must-read
 

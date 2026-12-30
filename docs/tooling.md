@@ -91,6 +91,11 @@ Not in H2: `vn-law-check`/`statechart` bodies (pulled per
 task, count against the soft cap) and `muse_mac_work` body
 (leader load); only their descriptions count. Status board
 and catalog are leader-read, never loaded into workers.
+Mandatory-on-trigger non-core exception (Ben 2026-12-30):
+`firmware-iiot` description (~32 tok) loads in runtime but is
+outside the 7-core description sub-cap/H2; body/gate/reference load
+only on trigger. It is exempt from catalog pull-vet/delete lifecycle;
+mirror + wiring are checker-enforced. Revisit at cap review.
 Unknown script flags exit 2 — a flag that does nothing is a
 false gate. Enforcement: the `instruction-budget` CI job;
 [ci.md](ci.md) records the invocation in force.
