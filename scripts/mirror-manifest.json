@@ -1,5 +1,5 @@
 {
-  "description": "SHA-256 per file for the 7 core skills, paths relative to the mirror root (~/workspace/custom-skills/ on the VM; docs/skills/ in this repo). Verified leader-run by scripts/check-mirror.mjs; deliberately not a CI job (CI cannot see the VM mirror). Regenerate only in the same commit that changes a core skill file, after syncing repo -> mirror.",
+  "description": "SHA-256 per file for the 7 core skills plus mandatory-on-trigger firmware-iiot, paths relative to the mirror root (~/workspace/custom-skills/ on the VM; docs/skills/ in this repo). Verified leader-run by scripts/check-mirror.mjs; deliberately not a CI job (CI cannot see the VM mirror). Regenerate only in the same commit that changes a covered skill file, after syncing repo -> mirror.",
   "coreSkills": [
     "adr-writing",
     "code-review-checklist",
@@ -48,6 +48,12 @@
     "statechart/scripts/tsconfig.json": "6bb2af53f7b251328e6117cd4fb761468dc4d4b96085d31a19304ccb73c32cc1",
     "statechart/scripts/worker.ts": "1f18ed5ef806982e05e8a40fc217e88257700b28b63cb4acbd647872f85f782b",
     "tdd-test-writing/SKILL.md": "134dd6e2e6223af54e6f06a7e5ac20c01384fdac6d65b9cfcecf412eccf9fcd4",
-    "vn-law-check/SKILL.md": "237e9308420e60794d1c17b2dd62d41f6dd1228adebd64fa7f3548dcd3df53f0"
-  }
+    "vn-law-check/SKILL.md": "237e9308420e60794d1c17b2dd62d41f6dd1228adebd64fa7f3548dcd3df53f0",
+    "firmware-iiot/SKILL.md": "7a86be7776f78d17e972bf3d236bb068b878c7f3ae897b44b4b8ec5d3fc45779",
+    "firmware-iiot/references/gate.md": "017d56e4698752cc5cdcbfd28c983630c0ae4d682a2a8e18d0368e61b0ffa0c0",
+    "firmware-iiot/references/process.md": "60b6d09f9f5dbb3ed02fc17babf427285056d4884c46f18dd59c809a31fa4df1"
+  },
+  "mandatorySkills": [
+    "firmware-iiot"
+  ]
 }

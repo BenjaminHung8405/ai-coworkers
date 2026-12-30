@@ -3,7 +3,7 @@
 One entry/skill (§4.3); leader consults/task; implement pulled skill in project pre-use; verdict→Usage. Supersedes `docs/skills/index.md`; later vetting facts→entry.
 
 Pack-index=Ben-approved §4.3 deviation: index only, pull 1 skill. Pull/Not when=procedure/do-not-use. Lifecycle (§4.3): 3 positive recorded pulls=core candidacy at review (not automatic; H2 sub-cap if core); never pulled after 20 measured tasks=deleted.
-Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; schema-preserving compression didn't offset within 6000; punctuation trim restored headroom.
+Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; schema-preserving compression didn't offset within 6000; punctuation trim restored space.
 
 ## Entries
 
@@ -160,7 +160,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### show-me-your-work
 
 - Source: cursor/plugins pstack@`b7b93c36` (MIT)
-- Vetting: 2026-11-26: cross-vendor review dropped; `log.sh`+TSV vetted (append-only, CSV guard)
+- Vetting: 2026-11-26: cross-vendor review dropped;`log.sh`+TSV vetted (append-only,CSV guard)
 - Use when: unattended long run: decision-trail TSV+evidence pointers
 - Not when: normal dispatch (handoff+measurement log win)
 - Cost: ~1.65k tok+TSV template/`log.sh` (8.0 KB dir)
@@ -170,7 +170,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### modern-web-guidance
 
 - Source: GoogleChrome/modern-web-guidance@`2b4aa13a` (Apache-2.0, CLI 1.0.2)
-- Vetting: 2026-11-26: CLI `@1.0.2` only, no `@latest` (re-verify@pull); `DISABLE_TELEMETRY=1`; short frontmatter; web UI only; MCP/chrome-ext unvetted; Step 4 disclosure=handoff/QA; no `npx skills`/plugin
+- Vetting: 2026-11-26: CLI `@1.0.2` only,no `@latest` (re-verify@pull);`DISABLE_TELEMETRY=1`;short frontmatter;web UI only;MCP/chrome-ext unvetted;Step 4 disclosure=handoff/QA;no `npx skills`/plugin
 - Use when: web UI API correctness, fallbacks, Baseline data
 - Not when: taste/process (`hallmark`/`ui-ux-pro-max`), backend/infra
 - Cost: ~2.7k+~1.7k/guide median tok; Node 22+, `npx`@pin
@@ -180,7 +180,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### design-taste-frontend
 
 - Source: Leonxlnx/taste-skill@`d1a2bb4` (MIT, v2.5.1)
-- Vetting: 2026-11-26: web-UI only; drop Stop hook/plugin/installers; short frontmatter; gate: explicit QA, ≤3 rounds, waivers `.taste-skill/waivers.json`+reason; 0-dep, documented hosts only
+- Vetting: 2026-11-26: web-UI only;drop Stop hook/plugin/installers;short frontmatter;gate: explicit QA,≤3 rounds,waivers `.taste-skill/waivers.json`+reason;0-dep,documented hosts only
 - Use when: public landing/marketing page (Ben 2026-11-26)
 - Not when: app screens/redesign/audit (`hallmark`); 1 builder/job
 - Cost: ~7.3k tok; assets@pull (36.6 MB/1631 files); Node+Chrome, opt. ffmpeg
@@ -190,7 +190,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### hallmark
 
 - Source: Nutlope/hallmark@`04977e1` (MIT, v2.0.0)
-- Vetting: 2026-11-26: drop installers/hooks/plugin/`agents/`; short frontmatter; signals 8/9 off; 0-dep, Wikimedia only
+- Vetting: 2026-11-26: drop installers/hooks/plugin/`agents/`;short frontmatter;signals 8/9 off;0-dep,Wikimedia only
 - Use when: broad default: new pages/app screens/redesign/audit (Floor/Reflex/Finish gates)
 - Not when: public landing/marketing (`design-taste-frontend` wins); 1 builder/job
 - Cost: ~4.5k; 7.0MB/180 files@pull; render: puppeteer-core+Chrome else static
@@ -200,7 +200,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### astryx
 
 - Source: meta/astryx@`286b4a1` (MIT, CLI 0.7.17)
-- Vetting: 2026-11-26: exact pin `@astryxdesign/*`; per-project, prefer pnpm, no global/`init --user`; `--ignore-scripts` till postinstall inspected; local MCP only; fonts/project; no swizzle unless prop can't express need; re-eval 1.0. Trial `1735c22` green, unmerged, Ben stopped
+- Vetting: 2026-11-26: exact pin `@astryxdesign/*`;per-project,prefer pnpm,no global/`init --user`;`--ignore-scripts` till postinstall inspected;local MCP only;fonts/project;no swizzle unless prop can't express need;re-eval 1.0. Trial `1735c22` green,unmerged,Ben stopped
 - Use when: new React 19 UI component lib under taste/process
 - Not when: React 18/Flutter; taste/process alone (`hallmark`/`ui-ux-pro-max`)
 - Cost: pointer ~1.4k tok; CLI+packages; React 19+, Node ≥22.13
@@ -210,7 +210,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### ui-ux-pro-max
 
 - Source: nextlevelbuilder/ui-ux-pro-max-skill@`a0d04109` (MIT, Basic/free only — Premium excluded)
-- Vetting: 2026-11-26: upstream only (vendored overwrote `MASTER.md`, unsanitised slug; re-check `safe_slug`); stdlib-only; no `--persist`/`--force` w/o Ben; `${CLAUDE_PLUGIN_ROOT}`→`<skill-dir>`; drop `/plugin`+`npx`,`cli/`,`.claude-plugin/`,`design`/`brand`/`banner`,Premium,`__pycache__`
+- Vetting: 2026-11-26: upstream only (vendored overwrote `MASTER.md`,unsanitised slug;re-check `safe_slug`);stdlib-only;no `--persist`/`--force` w/o Ben;`${CLAUDE_PLUGIN_ROOT}`→`<skill-dir>`;drop `/plugin`+`npx`,`cli/`,`.claude-plugin/`,`design`/`brand`/`banner`,Premium,`__pycache__`
 - Use when: searchable design data/process beyond builders
 - Not when: building page (builders win), API correctness (`modern-web-guidance`); project system overrides
 - Cost: ~4.5k tok; 3.4 MB/48 files
@@ -220,7 +220,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### antialgorithm
 
 - Source: mankidev/antialgorithm@`8e00a8e` (MIT, v1.1.0)
-- Vetting: 2026-12-17 PASS scoped: no network; local Python (seed/moves, SVG; numpy/Pillow/rsvg). Design-system wins
+- Vetting: 2026-12-17 PASS scoped: no network;local Python (seed/moves,SVG;numpy/Pillow/rsvg). Design-system wins
 - Use when: creative direction (UI/poster/naming) risks generic pick: name it, move off, project reason
 - Not when: technical/farmer/academic UI; no random seed/hand-drawn SVG unless justified. Builders implement
 - Cost: ~2.5k tok+visuals ~2k; scripts optional
@@ -230,7 +230,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### openui
 
 - Source: thesysdev/openui@`10e7c709` (MIT, created 2024-12-02, ~26k stars; framework OSS, Gateway/Cloud paid optional)
-- Vetting: 2026-12-26 catalog-only (Ben; no install/scaffold); React/Vue/Svelte/Angular/SwiftUI/Compose renderers+channels; controlled render, registered components, Zod contracts; vendor claim ≤67% fewer tok vs JSON, unmeasured
+- Vetting: 2026-12-26 catalog-only (Ben;no install/scaffold);React/Vue/Svelte/Angular/SwiftUI/Compose renderers+channels;controlled render,registered components,Zod contracts;vendor claim ≤67% fewer tok vs JSON,unmeasured
 - Use when: real agent UI/ticket-status-approval dashboard/generative-UI project; pilot 1 screen, measure tok/render errors/action control
 - Not when: ordinary UI (catalog UI skills win); ag-ui=protocol candidate, not entry; generated UI/action ≠ authorization, server authz/gates remain
 - Cost: runtime+renderer at pull; Gateway/Cloud spend needs approval
@@ -240,7 +240,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### mobile-android-ios-ops
 
 - Source: Ben-supplied 2026-12-20, adapted in-repo (SKILL.md+audit+checklist), mirrored custom-skills; not core
-- Vetting: DROP overridden Ben 09:55; smart-quotes fixed, MASVS/Six Sigma=measurement targets, dry-run/sample/SPKI tested
+- Vetting: DROP overridden Ben 09:55;smart-quotes fixed,MASVS/Six Sigma=measurement targets,dry-run/sample/SPKI tested
 - Use when: mobile audit/store release/SPKI/staged rollout/perf. Real mobile task naming 1
 - Not when: claiming MASVS L2 certification; gitleaks wins secret scan; project fastlane wins release lanes
 - Cost: ~0.6k tok+script/checklist on demand
@@ -250,7 +250,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### deslop-please
 
 - Source: deterministic-machines/deslop-please@`a2945f2` (MIT, v0.3.0, created 2026-11-22, ~2k stars)
-- Vetting: 2026-12-20 catalog-only (Ben 21:05, no install): structural linter, deep modules/narrow interfaces; cycle/tangle/field-leak/shallow/wide-dir/long-file/time-in-test; 9 languages
+- Vetting: 2026-12-20 catalog-only (Ben 21:05,no install): structural linter,deep modules/narrow interfaces;cycle/tangle/field-leak/shallow/wide-dir/long-file/time-in-test;9 languages
 - Use when: refactor/module-structure review: deterministic evidence beyond ponytail/graphify/Reviewer
 - Not when: style/format lint; CI gate pre-false-positive-rate measurement on codebase
 - Cost: binary/cargo@pull+findings triage
@@ -260,7 +260,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### emilkowalski-skills
 
 - Source: emilkowalski/skills@`82d613b` (MIT, ~20 skills, mature, ~67k stars)
-- Vetting: 2026-12-20 catalog-only (Ben 21:05; pack-index §4.3): motion/UI taste; overlaps design catalog, top `animate`/`review-animations`/`animation-performance`/`break-ui`/`mobile-native`
+- Vetting: 2026-12-20 catalog-only (Ben 21:05;pack-index §4.3): motion/UI taste;overlaps design catalog,top `animate`/`review-animations`/`animation-performance`/`break-ui`/`mobile-native`
 - Use when: UI task: animation build/review, frame-drop diagnosis, worst-case-data stress, mobile-native web feel
 - Not when: whole-pack install; general design (catalog builders win); project design-system overrides
 - Cost: 1 skill body/pull
@@ -270,7 +270,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### fast-anything
 
 - Source: EL4CTEO/fast-anything@`54f0e8d` (MIT OR Apache-2.0, created 2026-11-21, ~8k stars, V4 preview)
-- Vetting: 2026-12-20 catalog-only (Ben, no install): profile→trial private copy→built-in/agent edits→verify (checks+output+noise)→apply/undo; V1 Rust-port: never select; replay Python/Node only
+- Vetting: 2026-12-20 catalog-only (Ben,no install): profile→trial private copy→built-in/agent edits→verify (checks+output+noise)→apply/undo;V1 Rust-port: never select;replay Python/Node only
 - Use when: measured-hot path dominates+`benchmark-checklist` gate passes
 - Not when: unmeasured/trend rewrite; I/O-bound; secrets/production data capture (pain 15); untrusted project (unsandboxed)
 - Cost: CLI+Node ≥24.14@pull; trial/verify time
@@ -280,7 +280,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### mattpocock-skills
 
 - Source: mattpocock/skills@`6634aff` (MIT, ~39 skills, mature)
-- Vetting: 2026-12-20 catalog-only (Ben, pack-index §4.3): pull-worthy `grill-with-docs`/`grilling`, `diagnosing-bugs`, `improve-codebase-architecture`, `domain-modeling`, `prototype`, `research`
+- Vetting: 2026-12-20 catalog-only (Ben,pack-index §4.3): pull-worthy `grill-with-docs`/`grilling`,`diagnosing-bugs`,`improve-codebase-architecture`,`domain-modeling`,`prototype`,`research`
 - Use when: discovery/domain model, hard-bug loop, arch. deepening, prototype
 - Not when: pack/plugin/`npx skills`; `in-progress/`; core srs/tdd/review win overlap
 - Cost: 1 skill body/pull
@@ -290,7 +290,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### anthropics-skills
 
 - Source: anthropics/skills@`c82f95b` (no repo license; per-folder LICENSE, most Apache-2.0, docx/pdf/pptx/xlsx source-available — verify@pull)
-- Vetting: 2026-12-20 catalog-only (Ben, pack-index §4.3): demo/education disclaimer upstream; pull-worthy `skill-creator`, `mcp-builder`, `webapp-testing`, `doc-coauthoring`, `frontend-design`
+- Vetting: 2026-12-20 catalog-only (Ben,pack-index §4.3): demo/education disclaimer upstream;pull-worthy `skill-creator`,`mcp-builder`,`webapp-testing`,`doc-coauthoring`,`frontend-design`
 - Use when: skill authoring/eval, MCP build, webapp testing, doc co-authoring
 - Not when: plugin marketplace install; document skills w/o license check; Claude-sandbox tool assumptions unverified
 - Cost: 1 skill+scripts/deps@pull
@@ -300,7 +300,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### addyosmani-agent-skills
 
 - Source: addyosmani/agent-skills@`6d9652e` (MIT, 26 skills, mature)
-- Vetting: 2026-12-20 catalog-only (Ben, pack-index §4.3): pull-worthy `source-driven-development`, `doubt-driven-development`, `api-and-interface-design`, `deprecation-and-migration`, `observability-and-instrumentation`, `performance-optimization`, `security-and-hardening`, `browser-testing-with-devtools`
+- Vetting: 2026-12-20 catalog-only (Ben,pack-index §4.3): pull-worthy `source-driven-development`,`doubt-driven-development`,`api-and-interface-design`,`deprecation-and-migration`,`observability-and-instrumentation`,`performance-optimization`,`security-and-hardening`,`browser-testing-with-devtools`
 - Use when: lifecycle slice: checklist beyond harness gates
 - Not when: pack/plugin/`npx skills`; lifecycle commands/personas dup workflow; core wins overlap; copy needed `references/`
 - Cost: 1 skill+refs@pull
@@ -310,7 +310,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### flutter-agent-plugins
 
 - Source: flutter/agent-plugins@`4525385` (BSD-3-Clause, official; ~25-31 skills+rules+Dart/Flutter MCP: analyzer/runtime errors/hot reload/widget inspector/driver)
-- Vetting: 2026-12-22 catalog-only (Ben, pack-index §4.3, no install); pull-worthy `flutter-fix-layout-issues`, `flutter-add-widget-test`, `flutter-add-integration-test`, `flutter-build-responsive-layout`, `dart-fix-runtime-errors`
+- Vetting: 2026-12-22 catalog-only (Ben,pack-index §4.3,no install);pull-worthy `flutter-fix-layout-issues`,`flutter-add-widget-test`,`flutter-add-integration-test`,`flutter-build-responsive-layout`,`dart-fix-runtime-errors`
 - Use when: Flutter layout overflow/test/responsive/runtime; fuel mobile only when Ben assigns
 - Not when: whole plugin; standing rules (context+design-system conflict); MCP w/o separate running-app-access vet; `mobile-android-ios-ops` wins audit/release, project system wins
 - Cost: 1 skill body/pull
@@ -320,7 +320,7 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### android-skills
 
 - Source: android/skills@`8e780ad` (Apache-2.0, official; ~30 skills: LLM-weak spots)
-- Vetting: 2026-12-22 catalog-only (Ben, pack-index §4.3, no install); pull-worthy `r8-analyzer`, edge-to-edge, AGP upgrade, Play publishing, testing
+- Vetting: 2026-12-22 catalog-only (Ben,pack-index §4.3,no install);pull-worthy `r8-analyzer`,edge-to-edge,AGP upgrade,Play publishing,testing
 - Use when: Android native build/R8/edge-to-edge/Play; fuel Android only when Ben assigns
 - Not when: basic Compose (deprioritized upstream); whole-pack install
 - Cost: 1 skill body/pull
@@ -330,8 +330,8 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 ### expo-skills
 
 - Source: expo/skills@`759923e` (MIT, official; framework+EAS skills)
-- Vetting: 2026-12-22 catalog-only (Ben, pack-index §4.3, no install)
-- Use when: Expo/RN project only; pull-worthy `expo-router`, `expo-animation`, `expo-native-ui`, `expo-data-fetching`, `expo-upgrade`
+- Vetting: 2026-12-22 catalog-only (Ben,pack-index §4.3,no install)
+- Use when: Expo/RN project only;pull-worthy `expo-router`,`expo-animation`,`expo-native-ui`,`expo-data-fetching`,`expo-upgrade`
 - Not when: non-Expo; EAS paid skills w/o explicit spending approval; bulk install
 - Cost: 1 skill body/pull
 - Pull: vet-on-1st-pull 1 named skill, copy/adapt@pin, no plugin/`npx` bulk; verdict→Usage
@@ -372,7 +372,7 @@ Not entries till source+trigger exist (§4.3); vet@1st pull, not ahead.
 
 ### agentic-tools (parked)
 
-- Source: meta-quest/agentic-tools, 13, Apache-2.0, Quest/Horizon metavr+MCP; unvetted, no pin
+- Source: meta-quest/agentic-tools,13,Apache-2.0,Quest/Horizon metavr+MCP;unvetted,no pin
 - Trigger: Quest/Horizon project; no vetting till then; needs Quest+Dev Mode
 
 ## Source index — rejected / retired
@@ -436,11 +436,12 @@ References (§3); conclusions here.
 - jev — suspended: free off, paid TypeSafe needs approval; typed decisions only
 - other-videos — context only, not evidence
 - project-initiation-2026 — Step 0+ADR-0012; bottleneck spec/review
-- freehand — microsoft/FreeHand (MIT alpha): minimal-harness counterpoint (~200-word prompt, 1 bash tool); ref only, no pull/install: no sandbox, dups Muse (ADR-0009)
+- freehand — microsoft/FreeHand (MIT alpha): minimal-harness contrast (~200-word prompt, 1 bash tool); ref only, no pull/install: no sandbox, dups Muse (ADR-0009)
 - spec-kit — GitHub Spec Kit: ref only, no catalog/install; borrow clarify/checklist/converge→BA/Architect/QA; harness wins
 - swift-ios-skills — dpearson2699/swift-ios-skills@`0f7263c`, license unclear (NOASSERTION): ref only, verify license pre-pull
 - qa-skills mobile-testing — petrkindlmann/qa-skills@`5087a34` MIT, `mobile-android-ios-ops`/testing-core overlap; ref only (Appium/Detox/Maestro/Patrol)
 - testland qa-mobile — testland/qa@`cfa6817` MIT, `mobile-android-ios-ops`/testing-core overlap; ref only (Maestro/a11y/device matrix)
 - mobile-development — `docs/references/mobile-development.md`; ref only, no install
 - blood — `docs/references/blood.md`; ref only, no install/pull
+- firmware-iiot: mandatory-on-trigger non-core skill+gate; exempt pull-vet/delete lifecycle; approvals govern
 - vibe-coding-rust-slop — trend-driven adoption=failure gates prevent; only measured

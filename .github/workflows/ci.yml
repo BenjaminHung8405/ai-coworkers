@@ -58,6 +58,8 @@ jobs:
       # no merge.
       - name: Instruction budget (H1/H2/catalog/status caps)
         run: node scripts/check-instruction-budget.mjs --expect-descriptions 7
+      - name: Firmware IIoT mandatory wiring
+        run: node scripts/check-firmware-iiot.mjs
       # DavidAnson/markdownlint-cli2-action v22 — bundles markdownlint-cli2
       # v0.20.0 / markdownlint v0.40.0. Rules in .markdownlint-cli2.jsonc.
       - name: Markdown lint

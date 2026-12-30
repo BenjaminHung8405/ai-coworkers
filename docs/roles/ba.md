@@ -29,7 +29,7 @@ research-first technology domain only in the SRS
 ([gates/research-first.md](../gates/research-first.md)) —
 source selection + checklist are the Architect's (Step 3);
 N/A only with reason, never silent. Mobile UI: SRS flags
-patterns+mock/sample need ([loop](../references/mobile-development.md#mobile-ui-loop--mandatory)).
+patterns+mock/sample need ([loop](../references/mobile-development.md#mobile-ui-loop--mandatory)). Firmware/IIoT: flag trigger+hazards ([gate](../gates/firmware-iiot.md)).
 
 ## Acceptance
 

@@ -13,7 +13,8 @@ The single `ci` job (all former checks as steps) must pass. CI fails means no me
 
 | Job | Exact invocation | What fails it |
 | --- | --- | --- |
-| `instruction-budget` | `node scripts/check-instruction-budget.mjs --expect-descriptions 7` (Node 26) | H1 over 1800, any role H2 over 3400, catalog over 6000, status over 4000, description sub-cap over 350, or counted core descriptions not exactly 7; unknown flags exit 2 |
+| `instruction-budget` | `node scripts/check-instruction-budget.mjs --expect-descriptions 7` (Node 26) | H1 over 1800, any role H2 over 3400, catalog over 6400, status over 4000, description sub-cap over 350, or counted core descriptions not exactly 7; unknown flags exit 2 |
+| `firmware-iiot` | `node scripts/check-firmware-iiot.mjs` | Mandatory skill/gate/reference copies or wiring drift |
 | `markdown-lint` | `DavidAnson/markdownlint-cli2-action@v22` with no `globs` input, so the action default `**/*.md` applies, under `.markdownlint-cli2.jsonc` | Any markdownlint error in any repo markdown file; config `ignores` is empty (lint-all, since RB-8) |
 | `secret-scan` | `gitleaks/gitleaks-action@v2` after `actions/checkout@v6` with `fetch-depth: 0` (full history) | Any secret found in any commit |
 | `correction-rules` | `node scripts/check-correction-rules.mjs --mode=schema` + `node scripts/check-lane.mjs --demo` + `node scripts/extract-metrics.mjs --demo` + `node scripts/extract-metrics.mjs > /dev/null` + `node scripts/check-project-harness.mjs --demo` + expected-fail `node scripts/check-project-harness.mjs --file templates/project-harness.json` (Node 26) | Any registered rule fails in schema mode, registry/script disagree, lane examples fail, auth can enter fast lane, the six-metrics extractor demo/negatives fail, real measurement rows fail extraction (missing/malformed canonical token from row #11), the project-harness checker demo (valid fixture + negatives) fails, or the REPLACE-placeholder template validates (copy-paste false-pass); missing/unknown mode or flag exits 2 |
@@ -25,7 +26,7 @@ Caps (rebuild spec section 4.2, flipped at RB-4d 2026-12-12; tokens are `ceil(ch
 - **H1 at most 1800:** `docs/workflow.md` + `docs/principles.md` + the largest template in `templates/`.
 - **H2 at most 3400 per role** (ba, architect, reviewer, qa): H1 + that role card + its core skill body + the incremental core descriptions.
 - **Description sub-cap at most 350** across all core skill frontmatter descriptions, with the counted-descriptions assertion pinned at exactly 7 (`--expect-descriptions 7`), so a core skill added or dropped without updating CI fails loudly.
-- **Catalog at most 6000:** the whole of `docs/catalog.md`.
+- **Catalog at most 6400:** the whole of `docs/catalog.md`.
 - **Status at most 4000:** the whole of `docs/status.md`.
 
 A breach exits non-zero. Fix the text, never raise a cap to make CI pass; caps change only at a recorded review decision.
@@ -74,7 +75,7 @@ How to add a rule (all in the same task as the fix — see [docs/gates/ci.md](ga
 
 ## Mirror check: leader-run, not CI
 
-`node scripts/check-mirror.mjs` verifies that the VM skill mirror (`~/workspace/custom-skills/`, 7 core skills) matches `scripts/mirror-manifest.json` (SHA-256 per file), naming every drifted, missing, or extra file inside the core dirs. **This is deliberately not a CI job:** CI cannot see the VM mirror, so claiming CI coverage for it would be fiction. The leader runs it on the VM after any core-skill change — sync repo to mirror first, regenerate the manifest in the same commit — and records the output in the task record. Exit 0 = mirror matches; exit 1 = drift, each file named; exit 2 = usage error.
+`node scripts/check-mirror.mjs` verifies that the VM skill mirror (`~/workspace/custom-skills/`, 7 core + 1 mandatory skills) matches `scripts/mirror-manifest.json` (SHA-256 per file), naming every drifted, missing, or extra file inside covered dirs. **This is deliberately not a CI job:** CI cannot see the VM mirror, so claiming CI coverage for it would be fiction. The leader runs it on the VM after any covered-skill change — sync repo to mirror first, regenerate the manifest in the same commit — and records the output in the task record. Exit 0 = mirror matches; exit 1 = drift, each file named; exit 2 = usage error.
 
 ## Pins (never `@latest`)
 
@@ -130,6 +131,9 @@ node scripts/extract-metrics.mjs > /dev/null
 node scripts/check-project-harness.mjs --demo
 # Template must NOT validate (expected exit 1, REPLACE placeholders)
 node scripts/check-project-harness.mjs --file templates/project-harness.json
+
+# Firmware wiring
+node scripts/check-firmware-iiot.mjs
 
 # Mirror check (leader-run on the VM, not CI)
 node scripts/check-mirror.mjs
