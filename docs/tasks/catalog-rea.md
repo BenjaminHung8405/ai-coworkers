@@ -2,7 +2,7 @@
 
 - ID CATALOG-REA | Project ai-coworkers | Roles: Leader + BA +
   Architect + Coder + QA + Reviewer | Trust D0, public facts only
-- Lane standard | Effort low: catalog entry + this brief + row #28
+- Lane standard | Effort low: catalog entry + this brief + row #29
 - Approval: Ben chose catalog vet-on-first-pull. No install, setup,
   `npx`, vendoring, MCP registration, or provider download now.
   Merge standing authority iff QA+Reviewer PASS, CI green exact SHA,

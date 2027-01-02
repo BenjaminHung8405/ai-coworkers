@@ -9,6 +9,7 @@ enforced in CI.
 
 | Task | Project | Step | Owner | State | Age | Last activity | Next milestone + expected | Checkpoint | Blocker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CATALOG-DESLOP-UPDATE | ai-coworkers | QA PASS, Reviewer fix applied; PR/CI pending | Leader | Running | 2027-01-02 | 2027-01-02 19:33 +07 rebased on Humanizer merge | PR/CI, serialized merge | docs/tasks/catalog-deslop-update.checkpoint.md | Merge serialization with prelaunch/REA |
 | Verification pilot slice 3 | ai-coworkers + fuel-mobile-app | Pilot pending first eligible real fuel task; slices 0-2 closed (slice 1 PR #29 merged 78deef3; slice 2 fuel merged/pushed ffdc5a0f) | Leader | Blocked | 2026-12-26 | 2026-12-26 12:52 +07 slices 1-2 closed; pilot not started | First eligible real fuel task starts pilot unit 1; no fabricated units | docs/tasks/verification-pilot.checkpoint.md | No eligible real task yet; baseline inconclusive (0/10 eligible), baseline-relative PL5 criteria cannot pass/fail |
 
 

@@ -248,12 +248,12 @@ Cap 6400 (Ben 2026-12-22): +3 mobile pack-index+3 refs; compression didn't offse
 
 ### deslop-please
 
-- Source: deterministic-machines/deslop-please@`a2945f2` (MIT, v0.3.0, 2026-11-22, ~2k stars)
-- Vetting: 2026-12-20 catalog-only (Ben 21:05,no install): structural linter,deep modules/narrow interfaces;cycle/tangle/field-leak/shallow/wide-dir/long-file/time-in-test;9 languages
-- Use when: refactor/module-structure review: deterministic evidence beyond ponytail/graphify/Reviewer
-- Not when: style/format lint; CI gate pre-false-positive-rate measurement on codebase
+- Source: deterministic-machines/deslop-please@`c5f5958` (MIT, ~2.1k stars)
+- Vetting: 2027-01-02 update,catalog-only (Ben,no install): structural linter,deep modules/narrow interfaces;module-cycle/tangle/field-leak/shallow-module/time-in-test/repeated-work(Rust)/repeated-logic/wide-dir/long-file;Rust/TS/JS/Go/Python/Swift/Java/Kotlin/C++
+- Use when: refactor/architecture/duplicated-logic review;deterministic evidence beyond ponytail/graphify/Reviewer
+- Not when: style/format lint;gate before pilot false-positive measurement
 - Cost: binary/cargo@pull+findings triage
-- Pull: vet@1st pull exact pin, no `curl|sh`/`--ignore`/`--update-allow`; allow hand-maintained+adjacent reason; true/false positives→Usage pre-gate
+- Pull: vet@1st-pull pin;no `curl|sh`/`--ignore`/`--update-allow`;allow hand-kept+reason;true/false positives→Usage pre-gate
 - Usage: never pulled
 
 ### emilkowalski-skills
@@ -349,11 +349,11 @@ Cap 6400 (Ben 2026-12-22): +3 mobile pack-index+3 refs; compression didn't offse
 ### rea
 
 - Source: morluto/rea@`ec47190` (MIT REA-authored; third-party/commercial/provider)
-- Vetting: 2027-01-02 catalog-only (Ben,no install/setup/npx); MCP stdio/CLI Evidence;native/JS-Electron/web/.NET/Android/firmware/runtime
-- Use when: lawful authorized RE, target+question+stop; gates `docs/tasks/catalog-rea.md`
+- Vetting: 2027-01-02 catalog-only (Ben,no install/setup/npx); MCP stdio/CLI;native/JS-Electron/web/.NET/Android/firmware/runtime
+- Use when: lawful authorized RE,target+question+stop; gates `docs/tasks/catalog-rea.md`
 - Not when: unauthorized/DRM/license/auth bypass;source/docs/logs suffice;prod/credentials/user data
-- Cost: Node+providers@pull; setup writes MCP+skill (backup/approval)
-- Pull: vet-on-1st-pull exact pin (not `@latest`): authorization, sandbox, licenses, Frida/memory bounds, supply-chain, harmless pilot; evidence→Usage
+- Cost: Node+providers@pull; setup writes MCP+skill (approval)
+- Pull: vet-on-1st-pull exact pin (not `@latest`): authorization,sandbox,licenses,Frida/memory bounds,supply-chain,harmless pilot; evidence→Usage
 - Usage: never pulled
 
 ## Candidate notes
