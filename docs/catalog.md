@@ -1,9 +1,8 @@
 # Catalog — pullable skills
 
-One entry/skill (§4.3); leader consults/task; implement pulled skill in project pre-use; verdict→Usage. Supersedes `docs/skills/index.md`; later vetting facts→entry.
-
-Pack-index=Ben-approved §4.3 deviation: index only, pull 1 skill. Pull/Not when=procedure/do-not-use. Lifecycle (§4.3): 3 positive recorded pulls=core candidacy at review (not automatic; H2 sub-cap if core); never pulled after 20 measured tasks=deleted.
-Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; schema-preserving compression didn't offset within 6000; punctuation trim restored space.
+One entry/skill (§4.3); leader consults/task; implement pulled skill pre-use; verdict→Usage. Supersedes `docs/skills/index.md`; later vetting→entry.
+Pack-index=Ben-approved §4.3 deviation: index only, pull 1. Pull/Not when=procedure/do-not-use. Lifecycle: 3 positive pulls=core candidacy at review (not automatic; H2 sub-cap if core); never pulled/20 measured tasks=deleted.
+Cap 6400 from 2026-12-22 (Ben): +3 mobile pack-index+3 refs; schema-preserving compression didn't offset within 6000.
 
 ## Entries
 
@@ -337,6 +336,16 @@ Cap 6400 from 2026-12-22 (Ben): +3 official mobile pack-index entries+3 refs; sc
 - Pull: vet-on-1st-pull 1 named skill, copy/adapt@pin, no plugin/`npx` bulk; verdict→Usage
 - Usage: never pulled
 
+### rea
+
+- Source: morluto/rea@`ec47190` (MIT REA-authored; third-party/commercial per provider)
+- Vetting: 2027-01-02 catalog-only (Ben, no install/setup/npx); MCP stdio/CLI Evidence; native/JS-Electron/web/.NET/Android/firmware/runtime; Hopper/Ghidra/IDA/JEB/BinaryNinja/Kuna
+- Use when: lawful authorized RE, specific target+question+stop; gates `docs/tasks/catalog-rea.md`
+- Not when: unauthorized/DRM/license/auth bypass; source/docs/logs suffice; prod/credentials/user data
+- Cost: Node+providers@pull; setup writes MCP registrations+skill (backup/approval), Hopper separate
+- Pull: vet-on-1st-pull exact pin (not `@latest`): authorization, sandbox/lab, licenses, Frida/memory bounds, supply-chain, harmless pilot; evidence+unknowns→Usage
+- Usage: never pulled
+
 ## Candidate notes
 
 Not entries till source+trigger exist (§4.3); vet@1st pull, not ahead.
@@ -379,24 +388,9 @@ Not entries till source+trigger exist (§4.3); vet@1st pull, not ahead.
 
 pstack=cursor/plugins@`b7b93c36`, superpowers=obra/superpowers@`22f0b46`. Re-proposal answers reason 1st.
 
-- pstack poteto-mode — rejected whole (Cursor machinery, dup harness); mine playbooks
+- pstack rejected: poteto-mode whole (Cursor machinery, dup harness; mine playbooks); tdd (dups `tdd-test-writing`, narrower); architect (dups `adr-writing`, far less complete); no-comments (Cursor-only agent type; ponytail+`correct` cover); swarm (dups Muse dispatch; Cursor unmapped); arena (multi-model vs ADR-0009); principle-* 23 as files (aphorisms; mine 1-liners if gap); sharpen folded into `reframe` 2026-11-26, dir removed
 - Lauren Tan 12 prompts — Ben 2026-12-19, secondary unverified: ref; 8/12 covered; LAUREN-AC
-- pstack tdd — rejected, dups `tdd-test-writing`, narrower
-- pstack architect — rejected, dups `adr-writing`, far less complete
-- pstack no-comments — rejected, needs Cursor-only agent type; idea: ponytail+`correct` cover
-- pstack swarm — rejected, dups Muse dispatch; Cursor machinery unmapped
-- pstack arena — rejected, multi-model vs Muse-only (ADR-0009)
-- pstack principle-* (23) — rejected as files (aphorisms); mine 1-liners if gap found
-- pstack sharpen — folded into `reframe` 2026-11-26; standalone dir removed
-- superpowers test-driven-development — rejected, dups `tdd-test-writing`, narrower
-- superpowers verification-before-completion — rejected standalone, dups harness verification
-- superpowers diagnosing-superpowers — rejected, Superpowers-specific, no port
-- superpowers executing-plans — rejected, inline execution vs ADR-0009
-- superpowers subagent-driven-development — rejected standalone, dups `muse_mac_work`+workflow
-- superpowers dispatching-parallel-agents — rejected standalone, dups `muse_mac_work`
-- superpowers requesting-code-review — rejected standalone, dups `code-review-checklist`
-- superpowers finishing-a-development-branch — rejected, menu-and-wait vs standing merge authority
-- superpowers using-superpowers — rejected, no SessionStart bootstrap in Muse
+- superpowers rejected: test-driven-development (dups `tdd-test-writing`, narrower); verification-before-completion (dups harness verification); diagnosing-superpowers (Superpowers-specific, no port); executing-plans (inline vs ADR-0009); subagent-driven-development (dups `muse_mac_work`+workflow); dispatching-parallel-agents (dups `muse_mac_work`); requesting-code-review (dups `code-review-checklist`); finishing-a-development-branch (menu-and-wait vs merge authority); using-superpowers (no SessionStart bootstrap)
 - codex-security@`256cddf5`: declined Ben 2026-11-26, paid key+code external; §4.3 precedent
 - opencode_mac_dispatch — self-written, retired 2026-11-24: replaced: `muse_mac_work` (ADR-0009)
 - Exact — Expo, no pin: not framework (app rewrite); pattern only PYR-4.2
@@ -413,29 +407,13 @@ No vetting row deleted by omission; removed skills: no entry.
 - muse_mac_work — self-written (ADR-0009): KEEP, 7th core; dispatch harness, not banked capability
 - ponytail — DietrichGebert/ponytail@`ebd8654c`: harness rule via brief, no plugin; not entry
 - graphify — safishamsi/graphify: harness CLI-only, full path; not entry
-- pstack how — REMOVE, exploration=default dispatch
-- pstack why — REMOVE, answer-from-record=harness rule
-- pstack reflect — REMOVE, dups memory+handover
-- pstack reframe (+sharpen) — REMOVE, core+`brainstorming` cover
-- pstack technical-writing — REMOVE, English-docs guidance; deliverables Vietnamese
-- pstack unslop — REMOVE, English-prose rules; no recorded failure traces to absence
+- pstack REMOVE: how (exploration=default dispatch); why (answer-from-record=harness); reflect (dups memory+handover); reframe+sharpen (core+`brainstorming`); technical-writing (English-docs; deliverables Vietnamese); unslop (English-prose; no failure traces to absence)
 
 ## Source index — references
 
 References (§3); conclusions here.
 
-- grok-bot — inverted pyramid: deterministic 1st, prose thinnest; correction=check
-- pstack — adoption criteria (§3.4): checkable, no harness dup, no vendor machinery
-- factory-workstreams — A/B/D gates; C experiment; E candidate
-- horthy-slop — review bottleneck; measure rounds
-- lloyd-factory — measured infra; roles/skills/gates/decisions in repo
-- schmid-seven-needs — §4.3 4 questions: select/run/read/record
-- pocock-fundamentals — fundamentals matter; design degradation bottlenecks
-- yan-cognition — throughput self-reported, not measured
-- code-mode — token-saving pattern noted; vendor claim, not adopted/measured
-- jev — suspended: free off, paid TypeSafe needs approval; typed decisions only
-- other-videos — context only, not evidence
-- project-initiation-2026 — Step 0+ADR-0012; bottleneck spec/review
+- grok-bot—inverted pyramid: deterministic 1st, prose thinnest; correction=check. pstack—adoption (§3.4): checkable, no harness dup/vendor machinery. factory-workstreams—A/B/D gates, C experiment, E candidate. horthy-slop—review bottleneck, measure rounds. lloyd-factory—measured infra; roles/skills/gates/decisions in repo. schmid-seven-needs—§4.3: select/run/read/record. pocock-fundamentals—fundamentals; design degradation bottlenecks. yan-cognition—throughput self-reported, unmeasured. code-mode—token-saving vendor claim, unadopted/unmeasured. jev—suspended: free off, paid TypeSafe approval; typed decisions only. other-videos—context, not evidence. project-initiation-2026—Step 0+ADR-0012; bottleneck spec/review
 - freehand — microsoft/FreeHand (MIT alpha): minimal-harness contrast (~200-word prompt, 1 bash tool); ref only, no pull/install: no sandbox, dups Muse (ADR-0009)
 - spec-kit — GitHub Spec Kit: ref only, no catalog/install; borrow clarify/checklist/converge→BA/Architect/QA; harness wins
 - swift-ios-skills — dpearson2699/swift-ios-skills@`0f7263c`, license unclear (NOASSERTION): ref only, verify license pre-pull
